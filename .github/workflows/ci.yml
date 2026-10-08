@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main, develop]
+    branches: [main, develop, Dat]
   pull_request:
-    branches: [main, develop]
+    branches: [main, develop, Dat]
 
 jobs:
   lint-test-backend:
@@ -28,16 +28,20 @@ jobs:
         ports:
           - 6379:6379
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.13"
           cache: pip
+          cache-dependency-path: requirements.txt
       - name: Install dependencies
         run: pip install -r requirements.txt
+<<<<<<< HEAD
       - name: Remove dependencies Cache
         run: pip cache purge
+=======
+>>>>>>> f02b0aa5b87d7156b035d73ba27d465711cfeac1
       - name: Lint
         run: ruff check CastraVision CastraServices
       - name: Migrate and test
@@ -48,7 +52,7 @@ jobs:
           DEBUG: "false"
         run: |
           python manage.py migrate --noinput
-          pytest --cov=CastraServices --cov-report=term-missing
+          pytest CastraServices --cov=CastraServices --cov-report=term-missing
 
   lint-test-frontend:
     runs-on: ubuntu-latest
@@ -56,9 +60,9 @@ jobs:
       run:
         working-directory: CastraView
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: "24"
           cache: npm
@@ -67,6 +71,7 @@ jobs:
         run: npm ci
       - name: Lint
         run: npm run lint
+      - name: Test
+        run: npm test
       - name: Build
         run: npm run build
-
