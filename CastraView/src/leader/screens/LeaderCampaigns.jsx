@@ -14,116 +14,88 @@ import {
 
 const INITIAL_CAMPAIGNS = [
   {
-    id: 'CMP-8821',
-    name: 'Summer Streetwear Gen Z Launch 2025',
-    channels: ['Meta Ads', 'TikTok Ads'],
-    tag: 'Q3 Sneaker Drop',
+    id: 'CMP-META-101',
+    name: 'Combo Thu Đông - Chuyển đổi',
+    channels: ['Meta Ads'],
+    tag: 'Meta Marketing API',
     status: 'Active',
     squad: 'Growth Squad Alpha',
     squadSymbol: 'α',
     squadColor: 'text-[#8083ff]',
-    spent: 38400,
-    budget: 45000,
-    roas: '4.6x',
-    roasVal: 4.6,
+    spent: 4500000,
+    budget: 6000000,
+    roas: '2.80x',
+    roasVal: 2.8,
   },
   {
-    id: 'CMP-8819',
-    name: "Men's Athletic Footwear Performance Max",
-    channels: ['Google Search', 'P-Max'],
-    tag: 'Evergreen Catalog',
+    id: 'CMP-META-102',
+    name: 'Retargeting Giỏ hàng chưa thanh toán',
+    channels: ['Meta Ads'],
+    tag: 'Dynamic Retargeting',
     status: 'Active',
     squad: 'Growth Squad Alpha',
     squadSymbol: 'α',
     squadColor: 'text-[#8083ff]',
-    spent: 28900,
-    budget: 35000,
-    roas: '4.2x',
-    roasVal: 4.2,
+    spent: 5500000,
+    budget: 7000000,
+    roas: '3.30x',
+    roasVal: 3.3,
   },
   {
-    id: 'CMP-8815',
-    name: 'Autumn Activewear Retargeting Pool',
-    channels: ['Multi-Channel'],
-    tag: 'Audience Refresh Pending',
-    status: 'Draft',
-    squad: 'Content Studio Beta',
-    squadSymbol: 'β',
-    squadColor: 'text-[#03b5d3]',
-    spent: 0,
-    budget: 15000,
-    roas: '—',
-    roasVal: 0,
-  },
-  {
-    id: 'CMP-8811',
-    name: 'Q3 Influencer UGC & Spark Ads Push',
-    channels: ['TikTok UGC'],
-    tag: 'Creator Roster V2',
+    id: 'CMP-GG-201',
+    name: 'Google Search - Từ khóa Thương hiệu & Giày dép',
+    channels: ['Google Ads', 'Google Search'],
+    tag: 'Google Ads API',
     status: 'Active',
     squad: 'Growth Squad Alpha',
     squadSymbol: 'α',
     squadColor: 'text-[#8083ff]',
-    spent: 14200,
-    budget: 20000,
-    roas: '3.9x',
-    roasVal: 3.9,
+    spent: 4200000,
+    budget: 5000000,
+    roas: '3.40x',
+    roasVal: 3.4,
   },
   {
-    id: 'CMP-8802',
-    name: 'Cart Abandonment Dynamic Re-engagement',
-    channels: ['Klaviyo CRM', 'Meta Ads'],
-    tag: 'Phase 2 Concluded',
-    status: 'Completed',
+    id: 'CMP-GG-202',
+    name: 'Google Performance Max - Toàn diện',
+    channels: ['Google Ads', 'P-Max'],
+    tag: 'Asset Shopping & Display',
+    status: 'Active',
     squad: 'Performance Delta',
     squadSymbol: 'Δ',
     squadColor: 'text-[#ffc107]',
-    spent: 12500,
-    budget: 12500,
-    roas: '5.1x',
-    roasVal: 5.1,
+    spent: 3800000,
+    budget: 4500000,
+    roas: '3.00x',
+    roasVal: 3.0,
   },
   {
-    id: 'CMP-8795',
-    name: 'Black Friday Warm-up & Teaser Sequence',
-    channels: ['Meta Ads', 'TikTok Ads'],
-    tag: 'Early Bird VIP Funnel',
-    status: 'Draft',
-    squad: 'Growth Squad Alpha',
-    squadSymbol: 'α',
-    squadColor: 'text-[#8083ff]',
-    spent: 0,
-    budget: 25000,
-    roas: '—',
-    roasVal: 0,
-  },
-  {
-    id: 'CMP-8788',
-    name: 'TikTok TopView Brand Awareness Burst',
-    channels: ['TikTok Ads'],
-    tag: 'Gen Z Viral Challenge',
+    id: 'CMP-TT-301',
+    name: 'TikTok TopFeed - Viral Giới trẻ',
+    channels: ['TikTok Ads', 'TikTok UGC'],
+    tag: 'Spark Ads Challenge',
     status: 'Active',
     squad: 'Content Studio Beta',
     squadSymbol: 'β',
     squadColor: 'text-[#03b5d3]',
-    spent: 18400,
-    budget: 22000,
-    roas: '3.7x',
-    roasVal: 3.7,
+    spent: 4000000,
+    budget: 5000000,
+    roas: '2.40x',
+    roasVal: 2.4,
   },
   {
-    id: 'CMP-8770',
-    name: 'Google Discovery & YouTube Action Ads',
-    channels: ['Google Ads', 'YouTube'],
-    tag: 'Mid-Funnel Video Action',
-    status: 'Active',
-    squad: 'Growth Squad Alpha',
-    squadSymbol: 'α',
-    squadColor: 'text-[#8083ff]',
-    spent: 9800,
-    budget: 12000,
-    roas: '4.4x',
-    roasVal: 4.4,
+    id: 'CMP-TT-302',
+    name: 'TikTok Shop Ads - Mua sắm liền mạch',
+    channels: ['TikTok Ads'],
+    tag: 'Product Review 30s',
+    status: 'Draft',
+    squad: 'Content Studio Beta',
+    squadSymbol: 'β',
+    squadColor: 'text-[#03b5d3]',
+    spent: 3000000,
+    budget: 4000000,
+    roas: '2.70x',
+    roasVal: 2.7,
   },
 ]
 
@@ -269,7 +241,7 @@ export default function LeaderCampaigns({ setPage, notify }) {
           <div className="bg-[#1c1f2a] border border-[#464554] rounded-lg p-5 flex flex-col justify-between shadow-sm">
             <div className="flex items-center justify-between pb-3 border-b border-[#464554]/60">
               <span className="text-xs uppercase tracking-wider text-[#c7c4d7] font-semibold">
-                Active Campaigns
+                Chiến Dịch Đang Chạy
               </span>
               <div className="w-8 h-8 rounded-lg bg-[#262a35] border border-[#464554] flex items-center justify-center text-[#8083ff]">
                 <Rocket className="w-4 h-4" />
@@ -278,19 +250,19 @@ export default function LeaderCampaigns({ setPage, notify }) {
             <div className="pt-4 space-y-2">
               <div className="flex items-baseline gap-2.5">
                 <span className="text-2xl md:text-3xl font-bold text-[#dfe2f1] tracking-tight">
-                  8 Active
+                  {counts.active} Đang Chạy
                 </span>
                 <span className="px-2 py-0.5 rounded-full bg-[#03b5d3]/15 border border-[#03b5d3]/30 text-[#03b5d3] text-xs font-semibold">
-                  On Track to Target
+                  Đúng Tiến Độ
                 </span>
               </div>
               <p className="text-xs text-[#c7c4d7]">
-                12 campaigns initiated this quarter across 3 marketing squads
+                {counts.all} chiến dịch đa kênh kết nối qua Meta Marketing API & Google Ads API
               </p>
             </div>
             <div className="pt-4 mt-3 border-t border-[#464554]/40 flex items-center justify-between text-xs text-[#c7c4d7]">
-              <span>Sync: Daily 09:00</span>
-              <span className="text-[#03b5d3] font-medium">99.4% Uptime</span>
+              <span>Đồng bộ: Tự động Pipeline</span>
+              <span className="text-[#03b5d3] font-medium">99.4% Sẵn Sàng</span>
             </div>
           </div>
 
@@ -298,7 +270,7 @@ export default function LeaderCampaigns({ setPage, notify }) {
           <div className="bg-[#1c1f2a] border border-[#464554] rounded-lg p-5 flex flex-col justify-between shadow-sm">
             <div className="flex items-center justify-between pb-3 border-b border-[#464554]/60">
               <span className="text-xs uppercase tracking-wider text-[#c7c4d7] font-semibold">
-                Total Allocated Budget
+                Tổng Ngân Sách Phân Bổ
               </span>
               <div className="w-8 h-8 rounded-lg bg-[#262a35] border border-[#464554] flex items-center justify-center text-[#8083ff]">
                 <Wallet className="w-4 h-4" />
@@ -307,26 +279,26 @@ export default function LeaderCampaigns({ setPage, notify }) {
             <div className="pt-4 space-y-2">
               <div className="flex items-baseline justify-between">
                 <span className="text-2xl md:text-3xl font-bold text-[#dfe2f1] tracking-tight">
-                  $124,500
+                  31.500.000 ₫
                 </span>
                 <span className="font-mono text-xs text-[#8083ff] font-semibold">
-                  69.2% utilized
+                  79.4% đã chi
                 </span>
               </div>
               <p className="text-xs text-[#c7c4d7]">
-                $86,240 spent • $38,260 reserve budget available
+                25.000.000 ₫ đã giải ngân • 6.500.000 ₫ dự phòng khả dụng
               </p>
               {/* Progress Bar */}
               <div className="w-full bg-[#141e33] border border-[#464554]/80 h-2 rounded-full overflow-hidden mt-3">
                 <div
                   className="bg-[#8083ff] h-full rounded-full transition-all duration-500"
-                  style={{ width: '69.2%' }}
+                  style={{ width: '79.4%' }}
                 />
               </div>
             </div>
             <div className="pt-4 mt-3 border-t border-[#464554]/40 flex items-center justify-between text-xs text-[#c7c4d7]">
-              <span>Budget replenishment cycle</span>
-              <span className="font-mono text-[#dfe2f1]">14 Days Left</span>
+              <span>Chu kỳ phân bổ ngân sách</span>
+              <span className="font-mono text-[#dfe2f1]">Còn 14 Ngày</span>
             </div>
           </div>
 
@@ -334,7 +306,7 @@ export default function LeaderCampaigns({ setPage, notify }) {
           <div className="bg-[#1c1f2a] border border-[#464554] rounded-lg p-5 flex flex-col justify-between shadow-sm">
             <div className="flex items-center justify-between pb-3 border-b border-[#464554]/60">
               <span className="text-xs uppercase tracking-wider text-[#c7c4d7] font-semibold">
-                Blended ROAS
+                ROAS Trung Bình (Blended)
               </span>
               <div className="w-8 h-8 rounded-lg bg-[#262a35] border border-[#464554] flex items-center justify-center text-[#03b5d3]">
                 <TrendingUp className="w-4 h-4" />
@@ -343,20 +315,20 @@ export default function LeaderCampaigns({ setPage, notify }) {
             <div className="pt-4 space-y-2">
               <div className="flex items-baseline gap-2.5">
                 <span className="text-2xl md:text-3xl font-bold text-[#dfe2f1] tracking-tight">
-                  4.35x
+                  2.97x
                 </span>
                 <span className="px-2 py-0.5 rounded-full bg-[#03b5d3]/15 border border-[#03b5d3]/30 text-[#03b5d3] text-xs font-semibold flex items-center gap-1">
                   <ArrowUpRight className="w-3.5 h-3.5" />
-                  +0.45x vs target
+                  +0.97x vs hòa vốn (2.00x)
                 </span>
               </div>
               <p className="text-xs text-[#c7c4d7]">
-                Benchmark target: 3.90x across Paid Social & Search
+                Mục tiêu hòa vốn: 2.00x across Paid Social & Search
               </p>
             </div>
             <div className="pt-4 mt-3 border-t border-[#464554]/40 flex items-center justify-between text-xs text-[#c7c4d7]">
-              <span>Attribution Model: 7-Day Click / 1-Day View</span>
-              <span className="text-[#03b5d3] font-mono">Peak: 5.1x</span>
+              <span>Mô hình quy kết: 7-Day Click / 1-Day View</span>
+              <span className="text-[#03b5d3] font-mono">Đỉnh: 3.40x</span>
             </div>
           </div>
         </section>
@@ -380,44 +352,40 @@ export default function LeaderCampaigns({ setPage, notify }) {
                 <button
                   type="button"
                   onClick={() => setStatusTab('ALL')}
-                  className={`px-3 py-1.5 rounded transition-all cursor-pointer ${
-                    statusTab === 'ALL'
+                  className={`px-3 py-1.5 rounded transition-all cursor-pointer ${statusTab === 'ALL'
                       ? 'bg-[#262a35] text-[#dfe2f1] font-semibold'
                       : 'text-[#c7c4d7] hover:text-[#dfe2f1]'
-                  }`}
+                    }`}
                 >
                   All ({counts.all})
                 </button>
                 <button
                   type="button"
                   onClick={() => setStatusTab('Active')}
-                  className={`px-3 py-1.5 rounded transition-all cursor-pointer ${
-                    statusTab === 'Active'
+                  className={`px-3 py-1.5 rounded transition-all cursor-pointer ${statusTab === 'Active'
                       ? 'bg-[#262a35] text-[#dfe2f1] font-semibold'
                       : 'text-[#c7c4d7] hover:text-[#dfe2f1]'
-                  }`}
+                    }`}
                 >
                   Active ({counts.active})
                 </button>
                 <button
                   type="button"
                   onClick={() => setStatusTab('Draft')}
-                  className={`px-3 py-1.5 rounded transition-all cursor-pointer ${
-                    statusTab === 'Draft'
+                  className={`px-3 py-1.5 rounded transition-all cursor-pointer ${statusTab === 'Draft'
                       ? 'bg-[#262a35] text-[#dfe2f1] font-semibold'
                       : 'text-[#c7c4d7] hover:text-[#dfe2f1]'
-                  }`}
+                    }`}
                 >
                   Draft ({counts.draft})
                 </button>
                 <button
                   type="button"
                   onClick={() => setStatusTab('Completed')}
-                  className={`px-3 py-1.5 rounded transition-all cursor-pointer ${
-                    statusTab === 'Completed'
+                  className={`px-3 py-1.5 rounded transition-all cursor-pointer ${statusTab === 'Completed'
                       ? 'bg-[#262a35] text-[#dfe2f1] font-semibold'
                       : 'text-[#c7c4d7] hover:text-[#dfe2f1]'
-                  }`}
+                    }`}
                 >
                   Completed ({counts.completed})
                 </button>
@@ -517,10 +485,10 @@ export default function LeaderCampaigns({ setPage, notify }) {
                         <div className="flex flex-col w-36">
                           <div className="flex items-center justify-between text-xs font-mono mb-1">
                             <span className="font-semibold text-[#dfe2f1]">
-                              ${c.spent.toLocaleString()}
+                              {c.spent.toLocaleString()} ₫
                             </span>
                             <span className="text-[#c7c4d7]/70 text-[11px] font-normal">
-                              / ${c.budget.toLocaleString()}
+                              / {c.budget.toLocaleString()} ₫
                             </span>
                           </div>
                           <div className="w-full bg-[#141e33] border border-[#464554]/70 h-1.5 rounded-full overflow-hidden">
@@ -631,11 +599,10 @@ export default function LeaderCampaigns({ setPage, notify }) {
                   <div
                     className="bg-[#8083ff] h-full"
                     style={{
-                      width: `${
-                        selectedCampaign.budget > 0
+                      width: `${selectedCampaign.budget > 0
                           ? (selectedCampaign.spent / selectedCampaign.budget) * 100
                           : 0
-                      }%`,
+                        }%`,
                     }}
                   />
                 </div>
