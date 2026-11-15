@@ -20,7 +20,7 @@ echo ===================================================
 echo.
 
 echo Begin Factors and UI/UX set-up
-start cmd /k "cd Castraview && npm install && npm run build && npm run dev"
+start cmd /k "cd Castraview && npm run lint && npm install && npm run build && npm run dev"
 
 echo All stage have been kick-off.
 

@@ -68,14 +68,19 @@ const MOCK_SUBMISSIONS = [
 
 const MOCK_CAMPAIGNS = [
   {
-    id: 'c1', name: 'Summer Streetwear Launch 2025', statusLabel: 'Active Flight',
-    channels: 'Meta & TikTok Ads', objective: 'Brand Conversions',
-    tasksCompleted: 2, tasksTotal: 4, icon: '📲',
+    id: 'c1', name: 'Combo Thu Đông - Chuyển đổi', statusLabel: 'Đang chạy (Meta Ads)',
+    channels: 'Meta Ads & Instagram Reels', objective: 'Tối ưu chuyển đổi (105 đơn)',
+    tasksCompleted: 3, tasksTotal: 4, icon: '📲',
   },
   {
-    id: 'c2', name: "Men's Athletic Shoes P-Max", statusLabel: 'Active Flight',
-    channels: 'Google Search & P-Max', objective: 'High-Intent Sales',
-    tasksCompleted: 1, tasksTotal: 2, icon: '🎯',
+    id: 'c2', name: 'Google Search - Từ khóa Thương hiệu & Giày dép', statusLabel: 'Đang chạy (Google Ads)',
+    channels: 'Google Search & P-Max', objective: 'Doanh số cao (128 đơn)',
+    tasksCompleted: 2, tasksTotal: 2, icon: '🎯',
+  },
+  {
+    id: 'c3', name: 'TikTok TopFeed - Viral Giới trẻ', statusLabel: 'Đang chạy (TikTok Ads)',
+    channels: 'TikTok Spark Ads & UGC', objective: 'Viral Brand Awareness',
+    tasksCompleted: 1, tasksTotal: 3, icon: '🎵',
   },
 ]
 
