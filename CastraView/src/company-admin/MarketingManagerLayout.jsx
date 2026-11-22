@@ -13,24 +13,13 @@ import WorkflowPerformance from '../leader/screens/WorkflowPerformance'
 import './company-admin.css'
 import MarketingManagerSidebar from './MarketingManagerSidebar'
 import MarketingManagerHeader from './MarketingManagerHeader'
-import MarketingManagerDashboardScreen from './screens/MarketingManagerDashboardScreen'
 import PersonnelPage from '../pages/membership/PersonnelPage'
 import { membershipService } from '../services/membership'
 import MembershipNotifications from '../pages/membership/MembershipNotifications'
-import RoleManagementScreen from './screens/RoleManagementScreen'
 import WorkflowInbox from '../leader/WorkflowInbox'
-import AuditLogScreen from './screens/AuditLogScreen'
-import AuditLogDetailsScreen from './screens/AuditLogDetailsScreen'
-import {
-  INITIAL_WORKSPACE,
-  INITIAL_MEMBERS,
-  INITIAL_PROPOSALS,
-  INITIAL_AUDIT_LOGS,
-} from './mockData'
 import {
   canAccessFR04ApprovalQueue,
   canAccessFR11AuditLog,
-  resolveWorkspaceRole,
 } from '../auth/permissions'
 
 export default function MarketingManagerLayout({
@@ -45,18 +34,6 @@ export default function MarketingManagerLayout({
   onSelectWorkspace,
   children,
 }) {
-  const [workspace] = useState(() => ({
-    ...INITIAL_WORKSPACE,
-    name: profile?.business_name || INITIAL_WORKSPACE.name,
-    fullName: profile?.business_name
-      ? `${profile.business_name} Holdings Inc.`
-      : INITIAL_WORKSPACE.fullName,
-  }))
-
-  const [members] = useState(INITIAL_MEMBERS)
-  const [proposals] = useState(INITIAL_PROPOSALS)
-  const [auditLogs] = useState(INITIAL_AUDIT_LOGS)
-  const [selectedAuditRecord, setSelectedAuditRecord] = useState(null)
   const [inviteModalOpen, setInviteModalOpen] = useState(false)
   const [notificationTarget, setNotificationTarget] = useState(null)
   const [headerSearch, setHeaderSearch] = useState('')
@@ -72,8 +49,8 @@ export default function MarketingManagerLayout({
   const isLive = /^[0-9a-f-]{36}$/i.test(liveWorkspaceId || '')
   const summaryLoad = useCallback(signal => isLive ? managerSummary(liveWorkspaceId, signal) : Promise.resolve(null), [isLive, liveWorkspaceId])
   const summary = useManagerQuery(`${membership?.workspaceId}:${page}:${summaryRevision}`, summaryLoad)
-  const liveName = isLive ? membership.workspaceName : workspace.name
-  const pendingCount = isLive ? (summary.data?.pending ?? '—') : proposals.filter(p => p.status === 'pending' || p.status === 'edited').length
+  const liveName = isLive ? membership.workspaceName : (profile?.business_name || 'Chưa chọn Không gian làm việc')
+  const pendingCount = isLive ? (summary.data?.pending ?? '—') : '—'
 
   // Manage drawer keyboard accessibility (Escape) and prevent background scrolling
   useEffect(() => {
@@ -129,12 +106,8 @@ export default function MarketingManagerLayout({
     profile: 'Business Profile & Settings',
   }
 
-  const currentTitle =
-    page === 'audit' && selectedAuditRecord
-      ? 'Audit Log Record Details'
-      : pageTitleMap[page] || 'Marketing Manager Console'
+  const currentTitle = pageTitleMap[page] || 'Marketing Manager Console'
 
-  const activeWorkspaceRole = resolveWorkspaceRole(user, membership)
   const canApprove = canAccessFR04ApprovalQueue(user, membership)
   const canViewAudit = canAccessFR11AuditLog(user, membership)
 
@@ -142,14 +115,11 @@ export default function MarketingManagerLayout({
     <div className="flex h-screen overflow-hidden bg-[#0f131d] text-[#dfe2f1] font-sans antialiased">
       {/* ── UNIFIED SIDEBAR (Shared across all Marketing Manager screens) ── */}
       <MarketingManagerSidebar
-        activeKey={selectedAuditRecord && page === 'audit' ? 'audit' : activeKey}
-        onNavigate={(target) => {
-          setSelectedAuditRecord(null)
-          handleNavigate(target)
-        }}
+        activeKey={activeKey}
+        onNavigate={handleNavigate}
         pendingApprovalsCount={pendingCount}
         workspaceName={liveName}
-        planName={isLive ? membership.workspaceId : workspace.tierShort}
+        planName={isLive ? (membership?.workspaceName || 'Workspace') : 'Enterprise'}
         canApprove={canApprove}
         canViewAudit={canViewAudit}
       />
@@ -165,15 +135,14 @@ export default function MarketingManagerLayout({
         >
           <div onClick={(e) => e.stopPropagation()} className="h-full">
             <MarketingManagerSidebar
-              activeKey={selectedAuditRecord && page === 'audit' ? 'audit' : activeKey}
+              activeKey={activeKey}
               onNavigate={(target) => {
-                setSelectedAuditRecord(null)
                 handleNavigate(target)
                 setMobileMenuOpen(false)
               }}
               pendingApprovalsCount={pendingCount}
               workspaceName={liveName}
-              planName={isLive ? membership.workspaceId : workspace.tierShort}
+              planName={isLive ? (membership?.workspaceName || 'Workspace') : 'Enterprise'}
               canApprove={canApprove}
               canViewAudit={canViewAudit}
               isDrawer
@@ -214,14 +183,25 @@ export default function MarketingManagerLayout({
               (children && (!Array.isArray(children) || children.some(Boolean)))
                 ? children
                 : (
-                  <MarketingManagerDashboardScreen
-                    workspace={workspace}
-                    proposals={proposals}
-                    auditLogs={auditLogs}
-                    onNavigate={handleNavigate}
-                    onOpenInvite={handleOpenInvite}
-                    notify={notify}
-                  />
+                  <div className="flex flex-col items-center justify-center p-12 text-center rounded-xl bg-[#131926] border border-[#1e293b] space-y-4 max-w-xl mx-auto my-12" role="status">
+                    <div className="w-16 h-16 rounded-full bg-warning/10 text-warning flex items-center justify-center text-3xl">
+                      🏢
+                    </div>
+                    <h2 className="text-xl font-bold text-[#dfe2f1]">Chưa chọn Không gian làm việc</h2>
+                    <p className="text-sm text-[#94a3b8] max-w-md">
+                      Bạn chưa chọn hoặc chưa có Không gian làm việc hợp lệ để hiển thị dữ liệu chiến dịch.
+                      Vui lòng chọn một Không gian làm việc hoặc liên hệ Quản trị viên để được cấp quyền.
+                    </p>
+                    {onSelectWorkspace && (
+                      <button
+                        type="button"
+                        onClick={() => onSelectWorkspace?.()}
+                        className="px-4 py-2 text-sm font-semibold text-white bg-primary rounded-lg hover:bg-primary/90 transition-colors"
+                      >
+                        Chọn Không gian làm việc
+                      </button>
+                    )}
+                  </div>
                 )
             ))}
 
@@ -242,12 +222,30 @@ export default function MarketingManagerLayout({
 
             {/* Screen 5: Role Management & RBAC */}
             {page === 'roles' && (
-              <RoleManagementScreen
-                members={members}
-                workspace={workspace}
-                onNavigate={handleNavigate}
-                notify={notify}
-              />
+              isLive ? (
+                <PersonnelPage
+                  key={`${membership?.workspaceId}:roles`}
+                  initialTab="members"
+                  workspaceId={membership?.workspaceId}
+                  userId={user?.id}
+                  service={personnelService}
+                  notify={notify}
+                />
+              ) : (
+                (children && (!Array.isArray(children) || children.some(Boolean)))
+                  ? children
+                  : (
+                    <div className="flex flex-col items-center justify-center p-12 text-center rounded-xl bg-[#131926] border border-[#1e293b] space-y-4 max-w-xl mx-auto my-12" role="status">
+                      <div className="w-16 h-16 rounded-full bg-warning/10 text-warning flex items-center justify-center text-3xl">
+                        👥
+                      </div>
+                      <h2 className="text-xl font-bold text-[#dfe2f1]">Phân quyền thành viên chưa sẵn sàng</h2>
+                      <p className="text-sm text-[#94a3b8] max-w-md">
+                        Cần có Không gian làm việc hợp lệ để quản lý vai trò và thành viên.
+                      </p>
+                    </div>
+                  )
+              )
             )}
 
           {/* Screen 7: Proposal Approval Queue (FR04 Gated) */}
@@ -257,26 +255,20 @@ export default function MarketingManagerLayout({
 
             {/* Screen 2 & 3: Audit Log and Details */}
             {page === 'audit' && isLive && <LiveAuditLog key={membership.workspaceId} workspaceId={membership.workspaceId} />}
-            {page === 'audit' && !isLive && !selectedAuditRecord && (
-              <AuditLogScreen
-                auditLogs={auditLogs}
-                onSelectRecord={(rec) => setSelectedAuditRecord(rec)}
-                notify={notify}
-                user={user}
-                workspaceRole={activeWorkspaceRole}
-                workspace={workspace}
-              />
-            )}
-
-            {page === 'audit' && selectedAuditRecord && (
-              <AuditLogDetailsScreen
-                record={selectedAuditRecord}
-                onBack={() => setSelectedAuditRecord(null)}
-                notify={notify}
-                user={user}
-                workspaceRole={activeWorkspaceRole}
-                workspace={workspace}
-              />
+            {page === 'audit' && !isLive && (
+              (children && (!Array.isArray(children) || children.some(Boolean)))
+                ? children
+                : (
+                  <div className="flex flex-col items-center justify-center p-12 text-center rounded-xl bg-[#131926] border border-[#1e293b] space-y-4 max-w-xl mx-auto my-12" role="status">
+                    <div className="w-16 h-16 rounded-full bg-warning/10 text-warning flex items-center justify-center text-3xl">
+                      📋
+                    </div>
+                    <h2 className="text-xl font-bold text-[#dfe2f1]">Nhật ký hoạt động chưa sẵn sàng</h2>
+                    <p className="text-sm text-[#94a3b8] max-w-md">
+                      Cần có Không gian làm việc hợp lệ để truy vấn lịch sử nhật ký kiểm toán từ hệ thống.
+                    </p>
+                  </div>
+                )
             )}
 
             {/* Pass-through for existing workspace screens (Import, Content, Settings/Profile, Budget, Reports, Insights) */}
