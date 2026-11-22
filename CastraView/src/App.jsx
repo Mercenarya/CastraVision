@@ -1,48 +1,29 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, useLayoutEffect } from 'react'
 
-import { resolveActorRole, KNOWN_USER_ROLES } from './auth/permissions'
+import { resolveActorRole } from './auth/permissions'
+import AccountEntryPage from './pages/onboarding/AccountEntryPage'
+import CompanyJoinPage from './pages/onboarding/CompanyJoinPage'
+import SetPasswordPage from './pages/onboarding/SetPasswordPage'
+import AuthCompletePage from './pages/onboarding/AuthCompletePage'
+import EmailLinkSentPage from './pages/onboarding/EmailLinkSentPage'
 import { SystemAdminLayout } from './system-admin/SystemAdminLayout'
 import MarketingManagerLayout from './company-admin/MarketingManagerLayout'
-import LeaderLayout from './leader/LeaderLayout'
-import MemberLayout from './member/MemberLayout'
-import LeaderDashboard from './leader/screens/LeaderDashboard'
-import LeaderApprovalQueue from './leader/screens/LeaderApprovalQueue'
-import LeaderContentReview from './leader/screens/LeaderContentReview'
-import LeaderBudgetReview from './leader/screens/LeaderBudgetReview'
-import LeaderCampaigns from './leader/screens/LeaderCampaigns'
-import LeaderPerformance from './leader/screens/LeaderPerformance'
-import LeaderStrategyStudio from './leader/screens/LeaderStrategyStudio'
-import MemberDashboard from './member/screens/MemberDashboard'
-import MemberStrategyReferences from './member/screens/MemberStrategyReferences'
-import {
-  BudgetOptimizationPage as LegacyBudgetOptimizationPage,
-  CompetitorInsightsPage as LegacyCompetitorInsightsPage,
-} from './actor-ui/ActorPages'
-import CompetitorInsightsPage from './pages/CompetitorInsightsPage'
-import BudgetOptimizationPage from './pages/BudgetOptimizationPage'
-import RecommendationReviewPage from './pages/RecommendationReviewPage'
-import ReportsPage from './pages/ReportsPage'
+import LeaderWorkspace from './leader/LeaderWorkspace'
+import WorkflowCampaignSelect from './leader/components/WorkflowCampaignSelect'
+import WorkflowStudio from './leader/WorkflowStudio'
+import EmployeeWorkspace from './member/EmployeeWorkspace'
 import DashboardPreviewPage from './preview/DashboardPreviewPage'
+import { AuthProvider } from './auth/AuthProvider'
+import { useAuth } from './auth/AuthContext'
+import { api } from './services/api'
+import { LanguageProvider } from './contexts/LanguageContext'
 import SettingsPage from './pages/SettingsPage'
-import ChannelPicker from './components/ChannelPicker'
-import { supabase } from './lib/supabase'
-import { getBusinessProfile, saveBusinessProfile as persistBusinessProfile } from './services/businessProfileService'
+import LiveManagerReports from './pages/LiveManagerReports'
+import LiveManagerCompetitors from './pages/LiveManagerCompetitors'
+import LiveManagerBudget from './pages/LiveManagerBudget'
 import './App.css'
 
 const CHANNELS = ['Meta', 'Google Ads', 'TikTok']
-
-function csrfToken() { return decodeURIComponent(document.cookie.split('; ').find((part) => part.startsWith('csrftoken='))?.split('=')[1] || '') }
-async function api(path, options = {}) {
-  const headers = { ...(options.headers || {}) }
-  if (!(options.body instanceof FormData) && options.body !== undefined) headers['Content-Type'] = 'application/json'
-  if (options.method && options.method !== 'GET') headers['X-CSRFToken'] = csrfToken()
-  let response
-  try { response = await fetch(`/api/${path}`, { credentials: 'same-origin', ...options, headers }) }
-  catch { throw new Error('Unable to connect to server. Please ensure backend service is running on port 8000.') }
-  const data = await response.json().catch(() => ({}))
-  if (!response.ok) throw new Error(data.error?.message || `Request failed (${response.status}).`)
-  return data
-}
 
 function Brand() { return <div className="brand"><span className="brand-icon" aria-hidden="true">✣</span><span>CastraVision</span></div> }
 function Heading({ eyebrow, title, subtitle, children }) {
@@ -71,154 +52,10 @@ function Heading({ eyebrow, title, subtitle, children }) {
   )
 }
 function Notice({ kind = 'error', children }) { return <div className={`notice ${kind}`} role={kind === 'error' ? 'alert' : 'status'}>{children}</div> }
-function Toast({ message, clear }) { return message && <div className="toast" role="status"><b>✓</b>{message}<button onClick={clear} aria-label="Dismiss notification">×</button></div> }
+function ChannelPicker({ channels, toggle }) { return <div className="channel-grid">{CHANNELS.map((channel) => <button type="button" key={channel} className={`channel-card ${channels.includes(channel) ? 'selected' : ''}`} onClick={() => toggle(channel)}><span className="channel-glyph">{channel === 'Meta' ? '∞' : channel === 'TikTok' ? '♪' : 'G'}</span><strong>{channel}</strong><span className="check-box">{channels.includes(channel) ? '✓' : ''}</span></button>)}</div> }
 
-function AuthScreen({ mode, setMode, onLogin, busy, error }) {
-  const signup = mode === 'signup'
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [confirm, setConfirm] = useState('')
-  const [showPassword, setShowPassword] = useState(false)
-  const [localError, setLocalError] = useState('')
-
-  async function submit(event) {
-    event.preventDefault()
-    setLocalError('')
-    if (signup && password !== confirm) {
-      setLocalError('Passwords do not match.')
-      return
-    }
-    await onLogin(email, password, signup)
-  }
-  const displayError = localError || error
-
-  return (
-    <div className="auth-page">
-      <header className="auth-top"><Brand /></header>
-      <main className="auth-main">
-        <div className="auth-card">
-          <div className="auth-heading">
-            <Brand />
-            <span className="auth-pill">● SECURE AUTHENTICATION &amp; RBAC</span>
-            <h1>{signup ? 'Create an Account' : 'Welcome Back'}</h1>
-            <p>
-              {signup
-                ? 'Register your account to access CastraVision workspaces.'
-                : 'Sign in with your credentials to access your workspace.'}
-            </p>
-          </div>
-          <form className="auth-form" onSubmit={submit}>
-            <label>
-              Email Address
-              <input
-                type="email"
-                autoComplete="email"
-                placeholder="name@company.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-            </label>
-            <label>
-              Password
-              <div className="password-field">
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  autoComplete={signup ? 'new-password' : 'current-password'}
-                  minLength={6}
-                  placeholder="Enter your password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
-                >
-                  {showPassword ? 'Hide' : 'Show'}
-                </button>
-              </div>
-            </label>
-            {signup && (
-              <label>
-                Confirm Password
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  autoComplete="new-password"
-                  minLength={6}
-                  placeholder="Re-enter your password"
-                  value={confirm}
-                  onChange={(e) => setConfirm(e.target.value)}
-                  required
-                />
-              </label>
-            )}
-            {displayError && <Notice>{displayError}</Notice>}
-            <button className="button primary full" disabled={busy}>
-              {busy ? 'Authenticating…' : signup ? 'Create Account →' : 'Sign In →'}
-            </button>
-          </form>
-
-          <div className="auth-switch">
-            <span>{signup ? 'Already have an account?' : "Don't have an account?"}</span>{' '}
-            <button
-              type="button"
-              onClick={() => {
-                setLocalError('')
-                setMode(signup ? 'login' : 'signup')
-              }}
-            >
-              {signup ? 'Sign In' : 'Sign Up'}
-            </button>
-          </div>
-        </div>
-      </main>
-      <footer className="auth-footer">
-        <span>© 2026 CastraVision</span>
-        <span>Enterprise AI Marketing Platform</span>
-      </footer>
-    </div>
-  )
-}
-
-function Shell({ user, role, profile, page, setPage, logout, children }) {
-  const isLeader = role === 'leader' || user?.role === 'manager' || user?.role === 'leader'
-  const isEmployee = role === 'member' || user?.role === 'member'
-
-  if (isLeader) {
-    return (
-      <LeaderLayout
-        user={user}
-        profile={profile}
-        page={page}
-        setPage={setPage}
-        logout={logout}
-      >
-        {children}
-      </LeaderLayout>
-    )
-  }
-
-  if (isEmployee) {
-    return (
-      <MemberLayout
-        user={user}
-        profile={profile}
-        page={page}
-        setPage={setPage}
-        logout={logout}
-      >
-        {children}
-      </MemberLayout>
-    )
-  }
-
-  return <div className="shell">{children}</div>
-}
-
-
-function ImportScreen({ imports, onImported, notify }) {
+export function ImportScreen({ imports, onImported, notify }) {
+  const [campaignId, setCampaignId] = useState('')
   const [file, setFile] = useState(null)
   const [preview, setPreview] = useState(null)
   const [busy, setBusy] = useState(false)
@@ -247,6 +84,7 @@ function ImportScreen({ imports, onImported, notify }) {
       const body = new FormData()
       body.append('file', file)
       body.append('mode', 'commit')
+      body.append('campaign_id', campaignId)
       const data = await api('campaign-imports/upload/', { method: 'POST', body })
       await onImported()
       notify(`${data.row_count} records imported successfully.`)
@@ -275,6 +113,7 @@ function ImportScreen({ imports, onImported, notify }) {
           title="Campaign Data Import"
           subtitle="Upload historical campaign performance data to enrich AI strategy blueprints."
         />
+        <WorkflowCampaignSelect value={campaignId} onChange={setCampaignId} />
         <div
           className={`upload-zone card ${file ? 'has-file' : ''}`}
           onDragOver={(e) => e.preventDefault()}
@@ -321,7 +160,7 @@ function ImportScreen({ imports, onImported, notify }) {
               <button
                 className="button primary"
                 type="button"
-                disabled={busy || !preview || preview.error_count > 0 || preview.row_count === 0}
+                disabled={busy || !campaignId || !preview || preview.error_count > 0 || preview.row_count === 0}
                 onClick={commit}
               >
                 Import Data →
@@ -400,7 +239,7 @@ function ImportScreen({ imports, onImported, notify }) {
   )
 }
 
-function StrategyScreen({ profile, latestRows, result, setResult, notify }) {
+export function StrategyScreen({ profile, latestRows, result, setResult, notify }) {
   const initial = () => ({
     campaign_goal: profile?.primary_goal || '',
     target_audience: profile?.target_customers || '',
@@ -612,7 +451,7 @@ function StrategyScreen({ profile, latestRows, result, setResult, notify }) {
   )
 }
 
-function ContentScreen({ result, profile, setPage, notify }) {
+export function ContentScreen({ result, profile, setPage, notify }) {
   const [channels, setChannels] = useState(CHANNELS)
   const [tone, setTone] = useState('Dynamic & Bold')
   const [version, setVersion] = useState(0)
@@ -792,514 +631,94 @@ function ContentScreen({ result, profile, setPage, notify }) {
   )
 }
 
-const DEMO_STORAGE_KEY = 'castravision_demo_role'
-const PAGE_STORAGE_KEY = 'castravision_active_page'
-const DEMO_ROLES = ['system_admin', 'manager', 'leader', 'member']
-
-const DEMO_USERS = {
-  system_admin: {
-    id: 'sa-001',
-    email: 'tritran0932523321@gmail.com',
-    full_name: 'Tran Thanh Tri (Admin)',
-    role: 'system_admin',
-    app_metadata: { role: 'system_admin' },
-    user_metadata: { role: 'system_admin' },
-  },
-  manager: {
-    id: 'mgr-001',
-    email: 'GRFDonk@gmail.com',
-    full_name: 'GRF Donk (Manager)',
-    role: 'manager',
-    app_metadata: { role: 'manager' },
-    user_metadata: { role: 'manager' },
-    business_name: 'Acme Marketing Corp',
-  },
-  leader: {
-    id: 'ldr-001',
-    email: 'tranthanhtri2@gmail.com',
-    full_name: 'Tran Thanh Tri (Leader)',
-    role: 'leader',
-    app_metadata: { role: 'leader' },
-    user_metadata: { role: 'leader' },
-    business_name: 'Acme Marketing Corp',
-  },
-  member: {
-    id: 'mbr-001',
-    email: 'Bengin2@gmail.com',
-    full_name: 'Bengin (Member)',
-    role: 'member',
-    app_metadata: { role: 'member' },
-    user_metadata: { role: 'member' },
-    business_name: 'Acme Marketing Corp',
-  },
-}
-
-function clearDemoSession() {
-  try {
-    if (typeof window !== 'undefined' && window.localStorage) {
-      window.localStorage.removeItem(DEMO_STORAGE_KEY)
-      window.localStorage.removeItem(PAGE_STORAGE_KEY)
-    }
-  } catch {
-    // Storage access fallback
-  }
-}
-
-function getValidPageForRole(pageKey, role) {
-  if (!pageKey || typeof pageKey !== 'string') return 'overview'
-  const cleanKey = pageKey.trim().toLowerCase()
-
-  const ROLE_ALLOWED_PAGES = {
-    leader: new Set([
-      'overview', 'approvals', 'content-reviews', 'content-review-detail',
-      'budget-review-detail', 'budget', 'campaigns', 'assigned-campaigns',
-      'my-proposals', 'submissions', 'strategy', 'content', 'import',
-      'performance', 'reports', 'insights', 'team-tasks', 'profile', 'notifications',
-    ]),
-    member: new Set([
-      'overview', 'tasks', 'emp-tasks', 'content', 'assigned-campaigns',
-      'submissions', 'reports', 'strategy', 'notifications', 'profile',
-      'budget', 'insights', 'import',
-    ]),
-    manager: new Set([
-      'overview', 'members', 'roles', 'approvals', 'audit', 'budget',
-      'budget-review', 'reports', 'insights', 'import', 'content', 'profile',
-    ]),
-    system_admin: new Set([
-      'overview', 'sa-dashboard', 'sa-company-mgmt', 'sa-company-overview', 'sa-create-company', 'profile',
-    ]),
-  }
-
-  const allowed = ROLE_ALLOWED_PAGES[role]
-  if (allowed && allowed.has(cleanKey)) {
-    return cleanKey
-  }
-  return 'overview'
-}
-
 function WorkspaceApp() {
-  const [ready, setReady] = useState(false)
+  const auth = useAuth()
+  const { user, membership, ready } = auth
   const [backendError, setBackendError] = useState('')
   const [authMode, setAuthMode] = useState('login')
-  const [user, setUser] = useState(null)
-  const [membership, setMembership] = useState(null)
+  const [emailSent, setEmailSent] = useState('')
   const [profile, setProfile] = useState(null)
-  const [page, setPageState] = useState('overview')
+  const [page, setPage] = useState(() => window.location.hash === '#personnel-requests' ? 'members' : 'overview')
   const [imports, setImports] = useState([])
-  const [latestRows, setLatestRows] = useState([])
-  const [strategy, setStrategy] = useState(null)
+  const [, setLatestRows] = useState([])
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [toast, setToast] = useState('')
-  const [selectedProposal, setSelectedProposal] = useState(null)
-
-  const actorRole = resolveActorRole(user, membership)
-
-  const setPage = useCallback((nextPage) => {
-    setPageState(nextPage)
-    try {
-      if (typeof window !== 'undefined' && window.localStorage && typeof nextPage === 'string') {
-        window.localStorage.setItem(PAGE_STORAGE_KEY, nextPage)
-      }
-    } catch {
-      // Safe fallback
-    }
-  }, [])
-
-  const handleDemoLogin = useCallback((roleKey, targetPage = null) => {
-    if (!DEMO_ROLES.includes(roleKey)) {
-      clearDemoSession()
-      return
-    }
-
-    const demo = DEMO_USERS[roleKey]
-    if (demo) {
-      setUser(demo)
-      const workspaceRole = roleKey === 'manager' ? 'admin' : roleKey === 'leader' ? 'manager' : 'member'
-      setMembership({
-        workspaceId: 'ws-demo-001',
-        role: workspaceRole,
-        workspaceName: demo.business_name || 'CastraVision Workspace',
-      })
-      setProfile({
-        business_name: demo.business_name || 'Acme Fashion & Retail',
-        industry: 'Fashion & Retail',
-        business_size: 'Medium',
-        target_customers: 'Khách hàng trẻ 18–35 tuổi yêu thích giày sneaker và thời trang năng động',
-        primary_goal: 'Tăng trưởng doanh thu đa kênh trên Meta Ads, Google Ads và TikTok',
-        monthly_budget: '50000000',
-        currency: 'VND',
-        preferred_channels: ['Meta', 'Google Ads', 'TikTok'],
-      })
-
-      // Cung cấp dữ liệu chiến dịch test độc lập không phụ thuộc SQLite
-      setImports([
-        { id: 'imp-001', filename: 'meta_ads_insights_test_202611.csv', row_count: 2, created_at: '2026-11-06T09:00:00Z' },
-        { id: 'imp-002', filename: 'google_ads_campaigns_test_202611.csv', row_count: 2, created_at: '2026-11-06T10:30:00Z' },
-        { id: 'imp-003', filename: 'omnichannel_marketing_summary_202611.xlsx', row_count: 6, created_at: '2026-11-07T14:15:00Z' },
-      ])
-      setLatestRows([
-        { channel: 'Meta Ads', period: '2026-11-05', campaign_name: 'Combo Thu Đông - Chuyển đổi', spend: 4500000, clicks: 1420, impressions: 48200, conversions: 105, revenue: 12600000 },
-        { channel: 'Meta Ads', period: '2026-11-06', campaign_name: 'Retargeting Giỏ hàng chưa thanh toán', spend: 5500000, clicks: 980, impressions: 28600, conversions: 155, revenue: 18150000 },
-        { channel: 'Google Ads', period: '2026-11-05', campaign_name: 'Google Search - Từ khóa Thương hiệu & Giày dép', spend: 4200000, clicks: 1820, impressions: 35400, conversions: 128, revenue: 14280000 },
-        { channel: 'Google Ads', period: '2026-11-06', campaign_name: 'Google Performance Max - Toàn diện', spend: 3800000, clicks: 1650, impressions: 42100, conversions: 112, revenue: 11400000 },
-        { channel: 'TikTok Ads', period: '2026-11-05', campaign_name: 'TikTok TopFeed - Viral Giới trẻ', spend: 4000000, clicks: 2650, impressions: 78000, conversions: 96, revenue: 9600000 },
-        { channel: 'TikTok Ads', period: '2026-11-06', campaign_name: 'TikTok Shop Ads - Mua sắm liền mạch', spend: 3000000, clicks: 1940, impressions: 54000, conversions: 75, revenue: 8100000 },
-      ])
-      setStrategy({
-        strategy: {
-          recommended_channel: 'Meta Ads',
-          segment: 'Khách hàng trẻ 18–35 tuổi yêu thích thời trang',
-          message: 'Combo Thu Đông - Giày sneaker năng động dành riêng cho giới trẻ.',
-          rationale: 'Ưu tiên Meta Ads dựa trên dữ liệu chuyển đổi thực tế ROAS 3.08x và độ phủ thương hiệu lớn.',
-          budget_allocation: [
-            { channel: 'Meta Ads', percentage: 40, rationale: 'Chi tiêu 10.000.000 ₫ (ROAS 3.08x)' },
-            { channel: 'Google Ads', percentage: 32, rationale: 'Chi tiêu 8.000.000 ₫ (ROAS 3.21x)' },
-            { channel: 'TikTok Ads', percentage: 28, rationale: 'Chi tiêu 7.000.000 ₫ (ROAS 2.53x)' },
-          ],
-          actions: [
-            'Tập trung ngân sách cho nhóm video short 15s chuyển đổi cao trên Meta.',
-            'Duy trì từ khóa thương hiệu và Performance Max trên Google Ads để đón đầu nhu cầu mua sắm.',
-            'Tối ưu lại CPA TikTok Ads bằng cách đổi sang định dạng UGC creator review 30s.',
-          ],
-          confidence: 92,
-        },
-        provider: 'mockup-pipeline-engine',
-      })
-
-      const rawPage = targetPage || (typeof window !== 'undefined' ? localStorage.getItem(PAGE_STORAGE_KEY) : null) || 'overview'
-      const validatedPage = getValidPageForRole(rawPage, roleKey)
-      setPageState(validatedPage)
-
-      // Development-only demo session persistence
-      if (import.meta.env.DEV) {
-        try {
-          if (typeof window !== 'undefined' && window.localStorage) {
-            window.localStorage.setItem(DEMO_STORAGE_KEY, roleKey)
-            window.localStorage.setItem(PAGE_STORAGE_KEY, validatedPage)
-          }
-        } catch {
-          // LocalStorage unavailable
-        }
-      }
-      setToast(`Đã chuyển sang vai trò: ${roleKey.toUpperCase()} (Chế độ Mockup)`)
-    }
-  }, [])
-
-  const loadUserRoleAndData = useCallback(async (activeUser) => {
-    if (!activeUser) return
-    try {
-      if (supabase) {
-        // Query workspace membership from Supabase
-        const { data: memberRows } = await supabase
-          .from('workspace_members')
-          .select('workspace_id, role, workspaces(id, name)')
-          .eq('user_id', activeUser.id)
-          .limit(2)
-
-        let resolvedMembership = null
-        if (memberRows && memberRows.length > 0) {
-          const item = memberRows[0]
-          resolvedMembership = {
-            workspaceId: item.workspace_id,
-            workspaceName: item.workspaces?.name || 'CastraVision Workspace',
-            role: item.role,
-          }
-          setMembership(resolvedMembership)
-
-          // Load authoritative Business Profile from Supabase
-          try {
-            const bpResult = await getBusinessProfile(item.workspace_id, item.workspaces?.name)
-            if (bpResult?.profile) {
-              setProfile(bpResult.profile)
-            }
-          } catch {
-            setProfile((current) => current || {
-              business_name: item.workspaces?.name || 'CastraVision Workspace',
-              industry: 'Marketing & Retail',
-              business_size: 'Medium',
-              currency: 'USD',
-            })
-          }
-        } else {
-          resolvedMembership = {
-            workspaceId: 'default-workspace',
-            workspaceName: 'Acme Marketing Corp',
-            role: 'member',
-          }
-          setMembership((current) => current || resolvedMembership)
-          setProfile((current) => current || {
-            business_name: 'Acme Marketing Corp',
-            industry: 'Fashion & Retail',
-            business_size: 'Medium',
-            target_customers: 'Modern shoppers aged 20–35 seeking premium apparel',
-            primary_goal: 'Multi-channel sales growth across Meta, Google, and TikTok',
-            monthly_budget: '50000',
-            currency: 'USD',
-            preferred_channels: ['Meta', 'Google Ads', 'TikTok'],
-          })
-        }
-        return resolvedMembership
-      }
-
-      // Load business profile and campaign data if available from backend API
-      try {
-        const [business, history] = await Promise.all([
-          api('business-profile/'),
-          api('campaign-imports/'),
-        ])
-        if (business?.profile) setProfile(business.profile)
-        if (history?.imports) setImports(history.imports)
-        if (history?.latest_rows) setLatestRows(history.latest_rows)
-      } catch {
-        // Local fallback when backend API not running
-      }
-    } catch (cause) {
-      console.warn('Membership resolution warning:', cause)
-    }
-    return null
-  }, [])
+  const [dataReady, setDataReady] = useState(false)
+  const actorRole = resolveActorRole(user, membership, { platformRole: auth.platformRole })
+  const userId = user?.id
+  const workspaceId = membership?.workspaceId
+  const workspaceRole = membership?.role
+  const currentWorkspace = useRef(workspaceId)
+  useLayoutEffect(() => {
+    currentWorkspace.current = workspaceId
+    return () => { currentWorkspace.current = null }
+  }, [workspaceId])
 
   const refreshData = useCallback(async () => {
-    try {
-      const [business, history] = await Promise.all([
-        api('business-profile/'),
-        api('campaign-imports/'),
-      ])
+    const [business, history] = await Promise.all([api('business-profile/'), api('campaign-imports/')])
+    setProfile(business.profile)
+    setImports(history.imports)
+    setLatestRows(history.latest_rows)
+    setBackendError('')
+    setDataReady(true)
+    if (!business.profile && membership?.role === 'admin') setPage('profile')
+  }, [membership?.role])
+
+  useEffect(() => {
+    if (!userId || !workspaceId || auth.platformRole || actorRole === 'leader') return undefined
+    let active = true
+    Promise.all([api('business-profile/'), api('campaign-imports/')]).then(([business, history]) => {
+      if (!active) return
       setProfile(business.profile)
       setImports(history.imports)
       setLatestRows(history.latest_rows)
-      setPage(business.profile ? 'overview' : 'onboarding')
-    } catch (cause) {
-      setBackendError(cause.message)
-    }
-  }, [setPage])
-
-  useEffect(() => {
-    async function boot() {
-      try {
-        // 1. Absolute Priority: Real Supabase Session
-        if (supabase) {
-          const { data: { session } } = await supabase.auth.getSession()
-          if (session?.user) {
-            clearDemoSession()
-            setUser(session.user)
-            const activeMembership = await loadUserRoleAndData(session.user)
-            const resolvedRole = resolveActorRole(session.user, activeMembership)
-            const savedPage = typeof window !== 'undefined' ? localStorage.getItem(PAGE_STORAGE_KEY) : null
-            if (savedPage) {
-              setPageState(getValidPageForRole(savedPage, resolvedRole))
-            }
-            setReady(true)
-            return
-          }
-        }
-
-        // 2. Real Django API Session
-        try {
-          await api('auth/csrf/')
-          const session = await api('auth/session/')
-          if (session?.user) {
-            clearDemoSession()
-            setUser(session.user)
-            await refreshData()
-            setReady(true)
-            return
-          }
-        } catch {
-          // No active Django session
-        }
-
-        // 3. Permitted Development Demo Session Restoration
-        if (import.meta.env.DEV) {
-          try {
-            const savedDemoRole = typeof window !== 'undefined' ? localStorage.getItem(DEMO_STORAGE_KEY) : null
-            if (savedDemoRole && DEMO_ROLES.includes(savedDemoRole)) {
-              const savedPage = localStorage.getItem(PAGE_STORAGE_KEY)
-              handleDemoLogin(savedDemoRole, savedPage)
-              setReady(true)
-              return
-            } else if (savedDemoRole) {
-              clearDemoSession()
-            }
-          } catch {
-            clearDemoSession()
-          }
-        }
-      } catch (cause) {
-        setBackendError(cause.message)
-      } finally {
-        setReady(true)
-      }
-    }
-
-    boot()
-
-    if (supabase) {
-      const { data: listener } = supabase.auth.onAuthStateChange(async (_event, nextSession) => {
-        if (nextSession?.user) {
-          clearDemoSession()
-          setUser(nextSession.user)
-          await loadUserRoleAndData(nextSession.user)
-        } else if (!nextSession) {
-          setUser(null)
-          setMembership(null)
-          setProfile(null)
-          setStrategy(null)
-          setPageState('overview')
-          clearDemoSession()
-        }
-      })
-      return () => {
-        listener?.subscription?.unsubscribe()
-      }
-    }
-  }, [handleDemoLogin, loadUserRoleAndData, membership, refreshData])
+      setBackendError('')
+      setDataReady(true)
+      if (!business.profile && workspaceRole === 'admin') setPage('profile')
+    }).catch(cause => { if (active) setBackendError(cause.message) })
+    return () => { active = false }
+  }, [userId, workspaceId, workspaceRole, auth.platformRole, actorRole])
 
   async function handleLogin(email, password, isSignup = false) {
     setBusy(true)
     setError('')
     try {
-      let supabaseAuthFailed = false
-      let supabaseErrorMessage = ''
-
-      // 1. Try Supabase Auth first
-      if (supabase) {
-        if (isSignup) {
-          const { data, error: authError } = await supabase.auth.signUp({
-            email,
-            password,
-            options: { data: { role: 'member' } },
-          })
-          if (authError) throw authError
-          clearDemoSession()
-          setUser(data.user)
-          setToast('Supabase account initialized successfully.')
-          return
-        }
-
-        try {
-          const { data, error: authError } = await supabase.auth.signInWithPassword({
-            email,
-            password,
-          })
-
-          if (!authError && data?.user) {
-            clearDemoSession()
-            setUser(data.user)
-            await loadUserRoleAndData(data.user)
-            setToast('Signed in successfully.')
-            return
-          }
-
-          if (authError) {
-            supabaseAuthFailed = true
-            supabaseErrorMessage = authError.message
-          }
-        } catch (err) {
-          supabaseAuthFailed = true
-          supabaseErrorMessage = err.message
-        }
+      if (isSignup) {
+        await auth.requestEmailLink(email)
+        setEmailSent(email)
+      } else {
+        await auth.signIn(email, password)
       }
-
-      // 2. Fallback to Django API session if Supabase is not configured or user is stored locally
-      try {
-        const endpoint = isSignup ? 'auth/register/' : 'auth/login/'
-        const res = await api(endpoint, {
-          method: 'POST',
-          body: JSON.stringify({ email, password }),
-        })
-        clearDemoSession()
-        setUser(res.user)
-        setBackendError('')
-        await refreshData()
-        return
-      } catch (djangoErr) {
-        // 3. Fallback to Mockup Demo Session (Chạy mockup độc lập không cần SQLite hay Supabase)
-        const normalized = email.trim().toLowerCase()
-        const matchedRole = KNOWN_USER_ROLES[normalized]
-
-        if (matchedRole) {
-          handleDemoLogin(matchedRole)
-          setToast(`Đã tự động chuyển vào phiên Mockup: ${matchedRole.toUpperCase()}`)
-          return
-        }
-
-        // Nếu ở chế độ DEV/Mockup, tự động chuyển vào tài khoản demo phù hợp
-        if (import.meta.env.DEV) {
-          let fallbackRole = 'manager'
-          if (normalized.includes('admin')) fallbackRole = 'system_admin'
-          else if (normalized.includes('lead')) fallbackRole = 'leader'
-          else if (normalized.includes('member') || normalized.includes('emp')) fallbackRole = 'member'
-
-          handleDemoLogin(fallbackRole)
-          setToast(`Đã chuyển vào phiên Mockup (${fallbackRole.toUpperCase()})`)
-          return
-        }
-
-        if (supabaseAuthFailed && supabaseErrorMessage) {
-          if (supabaseErrorMessage.toLowerCase().includes('invalid login credentials')) {
-            throw new Error('Email hoặc mật khẩu không chính xác. Bạn có thể bấm trực tiếp các nút "QUICK RBAC DEMO ACCESS" bên dưới để vào ngay mà không cần mật khẩu.')
-          }
-          throw new Error('Authentication failed: ' + supabaseErrorMessage)
-        }
-        throw djangoErr
-      }
-
     } catch (cause) {
-      setError(cause.message || 'Authentication failed.')
+      setError(cause.message)
     } finally {
       setBusy(false)
     }
   }
 
-
-
   async function saveProfile(draft) {
+    const savingWorkspace = workspaceId
     setBusy(true)
     setError('')
     try {
-      if (supabase && membership?.workspaceId) {
-        const isManager = actorRole === 'manager'
-        const saved = await persistBusinessProfile(membership.workspaceId, draft, isManager)
-        setProfile(saved)
-        setToast('Lưu hồ sơ doanh nghiệp thành công.')
-        return
-      }
-
-      // Legacy Django API fallback if running on standalone Django session
       const data = await api('business-profile/', { method: 'PUT', body: JSON.stringify(draft) })
+      if (currentWorkspace.current !== savingWorkspace) throw new Error('Doanh nghiệp đã thay đổi trong khi lưu. Hãy tải lại hồ sơ hiện tại.')
       setProfile(data.profile)
       setPage('overview')
       setToast('Business profile saved successfully.')
-    } catch {
-      // Mockup fallback không cần SQLite/backend
-      setProfile({
-        ...(profile || {}),
-        ...draft,
-      })
-      setPage('overview')
-      setToast('Đã lưu hồ sơ doanh nghiệp (Chế độ Mockup).')
+      return data.profile
+    } catch (cause) {
+      setError(cause.message)
+      throw cause
     } finally {
       setBusy(false)
     }
   }
 
   async function logout() {
-    try {
-      clearDemoSession()
-      if (supabase) {
-        await supabase.auth.signOut().catch(() => { })
-      }
-      await api('auth/logout/', { method: 'POST' }).catch(() => { })
-    } finally {
-      setUser(null)
-      setMembership(null)
-      setProfile(null)
-      setStrategy(null)
-      setPageState('overview')
-      clearDemoSession()
-    }
+    try { await auth.signOut() }
+    catch (cause) { setError(cause.message) }
   }
 
   async function onImported() {
@@ -1318,15 +737,42 @@ function WorkspaceApp() {
   }
 
   if (!user) {
+    if (emailSent) return <EmailLinkSentPage email={emailSent} onResend={() => auth.requestEmailLink(emailSent)} onBack={() => { setEmailSent(''); setAuthMode('login') }} />
     return (
-      <AuthScreen
+      <AccountEntryPage
         mode={authMode}
         setMode={setAuthMode}
         onLogin={handleLogin}
         busy={busy}
-        error={error || backendError}
+        error={error || auth.error || backendError}
+        notice={toast}
       />
     )
+  }
+
+  if (auth.passwordSetupRequired) return <SetPasswordPage auth={auth} />
+  if (!auth.platformRole && !membership && !auth.memberships.length) return <CompanyJoinPage auth={auth} />
+  if (!auth.platformRole && !membership) {
+    return <div className="loading-screen"><Brand />
+      <h1>{auth.memberships.length ? 'Chọn không gian làm việc' : 'Tài khoản đang chờ được cấp quyền'}</h1>
+      <p>{auth.memberships.length ? 'Chọn Workspace đã được cấp trong danh sách phía trên.' : 'Đăng ký không tự cấp quyền doanh nghiệp. Liên hệ người quản lý để được mời.'}</p>
+      <button className="button subtle" onClick={logout}>Đăng xuất</button>
+    </div>
+  }
+  // LeaderWorkspace loads its own scoped context and data. The legacy profile
+  // and import history are unused here and must not block its first render.
+  if (actorRole === 'leader') return <LeaderWorkspace logout={logout} />
+
+  if (!auth.platformRole && !dataReady) {
+    return <div className="loading-screen"><Brand /><p role="status">{backendError || 'Đang tải dữ liệu Workspace…'}</p>
+      {backendError && <button className="button primary" onClick={() => refreshData().catch(cause => setBackendError(cause.message))}>Thử lại</button>}
+      <button className="button subtle" onClick={logout}>Đăng xuất</button>
+    </div>
+  }
+  if (!auth.platformRole && !profile && membership?.role !== 'admin') {
+    return <div className="loading-screen"><Brand /><p>Doanh nghiệp chưa hoàn tất hồ sơ. Vui lòng liên hệ Marketing Manager.</p>
+      <button className="button subtle" onClick={logout}>Đăng xuất</button>
+    </div>
   }
 
   // ─── 1. SYSTEM ADMIN: Vào giao diện system-admin ──────────────────────────
@@ -1334,12 +780,10 @@ function WorkspaceApp() {
     return (
       <SystemAdminLayout
         user={user}
-        page={page}
-        onNavigate={setPage}
         onLogout={logout}
         onSignOut={logout}
+        onSelectWorkspace={auth.selectWorkspace}
         notify={setToast}
-        onUserUpdate={setUser}
       />
     )
   }
@@ -1348,7 +792,9 @@ function WorkspaceApp() {
   if (actorRole === 'manager') {
     return (
       <MarketingManagerLayout
+        key={membership?.workspaceId}
         user={user}
+        membership={membership}
         profile={profile}
         page={page}
         setPage={setPage}
@@ -1359,42 +805,10 @@ function WorkspaceApp() {
           <ImportScreen imports={imports} onImported={onImported} notify={setToast} />
         )}
         {page === 'strategy' && (
-          <StrategyScreen
-            profile={profile}
-            latestRows={latestRows}
-            result={strategy}
-            setResult={setStrategy}
-            notify={setToast}
-          />
+          <WorkflowStudio kind="strategy" />
         )}
         {page === 'content' && (
-          <ContentScreen
-            result={strategy}
-            profile={profile}
-            setPage={setPage}
-            notify={setToast}
-          />
-        )}
-        {page === 'insights' && (
-          <CompetitorInsightsPage notify={setToast} />
-        )}
-        {page === 'budget' && (
-          <BudgetOptimizationPage
-            user={user}
-            profile={profile}
-            membership={membership}
-            notify={setToast}
-            setPage={setPage}
-          />
-        )}
-        {page === 'budget-review' && (
-          <RecommendationReviewPage setPage={setPage} notify={setToast} />
-        )}
-        {page === 'reports' && (
-          <ReportsPage
-            profile={profile || { business_name: user?.business_name || 'Acme Corp' }}
-            notify={setToast}
-          />
+          <WorkflowStudio kind="content" />
         )}
         {page === 'profile' && (
           <SettingsPage
@@ -1406,255 +820,45 @@ function WorkspaceApp() {
             busy={busy}
             error={error}
             notify={setToast}
-            onUserUpdate={setUser}
             onProfileUpdated={setProfile}
           />
         )}
+        {(page === 'budget' || page === 'budget-review') && <LiveManagerBudget key={membership?.workspaceId} />}
+        {page === 'reports' && <LiveManagerReports key={membership?.workspaceId} workspaceId={membership?.workspaceId} />}
+        {page === 'insights' && <LiveManagerCompetitors key={membership?.workspaceId} workspaceId={membership?.workspaceId} />}
       </MarketingManagerLayout>
     )
   }
 
   // ─── 3. LEADER: Vào giao diện leader ──────────────────────────────────────
-  if (actorRole === 'leader') {
-    return (
-      <Shell
-        user={user}
-        role="leader"
-        profile={profile}
-        page={page}
-        setPage={setPage}
-        logout={logout}
-      >
-        {backendError && <Notice>{backendError}</Notice>}
-        {page === 'overview' && (
-          <LeaderDashboard imports={imports} setPage={setPage} notify={setToast} />
-        )}
-        {(page === 'approvals' || page === 'content-reviews' || page === 'my-proposals' || page === 'submissions') && (
-          <LeaderApprovalQueue
-            setPage={setPage}
-            onSelectContentReview={(p) => {
-              setSelectedProposal(p)
-              setPage('content-review-detail')
-            }}
-            onSelectBudgetReview={(p) => {
-              setSelectedProposal(p)
-              setPage('budget-review-detail')
-            }}
-            notify={setToast}
-          />
-        )}
-        {page === 'content-review-detail' && (
-          <LeaderContentReview
-            proposal={selectedProposal}
-            onBack={() => setPage('approvals')}
-            onComplete={() => setPage('approvals')}
-            setPage={setPage}
-            notify={setToast}
-          />
-        )}
-        {(page === 'budget-review-detail' || page === 'budget') && (
-          <LeaderBudgetReview
-            proposal={selectedProposal}
-            onBack={() => setPage('approvals')}
-            onComplete={() => setPage('approvals')}
-            setPage={setPage}
-            notify={setToast}
-          />
-        )}
-        {(page === 'assigned-campaigns' || page === 'campaigns') && (
-          <LeaderCampaigns setPage={setPage} notify={setToast} />
-        )}
-        {(page === 'performance' || page === 'reports' || page === 'insights' || page === 'team-tasks') && (
-          <LeaderPerformance setPage={setPage} notify={setToast} />
-        )}
-        {page === 'notifications' && (
-          <div className="flex-1 bg-[#0f131d] overflow-y-auto p-6 md:p-8 min-h-[calc(100vh-64px)] text-[#dfe2f1] font-sans">
-            <div className="max-w-[1360px] w-full mx-auto space-y-6 pb-12">
-              <Heading
-                eyebrow="COMMUNICATION &amp; ALERTS"
-                title="Notifications &amp; Alerts"
-                subtitle="Real-time approval requests, status updates, and AI Engine compute notifications."
-              />
-              <div className="card p-6">
-                <p className="text-xs md:text-sm text-[#c7c4d7] m-0">
-                  All systems are operating normally. No pending urgent notifications.
-                </p>
-                <button className="button primary mt-4" onClick={() => setPage('overview')}>
-                  ← Return to Overview
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-        {page === 'import' && (
-          <ImportScreen imports={imports} onImported={onImported} notify={setToast} />
-        )}
-        {page === 'strategy' && (
-          <LeaderStrategyStudio setPage={setPage} notify={setToast} />
-        )}
-        {page === 'content' && (
-          <ContentScreen
-            result={strategy}
-            profile={profile}
-            setPage={setPage}
-            notify={setToast}
-          />
-        )}
-        {page === 'profile' && (
-          <SettingsPage
-            user={user}
-            actorRole="leader"
-            membership={membership}
-            profile={profile}
-            notify={setToast}
-            onUserUpdate={setUser}
-            onProfileUpdated={setProfile}
-          />
-        )}
-        <Toast message={toast} clear={() => setToast('')} />
-      </Shell>
-    )
-  }
 
-  // ─── 4. MEMBER: Vào giao diện member ──────────────────────────────────────
-  return (
-    <Shell
-      user={user}
-      role="member"
-      profile={profile}
-      page={page}
-      setPage={setPage}
-      logout={logout}
-    >
-      {backendError && <Notice>{backendError}</Notice>}
-      {page === 'overview' && (
-        <MemberDashboard
-          profile={profile}
-          imports={imports}
-          strategy={strategy}
-          setPage={setPage}
-          notify={setToast}
-        />
-      )}
-      {(page === 'tasks' || page === 'emp-tasks') && (
-        <div className="flex-1 bg-[#0f131d] overflow-y-auto p-6 md:p-8 min-h-[calc(100vh-64px)] text-[#dfe2f1] font-sans">
-          <div className="max-w-[1360px] w-full mx-auto space-y-6 pb-12">
-            <Heading
-              eyebrow="CREATIVE DELIVERABLES"
-              title="My Tasks"
-              subtitle="Content generation and creative review tasks assigned to you."
-            />
-            <div className="card p-6">
-              <p className="text-xs md:text-sm text-[#c7c4d7] m-0">
-                You have active tasks waiting for review and copywriting execution.
-              </p>
-              <div className="flex gap-3 mt-4">
-                <button className="button primary" onClick={() => setPage('content')}>
-                  Go to Content Studio →
-                </button>
-                <button className="button subtle" onClick={() => setPage('overview')}>
-                  ← Back to Dashboard
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-      {(page === 'submissions' || page === 'reports') && (
-        <div className="flex-1 bg-[#0f131d] overflow-y-auto p-6 md:p-8 min-h-[calc(100vh-64px)] text-[#dfe2f1] font-sans">
-          <div className="max-w-[1360px] w-full mx-auto space-y-6 pb-12">
-            <Heading
-              eyebrow="APPROVAL STATUS"
-              title="My Submissions"
-              subtitle="History of content drafts and proposals submitted for Leader review."
-            />
-            <div className="card p-6">
-              <p className="text-xs md:text-sm text-[#c7c4d7] m-0">
-                Check status and feedback on your submitted deliverables.
-              </p>
-              <button className="button primary mt-4" onClick={() => setPage('overview')}>
-                ← Back to Dashboard
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-      {page === 'assigned-campaigns' && (
-        <div className="flex-1 bg-[#0f131d] overflow-y-auto p-6 md:p-8 min-h-[calc(100vh-64px)] text-[#dfe2f1] font-sans">
-          <div className="max-w-[1360px] w-full mx-auto space-y-6 pb-12">
-            <Heading
-              eyebrow="SQUAD INVOLVEMENT"
-              title="Assigned Campaigns"
-              subtitle="Active campaigns where you are contributing creative and copy assets."
-            />
-            <div className="card p-6">
-              <p className="text-xs md:text-sm text-[#c7c4d7] m-0">
-                Track campaigns linked to your marketing squad.
-              </p>
-              <button className="button primary mt-4" onClick={() => setPage('overview')}>
-                ← Back to Dashboard
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-      {page === 'notifications' && (
-        <div className="flex-1 bg-[#0f131d] overflow-y-auto p-6 md:p-8 min-h-[calc(100vh-64px)] text-[#dfe2f1] font-sans">
-          <div className="max-w-[1360px] w-full mx-auto space-y-6 pb-12">
-            <Heading
-              eyebrow="FEEDBACK INBOX"
-              title="Notifications &amp; Feedback"
-              subtitle="Leader feedback, revision requests, and proposal status notifications."
-            />
-            <div className="card p-6">
-              <p className="text-xs md:text-sm text-[#c7c4d7] m-0">
-                No new unread feedback from your squad leader.
-              </p>
-              <button className="button primary mt-4" onClick={() => setPage('overview')}>
-                ← Back to Dashboard
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-      {page === 'budget' && <LegacyBudgetOptimizationPage notify={setToast} />}
-      {page === 'insights' && <LegacyCompetitorInsightsPage notify={setToast} />}
-      {page === 'import' && (
-        <ImportScreen imports={imports} onImported={onImported} notify={setToast} />
-      )}
-      {page === 'strategy' && (
-        <MemberStrategyReferences
-          profile={profile}
-          strategy={strategy}
-          setPage={setPage}
-          notify={setToast}
-        />
-      )}
-      {page === 'content' && (
-        <ContentScreen
-          result={strategy}
-          profile={profile}
-          setPage={setPage}
-          notify={setToast}
-        />
-      )}
-      {page === 'profile' && (
-        <SettingsPage
-          user={user}
-          actorRole="member"
-          membership={membership}
-          profile={profile}
-          notify={setToast}
-          onUserUpdate={setUser}
-          onProfileUpdated={setProfile}
-        />
-      )}
-      <Toast message={toast} clear={() => setToast('')} />
-    </Shell>
-  )
+  return <EmployeeWorkspace key={user.id + workspaceId} user={user} profile={profile} page={page} setPage={setPage} logout={logout} />
+
 }
 
-function App() {
+function WorkspaceEntry() {
+  const auth = useAuth()
+  const [joinUser, setJoinUser] = useState(null)
+  const [invitationCallback, setInvitationCallback] = useState(() => {
+    const query=new URLSearchParams(window.location.search)
+    return query.has('invitationId') || query.has('platformInvitationId')
+  })
+  if (auth.user && !auth.platformRole && !auth.passwordSetupRequired && auth.memberships.length > 0 && (joinUser === auth.user.id || invitationCallback)) {
+    return <CompanyJoinPage auth={auth} onBack={() => { window.history.replaceState({}, '', '/'); setInvitationCallback(false); setJoinUser(null) }} />
+  }
+  return <>
+    {auth.user && auth.memberships.length > 1 && <div className="flex items-center gap-3 border-b border-border bg-background p-2 text-foreground">
+      <label htmlFor="active-workspace">Không gian làm việc</label>
+      <select id="active-workspace" className="rounded border border-border bg-background p-1" value={auth.workspaceId || ''} onChange={event => auth.selectWorkspace(event.target.value)}>
+        <option value="" disabled>Chọn Workspace</option>
+        {auth.memberships.map(item => <option key={item.workspaceId} value={item.workspaceId}>{item.workspaceName}</option>)}
+      </select>
+    </div>}
+    <WorkspaceApp key={String(auth.user?.id || 'signed-out') + ':' + String(auth.workspaceId || 'none')} />
+  </>
+}
+
+function AppContent() {
   // ─── Development Preview Route (/dashboard-preview) ───────────────────────
   const isPreviewPath =
     typeof window !== 'undefined' &&
@@ -1682,7 +886,9 @@ function App() {
     )
   }
 
-  return <WorkspaceApp />
+  return <AuthProvider>{window.location.pathname === '/auth/complete' ? <AuthCompletePage><WorkspaceEntry /></AuthCompletePage> : <WorkspaceEntry />}</AuthProvider>
 }
 
-export default App;
+export default function App() {
+  return <LanguageProvider><AppContent /></LanguageProvider>
+}

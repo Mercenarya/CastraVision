@@ -4,7 +4,8 @@
  * This is a development inspection tool, NOT a replacement for production authentication or RBAC.
  */
 
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { createMembershipPreview } from '../mocks/membershipPreview'
 import './preview.css'
 import CrossChannelCampaignOverview from './CrossChannelCampaignOverview'
 import MarketingManagerLayout from '../company-admin/MarketingManagerLayout'
@@ -80,6 +81,7 @@ export const PREVIEW_ROLES = [
 ]
 
 export default function DashboardPreviewPage({ onExit, role: defaultRole = 'marketing_manager' }) {
+  const personnelService = useMemo(() => createMembershipPreview(), [])
   const getInitialRole = () => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search)
@@ -211,7 +213,9 @@ export default function DashboardPreviewPage({ onExit, role: defaultRole = 'mark
         {/* 1. MARKETING MANAGER DASHBOARD */}
         {activeRole === 'marketing_manager' && (
           <MarketingManagerLayout
-            user={currentUser}
+            membership={{ role: 'admin', workspaceId: 'preview-workspace' }}
+            user={{ ...currentUser, id: 'preview-mm' }}
+            personnelService={personnelService}
             profile={MOCK_PREVIEW_PROFILE}
             page={previewPage}
             setPage={setPreviewPage}

@@ -1,0 +1,56 @@
+
+================ File: accountSecurityService.js ================
+
+================ File: api.js ================
+
+================ File: apiClient.js ================
+L3: return async function api(path, options = {}) {
+L20: response = await fetchImpl(`${baseUrl.replace(/\/$/, '')}/api/${path}`, { ...options, headers, credentials: 'omit' })
+
+================ File: brandSafety.js ================
+L3: export const getBrandRules = signal => api('employee/brand-safety-rules/', { signal })
+L4: export const saveBrandRules = (rules, expectedVersion, signal) => api('employee/brand-safety-rules/', { method: 'PATCH', body: JSON.stringify({ rules, expectedVersion }), signal })
+L5: export const checkBrandContent = (fields, expectedVersion, signal) => api('employee/brand-safety/', { method: 'POST', body: JSON.stringify({ fields, expectedVersion }), signal })
+
+================ File: businessProfileService.js ================
+
+================ File: employee.js ================
+
+================ File: employeeTasks.js ================
+L6: const result = await api(`employee/${command}/`, { method: 'POST', body: JSON.stringify(data), signal })
+
+================ File: leaderWorkflow.js ================
+L20: const result = await api(`leader/${command}/`, { method: 'POST', body: JSON.stringify(data), signal })
+L30: const url = URL.createObjectURL(new Blob(['\uFEFF', csvText(headers, rows)], { type: 'text/csv;charset=utf-8' }))
+L32: link.href = url
+L37: setTimeout(() => URL.revokeObjectURL(url), 1000)
+L45: return api('campaign-imports/upload/', { method: 'POST', body: form })
+
+================ File: leaderWorkflowContract.js ================
+
+================ File: managerTools.js ================
+L2: export const reportHistory = (offset, signal) => api(`manager/reports/?offset=${offset}`, { signal })
+L3: export const createReport = (data, signal) => api('manager/reports/', { method: 'POST', body: JSON.stringify(data), signal })
+L4: export const getReportFile = (id, signal) => api(`manager/reports/${encodeURIComponent(id)}/`, { signal })
+L5: export const listCompetitors = (offset, signal) => api(`manager/competitors/?offset=${offset}`, { signal })
+L6: export const addCompetitor = keyword => api('manager/competitors/', { method: 'POST', body: JSON.stringify({ keyword }) })
+L10: const url = URL.createObjectURL(blob)
+L12: link.href = url; link.download = result.filename
+L14: setTimeout(() => URL.revokeObjectURL(url), 1000)
+
+================ File: marketingManager.js ================
+
+================ File: membership.js ================
+
+================ File: membershipContract.js ================
+
+================ File: membershipService.js ================
+L4: const read = (path, query, options = {}) => api(path + (query ? '?' + new URLSearchParams(query) : ''), options)
+L5: const write = (path, body, method = 'POST', options = {}) => api(path, {
+
+================ File: platform.js ================
+L3: const write = (path, data, method = 'POST') => api(path, { method, body: JSON.stringify(data) })
+L5: list: signal => api('platform/companies/', { signal }),
+L6: company: (id, signal) => api(`platform/companies/${encodeURIComponent(id)}/`, { signal }),
+L12: notifications: () => api('platform/notifications/'),
+L14: myInvitations: () => api('onboarding/manager-invitations/'),

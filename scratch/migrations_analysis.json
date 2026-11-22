@@ -1,0 +1,981 @@
+[
+  {
+    "filename": "20261004083830_init_schema.sql",
+    "tables": [
+      "profiles",
+      "workspaces",
+      "workspace_members",
+      "business_profiles",
+      "campaign_performance",
+      "strategies",
+      "strategy_context_embeddings",
+      "ad_contents",
+      "budget_proposals",
+      "approvals",
+      "notifications",
+      "audit_logs",
+      "competitor_insights",
+      "reports"
+    ],
+    "functions": [
+      {
+        "name": "is_workspace_member",
+        "params": "ws_id uuid"
+      }
+    ],
+    "policies": [
+      {
+        "name": "profiles_self",
+        "table": "profiles"
+      },
+      {
+        "name": "workspaces_member_select",
+        "table": "workspaces"
+      },
+      {
+        "name": "workspaces_owner_modify",
+        "table": "workspaces"
+      },
+      {
+        "name": "workspace_members_select",
+        "table": "workspace_members"
+      },
+      {
+        "name": "business_profiles_scoped",
+        "table": "business_profiles"
+      },
+      {
+        "name": "campaign_performance_scoped",
+        "table": "campaign_performance"
+      },
+      {
+        "name": "strategies_scoped",
+        "table": "strategies"
+      },
+      {
+        "name": "ad_contents_scoped",
+        "table": "ad_contents"
+      },
+      {
+        "name": "budget_proposals_scoped",
+        "table": "budget_proposals"
+      },
+      {
+        "name": "approvals_scoped",
+        "table": "approvals"
+      },
+      {
+        "name": "notifications_scoped",
+        "table": "notifications"
+      },
+      {
+        "name": "audit_logs_scoped",
+        "table": "audit_logs"
+      },
+      {
+        "name": "competitor_insights_scoped",
+        "table": "competitor_insights"
+      },
+      {
+        "name": "reports_scoped",
+        "table": "reports"
+      }
+    ],
+    "rls_enabled_tables": [
+      "profiles",
+      "workspaces",
+      "workspace_members",
+      "business_profiles",
+      "campaign_performance",
+      "strategies",
+      "ad_contents",
+      "budget_proposals",
+      "approvals",
+      "notifications",
+      "audit_logs",
+      "competitor_insights",
+      "reports"
+    ],
+    "auth_refs": [
+      "uid()",
+      "users"
+    ]
+  },
+  {
+    "filename": "20261005020000_harden_rls_policies.sql",
+    "tables": [],
+    "functions": [
+      {
+        "name": "is_workspace_member",
+        "params": "ws_id uuid"
+      }
+    ],
+    "policies": [
+      {
+        "name": "profiles_self",
+        "table": "profiles"
+      },
+      {
+        "name": "workspaces_member_select",
+        "table": "workspaces"
+      },
+      {
+        "name": "workspaces_owner_modify",
+        "table": "workspaces"
+      },
+      {
+        "name": "workspaces_owner_insert",
+        "table": "workspaces"
+      },
+      {
+        "name": "workspaces_owner_delete",
+        "table": "workspaces"
+      },
+      {
+        "name": "workspace_members_select",
+        "table": "workspace_members"
+      },
+      {
+        "name": "workspace_members_owner_insert",
+        "table": "workspace_members"
+      },
+      {
+        "name": "workspace_members_owner_update",
+        "table": "workspace_members"
+      },
+      {
+        "name": "workspace_members_owner_delete",
+        "table": "workspace_members"
+      },
+      {
+        "name": "strategy_context_embeddings_scoped",
+        "table": "strategy_context_embeddings"
+      },
+      {
+        "name": "notifications_scoped",
+        "table": "notifications"
+      }
+    ],
+    "rls_enabled_tables": [
+      "strategy_context_embeddings"
+    ],
+    "auth_refs": [
+      "uid()"
+    ]
+  },
+  {
+    "filename": "20261006010000_supabase_auth_role_policies.sql",
+    "tables": [],
+    "functions": [
+      {
+        "name": "workspace_role",
+        "params": "ws_id uuid"
+      },
+      {
+        "name": "has_workspace_role",
+        "params": "ws_id uuid,   allowed_roles public.workspace_role[]"
+      },
+      {
+        "name": "create_workspace_with_admin",
+        "params": "workspace_name text"
+      },
+      {
+        "name": "protect_workspace_admin",
+        "params": ""
+      },
+      {
+        "name": "validate_workspace_reference",
+        "params": ""
+      },
+      {
+        "name": "match_strategy_context",
+        "params": "query_embedding vector(1536"
+      }
+    ],
+    "policies": [
+      {
+        "name": "profiles_self_select",
+        "table": "profiles"
+      },
+      {
+        "name": "profiles_self_insert",
+        "table": "profiles"
+      },
+      {
+        "name": "profiles_self_update",
+        "table": "profiles"
+      },
+      {
+        "name": "workspaces_member_select",
+        "table": "workspaces"
+      },
+      {
+        "name": "workspaces_admin_update",
+        "table": "workspaces"
+      },
+      {
+        "name": "workspace_members_member_select",
+        "table": "workspace_members"
+      },
+      {
+        "name": "workspace_members_admin_insert",
+        "table": "workspace_members"
+      },
+      {
+        "name": "workspace_members_admin_update",
+        "table": "workspace_members"
+      },
+      {
+        "name": "workspace_members_admin_delete",
+        "table": "workspace_members"
+      },
+      {
+        "name": "business_profiles_member_select",
+        "table": "business_profiles"
+      },
+      {
+        "name": "business_profiles_admin_insert",
+        "table": "business_profiles"
+      },
+      {
+        "name": "business_profiles_admin_update",
+        "table": "business_profiles"
+      },
+      {
+        "name": "business_profiles_admin_delete",
+        "table": "business_profiles"
+      },
+      {
+        "name": "campaign_performance_operator_select",
+        "table": "campaign_performance"
+      },
+      {
+        "name": "campaign_performance_operator_insert",
+        "table": "campaign_performance"
+      },
+      {
+        "name": "campaign_performance_operator_update",
+        "table": "campaign_performance"
+      },
+      {
+        "name": "campaign_performance_operator_delete",
+        "table": "campaign_performance"
+      },
+      {
+        "name": "strategies_member_select",
+        "table": "strategies"
+      },
+      {
+        "name": "strategies_operator_insert",
+        "table": "strategies"
+      },
+      {
+        "name": "strategies_operator_update",
+        "table": "strategies"
+      },
+      {
+        "name": "strategies_operator_delete",
+        "table": "strategies"
+      },
+      {
+        "name": "strategy_context_embeddings_rpc_only",
+        "table": "strategy_context_embeddings"
+      },
+      {
+        "name": "ad_contents_member_select",
+        "table": "ad_contents"
+      },
+      {
+        "name": "ad_contents_member_insert",
+        "table": "ad_contents"
+      },
+      {
+        "name": "ad_contents_author_or_operator_update",
+        "table": "ad_contents"
+      },
+      {
+        "name": "ad_contents_author_or_operator_delete",
+        "table": "ad_contents"
+      },
+      {
+        "name": "budget_proposals_member_select",
+        "table": "budget_proposals"
+      },
+      {
+        "name": "budget_proposals_operator_insert",
+        "table": "budget_proposals"
+      },
+      {
+        "name": "budget_proposals_operator_update",
+        "table": "budget_proposals"
+      },
+      {
+        "name": "budget_proposals_operator_delete",
+        "table": "budget_proposals"
+      },
+      {
+        "name": "approvals_member_select",
+        "table": "approvals"
+      },
+      {
+        "name": "approvals_admin_insert",
+        "table": "approvals"
+      },
+      {
+        "name": "approvals_admin_update",
+        "table": "approvals"
+      },
+      {
+        "name": "approvals_admin_delete",
+        "table": "approvals"
+      },
+      {
+        "name": "notifications_recipient_select",
+        "table": "notifications"
+      },
+      {
+        "name": "notifications_recipient_insert",
+        "table": "notifications"
+      },
+      {
+        "name": "notifications_recipient_update",
+        "table": "notifications"
+      },
+      {
+        "name": "notifications_recipient_delete",
+        "table": "notifications"
+      },
+      {
+        "name": "audit_logs_admin_select",
+        "table": "audit_logs"
+      },
+      {
+        "name": "competitor_insights_member_select",
+        "table": "competitor_insights"
+      },
+      {
+        "name": "competitor_insights_operator_insert",
+        "table": "competitor_insights"
+      },
+      {
+        "name": "competitor_insights_operator_update",
+        "table": "competitor_insights"
+      },
+      {
+        "name": "competitor_insights_operator_delete",
+        "table": "competitor_insights"
+      },
+      {
+        "name": "reports_member_select",
+        "table": "reports"
+      },
+      {
+        "name": "reports_operator_insert",
+        "table": "reports"
+      },
+      {
+        "name": "reports_operator_update",
+        "table": "reports"
+      }
+    ],
+    "rls_enabled_tables": [
+      "profiles",
+      "workspaces",
+      "workspace_members",
+      "business_profiles",
+      "campaign_performance",
+      "strategies",
+      "strategy_context_embeddings",
+      "ad_contents",
+      "budget_proposals",
+      "approvals",
+      "notifications",
+      "audit_logs",
+      "competitor_insights",
+      "reports"
+    ],
+    "auth_refs": [
+      "uid()",
+      "users"
+    ]
+  },
+  {
+    "filename": "20261006011000_expand_business_profile.sql",
+    "tables": [],
+    "functions": [],
+    "policies": [],
+    "rls_enabled_tables": [],
+    "auth_refs": []
+  },
+  {
+    "filename": "20261013041250_rls_helpers_and_onboarding_rpc.sql",
+    "tables": [],
+    "functions": [
+      {
+        "name": "is_workspace_member",
+        "params": "ws_id uuid"
+      },
+      {
+        "name": "workspace_role",
+        "params": "ws_id uuid"
+      },
+      {
+        "name": "has_workspace_role",
+        "params": "ws_id uuid,   allowed_roles public.workspace_role[]"
+      },
+      {
+        "name": "create_workspace_with_admin",
+        "params": "workspace_name text"
+      }
+    ],
+    "policies": [],
+    "rls_enabled_tables": [],
+    "auth_refs": [
+      "uid()",
+      "users"
+    ]
+  },
+  {
+    "filename": "20261013041254_last_admin_protection.sql",
+    "tables": [],
+    "functions": [
+      {
+        "name": "protect_workspace_admin",
+        "params": ""
+      }
+    ],
+    "policies": [],
+    "rls_enabled_tables": [],
+    "auth_refs": []
+  },
+  {
+    "filename": "20261015090000_auth_profile_and_input_integrity.sql",
+    "tables": [],
+    "functions": [
+      {
+        "name": "handle_new_auth_user",
+        "params": ""
+      },
+      {
+        "name": "set_updated_at",
+        "params": ""
+      },
+      {
+        "name": "match_strategy_context",
+        "params": "query_embedding vector(1536"
+      }
+    ],
+    "policies": [
+      {
+        "name": "campaign_performance_member_select",
+        "table": "campaign_performance"
+      },
+      {
+        "name": "campaign_performance_member_insert",
+        "table": "campaign_performance"
+      }
+    ],
+    "rls_enabled_tables": [],
+    "auth_refs": [
+      "uid()",
+      "users"
+    ]
+  },
+  {
+    "filename": "20261015090100_backfill_campaign_raw_metrics.sql",
+    "tables": [],
+    "functions": [],
+    "policies": [],
+    "rls_enabled_tables": [],
+    "auth_refs": []
+  },
+  {
+    "filename": "20261016090000_admin_multi_workspace_privacy.sql",
+    "tables": [],
+    "functions": [
+      {
+        "name": "admin_workspace_overview",
+        "params": ""
+      }
+    ],
+    "policies": [
+      {
+        "name": "workspace_members_self_select",
+        "table": "workspace_members"
+      }
+    ],
+    "rls_enabled_tables": [],
+    "auth_refs": [
+      "uid()"
+    ]
+  },
+  {
+    "filename": "20261017090000_fix_workspace_reference_trigger.sql",
+    "tables": [],
+    "functions": [
+      {
+        "name": "validate_workspace_reference",
+        "params": ""
+      }
+    ],
+    "policies": [],
+    "rls_enabled_tables": [],
+    "auth_refs": []
+  },
+  {
+    "filename": "20261021042614_audit_log_triggers.sql",
+    "tables": [],
+    "functions": [
+      {
+        "name": "audit_row_change",
+        "params": ""
+      },
+      {
+        "name": "attach_audit_trigger",
+        "params": "target regclass"
+      },
+      {
+        "name": "prevent_audit_log_mutation",
+        "params": ""
+      }
+    ],
+    "policies": [],
+    "rls_enabled_tables": [],
+    "auth_refs": [
+      "uid()"
+    ]
+  },
+  {
+    "filename": "20261022072840_performance_indexes.sql",
+    "tables": [],
+    "functions": [],
+    "policies": [],
+    "rls_enabled_tables": [],
+    "auth_refs": []
+  },
+  {
+    "filename": "20261117063244_membership_join_schema.sql",
+    "tables": [
+      "membership_private",
+      "workspace_recruitment_settings",
+      "workspace_teams",
+      "workspace_team_members",
+      "workspace_join_requests",
+      "workspace_invitations",
+      "membership_notifications"
+    ],
+    "functions": [
+      {
+        "name": "membership_onboarding_state",
+        "params": ""
+      },
+      {
+        "name": "membership_company_directory",
+        "params": "p_search text default '',p_limit int default 20,p_offset int default 0"
+      }
+    ],
+    "policies": [
+      {
+        "name": "recruitment_manager_read",
+        "table": "workspace_recruitment_settings"
+      },
+      {
+        "name": "teams_manager_read",
+        "table": "workspace_teams"
+      },
+      {
+        "name": "team_members_manager_read",
+        "table": "workspace_team_members"
+      },
+      {
+        "name": "requests_scoped_read",
+        "table": "workspace_join_requests"
+      },
+      {
+        "name": "invitations_scoped_read",
+        "table": "workspace_invitations"
+      },
+      {
+        "name": "membership_notifications_recipient_read",
+        "table": "membership_notifications"
+      }
+    ],
+    "rls_enabled_tables": [
+      "workspace_recruitment_settings",
+      "workspace_teams",
+      "workspace_team_members",
+      "workspace_join_requests",
+      "workspace_invitations",
+      "membership_notifications"
+    ],
+    "auth_refs": [
+      "uid()",
+      "users"
+    ]
+  },
+  {
+    "filename": "20261117063248_membership_join_workflows.sql",
+    "tables": [],
+    "functions": [
+      {
+        "name": "membership_invite",
+        "params": "p_workspace_id uuid,p_email text,p_role text default 'member',p_team_id uuid default null"
+      },
+      {
+        "name": "membership_revoke_invitation",
+        "params": "p_workspace_id uuid,p_invitation_id uuid"
+      },
+      {
+        "name": "membership_my_invitations",
+        "params": "p_limit int default 20,p_offset int default 0"
+      },
+      {
+        "name": "membership_accept_invitation",
+        "params": "p_invitation_id uuid"
+      },
+      {
+        "name": "membership_claim_delivery",
+        "params": "p_workspace_id uuid,p_invitation_id uuid"
+      },
+      {
+        "name": "membership_record_delivery",
+        "params": "p_invitation_id uuid,p_attempt_id uuid,p_succeeded boolean"
+      },
+      {
+        "name": "membership_personnel",
+        "params": "p_workspace_id uuid,p_tab text default 'members',p_search text default '',p_role text default '',p_status text default '',p_team_id uuid default null,p_sort text default 'newest',p_limit int default 20,p_offset int default 0"
+      },
+      {
+        "name": "membership_update_member",
+        "params": "p_workspace_id uuid,p_user_id uuid,p_role text,p_team_ids uuid[] default '{}'"
+      },
+      {
+        "name": "membership_remove_member",
+        "params": "p_workspace_id uuid,p_user_id uuid"
+      },
+      {
+        "name": "membership_get_recruitment",
+        "params": "p_workspace_id uuid"
+      },
+      {
+        "name": "membership_set_recruitment",
+        "params": "p_workspace_id uuid,p_accepting boolean,p_description text"
+      },
+      {
+        "name": "membership_teams",
+        "params": "p_workspace_id uuid"
+      },
+      {
+        "name": "membership_create_team",
+        "params": "p_workspace_id uuid,p_name text"
+      },
+      {
+        "name": "membership_my_requests",
+        "params": "p_limit int default 20,p_offset int default 0"
+      },
+      {
+        "name": "membership_request_join",
+        "params": "p_workspace_id uuid,p_message text default ''"
+      },
+      {
+        "name": "membership_cancel_request",
+        "params": "p_request_id uuid"
+      },
+      {
+        "name": "membership_review_request",
+        "params": "p_workspace_id uuid,p_request_id uuid,p_decision text,p_team_id uuid default null,p_reason text default ''"
+      },
+      {
+        "name": "membership_list_notifications",
+        "params": "p_unread_only boolean default false,p_limit int default 20,p_offset int default 0"
+      },
+      {
+        "name": "membership_read_notification",
+        "params": "p_notification_id uuid"
+      }
+    ],
+    "policies": [],
+    "rls_enabled_tables": [],
+    "auth_refs": [
+      "uid()",
+      "users"
+    ]
+  },
+  {
+    "filename": "20261118090000_reconcile_import_columns.sql",
+    "tables": [],
+    "functions": [],
+    "policies": [],
+    "rls_enabled_tables": [],
+    "auth_refs": [
+      "users"
+    ]
+  },
+  {
+    "filename": "20261118091000_leader_workflow_schema.sql",
+    "tables": [
+      "campaigns",
+      "proposal_revisions"
+    ],
+    "functions": [],
+    "policies": [
+      {
+        "name": "workflow_team_scope",
+        "table": "public"
+      },
+      {
+        "name": "workflow_rpc_update",
+        "table": "public"
+      },
+      {
+        "name": "workflow_rpc_delete",
+        "table": "public"
+      },
+      {
+        "name": "workflow_draft_scope",
+        "table": "approvals"
+      },
+      {
+        "name": "workflow_draft_scope",
+        "table": "public"
+      },
+      {
+        "name": "campaigns_scoped_select",
+        "table": "campaigns"
+      },
+      {
+        "name": "proposal_revisions_scoped_select",
+        "table": "proposal_revisions"
+      }
+    ],
+    "rls_enabled_tables": [
+      "campaigns",
+      "proposal_revisions"
+    ],
+    "auth_refs": [
+      "uid()",
+      "users"
+    ]
+  },
+  {
+    "filename": "20261118092000_leader_workflow_rpc.sql",
+    "tables": [],
+    "functions": [
+      {
+        "name": "leader_workflow",
+        "params": "p_workspace_id uuid,p_command text,p_data jsonb default '{}'"
+      }
+    ],
+    "policies": [],
+    "rls_enabled_tables": [],
+    "auth_refs": [
+      "users"
+    ]
+  },
+  {
+    "filename": "20261118103827_leader_hosted_baseline_compatibility.sql",
+    "tables": [],
+    "functions": [
+      {
+        "name": "validate_workspace_reference",
+        "params": ""
+      },
+      {
+        "name": "audit_row_change",
+        "params": ""
+      },
+      {
+        "name": "attach_audit_trigger",
+        "params": "target regclass"
+      },
+      {
+        "name": "prevent_audit_log_mutation",
+        "params": ""
+      }
+    ],
+    "policies": [
+      {
+        "name": "leader_audit_actor_scope",
+        "table": "audit_logs"
+      }
+    ],
+    "rls_enabled_tables": [],
+    "auth_refs": [
+      "uid()"
+    ]
+  },
+  {
+    "filename": "20261118195135_marketing_manager_report_files.sql",
+    "tables": [],
+    "functions": [
+      {
+        "name": "membership_manager_tools_ready",
+        "params": "p_workspace_id uuid"
+      }
+    ],
+    "policies": [
+      {
+        "name": "manager_artifact_select_guard",
+        "table": "reports"
+      }
+    ],
+    "rls_enabled_tables": [],
+    "auth_refs": []
+  },
+  {
+    "filename": "20261119204654_platform_registry_and_manager_invitations.sql",
+    "tables": [
+      "platform_private",
+      "platform_private",
+      "platform_private",
+      "platform_private"
+    ],
+    "functions": [
+      {
+        "name": "platform_directory",
+        "params": ""
+      },
+      {
+        "name": "platform_company",
+        "params": "p_id uuid"
+      },
+      {
+        "name": "platform_create",
+        "params": "p_data jsonb"
+      },
+      {
+        "name": "platform_update",
+        "params": "p_id uuid,p_version int,p_data jsonb"
+      },
+      {
+        "name": "platform_notifications",
+        "params": "p_read_id uuid default null"
+      }
+    ],
+    "policies": [],
+    "rls_enabled_tables": [],
+    "auth_refs": [
+      "uid()",
+      "users"
+    ]
+  },
+  {
+    "filename": "20261119205026_platform_tenant_suspension_and_delivery.sql",
+    "tables": [],
+    "functions": [
+      {
+        "name": "platform_workspace_access",
+        "params": "p_id uuid"
+      },
+      {
+        "name": "platform_invitation_action",
+        "params": "p_id uuid,p_action text"
+      },
+      {
+        "name": "platform_record_delivery",
+        "params": "p_id uuid,p_attempt uuid,p_succeeded boolean"
+      },
+      {
+        "name": "platform_my_manager_invitations",
+        "params": ""
+      },
+      {
+        "name": "platform_accept_manager_invitation",
+        "params": "p_id uuid"
+      }
+    ],
+    "policies": [
+      {
+        "name": "platform_active_tenant",
+        "table": "public"
+      },
+      {
+        "name": "platform_active_tenant",
+        "table": "workspaces"
+      }
+    ],
+    "rls_enabled_tables": [],
+    "auth_refs": [
+      "uid()",
+      "users"
+    ]
+  },
+  {
+    "filename": "20261119210050_platform_hardening_and_registry_sync.sql",
+    "tables": [],
+    "functions": [],
+    "policies": [],
+    "rls_enabled_tables": [],
+    "auth_refs": [
+      "uid()",
+      "users"
+    ]
+  },
+  {
+    "filename": "20261119212558_platform_access_and_invitation_hardening.sql",
+    "tables": [],
+    "functions": [
+      {
+        "name": "platform_my_workspace_states",
+        "params": ""
+      },
+      {
+        "name": "platform_issue_manager_invitation",
+        "params": "p_workspace_id uuid,p_email text"
+      }
+    ],
+    "policies": [],
+    "rls_enabled_tables": [],
+    "auth_refs": [
+      "uid()",
+      "users"
+    ]
+  },
+  {
+    "filename": "20261120104659_employee_assigned_tasks.sql",
+    "tables": [
+      "workspace_tasks"
+    ],
+    "functions": [
+      {
+        "name": "employee_tasks",
+        "params": "p_workspace_id uuid,p_command text,p_data jsonb default '{}'"
+      }
+    ],
+    "policies": [
+      {
+        "name": "workspace_tasks_scoped_select",
+        "table": "workspace_tasks"
+      },
+      {
+        "name": "platform_active_tenant",
+        "table": "workspace_tasks"
+      }
+    ],
+    "rls_enabled_tables": [
+      "workspace_tasks"
+    ],
+    "auth_refs": [
+      "uid()",
+      "users"
+    ]
+  },
+  {
+    "filename": "20261120141452_employee_brand_safety_rules.sql",
+    "tables": [],
+    "functions": [],
+    "policies": [],
+    "rls_enabled_tables": [],
+    "auth_refs": []
+  },
+  {
+    "filename": "20261121013422_hosted_platform_compatibility.sql",
+    "tables": [],
+    "functions": [],
+    "policies": [],
+    "rls_enabled_tables": [],
+    "auth_refs": [
+      "uid()"
+    ]
+  }
+]

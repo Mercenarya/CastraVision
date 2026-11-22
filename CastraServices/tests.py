@@ -1,9 +1,12 @@
 import json
+from unittest.mock import patch
+from uuid import UUID
 
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 from django.urls import reverse
 
+from .authentication import RequestAuthContext
 from .models import KnowledgeChunk
 from .rag import ingest_document, search_knowledge
 
@@ -25,6 +28,19 @@ VALID_PROFILE = {
 
 @override_settings(OPENAI_API_KEY="", EMBEDDING_PROVIDER="local")
 class StrategyApiTests(TestCase):
+    def setUp(self):
+        authentication = patch(
+            "CastraServices.permissions.authenticate_request",
+            return_value=RequestAuthContext(
+                user_id=UUID(int=1),
+                workspace_id=UUID(int=2),
+                role="admin",
+                access_token="fixture-token",
+            ),
+        )
+        authentication.start()
+        self.addCleanup(authentication.stop)
+
     def test_health_endpoint(self):
         response = self.client.get(reverse("castra_services:health"))
         self.assertEqual(response.status_code, 200)
@@ -40,9 +56,7 @@ class StrategyApiTests(TestCase):
         self.assertEqual(response.json()["error"]["code"], "VALIDATION_ERROR")
 
     def test_requires_business_size_from_fr01_contract(self):
-        profile = {
-            key: value for key, value in VALID_PROFILE.items() if key != "business_size"
-        }
+        profile = {key: value for key, value in VALID_PROFILE.items() if key != "business_size"}
         response = self.client.post(
             reverse("castra_services:strategy-generate"),
             data=json.dumps(profile),
@@ -64,9 +78,7 @@ class StrategyApiTests(TestCase):
         self.assertEqual(payload["provider"], "deterministic-fallback")
         self.assertEqual(payload["strategy"]["recommended_channel"], "Meta")
         self.assertEqual(
-            sum(
-                item["percentage"] for item in payload["strategy"]["budget_allocation"]
-            ),
+            sum(item["percentage"] for item in payload["strategy"]["budget_allocation"]),
             100,
         )
         self.assertTrue(payload["warning"])
@@ -97,27 +109,61 @@ class RagPipelineTests(TestCase):
         self.assertGreater(results[0].score, 0)
 
 
+@override_settings(SUPABASE_URL="http://127.0.0.1:58321", SUPABASE_PUBLISHABLE_KEY="fixture-public")
 class SprintOneAccountFlowTests(TestCase):
     def setUp(self):
-        self.client.get(reverse("castra_services:csrf"))
+        self.profile = []
+        self.campaigns = []
+        authentication = patch(
+            "CastraServices.permissions.authenticate_request",
+            return_value=RequestAuthContext(
+                user_id=UUID(int=1),
+                workspace_id=UUID(int=2),
+                role="admin",
+                access_token="fixture-token",
+            ),
+        )
+        transport = patch(
+            "CastraServices.supabase_client.SupabaseDataClient.request",
+            side_effect=self.supabase_request,
+        )
+        authentication.start()
+        transport.start()
+        self.addCleanup(authentication.stop)
+        self.addCleanup(transport.stop)
+
+    def supabase_request(self, method, resource, **kwargs):
+        if resource == "rpc/leader_workflow":
+            body = kwargs["json"]
+            self.assertEqual(body["p_workspace_id"], str(UUID(int=2)))
+            self.assertEqual(body["p_command"], "import")
+            self.campaigns.extend(body["p_data"]["rows"])
+            return {"batchId": body["p_data"]["batchId"], "rowCount": len(body["p_data"]["rows"])}
+        if resource == "workspaces":
+            return [{"id": str(UUID(int=2)), "name": "Studio"}]
+        if resource == "business_profiles":
+            if method == "POST":
+                self.profile = [kwargs["json"]]
+            return self.profile
+        if resource == "campaign_performance":
+            if method == "POST":
+                self.campaigns.extend(kwargs["json"])
+            return self.campaigns
+        raise AssertionError(resource)
 
     def test_registration_profile_and_login(self):
         register = self.client.post(
             reverse("castra_services:register"),
-            data=json.dumps(
-                {"email": "owner@example.com", "password": "A-strong-passphrase-2026"}
-            ),
+            data=json.dumps({"email": "owner@example.com", "password": "fixture-only"}),
             content_type="application/json",
         )
-        self.assertEqual(register.status_code, 201)
+        self.assertEqual(register.status_code, 410)
         duplicate = self.client.post(
             reverse("castra_services:register"),
-            data=json.dumps(
-                {"email": "OWNER@example.com", "password": "A-strong-passphrase-2026"}
-            ),
+            data=json.dumps({"email": "OWNER@example.com", "password": "fixture-only"}),
             content_type="application/json",
         )
-        self.assertEqual(duplicate.status_code, 409)
+        self.assertEqual(duplicate.status_code, 410)
         missing_size = self.client.put(
             reverse("castra_services:business-profile"),
             data=json.dumps(
@@ -146,24 +192,17 @@ class SprintOneAccountFlowTests(TestCase):
         )
         self.assertEqual(saved.status_code, 200)
         self.assertEqual(
-            self.client.get(reverse("castra_services:business-profile")).json()[
-                "profile"
-            ]["industry"],
+            self.client.get(reverse("castra_services:business-profile")).json()["profile"][
+                "industry"
+            ],
             "Fashion",
-        )
-        self.client.post(reverse("castra_services:logout"))
-        self.assertEqual(
-            self.client.get(reverse("castra_services:business-profile")).status_code,
-            401,
         )
         login = self.client.post(
             reverse("castra_services:login"),
-            data=json.dumps(
-                {"email": "owner@example.com", "password": "A-strong-passphrase-2026"}
-            ),
+            data=json.dumps({"email": "owner@example.com", "password": "fixture-only"}),
             content_type="application/json",
         )
-        self.assertEqual(login.status_code, 200)
+        self.assertEqual(login.status_code, 410)
 
     def test_import_preview_validation_and_commit(self):
         self.client.post(
@@ -171,7 +210,7 @@ class SprintOneAccountFlowTests(TestCase):
             data=json.dumps(
                 {
                     "email": "importer@example.com",
-                    "password": "A-strong-passphrase-2026",
+                    "password": "fixture-only",
                 }
             ),
             content_type="application/json",
@@ -190,10 +229,9 @@ class SprintOneAccountFlowTests(TestCase):
         committed = self.client.post(
             endpoint,
             {
-                "file": SimpleUploadedFile(
-                    "metrics.csv", data, content_type="text/csv"
-                ),
+                "file": SimpleUploadedFile("metrics.csv", data, content_type="text/csv"),
                 "mode": "commit",
+                "campaign_id": str(UUID(int=3)),
             },
         )
         self.assertEqual(committed.status_code, 201)

@@ -31,6 +31,3 @@ for /d /r . %%d in (node_modules) do @if exist "%%d" (
 echo.
 echo Hoan thanh xoa tat ca thu muc node_modules !
 pause
-
-
-
