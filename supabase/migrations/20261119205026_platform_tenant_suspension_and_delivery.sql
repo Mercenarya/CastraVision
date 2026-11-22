@@ -67,6 +67,11 @@ do $$declare r record;v_source text;v_new text;begin
    v_new:=replace(r.prosrc,'select membership_private.valid_actor()','select platform_private.workspace_active(p_workspace_id) and membership_private.valid_actor()');
   else
    v_new:=replace(r.prosrc,'where wm.workspace_id = ws_id','where platform_private.workspace_active(ws_id) and wm.workspace_id = ws_id');
+   -- Hosted init_schema kept this helper without a table alias. Preserve its
+   -- membership predicate and identity/grants while inserting the same guard.
+   if v_new=r.prosrc then
+    v_new:=replace(r.prosrc,'where workspace_id = ws_id','where platform_private.workspace_active(ws_id) and workspace_id = ws_id');
+   end if;
   end if;
   if v_new=r.prosrc then raise exception 'Helper guard insertion failed for %',r.oid::regprocedure;end if;
   execute replace(r.definition,r.prosrc,v_new);

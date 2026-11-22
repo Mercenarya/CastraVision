@@ -31,3 +31,6 @@ Chưa áp dụng hosted, chưa commit/push. Migration mới phụ thuộc busine
 Migration transaction giữ schema/role cũ; không backfill nội dung giả. Nếu rollback ứng dụng, quay lại frontend/backend trước và giữ cột/audit; không xóa lịch sử. Nếu DB chưa có migration/API chưa deploy, UI báo lỗi rõ, không giả cấu hình hoặc kết quả sạch.
 
 Final hygiene: git diff --check PASS (LF/CRLF warnings only); gitleaks --no-git --redact on an export of 145 changed source/docs files: 0 findings. No env files or Git history scanned.
+
+
+Cập nhật 21/11/2026: các migration liên quan đã triển khai hosted sau phê duyệt và kiểm thử tương thích; xem [biên bản hosted GreenStep](../2026-11-21/greenstep-hosted-deployment.md). Các ghi chú chưa triển khai bên trên mô tả mốc kiểm thử ngày 20/11.

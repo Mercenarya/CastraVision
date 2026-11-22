@@ -36,3 +36,6 @@ Trong window, kiểm tra concurrent status/write: transaction đang giữ shared
 - Không DROP CASCADE schema/private audit để rollback. Không khôi phục policy rộng, không bỏ guard Inactive, không dùng service role lách lỗi.
 
 Các bước trên là runbook, không phải bằng chứng đã thực hiện trên project thật.
+
+
+Cập nhật 21/11/2026: các migration liên quan đã triển khai hosted sau phê duyệt và kiểm thử tương thích; xem [biên bản hosted GreenStep](../2026-11-21/greenstep-hosted-deployment.md). Các ghi chú chưa triển khai bên trên mô tả mốc kiểm thử ngày 20/11.

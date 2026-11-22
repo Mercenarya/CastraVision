@@ -20,8 +20,13 @@ do $$declare r record;v_new text;begin
  if v_new=r.prosrc then raise exception 'Invitation hardening insertion failed';end if;
  execute replace(r.definition,r.prosrc,v_new);
  select p.prosrc,pg_get_functiondef(p.oid) definition into r from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname='admin_workspace_overview';
- v_new:=replace(r.prosrc,'and caller.role = ''admin''','and caller.role = ''admin'' and platform_private.business_actor()');
- execute replace(r.definition,r.prosrc,v_new);
+ -- Optional legacy aggregate RPC is absent from the hosted compatibility
+ -- baseline. Do not create an unnecessary endpoint or execute NULL SQL.
+ if found then
+  v_new:=replace(r.prosrc,'and caller.role = ''admin''','and caller.role = ''admin'' and platform_private.business_actor()');
+  if v_new=r.prosrc then raise exception 'Overview business guard insertion failed';end if;
+  execute replace(r.definition,r.prosrc,v_new);
+ end if;
 end $$;
 
 -- Reissuing is explicit: a revoked/expired invite is never silently reopened by

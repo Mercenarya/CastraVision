@@ -134,3 +134,6 @@ Giới hạn tối thiểu: assignment bất biến (không đổi assignee; t�
 ## Bổ sung Brand Safety / EN-VI
 
 Kết quả mới nhất: frontend 33 file/83 test, backend 80 test, SQL 19 file/331 assertions trên cả stack hiện hữu và stack trống, tích hợp 56/56 checks với 3 bài UI/27 observations. Chi tiết và giới hạn tại [employee-brand-safety-i18n.md](employee-brand-safety-i18n.md). Các số liệu ở phần trước là mốc lịch sử trước bổ sung này. Hosted chưa triển khai.
+
+
+Cập nhật 21/11/2026: các migration liên quan đã triển khai hosted sau phê duyệt và kiểm thử tương thích; xem [biên bản hosted GreenStep](../2026-11-21/greenstep-hosted-deployment.md). Các ghi chú chưa triển khai bên trên mô tả mốc kiểm thử ngày 20/11.
