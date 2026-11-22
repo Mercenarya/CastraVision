@@ -1,0 +1,38 @@
+[
+  {
+    "file": "brandSafety.js",
+    "type": "api",
+    "endpoint": "employee/brand-safety-rules/",
+    "options": "{ signal })\nexport const saveBrandRules = (rules, expectedVersion, signal) => api('employee/brand-safety-rules/', { method: 'PATCH', body: JSON.stringify({ rules, expectedVersion }), signal })\nexport const checkBrandContent = (fields, expectedVersion, signal) => api('employee/brand-safety/', { method: 'POST', body: JSON.stringify({ fields, expectedVersion }), signal })\n\nexport function brandSafetyError(error, t) {\n  if (error?.code === 'TIMEOUT') return t('employeeErrors.TIMEOUT')\n  const code = ['VALIDATION_ERROR', 'STALE_VERSION', 'PERMISSION_DENIED', 'AUTH_REQUIRED', 'BUSINESS_PROFILE_REQUIRED', 'WORKSPACE_INACTIVE'].includes(error?.code) ? error.code : 'UNAVAILABLE'\n  return t('brandSafety.errors.' + code)\n}"
+  },
+  {
+    "file": "employeeTasks.js",
+    "type": "api",
+    "endpoint": "employee/${command}/",
+    "options": "{ method: 'POST', body: JSON.stringify(data), signal })\n  if (['create', 'update'].includes(command)) window.dispatchEvent(new Event('castra:tasks-changed'))\n  return result\n}"
+  },
+  {
+    "file": "leaderWorkflow.js",
+    "type": "api",
+    "endpoint": "leader/${command}/",
+    "options": "{ method: 'POST', body: JSON.stringify(data), signal })\n    if (['submit', 'decide', 'revise', 'read_notification'].includes(command)) window.dispatchEvent(new Event('castra:workflow-changed'))\n    return result\n  } catch (cause) {\n    if (MESSAGES[cause.code]) cause.message = MESSAGES[cause.code]\n    throw cause\n  }\n}"
+  },
+  {
+    "file": "leaderWorkflow.js",
+    "type": "api",
+    "endpoint": "campaign-imports/upload/",
+    "options": "{ method: 'POST', body: form })\n}"
+  },
+  {
+    "file": "managerTools.js",
+    "type": "api",
+    "endpoint": "manager/reports/?offset=${offset}",
+    "options": "{ signal })\nexport const createReport = (data, signal) => api('manager/reports/', { method: 'POST', body: JSON.stringify(data), signal })\nexport const getReportFile = (id, signal) => api(`manager/reports/${encodeURIComponent(id)}/`, { signal })\nexport const listCompetitors = (offset, signal) => api(`manager/competitors/?offset=${offset}`, { signal })\nexport const addCompetitor = keyword => api('manager/competitors/', { method: 'POST', body: JSON.stringify({ keyword }) }"
+  },
+  {
+    "file": "platform.js",
+    "type": "api",
+    "endpoint": "platform/companies/",
+    "options": "{ signal }),\n  company: (id, signal) => api(`platform/companies/${encodeURIComponent(id)}/`, { signal }),\n  create: data => write('platform/companies/', data),\n  update: (id, data) => write(`platform/companies/${encodeURIComponent(id)}/`, data, 'PATCH'),\n  sendInvitation: id => write(`platform/invitations/${encodeURIComponent(id)}/send/`, {}),\n  revokeInvitation: id => write(`platform/invitations/${encodeURIComponent(id)}/revoke/`, {}),\n  issueInvitation: (id,email) => write(`platform/companies/${encodeURIComponent(id)}/invitations/`, {email}),\n  notifications: () => api('platform/notifications/'),\n  readNotification: id => write('platform/notifications/', { id }),\n  myInvitations: () => api('onboarding/manager-invitations/'),\n  acceptInvitation: id => write(`onboarding/manager-invitations/${encodeURIComponent(id)}/accept/`, {}),\n}"
+  }
+]

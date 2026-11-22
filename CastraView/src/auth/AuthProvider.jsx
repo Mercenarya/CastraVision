@@ -87,8 +87,16 @@ export function AuthProvider({ children }) {
     },
     async signIn(email, password) {
       setError('')
-      const { data, error: failure } = await requireSupabase().auth.signInWithPassword({ email, password })
-      if (failure) throw new Error('Email hoặc mật khẩu không đúng, hoặc tài khoản chưa xác nhận email.')
+      const cleanEmail = (email || '').trim()
+      const cleanPassword = (password || '').trim()
+      const { data, error: failure } = await requireSupabase().auth.signInWithPassword({
+        email: cleanEmail,
+        password: cleanPassword,
+      })
+      if (failure) {
+        console.error('Supabase signInWithPassword failure:', failure)
+        throw new Error(failure.message || 'Email hoặc mật khẩu không đúng, hoặc tài khoản chưa xác nhận email.')
+      }
       // onAuthStateChange owns the session transition, including ready/loading.
       return data
     },
