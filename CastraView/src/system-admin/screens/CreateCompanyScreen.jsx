@@ -1,4 +1,5 @@
 import React, { useState, useId } from 'react'
+import { useLanguage } from '@/hooks/useLanguage'
 
 /**
  * Screen 4: Create Company Account (Validation & Success States)
@@ -9,6 +10,7 @@ export function CreateCompanyScreen({
   onNavigate,
   onCreateCompany,
 }) {
+  const { t } = useLanguage();
   const [formData, setFormData] = useState({
     name: '',
     accountEmail: '',
@@ -280,10 +282,10 @@ export function CreateCompanyScreen({
             className="sa-breadcrumb-link"
             onClick={() => onNavigate('sa-company-mgmt')}
           >
-            Company Management
+            {t('systemAdminScreen.managementTitle')}
           </button>
           <span className="sa-breadcrumb-sep">/</span>
-          <span className="sa-breadcrumb-active">Create Company Account</span>
+          <span className="sa-breadcrumb-active">{t('systemAdminScreen.createCompanyTitle')}</span>
           <span className="sa-breadcrumb-dot">•</span>
           <span className="sa-badge-schema" title="Simulated Schema Specification">
             CLUSTER SCHEMA V2.4
@@ -298,9 +300,9 @@ export function CreateCompanyScreen({
 
       {/* Page Title & Subtitle */}
       <div className="sa-create-page-heading">
-        <h1 className="sa-create-title">Create Company Account</h1>
+        <h1 className="sa-create-title">{t('systemAdminScreen.createCompanyTitle')}</h1>
         <p className="sa-create-subtitle">
-          Provision a new isolated tenant organization on the CastraVision core cluster.
+          {t('systemAdminScreen.createCompanyDesc')}
         </p>
       </div>
 
@@ -403,9 +405,9 @@ export function CreateCompanyScreen({
                   <path d="M9 22v-4h6v4" />
                   <path d="M8 6h.01M16 6h.01M8 10h.01M16 10h.01M8 14h.01M16 14h.01" />
                 </svg>
-                <h2 className="sa-form-title">Organization Details</h2>
+                <h2 className="sa-form-title">{t('systemAdminScreen.formOrgDetails')}</h2>
               </div>
-              <span className="sa-step-badge">Step 1 of 1</span>
+              <span className="sa-step-badge">{t('systemAdminScreen.step1of1')}</span>
             </div>
             <p className="sa-form-subtitle">
               Tenant Specification v2 • Zero-PII Enforced
@@ -417,7 +419,7 @@ export function CreateCompanyScreen({
               {/* Company Legal Entity Name */}
               <div className="sa-form-group">
                 <label htmlFor={nameInputId} className="sa-form-label">
-                  COMPANY NAME
+                  {t('systemAdminScreen.formCompanyName')}
                 </label>
                 <input
                   id={nameInputId}
@@ -434,7 +436,7 @@ export function CreateCompanyScreen({
               <div className="sa-form-row-2col">
                 <div className="sa-form-group">
                   <label htmlFor={emailInputId} className="sa-form-label">
-                    COMPANY ACCOUNT EMAIL
+                    {t('systemAdminScreen.formAccountEmail')}
                   </label>
                   <input
                     id={emailInputId}
@@ -449,7 +451,7 @@ export function CreateCompanyScreen({
 
                 <div className="sa-form-group">
                   <label htmlFor={domainInputId} className="sa-form-label">
-                    AUTHORIZED BUSINESS DOMAIN
+                    {t('systemAdminScreen.formDomain')}
                   </label>
                   <input
                     id={domainInputId}
@@ -465,7 +467,7 @@ export function CreateCompanyScreen({
               {/* Organization Identifier / Slug */}
               < div className="sa-form-group" >
                 <label htmlFor={slugInputId} className="sa-form-label">
-                  ORGANIZATION IDENTIFIER (SLUG)
+                  {t('systemAdminScreen.formSlug')}
                 </label>
                 <div className="sa-slug-input-wrap">
                   <span className="sa-slug-prefix">castra.io/</span>
@@ -490,7 +492,7 @@ export function CreateCompanyScreen({
 
               {/* Initial Provisioning Status Selector */}
               <div className="sa-form-group">
-                <span className="sa-form-label">INITIAL PROVISIONING STATUS</span>
+                <span className="sa-form-label">{t('systemAdminScreen.formInitialStatus')}</span>
                 <div className="sa-status-selector-grid">
                   <button
                     type="button"
@@ -502,7 +504,7 @@ export function CreateCompanyScreen({
                     </div>
                     <div className="sa-option-content">
                       <div className="sa-option-title-row">
-                        <span className="sa-option-title">Active Tenant</span>
+                        <span className="sa-option-title">{t('systemAdminScreen.statusActive')}</span>
                         <span className="sa-status-pill green">LIVE</span>
                       </div>
                       <p className="sa-option-desc">
@@ -521,7 +523,7 @@ export function CreateCompanyScreen({
                     </div>
                     <div className="sa-option-content">
                       <div className="sa-option-title-row">
-                        <span className="sa-option-title">Inactive (Pending Setup)</span>
+                        <span className="sa-option-title">{t('systemAdminScreen.statusInactive')}</span>
                         <span className="sa-status-pill locked">LOCKED</span>
                       </div>
                       <p className="sa-option-desc">
@@ -535,7 +537,7 @@ export function CreateCompanyScreen({
               {/* Account Notes (Optional) */}
               <div className="sa-form-group">
                 <label htmlFor={notesInputId} className="sa-form-label">
-                  ACCOUNT NOTES (OPTIONAL)
+                  {t('systemAdminScreen.formNotes')}
                 </label>
                 <textarea
                   id={notesInputId}
@@ -555,7 +557,7 @@ export function CreateCompanyScreen({
                   </svg>
                 </div>
                 <div className="sa-zero-employee-body">
-                  <h4 className="sa-zero-employee-title">Zero Employee Data Policy Active</h4>
+                  <h4 className="sa-zero-employee-title">{t('systemAdminScreen.zeroEmployeePolicy')}</h4>
                   <p className="sa-zero-employee-desc">
                     This company will be initialized with exactly{' '}
                     <strong style={{ color: '#22d3ee' }}>0 employees</strong>. In accordance with zero-trust isolation standards, no employee assignment or user forms are accepted at creation. Member invitations and workspace roles are managed independently by the tenant's internal organization administrators.
@@ -578,14 +580,14 @@ export function CreateCompanyScreen({
                   <line x1="6" y1="6" x2="6.01" y2="6" />
                   <line x1="6" y1="18" x2="6.01" y2="18" />
                 </svg>
-                <h3 className="sa-panel-title">Cluster Placement</h3>
+                <h3 className="sa-panel-title">{t('systemAdminScreen.clusterPlacement')}</h3>
               </div>
               <span className="sa-badge-node">NODE 01</span>
             </div>
 
             <div className="sa-cluster-specs-table">
               <div className="sa-cluster-spec-row">
-                <span className="sa-cluster-spec-label">Target Policy</span>
+                <span className="sa-cluster-spec-label">{t('systemAdminScreen.targetPolicy')}</span>
                 <span className="sa-cluster-spec-val">Auto-Assign (Weighted)</span>
               </div>
               <div className="sa-cluster-spec-row">
@@ -634,7 +636,7 @@ export function CreateCompanyScreen({
                   <polyline points="9 11 12 14 22 4" />
                   <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
                 </svg>
-                <h3 className="sa-panel-title">Tenancy Verification</h3>
+                <h3 className="sa-panel-title">{t('systemAdminScreen.tenancyVerification')}</h3>
               </div>
               <span className="sa-badge-preflight">Pre-Flight</span>
             </div>
@@ -753,7 +755,7 @@ export function CreateCompanyScreen({
             className="sa-btn sa-btn-cancel"
             onClick={() => onNavigate('sa-company-mgmt')}
           >
-            Cancel
+            {t('common.cancel')}
           </button>
 
           <button
@@ -764,7 +766,7 @@ export function CreateCompanyScreen({
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
             </svg>
-            Reset Fields
+            {t('systemAdminScreen.btnResetFields')}
           </button>
 
           <button

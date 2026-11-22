@@ -1,4 +1,5 @@
 import { useState, useId } from 'react'
+import { useLanguage } from '@/hooks/useLanguage'
 import PropTypes from 'prop-types'
 import {
   ArrowRight,
@@ -157,6 +158,7 @@ export default function BudgetOptimizationPage({
   notify,
   setPage,
 }) {
+  const { t } = useLanguage()
   const userId = typeof user?.id === 'string' && user.id.trim() ? user.id.trim() : null
   const workspaceId =
     typeof membership?.workspaceId === 'string' && membership.workspaceId.trim()
@@ -291,15 +293,15 @@ export default function BudgetOptimizationPage({
             ) : (
               <span className="text-[12px] text-[#c7c4d7] flex items-center gap-1">
                 <Sparkles className="w-3.5 h-3.5 text-[#8083ff]" />
-                Automated Rebalance Ready
+                {t('sharedPages.budgetOptimization.badgeReady')}
               </span>
             )}
           </div>
           <h1 className="text-2xl lg:text-3xl font-bold text-[#dfe2f1] tracking-tight">
-            Performance-Based Budget Allocation
+            {t('sharedPages.budgetOptimization.title')}
           </h1>
           <p className="text-sm text-[#c7c4d7] max-w-3xl">
-            Optimize marketing channel distribution based on verified conversion return elasticity and marginal ROAS.
+            {t('sharedPages.budgetOptimization.subtitle')}
           </p>
         </div>
 
@@ -311,14 +313,14 @@ export default function BudgetOptimizationPage({
             className="h-9 px-3 bg-[#1c1f2a] border border-[#464554] text-[#dfe2f1] hover:bg-[#262a35] rounded-lg text-xs font-medium flex items-center gap-2 transition-colors cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 text-[#8083ff] ${isRefreshing ? 'animate-spin' : ''}`} />
-            <span>Refresh Analysis</span>
+            <span>{t('sharedPages.budgetOptimization.refreshAnalysis')}</span>
           </button>
           <button
             type="button"
             onClick={() => setPage?.('budget-review')}
             className="h-9 px-3.5 bg-[#8083ff] hover:bg-[#6f72f0] text-[#0a0e18] text-xs font-semibold rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer"
           >
-            <span>Review Recommendation</span>
+            <span>{t('sharedPages.budgetOptimization.reviewRecommendation')}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -332,10 +334,10 @@ export default function BudgetOptimizationPage({
           </div>
           <div>
             <span className="text-xs font-mono font-bold text-[#8083ff] uppercase tracking-wider">
-              Budget Optimization Recommendation
+              {t('sharedPages.budgetOptimization.cardTitle')}
             </span>
             <p className="text-xs text-[#c7c4d7] mt-0.5">
-              Reallocate underperforming TikTok budget to Meta Ads and Google Search to maximize portfolio ROAS.
+              {t('sharedPages.budgetOptimization.cardDesc')}
             </p>
           </div>
         </div>
@@ -344,7 +346,7 @@ export default function BudgetOptimizationPage({
           onClick={() => setPage?.('budget-review')}
           className="text-xs font-medium text-[#4cd7f6] hover:text-[#78e3fa] flex items-center gap-1 shrink-0 font-mono cursor-pointer"
         >
-          <span>View Detailed Model Rationale</span>
+          <span>{t('sharedPages.budgetOptimization.viewRationale')}</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </button>
       </div>

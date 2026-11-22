@@ -1,4 +1,5 @@
 import React from 'react'
+import { useLanguage } from '@/hooks/useLanguage'
 
 /**
  * MetricCard — 4-column KPI metric card used across System Admin screens
@@ -39,12 +40,21 @@ export function MetricCard({
  * StatusBadge — Operational badge for company status
  */
 export function StatusBadge({ status }) {
+  const { t } = useLanguage()
   const isInactive =
     status === 'Inactive' || status === 'Suspended' || status === 'Pending Setup'
+  const localizedStatus =
+    status === 'Active'
+      ? t('common.active')
+      : status === 'Inactive'
+        ? t('common.inactive')
+        : status === 'Pending Setup'
+          ? t('systemAdminScreen.statusPending')
+          : status
   return (
     <span className={`sa-status-badge ${isInactive ? 'inactive' : 'active'}`}>
       <span className="sa-status-dot" />
-      {status}
+      {localizedStatus}
     </span>
   )
 }
@@ -73,6 +83,7 @@ export function CompanyAvatar({ initials, bg = '#2563eb', size = 36, rounded = '
  * TenantPrivacyNotice — Full-width or compact tenant privacy sentinel notice
  */
 export function TenantPrivacyNotice({ variant = 'overview', compact = false }) {
+  const { t } = useLanguage()
   if (variant === 'management') {
     return (
       <div className={`sa-privacy-banner ${compact ? 'compact' : ''}`}>
@@ -84,13 +95,13 @@ export function TenantPrivacyNotice({ variant = 'overview', compact = false }) {
         </div>
         <div className="sa-privacy-content">
           <div className="sa-privacy-title-row">
-            <span className="sa-privacy-title">TENANT PRIVACY BOUNDARY ACTIVE</span>
-            <span className="sa-privacy-badge dark">ZERO PII POLICY</span>
+            <span className="sa-privacy-title">{t('systemAdminScreen.privacyNoticeMgmtTitle')}</span>
+            <span className="sa-privacy-badge dark">{t('systemAdminScreen.privacyNoticeZeroPii')}</span>
           </div>
           <p className="sa-privacy-desc">
-            Employee count reflects aggregated tenant seat quota. Individual employee identities, profiles, directory rosters, and workspace marketing strategies remain strictly inaccessible to System Admin console accounts.{' '}
+            {t('systemAdminScreen.privacyNoticeMgmtDesc')}{' '}
             <span className="sa-privacy-note">
-              *(Demonstration sandbox note: Architecture isolates tenant data; cryptographic enclave claims represent planned production specification.)*
+              {t('systemAdminScreen.privacyNoticeNote')}
             </span>
           </p>
         </div>
@@ -108,15 +119,13 @@ export function TenantPrivacyNotice({ variant = 'overview', compact = false }) {
       </div>
       <div className="sa-privacy-content">
         <div className="sa-privacy-title-row">
-          <span className="sa-privacy-title">Tenant Privacy Boundary Enforced</span>
-          <span className="sa-privacy-badge">ZERO-KNOWLEDGE GUARD</span>
+          <span className="sa-privacy-title">{t('systemAdminScreen.privacyNoticeEnforcedTitle')}</span>
+          <span className="sa-privacy-badge">{t('systemAdminScreen.privacyNoticeZeroKnowledge')}</span>
         </div>
         <p className="sa-privacy-desc">
-          System Admin role possesses tenant-level operational oversight only. Access to company-internal employee rosters,
-          personal identifiable information (PII), workgroups, and private AI campaign outputs is strictly isolated by
-          cryptographic zero-knowledge tenant partitions.{' '}
+          {t('systemAdminScreen.privacyNoticeEnforcedDesc')}{' '}
           <span className="sa-privacy-note">
-            *(Demonstration sandbox note: Architecture isolates tenant data; cryptographic enclave claims represent planned production specification.)*
+            {t('systemAdminScreen.privacyNoticeNote')}
           </span>
         </p>
       </div>

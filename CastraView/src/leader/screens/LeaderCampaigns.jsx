@@ -1,3 +1,4 @@
+import { useLanguage } from '@/hooks/useLanguage'
 import { useState, useMemo } from 'react'
 import PropTypes from 'prop-types'
 import {
@@ -128,6 +129,7 @@ const INITIAL_CAMPAIGNS = [
 ]
 
 export default function LeaderCampaigns({ setPage, notify }) {
+  const { t } = useLanguage()
   const [campaigns] = useState(INITIAL_CAMPAIGNS)
   const [searchQuery, setSearchQuery] = useState('')
   const [channelFilter, setChannelFilter] = useState('ALL')
@@ -211,14 +213,14 @@ export default function LeaderCampaigns({ setPage, notify }) {
             <div className="flex flex-col">
               <div className="flex items-center gap-2.5 flex-wrap">
                 <h1 className="text-xl md:text-2xl font-bold text-[#dfe2f1] tracking-tight">
-                  Campaign Management
+                  {t('leaderPages.campaigns.title')}
                 </h1>
                 <span className="px-2 py-0.5 rounded bg-[#262a35] border border-[#464554] text-[#8083ff] font-mono text-[11px] font-semibold tracking-wide">
-                  LEADER WORKSPACE
+                  {t('leaderPages.campaigns.workspaceBadge')}
                 </span>
               </div>
               <p className="text-sm text-[#c7c4d7] mt-1">
-                Monitor, coordinate, and allocate budget across Squad multi-channel growth campaigns.
+                {t('leaderPages.campaigns.subtitle')}
               </p>
             </div>
 
@@ -231,7 +233,7 @@ export default function LeaderCampaigns({ setPage, notify }) {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search campaigns, squad, channel..."
+                  placeholder={t('leaderPages.campaigns.searchPlaceholder')}
                   className="w-full bg-[#141e33] border border-[#464554] rounded-lg pl-9 pr-3 py-2 text-xs md:text-sm text-[#dfe2f1] placeholder-[#c7c4d7]/60 focus:outline-none focus:border-[#8083ff] transition-colors"
                 />
               </div>
@@ -257,7 +259,7 @@ export default function LeaderCampaigns({ setPage, notify }) {
                 className="flex items-center gap-1.5 bg-[#8083ff] hover:bg-[#6c70f0] text-[#0d0096] text-xs md:text-sm font-bold px-4 py-2 rounded-lg shadow-sm transition-colors cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
-                <span>Create Campaign</span>
+                <span>{t('leaderPages.campaigns.createCampaign')}</span>
               </button>
             </div>
           </div>

@@ -22,6 +22,12 @@ export function SystemAdminLayout({ user, page, onNavigate, onLogout, onSignOut,
   )
   const [globalSearch, setGlobalSearch] = useState('')
 
+  useEffect(() => {
+    if (page && page !== internalTab) {
+      setInternalTab(page)
+    }
+  }, [page, internalTab])
+
   const handleSignOut = onLogout || onSignOut
 
   // Close drawer on Escape key and prevent body scroll when drawer is open
@@ -97,8 +103,7 @@ export function SystemAdminLayout({ user, page, onNavigate, onLogout, onSignOut,
   // Company selection handler
   const handleSelectCompany = (company) => {
     setSelectedCompanyId(company.id)
-    setActiveTab('sa-company-overview')
-    setMobileMenuOpen(false)
+    handleNavigate('sa-company-overview')
   }
 
   // Create company handler
@@ -125,7 +130,7 @@ export function SystemAdminLayout({ user, page, onNavigate, onLogout, onSignOut,
   const handleHeaderSearch = (val) => {
     setGlobalSearch(val)
     if (activeTab !== 'sa-company-mgmt' && activeTab !== 'sa-dashboard') {
-      setActiveTab('sa-company-mgmt')
+      handleNavigate('sa-company-mgmt')
     }
   }
 
@@ -168,7 +173,7 @@ export function SystemAdminLayout({ user, page, onNavigate, onLogout, onSignOut,
 
         {/* Screen Routing */}
         <main className="sa-body-area">
-          {activeTab === 'sa-dashboard' && (
+          {(activeTab === 'sa-dashboard' || activeTab === 'overview') && (
             <PlatformOverviewScreen
               companies={companies}
               metrics={metrics}

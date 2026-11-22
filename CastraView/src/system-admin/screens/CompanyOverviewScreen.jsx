@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { useLanguage } from '@/hooks/useLanguage'
 import {
   StatusBadge,
   AlertBanner,
@@ -6,21 +7,14 @@ import {
 
 /**
  * Screen 3: Company Overview
-<<<<<<< HEAD
-<<<<<<< HEAD
- * Reference: companyoverview—systemadmin.png
-=======
  * Matches Figma Reference: docs/admin_system/companyoverview—systemadmin.png
->>>>>>> 758d59f8d6cef023d3ca537aaf5d908b4756d232
-=======
- * Matches Figma Reference: docs/admin_system/companyoverview—systemadmin.png
->>>>>>> 00fe749c2080eb6dc0ca533276fe2b81d558cef1
  */
 export function CompanyOverviewScreen({
   company,
   onNavigate,
   onUpdateCompany,
 }) {
+  const { t } = useLanguage()
   const [isEditing, setIsEditing] = useState(false)
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [feedback, setFeedback] = useState(null) // { type: 'success'|'error', title: string, message: string }
@@ -40,16 +34,16 @@ export function CompanyOverviewScreen({
       <div className="sa-page-container">
         <div className="sa-empty-state">
           <div className="sa-empty-icon">🏢</div>
-          <div className="sa-empty-title">No Company Selected</div>
+          <div className="sa-empty-title">{t('systemAdminScreen.noCompanySelected')}</div>
           <p className="sa-empty-desc">
-            Please select a company from Company Management to view its configuration and utilization overview.
+            {t('systemAdminScreen.noCompanySelectedDesc')}
           </p>
           <button
             type="button"
             className="sa-btn sa-btn-primary"
             onClick={() => onNavigate('sa-company-mgmt')}
           >
-            ← Back to Company Management
+            {t('systemAdminScreen.backToCompanyMgmt')}
           </button>
         </div>
       </div>
@@ -66,8 +60,8 @@ export function CompanyOverviewScreen({
       setIsRefreshing(false)
       setFeedback({
         type: 'success',
-        title: 'Status Synchronized (Local Simulation)',
-        message: `Demo status refreshed from local data for ${company.name}.`,
+        title: t('systemAdminScreen.statusSyncTitle'),
+        message: t('systemAdminScreen.statusSyncMsg', { name: company.name }),
       })
     }, 450)
   }
@@ -94,11 +88,10 @@ export function CompanyOverviewScreen({
     if (e && e.preventDefault) e.preventDefault()
 
     if (!isEditing) {
-      // If user clicks Save Changes without being in edit mode
       setFeedback({
         type: 'info',
-        title: 'Organization Details Current',
-        message: `Tenant profile for "${formData.name}" is already up to date. Click "Edit Organization Details" to modify fields.`,
+        title: t('systemAdminScreen.orgDetailsCurrentTitle'),
+        message: t('systemAdminScreen.orgDetailsCurrentMsg', { name: formData.name }),
       })
       return
     }
@@ -107,8 +100,8 @@ export function CompanyOverviewScreen({
     if (!formData.name.trim()) {
       setFeedback({
         type: 'error',
-        title: 'Validation Error',
-        message: 'Company legal entity / name cannot be blank.',
+        title: t('systemAdminScreen.validationError'),
+        message: t('systemAdminScreen.valNameBlank'),
       })
       return
     }
@@ -116,8 +109,8 @@ export function CompanyOverviewScreen({
     if (!formData.accountEmail.trim() || !formData.accountEmail.includes('@')) {
       setFeedback({
         type: 'error',
-        title: 'Validation Error',
-        message: 'Please provide a valid account administrator email address.',
+        title: t('systemAdminScreen.validationError'),
+        message: t('systemAdminScreen.valEmailInvalid'),
       })
       return
     }
@@ -136,8 +129,8 @@ export function CompanyOverviewScreen({
     setIsEditing(false)
     setFeedback({
       type: 'success',
-      title: 'Changes Persisted (Local Session State)',
-      message: `Organization details for "${formData.name}" have been updated in local React state. Note: Server persistence is simulated in this client-only environment.`,
+      title: t('systemAdminScreen.changesPersistedTitle'),
+      message: t('systemAdminScreen.changesPersistedMsg', { name: formData.name }),
     })
   }
 
@@ -191,12 +184,12 @@ export function CompanyOverviewScreen({
               <path d="M9 22v-4h6v4" />
               <path d="M8 6h.01M16 6h.01M8 10h.01M16 10h.01M8 14h.01M16 14h.01" />
             </svg>
-            Company Management
+            {t('systemAdminScreen.managementTitle')}
           </button>
           <span className="sa-breadcrumb-sep">/</span>
           <span className="sa-breadcrumb-current">{formData.name || company.name}</span>
           <span className="sa-breadcrumb-sep">/</span>
-          <span className="sa-breadcrumb-active">Overview</span>
+          <span className="sa-breadcrumb-active">{t('systemAdminScreen.overviewBreadcrumb')}</span>
         </div>
 
         <button
@@ -215,7 +208,7 @@ export function CompanyOverviewScreen({
             <line x1="19" y1="12" x2="5" y2="12" />
             <polyline points="12 19 5 12 12 5" />
           </svg>
-          Back to Company Management
+          {t('systemAdminScreen.backToCompanyManagement')}
         </button>
       </div>
 
@@ -259,17 +252,17 @@ export function CompanyOverviewScreen({
               <div className="sa-overview-node-row">
                 <span className="sa-node-badge">
                   <span className="sa-node-dot" />
-                  {company.node || 'Enclave Node #04'} (Simulated)
+                  {t('systemAdminScreen.nodeSimulated', { node: company.node || t('systemAdminScreen.defaultNode') })}
                 </span>
               </div>
 
               <div className="sa-overview-meta-tags">
                 <span className="sa-meta-tag">
-                  Primary Tenant ID:{' '}
+                  {t('systemAdminScreen.primaryTenantId')}{' '}
                   <span className="mono">{company.tenantId || company.id}</span>
                 </span>
                 <span className="sa-meta-divider">·</span>
-                <span className="sa-meta-tag">Isolated Enclave Node (Simulated)</span>
+                <span className="sa-meta-tag">{t('systemAdminScreen.isolatedNode')}</span>
               </div>
             </div>
           </div>
@@ -292,7 +285,7 @@ export function CompanyOverviewScreen({
                   <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
                   <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
                 </svg>
-                Edit Organization Details
+                {t('systemAdminScreen.editOrgDetails')}
               </button>
             ) : (
               <button
@@ -300,7 +293,7 @@ export function CompanyOverviewScreen({
                 className="sa-btn sa-btn-secondary"
                 onClick={handleCancelEdit}
               >
-                Cancel
+                {t('common.cancel')}
               </button>
             )}
 
@@ -323,7 +316,7 @@ export function CompanyOverviewScreen({
                 <polyline points="1 20 1 14 7 14" />
                 <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
               </svg>
-              Refresh Status
+              {t('systemAdminScreen.refreshStatus')}
             </button>
 
             <button
@@ -343,7 +336,7 @@ export function CompanyOverviewScreen({
                 <polyline points="17 21 17 13 7 13 7 21" />
                 <polyline points="7 3 7 8 15 8" />
               </svg>
-              Save Changes
+              {t('systemAdminScreen.saveChangesBtn')}
             </button>
           </div>
         </div>
@@ -369,15 +362,15 @@ export function CompanyOverviewScreen({
                   <path d="M9 22v-4h6v4" />
                   <path d="M8 6h.01M16 6h.01M8 10h.01M16 10h.01M8 14h.01M16 14h.01" />
                 </svg>
-                <h2 className="sa-section-title">Company Account Information</h2>
+                <h2 className="sa-section-title">{t('systemAdminScreen.companyAccountInfo')}</h2>
               </div>
-              <span className="sa-badge-muted">TENANT SPECS</span>
+              <span className="sa-badge-muted">{t('systemAdminScreen.tenantSpecs')}</span>
             </div>
 
             <div className="sa-overview-fields-grid">
               {/* Field 1: Company Legal Entity */}
               <div className="sa-overview-field-card">
-                <div className="sa-field-card-label">COMPANY LEGAL ENTITY</div>
+                <div className="sa-field-card-label">{t('systemAdminScreen.companyLegalEntity')}</div>
                 {isEditing ? (
                   <input
                     type="text"
@@ -394,8 +387,8 @@ export function CompanyOverviewScreen({
               {/* Field 2: Tenant Identifier (Immutable) */}
               <div className="sa-overview-field-card">
                 <div className="sa-field-card-label">
-                  TENANT IDENTIFIER
-                  <span className="sa-immutable-tag">Immutable</span>
+                  {t('systemAdminScreen.tenantIdentifier')}
+                  <span className="sa-immutable-tag">{t('systemAdminScreen.immutable')}</span>
                 </div>
                 <div className="sa-field-card-value mono cyan-text">
                   {company.tenantId || company.id}
@@ -404,7 +397,7 @@ export function CompanyOverviewScreen({
 
               {/* Field 3: Account Administrator Email */}
               <div className="sa-overview-field-card">
-                <div className="sa-field-card-label">ACCOUNT ADMINISTRATOR EMAIL</div>
+                <div className="sa-field-card-label">{t('systemAdminScreen.adminEmail')}</div>
                 {isEditing ? (
                   <input
                     type="email"
@@ -420,7 +413,7 @@ export function CompanyOverviewScreen({
 
               {/* Field 4: Registered Root Domain */}
               <div className="sa-overview-field-card">
-                <div className="sa-field-card-label">REGISTERED ROOT DOMAIN</div>
+                <div className="sa-field-card-label">{t('systemAdminScreen.rootDomain')}</div>
                 {isEditing ? (
                   <input
                     type="text"
@@ -431,11 +424,11 @@ export function CompanyOverviewScreen({
                   />
                 ) : (
                   <div className="sa-field-card-value sa-domain-val-row">
-                    <span>{formData.domain || 'Not configured'}</span>
+                    <span>{formData.domain || t('systemAdminScreen.notConfigured')}</span>
                     {formData.domain && isDomainVerified ? (
                       <span
                         className="sa-domain-verified-badge"
-                        title="DNS Verification Confirmed (Mock)"
+                        title={t('systemAdminScreen.dnsVerificationConfirmed')}
                       >
                         <svg
                           width="12"
@@ -450,8 +443,8 @@ export function CompanyOverviewScreen({
                       </span>
                     ) : (
                       formData.domain && (
-                        <span className="sa-domain-unverified-tag" title="DNS Record Unverified">
-                          Unverified
+                        <span className="sa-domain-unverified-tag" title={t('systemAdminScreen.dnsRecordUnverified')}>
+                          {t('common.unverified')}
                         </span>
                       )
                     )}
@@ -462,8 +455,8 @@ export function CompanyOverviewScreen({
               {/* Field 5: Creation Date (Immutable) */}
               <div className="sa-overview-field-card">
                 <div className="sa-field-card-label">
-                  CREATION DATE
-                  <span className="sa-immutable-tag">Immutable</span>
+                  {t('systemAdminScreen.creationDate')}
+                  <span className="sa-immutable-tag">{t('systemAdminScreen.immutable')}</span>
                 </div>
                 <div className="sa-field-card-value">
                   {company.provisionedOn || company.createdAt || 'October 12, 2026'}
@@ -472,16 +465,16 @@ export function CompanyOverviewScreen({
 
               {/* Field 6: Activity Status */}
               <div className="sa-overview-field-card">
-                <div className="sa-field-card-label">ACTIVITY STATUS</div>
+                <div className="sa-field-card-label">{t('systemAdminScreen.activityStatus')}</div>
                 {isEditing ? (
                   <select
                     className="sa-select sa-field-input"
                     value={formData.status}
                     onChange={(e) => handleInputChange('status', e.target.value)}
                   >
-                    <option value="Active">Active</option>
-                    <option value="Inactive">Inactive</option>
-                    <option value="Pending Setup">Pending Setup</option>
+                    <option value="Active">{t('common.active')}</option>
+                    <option value="Inactive">{t('common.inactive')}</option>
+                    <option value="Pending Setup">{t('systemAdminScreen.statusPending')}</option>
                   </select>
                 ) : (
                   <div className="sa-field-card-value sa-status-val-row">
@@ -495,10 +488,10 @@ export function CompanyOverviewScreen({
                     />
                     <span>
                       {formData.status === 'Active'
-                        ? 'Active (Operational)'
+                        ? t('systemAdminScreen.statusActive')
                         : formData.status === 'Inactive'
-                          ? 'Inactive (Suspended)'
-                          : 'Pending Setup'}
+                          ? t('systemAdminScreen.statusInactive')
+                          : t('systemAdminScreen.statusPending')}
                     </span>
                   </div>
                 )}
@@ -508,19 +501,19 @@ export function CompanyOverviewScreen({
             {/* Optional Account Notes in edit or view mode if provided */}
             {isEditing ? (
               <div className="sa-account-notes-box">
-                <div className="sa-field-card-label">ACCOUNT NOTES</div>
+                <div className="sa-field-card-label">{t('systemAdminScreen.accountNotes')}</div>
                 <textarea
                   className="sa-textarea"
                   rows={2}
                   value={formData.notes}
                   onChange={(e) => handleInputChange('notes', e.target.value)}
-                  placeholder="Optional administrative notes regarding this tenant..."
+                  placeholder={t('systemAdminScreen.notesPlaceholder')}
                 />
               </div>
             ) : (
               formData.notes && (
                 <div className="sa-account-notes-box">
-                  <div className="sa-field-card-label">ACCOUNT NOTES</div>
+                  <div className="sa-field-card-label">{t('systemAdminScreen.accountNotes')}</div>
                   <div className="sa-notes-text">{formData.notes}</div>
                 </div>
               )
@@ -543,9 +536,9 @@ export function CompanyOverviewScreen({
                   <polyline points="2 17 12 22 22 17" />
                   <polyline points="2 12 12 17 22 12" />
                 </svg>
-                <h2 className="sa-section-title">Platform Provisioning Tier</h2>
+                <h2 className="sa-section-title">{t('systemAdminScreen.provisioningTier')}</h2>
               </div>
-              <span className="sa-badge-cyan">ENTERPRISE CORE</span>
+              <span className="sa-badge-cyan">{t('systemAdminScreen.enterpriseCore')}</span>
             </div>
 
             {/* Inset Provisioning Sandbox Banner */}
@@ -565,18 +558,14 @@ export function CompanyOverviewScreen({
 
               <div className="sa-provisioning-body">
                 <div className="sa-provisioning-title-row">
-                  <span className="sa-provisioning-heading">Multi-tenant Isolated Sandbox</span>
-                  <span className="sa-badge-purple">Strict Multi-Tenant Mode</span>
+                  <span className="sa-provisioning-heading">{t('systemAdminScreen.sandboxHeading')}</span>
+                  <span className="sa-badge-purple">{t('systemAdminScreen.strictMultiTenant')}</span>
                 </div>
                 <p className="sa-provisioning-desc">
-                  Tenant workspace segregation with isolated namespace boundaries (Simulated Design Target).
-                  Cross-tenant data access, telemetry leakage, and resource sharing are isolated
-                  at the application boundary.
+                  {t('systemAdminScreen.sandboxDesc')}
                 </p>
                 <div className="sa-provisioning-disclaimer">
-                  * Architecture Specification (Design Target) · Hardware-level microVM and egress
-                  proxy enforcement are architectural design targets; current frontend environment
-                  simulates these isolation controls without active cryptographic enclaves.
+                  {t('systemAdminScreen.sandboxDisclaimer')}
                 </div>
               </div>
             </div>
@@ -584,16 +573,16 @@ export function CompanyOverviewScreen({
             {/* 3-Column Specifications Row */}
             <div className="sa-spec-3col-grid">
               <div className="sa-spec-3col-card">
-                <div className="sa-spec-3col-label">Compute Isolation</div>
-                <div className="sa-spec-3col-value">Dedicated microVM (Simulated)</div>
+                <div className="sa-spec-3col-label">{t('systemAdminScreen.computeIsolation')}</div>
+                <div className="sa-spec-3col-value">{t('systemAdminScreen.computeIsolationVal')}</div>
               </div>
               <div className="sa-spec-3col-card">
-                <div className="sa-spec-3col-label">Network Routing</div>
-                <div className="sa-spec-3col-value">Egress Proxy Enforced (Simulated)</div>
+                <div className="sa-spec-3col-label">{t('systemAdminScreen.networkRouting')}</div>
+                <div className="sa-spec-3col-value">{t('systemAdminScreen.networkRoutingVal')}</div>
               </div>
               <div className="sa-spec-3col-card">
-                <div className="sa-spec-3col-label">Encryption Key (KMS)</div>
-                <div className="sa-spec-3col-value">Customer Managed (Simulated)</div>
+                <div className="sa-spec-3col-label">{t('systemAdminScreen.encryptionKey')}</div>
+                <div className="sa-spec-3col-value">{t('systemAdminScreen.encryptionKeyVal')}</div>
               </div>
             </div>
           </div>
@@ -616,15 +605,15 @@ export function CompanyOverviewScreen({
                   <line x1="12" y1="20" x2="12" y2="4" />
                   <line x1="6" y1="20" x2="6" y2="14" />
                 </svg>
-                <h2 className="sa-section-title">Platform Utilization Metrics</h2>
+                <h2 className="sa-section-title">{t('systemAdminScreen.utilizationMetrics')}</h2>
               </div>
-              <span className="sa-util-pulse-dot" title="Telemetry Feed Active (Simulated)" />
+              <span className="sa-util-pulse-dot" title={t('systemAdminScreen.telemetryFeedActive')} />
             </div>
 
             {/* Seat Allocation and Employee Headcount Block */}
             <div className="sa-metrics-seats-card">
               <div className="sa-seats-label-row">
-                <span className="sa-seats-label">TOTAL EMPLOYEE HEADCOUNT</span>
+                <span className="sa-seats-label">{t('systemAdminScreen.totalHeadcount')}</span>
                 <span className="sa-badge-tenant-allocation">
                   <svg
                     width="12"
@@ -639,7 +628,7 @@ export function CompanyOverviewScreen({
                     <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
                     <path d="M16 3.13a4 4 0 0 1 0 7.75" />
                   </svg>
-                  Aggregate Headcount
+                  {t('systemAdminScreen.aggregateHeadcount')}
                 </span>
               </div>
 
@@ -650,27 +639,27 @@ export function CompanyOverviewScreen({
                     : '—'}
                 </span>
                 <span className="sa-seats-slash">
-                  employees (Roster aggregate)
+                  {t('systemAdminScreen.employeesRoster')}
                 </span>
               </div>
 
               <div className="sa-seats-breakdown-row">
                 <span className="sa-seats-cap-item">
-                  <strong>Demo Seat Allocation:</strong>{' '}
+                  <strong>{t('systemAdminScreen.demoSeatAllocation')}</strong>{' '}
                   {hasValidLicensedSeats
-                    ? `${company.licensedSeats} seats (Demo baseline)`
-                    : 'Unallocated quota'}
+                    ? t('systemAdminScreen.demoBaseline', { seats: company.licensedSeats })
+                    : t('systemAdminScreen.unallocatedQuota')}
                 </span>
                 <span className="sa-seats-cap-item">
-                  <strong>Occupied Seats:</strong>{' '}
+                  <strong>{t('systemAdminScreen.occupiedSeats')}</strong>{' '}
                   {typeof company.occupiedSeats === 'number'
-                    ? `${company.occupiedSeats} seats`
-                    : 'Unavailable (Not tracked at platform layer)'}
+                    ? t('systemAdminScreen.seatsCount', { count: company.occupiedSeats })
+                    : t('systemAdminScreen.occupiedUnavailable')}
                 </span>
               </div>
 
               <div className="sa-seats-subtext">
-                Roster headcount and licensed capacity are conceptually independent metrics. 25-seat baseline represents a default demo allocation, not a contractual license.
+                {t('systemAdminScreen.seatsSubtext')}
               </div>
             </div>
 
@@ -687,14 +676,10 @@ export function CompanyOverviewScreen({
                 >
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                 </svg>
-                PRIVACY ISOLATION ACTIVE
+                {t('systemAdminScreen.privacySentinelTitle')}
               </div>
               <p className="sa-privacy-sentinel-desc">
-                In accordance with platform governance, employee identities, email rosters,
-                individual usage logs, and department workgroups are strictly restricted to{' '}
-                <strong style={{ color: '#ffffff' }}>{formData.name || company.name}</strong>
-                's internal workspace administrators. System Admin is prohibited from viewing
-                individual employee records.
+                {t('systemAdminScreen.privacySentinelDesc', { company: formData.name || company.name })}
               </p>
             </div>
 
@@ -714,7 +699,7 @@ export function CompanyOverviewScreen({
                     <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
                     <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
                   </svg>
-                  Storage Quota
+                  {t('systemAdminScreen.storageQuota')}
                 </span>
                 <span className="sa-storage-values">
                   {company.storageUsed || '1.2 GB'} / {company.storageLimit || '10 GB'}
@@ -731,9 +716,9 @@ export function CompanyOverviewScreen({
               </div>
 
               <div className="sa-storage-footer-row">
-                <span>Normalized Data Volume</span>
+                <span>{t('systemAdminScreen.dataVolume')}</span>
                 <span>
-                  {storagePercent !== null ? `${storagePercent}% utilized` : 'Quota unconfigured'}
+                  {storagePercent !== null ? t('systemAdminScreen.utilized', { percent: storagePercent }) : t('systemAdminScreen.quotaUnconfigured')}
                 </span>
               </div>
             </div>
@@ -754,17 +739,17 @@ export function CompanyOverviewScreen({
                   </svg>
                 </div>
                 <div className="sa-uptime-content">
-                  <div className="sa-uptime-title">API Gateway Uptime</div>
+                  <div className="sa-uptime-title">{t('systemAdminScreen.gatewayUptime')}</div>
                   <div className="sa-uptime-sub">
                     {company.uptime
-                      ? `Healthy · ${company.uptime} Uptime (Simulated Fixture)`
-                      : 'Uptime telemetry unavailable'}
+                      ? t('systemAdminScreen.uptimeHealthy', { uptime: company.uptime })
+                      : t('systemAdminScreen.uptimeUnavailable')}
                   </div>
                 </div>
               </div>
 
               <span className={`sa-uptime-badge ${!company.uptime ? 'muted' : ''}`}>
-                {company.uptime ? 'STABLE' : 'UNAVAILABLE'}
+                {company.uptime ? t('systemAdminScreen.uptimeStable') : t('systemAdminScreen.uptimeUnavailableBadge')}
               </span>
             </div>
           </div>
@@ -786,39 +771,36 @@ export function CompanyOverviewScreen({
               <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
             </svg>
             <h2 className="sa-section-title">
-              Platform Governance History{' '}
-              <span className="sa-section-scope">(Tenant Infrastructure Scope Only)</span>
+              {t('systemAdminScreen.governanceHistory')}{' '}
+              <span className="sa-section-scope">{t('systemAdminScreen.governanceScope')}</span>
             </h2>
           </div>
-          <span className="sa-badge-fixture" title="Simulated governance entries">
-            🔒 Demo Governance History (Fixture)
+          <span className="sa-badge-fixture" title={t('systemAdminScreen.governanceFixture')}>
+            {t('systemAdminScreen.governanceFixture')}
           </span>
         </div>
 
         <div className="sa-timeline">
           {(company.history || [
             {
-              title: 'Status Synchronized',
-              actor: 'System Admin',
+              title: t('systemAdminScreen.timelineSyncTitle'),
+              actor: t('systemAdminScreen.systemAdminActor'),
               date: 'Oct 24, 2026 09:15 UTC',
-              detail:
-                'Demo operational status refreshed from local telemetry (Simulated).',
+              detail: t('systemAdminScreen.timelineSyncDetail'),
               icon: 'shield',
             },
             {
-              title: 'Domain Staged',
-              actor: 'System Admin',
+              title: t('systemAdminScreen.timelineDomainTitle'),
+              actor: t('systemAdminScreen.systemAdminActor'),
               date: 'Oct 16, 2026 11:42 UTC',
-              detail:
-                'Domain record staged in demo metadata (Simulated — no live DNS probe performed).',
+              detail: t('systemAdminScreen.timelineDomainDetail'),
               icon: 'file',
             },
             {
-              title: 'Company Staged (Demo Session)',
-              actor: 'System Admin',
+              title: t('systemAdminScreen.timelineCompanyTitle'),
+              actor: t('systemAdminScreen.systemAdminActor'),
               date: `${company.provisionedOn || 'Oct 12, 2026'} 14:00 UTC`,
-              detail:
-                'Company added to the local demo session. No backend tenant or database schema was provisioned.',
+              detail: t('systemAdminScreen.timelineCompanyDetail'),
               icon: 'cpu',
             },
           ]).map((evt, idx) => (
@@ -899,18 +881,12 @@ export function CompanyOverviewScreen({
         </div>
 
         <div className="sa-compliance-body">
-          <h3 className="sa-compliance-title">DATA ISOLATION COMPLIANCE GUARANTEE</h3>
+          <h3 className="sa-compliance-title">{t('systemAdminScreen.dataIsolationGuarantee')}</h3>
           <p className="sa-compliance-desc">
-            Company marketing strategies, creative proposals, and ad spend analytics are stored
-            within encrypted customer tenancy and are not visible in this view. Platform operators
-            possess infrastructure lifecycle control with zero tenant PII or competitive telemetry
-            disclosure.
+            {t('systemAdminScreen.dataIsolationDesc')}
           </p>
           <div className="sa-compliance-note">
-            Policy Architecture Specification · System Administrator access is strictly segregated
-            at the database schema layer. Platform operators maintain infrastructure operations
-            without read privileges into creative assets, internal workspace proposals, or employee
-            personal data.
+            {t('systemAdminScreen.dataIsolationNote')}
           </div>
         </div>
       </div>

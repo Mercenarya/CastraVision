@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useLanguage } from '@/hooks/useLanguage'
 import PropTypes from 'prop-types'
 import {
   ArrowRight,
@@ -59,9 +60,10 @@ const initialCompetitors = [
 ]
 
 export default function CompetitorInsightsPage({ notify }) {
+  const { t } = useLanguage()
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
-  const [selectedPeriod] = useState('Last 30 Days (Aug 1 - Aug 30, 2025)')
+  const [_selectedPeriod] = useState('Last 30 Days (Aug 1 - Aug 30, 2025)')
 
   const handleRefresh = () => {
     setIsRefreshing(true)
@@ -88,18 +90,18 @@ export default function CompetitorInsightsPage({ notify }) {
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#1c1f2a] border border-[#464554] text-[#4cd7f6] text-[11px] font-semibold tracking-wider uppercase font-mono">
               <span className="w-1.5 h-1.5 rounded-full bg-[#4cd7f6] animate-pulse" />
-              Market Intelligence • Active
+              {t('sharedPages.competitorInsights.marketIntelligenceActive')}
             </span>
             <span className="text-[12px] text-[#c7c4d7] flex items-center gap-1 font-mono">
               <Clock className="w-3.5 h-3.5 text-[#908fa0]" />
-              Updated 15 mins ago
+              {t('sharedPages.competitorInsights.updatedAgo')}
             </span>
           </div>
           <h1 className="text-2xl lg:text-3xl font-bold text-[#dfe2f1] tracking-tight">
-            Competitor Analysis &amp; Market Trends
+            {t('sharedPages.competitorInsights.title')}
           </h1>
           <p className="text-sm text-[#c7c4d7] max-w-3xl">
-            Monitor competitor activity, track market movements, and evaluate actionable marketing opportunities.
+            {t('sharedPages.competitorInsights.subtitle')}
           </p>
         </div>
 
@@ -111,7 +113,7 @@ export default function CompetitorInsightsPage({ notify }) {
             className="h-9 px-3 bg-[#1c1f2a] border border-[#464554] text-[#dfe2f1] rounded-lg text-xs font-mono flex items-center gap-2 hover:bg-[#262a35] transition-colors cursor-pointer"
           >
             <Calendar className="w-3.5 h-3.5 text-[#4cd7f6]" />
-            <span>{selectedPeriod}</span>
+            <span>{t('sharedPages.competitorInsights.last30Days')}</span>
             <ChevronDown className="w-3.5 h-3.5 text-[#908fa0]" />
           </button>
           <button
@@ -120,7 +122,7 @@ export default function CompetitorInsightsPage({ notify }) {
             className="h-9 px-3 bg-[#1c1f2a] border border-[#464554] text-[#dfe2f1] hover:bg-[#262a35] rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 text-[#8083ff] ${isRefreshing ? 'animate-spin' : ''}`} />
-            <span>Refresh Data</span>
+            <span>{t('sharedPages.competitorInsights.refreshData')}</span>
           </button>
           <button
             type="button"
@@ -128,7 +130,7 @@ export default function CompetitorInsightsPage({ notify }) {
             className="h-9 px-3.5 bg-[#8083ff] hover:bg-[#6f72f0] text-[#0a0e18] text-xs font-bold rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
-            <span>Add Competitor</span>
+            <span>{t('sharedPages.competitorInsights.addCompetitor')}</span>
           </button>
         </div>
       </div>
@@ -139,7 +141,7 @@ export default function CompetitorInsightsPage({ notify }) {
         <div className="bg-[#1c1f2a] border border-[#464554] rounded-lg p-4 flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#c7c4d7]">
-              Competitors Monitored
+              {t('sharedPages.competitorInsights.competitorsMonitored')}
             </span>
             <span className="px-2 py-0.5 rounded bg-[#262a35] text-[#4cd7f6] text-[11px] font-mono font-semibold">
               6 Active
@@ -159,7 +161,7 @@ export default function CompetitorInsightsPage({ notify }) {
         <div className="bg-[#1c1f2a] border border-[#464554] rounded-lg p-4 flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#c7c4d7]">
-              Market Ad Activity
+              {t('sharedPages.competitorInsights.marketAdActivity')}
             </span>
             <span className="px-2 py-0.5 rounded bg-[#262a35] text-[#8083ff] text-[11px] font-mono font-semibold">
               +18% Vol
@@ -178,7 +180,7 @@ export default function CompetitorInsightsPage({ notify }) {
         <div className="bg-[#1c1f2a] border border-[#464554] rounded-lg p-4 flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#c7c4d7]">
-              Emerging Trends
+              {t('sharedPages.competitorInsights.emergingTrends')}
             </span>
             <span className="px-2 py-0.5 rounded bg-[#262a35] text-[#dfe2f1] text-[11px] font-mono font-semibold">
               New Angles
@@ -197,7 +199,7 @@ export default function CompetitorInsightsPage({ notify }) {
         <div className="bg-[#1c1f2a] border border-[#464554] rounded-lg p-4 flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#c7c4d7]">
-              Estimated Opportunities
+              {t('sharedPages.competitorInsights.estimatedOpportunities')}
             </span>
             <span className="px-2 py-0.5 rounded bg-[#262a35] text-[#4cd7f6] text-[11px] font-mono font-semibold">
               High Impact
@@ -217,7 +219,7 @@ export default function CompetitorInsightsPage({ notify }) {
       <div className="space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <h2 className="text-base font-bold text-[#dfe2f1]">Monitored vs. Discovered Competitors</h2>
+            <h2 className="text-base font-bold text-[#dfe2f1]">{t('sharedPages.competitorInsights.monitoredVsDiscovered')}</h2>
             <span className="text-[11px] font-mono text-[#c7c4d7] px-2 py-0.5 rounded bg-[#1c1f2a] border border-[#464554]">
               {filteredCompetitors.length} Displayed of {initialCompetitors.length}
             </span>
@@ -230,7 +232,7 @@ export default function CompetitorInsightsPage({ notify }) {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search competitors..."
+                placeholder={t('sharedPages.competitorInsights.searchPlaceholder')}
                 className="h-8 pl-8 pr-3 w-full bg-[#1c1f2a] border border-[#464554] text-[#dfe2f1] placeholder:text-[#908fa0] text-xs font-mono rounded-lg focus:outline-none focus:border-[#8083ff]"
               />
             </div>
@@ -239,7 +241,7 @@ export default function CompetitorInsightsPage({ notify }) {
               onClick={() => notify?.('Manage Competitor Targets dialog opened.')}
               className="h-8 px-3 rounded bg-[#1c1f2a] border border-[#464554] hover:bg-[#262a35] text-[#dfe2f1] text-xs font-mono transition-colors cursor-pointer"
             >
-              Manage Targets
+              {t('sharedPages.competitorInsights.manageTargets')}
             </button>
           </div>
         </div>
@@ -270,18 +272,18 @@ export default function CompetitorInsightsPage({ notify }) {
                 {/* Classification & SOV Box */}
                 <div className="mt-3.5 flex items-center justify-between p-2.5 rounded bg-[#171b26] border border-[#464554]/60">
                   <div>
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#908fa0] block">Classification</span>
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#908fa0] block">{t('sharedPages.competitorInsights.classification')}</span>
                     <span className="text-xs text-[#dfe2f1] font-semibold mt-0.5 block">{comp.classification}</span>
                   </div>
                   <div className="text-right">
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#908fa0] block">Share of Voice</span>
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#908fa0] block">{t('sharedPages.competitorInsights.shareOfVoice')}</span>
                     <span className={`text-xs font-mono font-bold mt-0.5 block ${comp.sovTone}`}>{comp.shareOfVoice}</span>
                   </div>
                 </div>
 
                 {/* Channels */}
                 <div className="mt-3 space-y-1">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#908fa0] block font-semibold">Channels</span>
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#908fa0] block font-semibold">{t('sharedPages.competitorInsights.channels')}</span>
                   <div className="flex flex-wrap gap-1.5">
                     {comp.channels.map((ch) => (
                       <span key={ch} className="px-2 py-0.5 rounded bg-[#262a35] text-[#dfe2f1] text-[11px] font-mono">
@@ -293,7 +295,7 @@ export default function CompetitorInsightsPage({ notify }) {
 
                 {/* Recent Activity */}
                 <div className="mt-3 space-y-0.5">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#908fa0] block font-semibold">Recent Activity</span>
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#908fa0] block font-semibold">{t('sharedPages.competitorInsights.recentActivity')}</span>
                   <p className="text-xs text-[#dfe2f1] leading-relaxed">{comp.recentActivity}</p>
                 </div>
               </div>
@@ -305,7 +307,7 @@ export default function CompetitorInsightsPage({ notify }) {
                   onClick={() => notify?.(`Opening dossier for ${comp.name}`)}
                   className="text-xs font-mono font-semibold text-[#8083ff] hover:text-[#c0c1ff] flex items-center gap-1 transition-colors cursor-pointer"
                 >
-                  View Overview
+                  {t('sharedPages.competitorInsights.viewOverview')}
                   <ArrowRight className="w-3 h-3" />
                 </button>
               </div>

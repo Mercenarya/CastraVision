@@ -66,7 +66,7 @@ export function PlatformOverviewScreen({
         <div className="sa-page-header-text">
           <div className="sa-telemetry-tag">
             <span className="sa-telemetry-cyan-dot" />
-            INFRASTRUCTURE TELEMETRY // ROOT CONSOLE
+            {t('systemAdminScreen.telemetryRootConsole')}
           </div>
           <h1 className="sa-page-title">{t('systemAdminScreen.overviewTitle')}</h1>
           <p className="sa-page-desc">
@@ -118,12 +118,12 @@ export function PlatformOverviewScreen({
       </div>
 
       {/* KPI Cards Grid */}
-      < div className="sa-kpi-grid" >
+      <div className="sa-kpi-grid">
         <MetricCard
-          label="TOTAL REGISTERED"
+          label={t('systemAdminScreen.kpiTotalRegistered')}
           value={metrics.totalRegistered}
-          subtext="Total active & pending tenant namespaces"
-          badge="+12 this month (demo)"
+          subtext={t('systemAdminScreen.kpiTotalRegisteredSub')}
+          badge={t('systemAdminScreen.kpiRegisteredBadge')}
           badgeType="green"
           icon={
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="2">
@@ -133,10 +133,10 @@ export function PlatformOverviewScreen({
           }
         />
         <MetricCard
-          label="ACTIVE TENANTS"
+          label={t('systemAdminScreen.kpiActiveTenants')}
           value={metrics.activeTenants}
-          subtext="Engaged in real-time model orchestration"
-          badge={`● ${operationalRate}% OPERATIONAL`}
+          subtext={t('systemAdminScreen.kpiActiveTenantsSub')}
+          badge={`● ${operationalRate}% ${t('systemAdminScreen.kpiOperationalBadge')}`}
           badgeType="green-solid"
           icon={
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" strokeWidth="2">
@@ -146,10 +146,10 @@ export function PlatformOverviewScreen({
           }
         />
         <MetricCard
-          label="INACTIVE / ONBOARDING"
+          label={t('systemAdminScreen.kpiInactiveOnboarding')}
           value={metrics.inactiveTenants}
-          subtext="Pending workspace bootstrap or zero run-rate"
-          badge="DORMANT / SETUP"
+          subtext={t('systemAdminScreen.kpiInactiveSub')}
+          badge={t('systemAdminScreen.kpiDormantBadge')}
           badgeType="dark"
           icon={
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="2">
@@ -159,10 +159,10 @@ export function PlatformOverviewScreen({
           }
         />
         <MetricCard
-          label="AGGREGATE ROSTER HEADCOUNT"
+          label={t('systemAdminScreen.kpiAggregateHeadcount')}
           value={metrics.aggregateHeadcount.toLocaleString()}
-          subtext="Zero employee PII accessible across tenant boundaries"
-          badge="AGGREGATE"
+          subtext={t('systemAdminScreen.kpiAggregateHeadcountSub')}
+          badge={t('systemAdminScreen.kpiAggregateBadge')}
           badgeType="blue"
           highlight={true}
           icon={
@@ -223,7 +223,7 @@ export function PlatformOverviewScreen({
               className="sa-table-header-link"
               onClick={() => onNavigate('sa-company-mgmt')}
             >
-              Go to Company Management →
+              {t('systemAdminScreen.managementTitle')} →
             </button>
           </div>
         </div>
@@ -232,19 +232,19 @@ export function PlatformOverviewScreen({
           <table className="sa-table">
             <thead>
               <tr>
-                <th>COMPANY NAME</th>
-                <th>ACCOUNT EMAIL</th>
-                <th>OPERATIONAL STATUS</th>
-                <th>TOTAL EMPLOYEES</th>
-                <th>REGISTERED DATE</th>
-                <th style={{ textAlign: 'right' }}>ACTION</th>
+                <th>{t('systemAdminScreen.colCompanyName')}</th>
+                <th>{t('systemAdminScreen.colAccountEmail')}</th>
+                <th>{t('systemAdminScreen.colRoutingStatus')}</th>
+                <th>{t('systemAdminScreen.colEmployeeCount')}</th>
+                <th>{t('systemAdminScreen.colProvisionedOn')}</th>
+                <th style={{ textAlign: 'right' }}>{t('systemAdminScreen.colActions')}</th>
               </tr>
             </thead>
             <tbody>
               {paginatedCompanies.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="sa-table-empty">
-                    No registered companies matched your search criteria.
+                    {t('systemAdminScreen.noCompaniesFound')}
                   </td>
                 </tr>
               ) : (
@@ -294,14 +294,14 @@ export function PlatformOverviewScreen({
                 ))
               )
               }
-            </tbody >
-          </table >
-        </div >
+            </tbody>
+          </table>
+        </div>
 
         {/* Pagination Footer */}
-        < div className="sa-pagination-bar" >
+        <div className="sa-pagination-bar">
           <div className="sa-pagination-info">
-            Displaying {paginatedCompanies.length} of {totalRecords} registered tenants • Sort: Most recently registered
+            {t('systemAdminScreen.showingRecords', { count: paginatedCompanies.length, total: totalRecords })}
           </div>
           <div className="sa-pagination-actions">
             <button
@@ -310,7 +310,7 @@ export function PlatformOverviewScreen({
               disabled={currentPage <= 1}
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
             >
-              Previous
+              {t('common.previous')}
             </button>
             {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
               <button
@@ -328,10 +328,10 @@ export function PlatformOverviewScreen({
               disabled={currentPage >= totalPages}
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
             >
-              Next
+              {t('common.next')}
             </button>
-          </div >
-        </div >
+          </div>
+        </div>
       </div >
 
       {/* Full-width Tenant Privacy Boundary Sentinel */}

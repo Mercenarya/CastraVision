@@ -1,3 +1,4 @@
+import { useLanguage } from '@/hooks/useLanguage'
 import PropTypes from 'prop-types'
 import {
   Target,
@@ -26,6 +27,7 @@ export default function MemberStrategyReferences({
   setPage,
   notify,
 }) {
+  const { t } = useLanguage()
   const hasStrategy = Boolean(strategy?.strategy)
   const strategyData = strategy?.strategy
 
@@ -131,19 +133,19 @@ export default function MemberStrategyReferences({
           <div className="flex flex-col gap-1.5">
             <div className="flex items-center gap-2.5 flex-wrap">
               <h1 className="text-xl sm:text-2xl font-bold text-[#dfe2f1] tracking-tight m-0">
-                Strategy References
+                {t('memberPages.strategyReferences.title')}
               </h1>
               <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#8083ff]/15 border border-[#8083ff]/40 text-[#8083ff] text-[11px] font-mono tracking-wider uppercase font-semibold">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#8083ff]" />
-                READ-ONLY // SQUAD BLUEPRINT
+                {t('memberPages.strategyReferences.blueprintBadge')}
               </span>
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#262a35] border border-[#464554] text-[#c7c4d7] text-[11px] font-medium">
                 <ShieldCheck className="w-3 h-3 text-[#10b981]" />
-                FR03 Reference Library
+                {t('memberPages.strategyReferences.libraryTitle')}
               </span>
             </div>
             <p className="text-xs sm:text-sm text-[#c7c4d7] m-0 max-w-3xl">
-              Approved brand positioning, audience personas, and platform messaging guidelines for creative deliverables.
+              {t('memberPages.strategyReferences.subtitle')}
             </p>
           </div>
 
@@ -197,7 +199,7 @@ export default function MemberStrategyReferences({
             <div className="lg:col-span-8 space-y-3">
               <div>
                 <span className="text-[11px] uppercase tracking-wider font-semibold text-[#c7c4d7]/70">
-                  Primary Strategic Angle
+                  {t('memberPages.strategyReferences.primaryAngle')}
                 </span>
                 <h2 className="text-base sm:text-lg font-bold text-[#dfe2f1] mt-0.5 m-0 leading-snug">
                   {primaryAngle}
@@ -213,10 +215,10 @@ export default function MemberStrategyReferences({
                   CORE PILLARS:
                 </span>
                 <span className="px-2.5 py-1 rounded-md bg-[#262a35] border border-[#464554] text-[#dfe2f1] text-[11px] font-medium">
-                  Direct-to-Consumer Authenticity
+                  {t('memberPages.strategyReferences.authenticity')}
                 </span>
                 <span className="px-2.5 py-1 rounded-md bg-[#262a35] border border-[#464554] text-[#dfe2f1] text-[11px] font-medium">
-                  Rapid Value Demonstration
+                  {t('memberPages.strategyReferences.rapidValue')}
                 </span>
                 <span className="px-2.5 py-1 rounded-md bg-[#262a35] border border-[#464554] text-[#dfe2f1] text-[11px] font-medium">
                   Clear Social Proof &amp; Trust
@@ -226,7 +228,7 @@ export default function MemberStrategyReferences({
 
             <div className="lg:col-span-4 bg-[#141e33] border border-[#464554] rounded-lg p-4 space-y-2.5">
               <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#8083ff] block">
-                CREATIVE SPECIFICATION
+                {t('memberPages.strategyReferences.creativeSpec')}
               </span>
               <div className="space-y-1.5 text-xs text-[#c7c4d7]">
                 <div className="flex justify-between py-1 border-b border-[#464554]/40">

@@ -97,7 +97,7 @@ export function NotificationPreferencesTab({ user, notify }) {
   const handleSave = () => {
     if (!storageKey || typeof window === 'undefined') {
       setFeedback({
-        text: 'Không thể xác định danh tính người dùng để lưu tùy chọn thông báo.',
+        text: t('settings.notificationPreferences.identitySaveError'),
         type: 'error',
       })
       return
@@ -106,12 +106,12 @@ export function NotificationPreferencesTab({ user, notify }) {
     try {
       window.localStorage.setItem(storageKey, JSON.stringify(preferences))
       setCommittedPreferences(preferences)
-      const successMsg = 'Tùy chọn thông báo đã được lưu thành công trên trình duyệt này.'
+      const successMsg = t('settings.notificationPreferences.saveSuccessLocal')
       setFeedback({ text: successMsg, type: 'success' })
       if (notify) notify(successMsg)
     } catch {
       setFeedback({
-        text: 'Lỗi khi lưu tùy chọn thông báo vào bộ nhớ cục bộ.',
+        text: t('settings.notificationPreferences.saveErrorLocal'),
         type: 'error',
       })
     }
@@ -128,7 +128,7 @@ export function NotificationPreferencesTab({ user, notify }) {
       }
     }
     setCommittedPreferences(DEFAULT_PREFERENCES)
-    const resetMsg = 'Đã khôi phục tùy chọn thông báo về trạng thái mặc định.'
+    const resetMsg = t('settings.notificationPreferences.resetSuccess')
     setFeedback({ text: resetMsg, type: 'info' })
     if (notify) notify(resetMsg)
   }
@@ -144,7 +144,7 @@ export function NotificationPreferencesTab({ user, notify }) {
             </h2>
             {hasUnsavedChanges && (
               <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#ffb4ab]/15 text-[#ffb4ab] border border-[#ffb4ab]/30">
-                Chưa lưu
+                {t('settings.notificationPreferences.unsavedBadge')}
               </span>
             )}
           </div>
@@ -180,7 +180,7 @@ export function NotificationPreferencesTab({ user, notify }) {
         <div className="mx-6 mt-6 p-4 rounded-lg bg-[#ffb4ab]/10 border border-[#ffb4ab]/30 text-[#ffb4ab] text-xs flex items-center gap-3">
           <AlertCircle className="w-4 h-4 flex-shrink-0" />
           <span>
-            Không thể xác định danh tính người dùng. Vui lòng đăng nhập với tài khoản hợp lệ để lưu tùy chọn thông báo.
+            {t('settings.notificationPreferences.identityWarning')}
           </span>
         </div>
       )}
@@ -212,7 +212,7 @@ export function NotificationPreferencesTab({ user, notify }) {
           <div className="flex items-center gap-2 pb-2 border-b border-[#464554]/40">
             <Megaphone className="w-4 h-4 text-[#8083ff]" />
             <h3 className="text-xs font-bold text-[#dfe2f1] uppercase font-mono tracking-wider">
-              Thông báo Chiến dịch (Campaign Notifications)
+              {t('settings.notificationPreferences.groupCampaign')}
             </h3>
           </div>
 
@@ -221,10 +221,10 @@ export function NotificationPreferencesTab({ user, notify }) {
             <div className="flex items-center justify-between p-3.5 rounded-lg bg-[#0a0e18] border border-[#464554]/60">
               <div className="space-y-0.5 pr-4">
                 <p className="text-sm font-medium text-[#dfe2f1]">
-                  Cập nhật hiệu suất chiến dịch
+                  {t('settings.notificationPreferences.campaignPerformance')}
                 </p>
                 <p className="text-xs text-[#c7c4d7]">
-                  Báo cáo định kỳ và chỉ số ROAS quan trọng cho các chiến dịch đang chạy.
+                  {t('settings.notificationPreferences.campaignPerformanceDesc')}
                 </p>
               </div>
               <button
@@ -252,10 +252,10 @@ export function NotificationPreferencesTab({ user, notify }) {
             <div className="flex items-center justify-between p-3.5 rounded-lg bg-[#0a0e18] border border-[#464554]/60">
               <div className="space-y-0.5 pr-4">
                 <p className="text-sm font-medium text-[#dfe2f1]">
-                  Thay đổi trạng thái chiến dịch
+                  {t('settings.notificationPreferences.campaignStatus')}
                 </p>
                 <p className="text-xs text-[#c7c4d7]">
-                  Cảnh báo tức thì khi chiến dịch khởi chạy, tạm dừng hoặc hoàn tất.
+                  {t('settings.notificationPreferences.campaignStatusDesc')}
                 </p>
               </div>
               <button
@@ -286,7 +286,7 @@ export function NotificationPreferencesTab({ user, notify }) {
           <div className="flex items-center gap-2 pb-2 border-b border-[#464554]/40">
             <CheckSquare className="w-4 h-4 text-[#4cd7f6]" />
             <h3 className="text-xs font-bold text-[#dfe2f1] uppercase font-mono tracking-wider">
-              Thông báo Phê duyệt (Approval Notifications)
+              {t('settings.notificationPreferences.groupApprovals')}
             </h3>
           </div>
 
@@ -295,10 +295,10 @@ export function NotificationPreferencesTab({ user, notify }) {
             <div className="flex items-center justify-between p-3.5 rounded-lg bg-[#0a0e18] border border-[#464554]/60">
               <div className="space-y-0.5 pr-4">
                 <p className="text-sm font-medium text-[#dfe2f1]">
-                  Nội dung chờ phê duyệt
+                  {t('settings.notificationPreferences.approvalPending')}
                 </p>
                 <p className="text-xs text-[#c7c4d7]">
-                  Thông báo khi có nội dung sáng tạo mới đang chờ xem xét duyệt xuất bản.
+                  {t('settings.notificationPreferences.approvalPendingDesc')}
                 </p>
               </div>
               <button
@@ -326,10 +326,10 @@ export function NotificationPreferencesTab({ user, notify }) {
             <div className="flex items-center justify-between p-3.5 rounded-lg bg-[#0a0e18] border border-[#464554]/60">
               <div className="space-y-0.5 pr-4">
                 <p className="text-sm font-medium text-[#dfe2f1]">
-                  Yêu cầu chỉnh sửa nội dung
+                  {t('settings.notificationPreferences.approvalRevision')}
                 </p>
                 <p className="text-xs text-[#c7c4d7]">
-                  Thông báo tức thì khi người kiểm duyệt để lại phản hồi hoặc yêu cầu sửa đổi.
+                  {t('settings.notificationPreferences.approvalRevisionDesc')}
                 </p>
               </div>
               <button
@@ -357,10 +357,10 @@ export function NotificationPreferencesTab({ user, notify }) {
             <div className="flex items-center justify-between p-3.5 rounded-lg bg-[#0a0e18] border border-[#464554]/60">
               <div className="space-y-0.5 pr-4">
                 <p className="text-sm font-medium text-[#dfe2f1]">
-                  Kết quả phê duyệt
+                  {t('settings.notificationPreferences.approvalResults')}
                 </p>
                 <p className="text-xs text-[#c7c4d7]">
-                  Xác nhận khi nội dung được chấp thuận hoặc từ chối chính thức.
+                  {t('settings.notificationPreferences.approvalResultsDesc')}
                 </p>
               </div>
               <button
@@ -391,7 +391,7 @@ export function NotificationPreferencesTab({ user, notify }) {
           <div className="flex items-center gap-2 pb-2 border-b border-[#464554]/40">
             <TrendingUp className="w-4 h-4 text-[#8083ff]" />
             <h3 className="text-xs font-bold text-[#dfe2f1] uppercase font-mono tracking-wider">
-              Thông báo Ngân sách (Budget Notifications)
+              {t('settings.notificationPreferences.groupBudget')}
             </h3>
           </div>
 
@@ -400,10 +400,10 @@ export function NotificationPreferencesTab({ user, notify }) {
             <div className="flex items-center justify-between p-3.5 rounded-lg bg-[#0a0e18] border border-[#464554]/60">
               <div className="space-y-0.5 pr-4">
                 <p className="text-sm font-medium text-[#dfe2f1]">
-                  Cảnh báo lệch ngân sách
+                  {t('settings.notificationPreferences.budgetDeviation')}
                 </p>
                 <p className="text-xs text-[#c7c4d7]">
-                  Cảnh báo theo thời gian thực khi chi tiêu quảng cáo vượt ngưỡng dự kiến.
+                  {t('settings.notificationPreferences.budgetDeviationDesc')}
                 </p>
               </div>
               <button
@@ -431,10 +431,10 @@ export function NotificationPreferencesTab({ user, notify }) {
             <div className="flex items-center justify-between p-3.5 rounded-lg bg-[#0a0e18] border border-[#464554]/60">
               <div className="space-y-0.5 pr-4">
                 <p className="text-sm font-medium text-[#dfe2f1]">
-                  Cập nhật mức sử dụng ngân sách
+                  {t('settings.notificationPreferences.budgetUsage')}
                 </p>
                 <p className="text-xs text-[#c7c4d7]">
-                  Thông báo cột mốc khi chi tiêu đạt 50%, 75% và 90% ngân sách kế hoạch.
+                  {t('settings.notificationPreferences.budgetUsageDesc')}
                 </p>
               </div>
               <button
@@ -465,7 +465,7 @@ export function NotificationPreferencesTab({ user, notify }) {
           <div className="flex items-center gap-2 pb-2 border-b border-[#464554]/40">
             <Bell className="w-4 h-4 text-[#4cd7f6]" />
             <h3 className="text-xs font-bold text-[#dfe2f1] uppercase font-mono tracking-wider">
-              Thông báo Chung (General Notifications)
+              {t('settings.notificationPreferences.groupGeneral')}
             </h3>
           </div>
 
@@ -474,10 +474,10 @@ export function NotificationPreferencesTab({ user, notify }) {
             <div className="flex items-center justify-between p-3.5 rounded-lg bg-[#0a0e18] border border-[#464554]/60">
               <div className="space-y-0.5 pr-4">
                 <p className="text-sm font-medium text-[#dfe2f1]">
-                  Thông báo chung của Workspace
+                  {t('settings.notificationPreferences.generalAnnouncements')}
                 </p>
                 <p className="text-xs text-[#c7c4d7]">
-                  Bản tin thông báo toàn công ty và cập nhật chính sách từ quản trị viên.
+                  {t('settings.notificationPreferences.generalAnnouncementsDesc')}
                 </p>
               </div>
               <button
@@ -505,10 +505,10 @@ export function NotificationPreferencesTab({ user, notify }) {
             <div className="flex items-center justify-between p-3.5 rounded-lg bg-[#0a0e18] border border-[#464554]/60">
               <div className="space-y-0.5 pr-4">
                 <p className="text-sm font-medium text-[#dfe2f1]">
-                  Cập nhật sản phẩm & Tính năng mới
+                  {t('settings.notificationPreferences.generalProductUpdates')}
                 </p>
                 <p className="text-xs text-[#c7c4d7]">
-                  Thông báo cải tiến công cụ AI, tính năng mới và các bản vá phát hành.
+                  {t('settings.notificationPreferences.generalProductUpdatesDesc')}
                 </p>
               </div>
               <button
@@ -540,7 +540,7 @@ export function NotificationPreferencesTab({ user, notify }) {
         <div className="flex items-center gap-2 text-xs text-[#908fa0]">
           <Info className="w-3.5 h-3.5 text-[#8083ff] flex-shrink-0" />
           <span>
-            Tùy chọn được lưu trữ cục bộ trên thiết bị và trình duyệt này theo mã định danh tài khoản.
+            {t('settings.notificationPreferences.footerStorageNote')}
           </span>
         </div>
 
@@ -551,7 +551,7 @@ export function NotificationPreferencesTab({ user, notify }) {
             className="px-4 py-2 rounded-lg border border-[#464554] hover:bg-[#353944] text-[#ffb4ab] text-xs font-semibold flex items-center gap-1.5 transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            <span>Đặt lại</span>
+            <span>{t('common.reset')}</span>
           </button>
           <button
             type="button"
@@ -560,7 +560,7 @@ export function NotificationPreferencesTab({ user, notify }) {
             className="px-5 py-2 rounded-lg bg-[#28a745] hover:bg-[#218838] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-sm disabled:opacity-50"
           >
             <Save className="w-3.5 h-3.5" />
-            <span>Lưu tùy chọn</span>
+            <span>{t('settings.notificationPreferences.savePreferences')}</span>
           </button>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react'
+import { useLanguage } from '@/hooks/useLanguage'
 import {
   IconShield,
   IconLock,
@@ -192,6 +193,7 @@ export default function ApprovalQueueScreen({
   proposals: parentProposals,
   setProposals: parentSetProposals,
 }) {
+  const { t } = useLanguage()
   // Determine effective workspace role
   const effectiveRole =
     workspaceRole ||
@@ -490,7 +492,7 @@ export default function ApprovalQueueScreen({
     setEditTags(editTags.filter((t) => t !== tagToRemove))
   }
 
-  // Handle Export Approval Log
+  // Handle {t('marketingManager.approvals.exportLog')}
   function handleExportApprovalLog() {
     const logData = {
       workspace: 'Acme Corp',
@@ -870,10 +872,10 @@ export default function ApprovalQueueScreen({
             • FR04 HUMAN-IN-THE-LOOP GOVERNANCE • STAGE GATE APPROVALS
           </div>
           <h1 style={{ fontSize: 24, fontWeight: 700, color: '#ffffff', margin: '0 0 6px 0' }}>
-            Proposal Approval Queue
+            {t('marketingManager.approvals.title')}
           </h1>
           <p style={{ fontSize: 13, color: 'var(--ca-text-secondary)', margin: 0, maxWidth: 680 }}>
-            Review, edit, approve, or reject AI-generated campaign strategies, copy, and budget recommendations before campaign launch.
+            {t('marketingManager.approvals.subtitle')}
           </p>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -884,7 +886,7 @@ export default function ApprovalQueueScreen({
             onClick={() => notify?.('Approval Queue refreshed. Telemetry synchronized with engine.')}
           >
             <IconRotateCw size={14} />
-            Refresh Queue
+            {t('marketingManager.approvals.refreshQueue')}
           </button>
           <button
             type="button"
@@ -893,7 +895,7 @@ export default function ApprovalQueueScreen({
             onClick={handleExportApprovalLog}
           >
             <IconDownload size={14} />
-            Export Approval Log
+            {t('marketingManager.approvals.exportLog')}
           </button>
         </div>
       </div>
@@ -905,14 +907,14 @@ export default function ApprovalQueueScreen({
             <IconShield size={16} />
           </div>
           <div>
-            <span className="ca-access-policy-label">Access Policy:</span>
+            <span className="ca-access-policy-label">{t('marketingManager.approvals.accessPolicyLabel')}</span>
             <span className="ca-access-policy-text">
-              Marketing Manager and Leader hold review and signoff authority (FR04). Employees are restricted.
+              {t('marketingManager.approvals.accessPolicyText')}
             </span>
           </div>
         </div>
         <div className="ca-access-policy-badge">
-          • Enforced by RBAC Engine
+          • {t('marketingManager.approvals.enforcedByRbac')}
         </div>
       </div>
 
@@ -921,13 +923,13 @@ export default function ApprovalQueueScreen({
         {/* Total In Queue */}
         <div className="ca-metric-card">
           <div className="ca-metric-card-top">
-            <span className="ca-metric-card-label">TOTAL IN QUEUE</span>
+            <span className="ca-metric-card-label">{t('marketingManager.approvals.kpiTotal')}</span>
             <IconFileText size={16} className="ca-text-muted" />
           </div>
           <div className="ca-metric-card-value-row">
             <span className="ca-metric-card-value">{metrics.total}</span>
           </div>
-          <div className="ca-metric-card-subtext">Proposals registered</div>
+          <div className="ca-metric-card-subtext">{t('marketingManager.approvals.kpiTotalSub')}</div>
           <div className="ca-metric-card-line purple" />
         </div>
 
@@ -935,7 +937,7 @@ export default function ApprovalQueueScreen({
         <div className="ca-metric-card">
           <div className="ca-metric-card-top">
             <span className="ca-metric-card-label">
-              PENDING REVIEW
+              {t('marketingManager.approvals.kpiPending')}
               <span className="ca-metric-card-dot cyan" />
             </span>
             {approvedSuccessData || rejectedSuccessData ? (
@@ -947,7 +949,7 @@ export default function ApprovalQueueScreen({
               {metrics.pending}
             </span>
           </div>
-          <div className="ca-metric-card-subtext">Action required</div>
+          <div className="ca-metric-card-subtext">{t('marketingManager.approvals.kpiPendingSub')}</div>
           <div className="ca-metric-card-line cyan" />
         </div>
 
@@ -955,7 +957,7 @@ export default function ApprovalQueueScreen({
         <div className="ca-metric-card">
           <div className="ca-metric-card-top">
             <span className="ca-metric-card-label">
-              APPROVED
+              {t('marketingManager.approvals.kpiApproved')}
               <span className="ca-metric-card-dot green" />
             </span>
             {approvedSuccessData && (
@@ -967,7 +969,7 @@ export default function ApprovalQueueScreen({
               {metrics.approved}
             </span>
           </div>
-          <div className="ca-metric-card-subtext">Campaign pipeline ready</div>
+          <div className="ca-metric-card-subtext">{t('marketingManager.approvals.kpiApprovedSub')}</div>
           <div className="ca-metric-card-line green" />
         </div>
 
@@ -975,7 +977,7 @@ export default function ApprovalQueueScreen({
         <div className="ca-metric-card">
           <div className="ca-metric-card-top">
             <span className="ca-metric-card-label">
-              REJECTED
+              {t('marketingManager.approvals.kpiRejected')}
               <span className="ca-metric-card-dot red" />
             </span>
             {rejectedSuccessData && (
@@ -987,7 +989,7 @@ export default function ApprovalQueueScreen({
               {metrics.rejected}
             </span>
           </div>
-          <div className="ca-metric-card-subtext">Archived with feedback</div>
+          <div className="ca-metric-card-subtext">{t('marketingManager.approvals.kpiRejectedSub')}</div>
           <div className="ca-metric-card-line red" />
         </div>
       </div>

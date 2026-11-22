@@ -4,6 +4,7 @@
  */
 
 import { useState, useEffect } from 'react'
+import { useLanguage } from '@/hooks/useLanguage'
 import './company-admin.css'
 import MarketingManagerSidebar from './MarketingManagerSidebar'
 import MarketingManagerHeader from './MarketingManagerHeader'
@@ -35,6 +36,7 @@ export default function MarketingManagerLayout({
   notify,
   children,
 }) {
+  const { t } = useLanguage()
   const [workspace] = useState(() => ({
     ...INITIAL_WORKSPACE,
     name: profile?.business_name || INITIAL_WORKSPACE.name,
@@ -48,7 +50,6 @@ export default function MarketingManagerLayout({
   const [auditLogs] = useState(INITIAL_AUDIT_LOGS)
   const [selectedAuditRecord, setSelectedAuditRecord] = useState(null)
   const [inviteModalOpen, setInviteModalOpen] = useState(false)
-  const [headerSearch, setHeaderSearch] = useState('')
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   // Manage drawer keyboard accessibility (Escape) and prevent background scrolling
@@ -89,7 +90,7 @@ export default function MarketingManagerLayout({
   async function handleInviteMember({ email: _email, role: _role } = {}) {
     // Phase 4.1: Strictly prevent creating fake member records or claiming email delivery
     // when no authoritative backend invitation endpoint exists.
-    notify?.('Invitations are not available yet. Email delivery has not been configured.', 'warning')
+    notify?.(t('marketingManager.inviteNotAvailable'), 'warning')
     return {
       success: false,
       error: 'Invitations are not available yet. Email delivery has not been configured.',
@@ -147,7 +148,7 @@ export default function MarketingManagerLayout({
   const canViewAudit = canAccessFR11AuditLog(user, profile)
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[#0f131d] text-[#dfe2f1] font-sans antialiased">
+    <div className="std-shell flex h-screen overflow-hidden bg-[#0f131d] text-[#dfe2f1] antialiased">
       {/* ── UNIFIED SIDEBAR (Shared across all Marketing Manager screens) ── */}
       <MarketingManagerSidebar
         activeKey={selectedAuditRecord && page === 'audit' ? 'audit' : activeKey}
@@ -196,13 +197,11 @@ export default function MarketingManagerLayout({
       )}
 
       {/* ── MAIN CONTENT WRAPPER ── */}
-      <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden bg-[#0f131d]">
+      <div className="std-main-wrap flex-1 flex flex-col min-w-0 h-full overflow-hidden bg-[#0f131d]">
         {/* ── UNIFIED HEADER (Shared across all Marketing Manager screens) ── */}
         <MarketingManagerHeader
           workspaceName={workspace.name}
           currentPageTitle={currentTitle}
-          searchValue={headerSearch}
-          onSearchChange={setHeaderSearch}
           user={user}
           onSignOut={onSignOut}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}

@@ -14,6 +14,7 @@
  */
 
 import { useState, useMemo } from 'react'
+import { useLanguage } from '@/hooks/useLanguage'
 import {
   IconSearch,
   IconClock,
@@ -31,6 +32,7 @@ export default function AuditLogScreen({
   workspaceRole = 'admin',
   workspace = { name: 'Acme Corp' },
 }) {
+  const { t } = useLanguage()
   // Dev Preview State Switches (for 1-click preview of all Figma states)
   const [devStateOverride, setDevStateOverride] = useState('auto') // 'auto' | 'default' | 'filtered' | 'empty' | 'error'
   const [devRoleEmulation, setDevRoleEmulation] = useState(workspaceRole) // 'admin' | 'manager' | 'member'
@@ -447,10 +449,10 @@ export default function AuditLogScreen({
             )}
           </div>
           <h1 style={{ fontSize: 28, fontWeight: 700, color: '#ffffff', margin: '0 0 6px 0', letterSpacing: '-0.02em' }}>
-            Workspace Audit Log
+            {t('marketingManager.audit.title')}
           </h1>
           <p style={{ fontSize: 13.5, color: 'var(--ca-text-secondary)', margin: 0, maxWidth: 740, lineHeight: 1.45 }}>
-            Comprehensive, chronological audit log tracking human-in-the-loop approvals, member management, and workspace configuration events for {workspace.name}.
+            {t('marketingManager.audit.subtitle')}
           </p>
         </div>
 
@@ -465,7 +467,7 @@ export default function AuditLogScreen({
                 style={{ opacity: 0.5, cursor: 'not-allowed' }}
               >
                 <span style={{ textDecoration: 'line-through', marginRight: 6 }}>📥</span>
-                Export Audit Log (CSV)
+                {t('marketingManager.audit.exportCsv')}
               </button>
               <button
                 type="button"
@@ -497,7 +499,7 @@ export default function AuditLogScreen({
               }}
             >
               <IconDownload size={15} />
-              {isFilteredState ? 'Export Filtered Log (CSV)' : 'Export Audit Log (CSV)'}
+              {isFilteredState ? t('marketingManager.audit.exportFilteredCsv') : t('marketingManager.audit.exportCsv')}
             </button>
           )}
         </div>
@@ -509,13 +511,7 @@ export default function AuditLogScreen({
         <div className="ca-audit-kpi-card">
           <div className="ca-audit-kpi-top">
             <span className="ca-audit-kpi-label">
-              {isEmptyState
-                ? 'TOTAL LOGGED EVENTS'
-                : isErrorMode
-                  ? 'TOTAL LOGGED EVENTS'
-                  : isFilteredState
-                    ? 'MATCHING EVENTS'
-                    : 'TOTAL LOGGED EVENTS'}
+              {t('marketingManager.audit.kpiTotalLogged')}
             </span>
             <div className="ca-audit-kpi-icon-wrap">
               {isFilteredState ? '🔍' : '☁️'}
@@ -550,13 +546,7 @@ export default function AuditLogScreen({
         <div className="ca-audit-kpi-card">
           <div className="ca-audit-kpi-top">
             <span className="ca-audit-kpi-label">
-              {isEmptyState
-                ? 'MATCHING EVENTS'
-                : isErrorMode
-                  ? 'EVENTS (LAST 30 DAYS)'
-                  : isFilteredState
-                    ? 'FILTERED TIMEFRAME'
-                    : 'EVENTS (LAST 30 DAYS)'}
+              {t('marketingManager.audit.kpiLast30Days')}
             </span>
             <div className="ca-audit-kpi-icon-wrap">
               {isFilteredState ? '📅' : isEmptyState ? '🎯' : '📈'}
@@ -677,7 +667,7 @@ export default function AuditLogScreen({
             <input
               type="text"
               className="ca-audit-search-input"
-              placeholder={isErrorMode ? 'Filter service offline' : 'Filter by actor, action, target, or details...'}
+              placeholder={isErrorMode ? 'Filter service offline' : t('marketingManager.audit.searchPlaceholder')}
               value={search}
               disabled={isErrorMode}
               onChange={(e) => {
@@ -710,7 +700,7 @@ export default function AuditLogScreen({
               setPage(1)
             }}
           >
-            <option value="All">All Actions</option>
+            <option value="All">{t('marketingManager.audit.allActions')}</option>
             <option value="Approvals & Rejections">Approvals & Rejections</option>
             <option value="Proposal Approved">Proposal Approved</option>
             <option value="Proposal Rejected">Proposal Rejected</option>
@@ -731,7 +721,7 @@ export default function AuditLogScreen({
               setPage(1)
             }}
           >
-            <option value="All">All Modules</option>
+            <option value="All">{t('marketingManager.audit.allModules')}</option>
             <option value="FR04 Approvals">FR04 Approvals</option>
             <option value="Workspace Admin">Marketing Manager</option>
             <option value="RBAC Control">RBAC Control</option>
@@ -749,8 +739,8 @@ export default function AuditLogScreen({
             }}
           >
             <option value="Past 24 Hours">Past 24 Hours</option>
-            <option value="Past 7 Days">Past 7 Days</option>
-            <option value="Past 30 Days">Past 30 Days</option>
+            <option value="Past 7 Days">{t('marketingManager.audit.past7Days')}</option>
+            <option value="Past 30 Days">{t('marketingManager.audit.past30Days')}</option>
             <option value="All Time">All Time</option>
           </select>
 
@@ -1084,7 +1074,7 @@ export default function AuditLogScreen({
                 <th style={{ width: 150 }}>ACTION</th>
                 <th style={{ width: 160 }}>TARGET</th>
                 <th style={{ width: 140 }}>MODULE</th>
-                <th>DETAILS</th>
+                <th>{t('marketingManager.audit.colDetails')}</th>
               </tr>
             </thead>
             <tbody>

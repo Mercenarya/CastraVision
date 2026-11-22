@@ -1,3 +1,4 @@
+import { useLanguage } from '@/hooks/useLanguage'
 import './member.css'
 
 // ── Mock data for development preview ──────────────────────────────────────
@@ -103,6 +104,7 @@ function StatusBadge({ status }) {
 
 // ── Priority Tasks Section ─────────────────────────────────────────────────
 function PriorityTasksSection({ onOpenPage }) {
+  const { t } = useLanguage()
   const [activeFilter, setActiveFilter] = React.useState('All')
   const [search, setSearch] = React.useState('')
 
@@ -132,7 +134,7 @@ function PriorityTasksSection({ onOpenPage }) {
     <div className="emp-panel">
       <div className="emp-panel-header">
         <div className="emp-panel-header-left">
-          <h2 className="emp-panel-title">My Priority Tasks</h2>
+          <h2 className="emp-panel-title">{t('memberPages.dashboard.myPriorityTasks')}</h2>
           <span className="emp-panel-badge emp-panel-badge-blue">{MOCK_TASKS.length} Active</span>
         </div>
         <div className="emp-filter-tabs">
@@ -153,14 +155,14 @@ function PriorityTasksSection({ onOpenPage }) {
           <input
             value={search}
             onChange={e => setSearch(e.target.value)}
-            placeholder="Search task by title, campaign, or due date..."
+            placeholder={t('memberPages.dashboard.searchPlaceholder')}
             aria-label="Search tasks"
           />
         </div>
       </div>
       <div className="emp-task-list">
         {filtered.length === 0 && (
-          <div className="emp-empty-tasks">No tasks match your current filter.</div>
+          <div className="emp-empty-tasks">{t('memberPages.dashboard.noTasksMatch')}</div>
         )}
         {filtered.map(task => (
           <div key={task.id} className="emp-task-row">
@@ -197,8 +199,9 @@ function PriorityTasksSection({ onOpenPage }) {
   )
 }
 
-// ── AI Content Studio Panel ────────────────────────────────────────────────
+// ── {t('memberPages.dashboard.contentStudio')} Panel ────────────────────────────────────────────────
 function AIContentStudioPanel({ onOpenPage }) {
+  const { t } = useLanguage()
   const options = [
     {
       icon: '◫',
@@ -224,10 +227,10 @@ function AIContentStudioPanel({ onOpenPage }) {
           <span className="emp-ai-panel-title-icon">✦</span>
           AI Content Studio
         </div>
-        <span className="emp-ai-fastpath">Member Fast-Path</span>
+        <span className="emp-ai-fastpath">{t('memberPages.dashboard.memberFastPath')}</span>
       </div>
       <p className="emp-ai-panel-desc">
-        Create marketing content aligned with your assigned campaign strategy.
+        {t('memberPages.dashboard.createContentAligned')}
       </p>
       <div className="emp-ai-options-list">
         {options.map(opt => (
@@ -259,8 +262,9 @@ function AIContentStudioPanel({ onOpenPage }) {
   )
 }
 
-// ── AI Work Assistant Panel ────────────────────────────────────────────────
+// ── {t('memberPages.dashboard.workAssistant')} Panel ────────────────────────────────────────────────
 function AIWorkAssistantPanel({ notify }) {
+  const { t } = useLanguage()
   function handleAudit() {
     // Brand Safety Audit — no live backend endpoint, honest unavailable state
     notify?.('Brand Safety Audit is not yet connected to a backend service.')
@@ -272,7 +276,7 @@ function AIWorkAssistantPanel({ notify }) {
         <span className="emp-assist-icon">🤖</span>
         <div>
           <div className="emp-assist-title">AI Work Assistant</div>
-          <div className="emp-assist-subtitle">Real-time contextual tips</div>
+          <div className="emp-assist-subtitle">{t('memberPages.dashboard.realTimeTips')}</div>
         </div>
       </div>
       <div className="emp-assist-tip">
@@ -305,6 +309,7 @@ function AIWorkAssistantPanel({ notify }) {
 
 // ── Sprint Progress Panel ──────────────────────────────────────────────────
 function SprintProgressPanel() {
+  const { t } = useLanguage()
   const completed = 14
   const total = 16
   const pct = Math.round((completed / total) * 100)
@@ -312,7 +317,7 @@ function SprintProgressPanel() {
   return (
     <div className="emp-sprint-panel">
       <div className="emp-sprint-header">
-        <span className="emp-sprint-label">Current Sprint Velocity</span>
+        <span className="emp-sprint-label">{t('memberPages.dashboard.sprintVelocity')}</span>
         <span className="emp-sprint-squad">Squad Alpha #42</span>
       </div>
       <p className="emp-sprint-target">
@@ -525,6 +530,7 @@ function KpiCards() {
 import React from 'react'
 
 export function MemberDashboardView({ profile, _imports, _strategy, onOpenPage, notify }) {
+  const { t } = useLanguage()
   // profile used for potential future dynamic name binding
   void profile
 
@@ -553,14 +559,14 @@ export function MemberDashboardView({ profile, _imports, _strategy, onOpenPage, 
             onClick={() => onOpenPage?.('emp-tasks')}
             aria-label="View My Tasks"
           >
-            ≡ View My Tasks (5)
+            ≡ {t('sharedPages.inlined.myTasksTitle')}
           </button>
           <button
             className="emp-btn emp-btn-primary"
             onClick={() => onOpenPage?.('content')}
             aria-label="Create Content"
           >
-            + Create Content
+            + {t('memberPages.dashboard.contentStudio')}
           </button>
         </div>
       </div>

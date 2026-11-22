@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { useLanguage } from '@/hooks/useLanguage'
 import './leader.css'
 
 // ── Mock data for development preview ────────────────────────────────────
@@ -202,40 +203,41 @@ function CampaignPerformanceChart({ metric, range }) {
 
 // ── KPI Cards ─────────────────────────────────────────────────────────────
 function KpiCards() {
+  const { t } = useLanguage()
   return (
     <div className="ldr-kpis">
       {/* 1. Assigned Campaigns */}
       <div className="ldr-kpi-card">
         <div className="ldr-kpi-top">
-          <span className="ldr-kpi-label">ASSIGNED CAMPAIGNS</span>
+          <span className="ldr-kpi-label">{t('leaderPages.dashboard.assignedCampaigns')}</span>
           <span className="ldr-kpi-badge ldr-kpi-badge-blue">+2 this cycle</span>
         </div>
         <div className="ldr-kpi-value-row">
           <span className="ldr-kpi-val">6</span>
-          <span className="ldr-kpi-unit">Active</span>
+          <span className="ldr-kpi-unit">{t('leaderPages.dashboard.activeCampaignsBadge')}</span>
         </div>
-        <div className="ldr-kpi-sub">Across 3 marketing channels</div>
+        <div className="ldr-kpi-sub">{t('leaderPages.dashboard.acrossChannels')}</div>
       </div>
 
       {/* 2. Tasks Completed */}
       <div className="ldr-kpi-card">
         <div className="ldr-kpi-top">
-          <span className="ldr-kpi-label">TASKS COMPLETED</span>
+          <span className="ldr-kpi-label">{t('leaderPages.dashboard.tasksCompleted')}</span>
           <span className="ldr-kpi-badge ldr-kpi-badge-slate">87.5%</span>
         </div>
         <div className="ldr-kpi-value-row">
           <span className="ldr-kpi-val">42</span>
           <span className="ldr-kpi-unit-slash">/ 48</span>
         </div>
-        <div className="ldr-kpi-sub">Sprint deadline in 2 days</div>
+        <div className="ldr-kpi-sub">{t('leaderPages.dashboard.sprintDeadline')}</div>
         <div className="ldr-kpi-mini-bar"><span style={{ width: '87.5%' }} /></div>
       </div>
 
       {/* 3. Pending Content Reviews */}
       <div className="ldr-kpi-card">
         <div className="ldr-kpi-top">
-          <span className="ldr-kpi-label">PENDING CONTENT REVIEWS</span>
-          <span className="ldr-kpi-badge ldr-kpi-badge-amber">Action Req</span>
+          <span className="ldr-kpi-label">{t('leaderPages.dashboard.pendingReviews')}</span>
+          <span className="ldr-kpi-badge ldr-kpi-badge-amber">{t('leaderPages.dashboard.actionReq')}</span>
         </div>
         <div className="ldr-kpi-value-row">
           <span className="ldr-kpi-val">4</span>
@@ -454,6 +456,7 @@ function TeamExecutionPanel({ onOpenPage }) {
 
 // ── Pending Content Reviews ────────────────────────────────────────────────
 function PendingContentReviewsSection({ onOpenPage, notify }) {
+  const { t } = useLanguage()
   const [search, setSearch] = useState('')
 
   const filtered = MOCK_REVIEWS.filter(r => {
@@ -483,7 +486,7 @@ function PendingContentReviewsSection({ onOpenPage, notify }) {
           <input
             value={search}
             onChange={e => setSearch(e.target.value)}
-            placeholder="Search deliverables or submitters"
+            placeholder={t('leaderPages.dashboard.searchPlaceholder')}
             aria-label="Search content reviews"
           />
         </div>
@@ -715,6 +718,7 @@ function SquadCopilotBar() {
 
 // ── Main Export ────────────────────────────────────────────────────────────
 export function LeaderDashboardView({ _importCount, _onOpenBudget, onRefresh, onOpenPage, notify }) {
+  const { t } = useLanguage()
   return (
     <div className="ldr-page">
       {/* Breadcrumb */}
@@ -730,7 +734,7 @@ export function LeaderDashboardView({ _importCount, _onOpenBudget, onRefresh, on
       {/* Page Header */}
       <div className="ldr-page-header">
         <div className="ldr-page-header-left">
-          <h1>Campaign &amp; Team Performance Overview</h1>
+          <h1>{t('leaderDashboard.heroTitle')}</h1>
           <p>
             Monitor assigned campaigns, coordinate your team, and review marketing deliverables. &bull;{' '}
             Growth Squad Alpha &bull; Synchronized 2 mins ago

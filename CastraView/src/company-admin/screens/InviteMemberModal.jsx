@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useLanguage } from '@/hooks/useLanguage'
 import { PrimaryButton, SecondaryButton } from '../ui/Primitives'
 import {
   IconMail,
@@ -38,6 +39,7 @@ export default function InviteMemberModal({
   existingMembers = [],
   workspaceName = 'Acme Corp',
 }) {
+  const { t } = useLanguage()
   // Primary workflow states: 'default' | 'invalid-email' | 'already-invited' | 'sending' | 'success' | 'error'
   const [viewState, setViewState] = useState('default')
   const [email, setEmail] = useState('')
@@ -505,7 +507,7 @@ export default function InviteMemberModal({
                       id="ca-invite-email-input"
                       type="email"
                       className="ca-invite-email-input"
-                      placeholder="colleague@company.com"
+                      placeholder={t('marketingManager.inviteModal.emailPlaceholder')}
                       value={email}
                       onChange={(e) => handleEmailChange(e.target.value)}
                       disabled={isLocked}

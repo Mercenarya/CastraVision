@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react'
 import PropTypes from 'prop-types'
+import { useLanguage } from '@/hooks/useLanguage'
 import { RejectProposalModal, ApprovalSuccessModal, EscalateToManagerModal } from '../components/LeaderModals'
 
 /**
@@ -11,6 +12,7 @@ import { RejectProposalModal, ApprovalSuccessModal, EscalateToManagerModal } fro
  * - leader_approval_success_with_edited_version
  */
 export default function LeaderApprovalQueue({ onSelectContentReview, onSelectBudgetReview, setPage, notify }) {
+  const { t } = useLanguage()
   const [proposals, setProposals] = useState([
     {
       id: 'PRP-8402',
@@ -98,33 +100,35 @@ export default function LeaderApprovalQueue({ onSelectContentReview, onSelectBud
     },
     {
       id: 'PRP-8388',
-      title: 'Flash Sale UGC Hook (Discounts Exceeded Claim Limit)',
+      title: 'Direct Response Video Script with Hook Split-Test',
       type: 'Content Proposals',
-      channel: 'TikTok Video',
-      channelIcon: '🎵',
-      author: 'Liam Patel',
-      authorRole: 'Creative Visual Designer',
-      authorInitials: 'LP',
-      campaign: 'Fall Sneaker Preview',
-      date: 'Oct 21, 2026',
+      channel: 'YouTube Shorts',
+      channelIcon: '▶️',
+      author: 'Maya Lin',
+      authorRole: 'Short-form Video Lead',
+      authorInitials: 'ML',
+      campaign: 'Brand Awareness Omnichannel',
+      date: 'Oct 20, 2026',
       priority: 'HIGH',
       status: 'Rejected',
-      budgetImpact: '$0 (Disapproved)',
-      rejectionReason: 'Violates Brand Guidelines (Unapproved 70% Discount Claim)',
+      budgetImpact: '$0 (Copy Rejected)',
+      rejectionReason: 'Hook fails to meet brand tone guidelines. Needs rewrite focusing on fabric weight instead of comparison.',
     },
   ])
 
-  // Filter state
+  // Modals state
+  const [showRejectModal, setShowRejectModal] = useState(false)
+  const [showEscalateModal, setShowEscalateModal] = useState(false)
+  const [showSuccessModal, setShowSuccessModal] = useState(false)
+  const [activeProposalForModal, setActiveProposalForModal] = useState(null)
+
+  // Filters state
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedType, setSelectedType] = useState('All Types')
   const [selectedStatus, setSelectedStatus] = useState('All Statuses')
   const [selectedTab, setSelectedTab] = useState('All') // 'All' | 'Pending' | 'Approved' | 'Rejected'
-  const [activeProposalForModal, setActiveProposalForModal] = useState(null)
-  const [showRejectModal, setShowRejectModal] = useState(false)
-  const [showEscalateModal, setShowEscalateModal] = useState(false)
-  const [showSuccessModal, setShowSuccessModal] = useState(false)
 
-  // Counts
+  // Summary counts
   const counts = useMemo(() => {
     return {
       all: proposals.length,
@@ -162,7 +166,7 @@ export default function LeaderApprovalQueue({ onSelectContentReview, onSelectBud
     )
     setActiveProposalForModal(proposal)
     setShowSuccessModal(true)
-    notify?.(`Proposal ${proposal.id} approved and signed.`)
+    notify?.(t('leaderApprovalQueue.quickApproveToast', { id: proposal.id }))
   }
 
   const handleQuickReject = (proposal) => {
@@ -199,7 +203,7 @@ export default function LeaderApprovalQueue({ onSelectContentReview, onSelectBud
     document.body.appendChild(link)
     link.click()
     document.body.removeChild(link)
-    notify?.('Approval queue exported to CSV.')
+    notify?.(t('leaderApprovalQueue.exportCsvSuccess'))
   }
 
   return (
@@ -208,10 +212,10 @@ export default function LeaderApprovalQueue({ onSelectContentReview, onSelectBud
       <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4 pb-2">
         <div className="flex flex-col max-w-3xl">
           <h1 className="text-2xl lg:text-3xl font-bold tracking-tight text-[#dfe2f1]">
-            Proposal Approval Queue
+            {t('leaderApprovalQueue.title')}
           </h1>
           <p className="text-xs lg:text-sm text-[#908fa0] mt-1 leading-relaxed">
-            Review, edit, authorize, or reject AI-generated campaign content and budget allocation proposals before downstream ad network dispatch.
+            {t('leaderApprovalQueue.subtitle')}
           </p>
         </div>
         {/* Quick Actions */}
@@ -221,14 +225,14 @@ export default function LeaderApprovalQueue({ onSelectContentReview, onSelectBud
             onClick={handleExportCSV}
             className="h-9 px-3.5 rounded-lg bg-[#1c1f2a] hover:bg-[#262a35] text-xs font-semibold text-[#dfe2f1] flex items-center gap-2 border border-[#464554]/40 transition-colors shadow-sm"
           >
-            <span>↓</span> Export Queue (CSV)
+            <span>↓</span> {t('leaderApprovalQueue.exportCsv')}
           </button>
           <button
             type="button"
-            onClick={() => notify?.('Pipeline refreshed with latest proposals.')}
+            onClick={() => notify?.(t('leaderApprovalQueue.refreshPipelineSuccess'))}
             className="h-9 px-3.5 rounded-lg bg-[#262a35] hover:bg-[#313540] text-xs font-semibold text-[#8083ff] flex items-center gap-2 border border-[#464554]/40 transition-colors"
           >
-            <span>↻</span> Refresh Pipeline
+            <span>↻</span> {t('leaderApprovalQueue.refreshPipeline')}
           </button>
         </div>
       </div>
@@ -238,80 +242,80 @@ export default function LeaderApprovalQueue({ onSelectContentReview, onSelectBud
         {/* Card 1: Pending */}
         <div className="p-4 rounded-xl bg-[#171b26] border border-[#464554]/40 flex flex-col justify-between shadow-sm">
           <div className="flex items-start justify-between gap-2">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#908fa0]">PENDING REVIEW</span>
+            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#908fa0]">{t('leaderApprovalQueue.kpiPending')}</span>
             <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
-              Action Required
+              {t('leaderApprovalQueue.kpiPendingBadge')}
             </span>
           </div>
           <div className="my-2.5">
-            <div className="text-2xl font-bold text-[#dfe2f1]">{counts.pending} Proposals</div>
-            <div className="text-xs text-[#908fa0] mt-0.5">2 Content · 1 Budget reallocation</div>
+            <div className="text-2xl font-bold text-[#dfe2f1]">{t('leaderApprovalQueue.kpiPendingCount', { count: counts.pending })}</div>
+            <div className="text-xs text-[#908fa0] mt-0.5">{t('leaderApprovalQueue.kpiPendingSub')}</div>
           </div>
           <button
             type="button"
             onClick={() => setSelectedTab('Pending')}
             className="text-xs text-[#4cd7f6] hover:underline flex items-center gap-1 font-semibold text-left"
           >
-            Filter pending →
+            {t('leaderApprovalQueue.kpiPendingLink')}
           </button>
         </div>
 
         {/* Card 2: Approved */}
         <div className="p-4 rounded-xl bg-[#171b26] border border-[#464554]/40 flex flex-col justify-between shadow-sm">
           <div className="flex items-start justify-between gap-2">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#908fa0]">APPROVED</span>
+            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#908fa0]">{t('leaderApprovalQueue.kpiApproved')}</span>
             <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-              Ready for Dispatch
+              {t('leaderApprovalQueue.kpiApprovedBadge')}
             </span>
           </div>
           <div className="my-2.5">
-            <div className="text-2xl font-bold text-[#dfe2f1]">{counts.approved} Approved</div>
-            <div className="text-xs text-[#908fa0] mt-0.5">100% human signoff verified</div>
+            <div className="text-2xl font-bold text-[#dfe2f1]">{t('leaderApprovalQueue.kpiApprovedCount', { count: counts.approved })}</div>
+            <div className="text-xs text-[#908fa0] mt-0.5">{t('leaderApprovalQueue.kpiApprovedSub')}</div>
           </div>
           <button
             type="button"
             onClick={() => setSelectedTab('Approved')}
             className="text-xs text-[#4cd7f6] hover:underline flex items-center gap-1 font-semibold text-left"
           >
-            View approved →
+            {t('leaderApprovalQueue.kpiApprovedLink')}
           </button>
         </div>
 
         {/* Card 3: Rejected */}
         <div className="p-4 rounded-xl bg-[#171b26] border border-[#464554]/40 flex flex-col justify-between shadow-sm">
           <div className="flex items-start justify-between gap-2">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#908fa0]">REJECTED</span>
+            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#908fa0]">{t('leaderApprovalQueue.kpiRejected')}</span>
             <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
-              Feedback Logged
+              {t('leaderApprovalQueue.kpiRejectedBadge')}
             </span>
           </div>
           <div className="my-2.5">
-            <div className="text-2xl font-bold text-[#dfe2f1]">{counts.rejected} Rejected</div>
-            <div className="text-xs text-[#908fa0] mt-0.5">Returned to pipeline with notes</div>
+            <div className="text-2xl font-bold text-[#dfe2f1]">{t('leaderApprovalQueue.kpiRejectedCount', { count: counts.rejected })}</div>
+            <div className="text-xs text-[#908fa0] mt-0.5">{t('leaderApprovalQueue.kpiRejectedSub')}</div>
           </div>
           <button
             type="button"
             onClick={() => setSelectedTab('Rejected')}
             className="text-xs text-[#4cd7f6] hover:underline flex items-center gap-1 font-semibold text-left"
           >
-            View rejected →
+            {t('leaderApprovalQueue.kpiRejectedLink')}
           </button>
         </div>
 
         {/* Card 4: Recently Signed */}
         <div className="p-4 rounded-xl bg-[#171b26] border border-[#464554]/40 flex flex-col justify-between shadow-sm">
           <div className="flex items-start justify-between gap-2">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#908fa0]">RECENTLY SIGNED</span>
+            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#908fa0]">{t('leaderApprovalQueue.kpiRecentlySigned')}</span>
             <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#8083ff]/20 text-[#c0c1ff]">
               PRP-8399
             </span>
           </div>
           <div className="my-2.5">
-            <div className="text-2xl font-bold text-[#dfe2f1]">Just now</div>
-            <div className="text-xs text-[#908fa0] mt-0.5">Avg review SLA: 2.4 hrs</div>
+            <div className="text-2xl font-bold text-[#dfe2f1]">{t('leaderApprovalQueue.kpiRecentlySignedTime')}</div>
+            <div className="text-xs text-[#908fa0] mt-0.5">{t('leaderApprovalQueue.kpiRecentlySignedSub')}</div>
           </div>
           <span className="text-xs text-[#908fa0] flex items-center gap-1 font-semibold">
-            Stage Gate Nominal ✓
+            {t('leaderApprovalQueue.kpiStageGateNominal')}
           </span>
         </div>
       </div>
@@ -324,7 +328,7 @@ export default function LeaderApprovalQueue({ onSelectContentReview, onSelectBud
             <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#908fa0] text-sm">🔍</span>
             <input
               type="text"
-              placeholder="Search by proposal name, ID (e.g. PRP-8402), or author..."
+              placeholder={t('leaderApprovalQueue.searchPlaceholder')}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full h-10 pl-9 pr-4 rounded-lg bg-[#0a0e18] border border-[#464554]/50 text-xs text-[#dfe2f1] placeholder:text-[#908fa0]/60 focus:outline-none focus:border-[#8083ff] transition-colors"
@@ -338,9 +342,9 @@ export default function LeaderApprovalQueue({ onSelectContentReview, onSelectBud
               onChange={(e) => setSelectedType(e.target.value)}
               className="h-10 px-3 rounded-lg bg-[#0a0e18] border border-[#464554]/50 text-xs text-[#dfe2f1] focus:outline-none focus:border-[#8083ff]"
             >
-              <option>All Types</option>
-              <option>Content Proposals</option>
-              <option>Budget Optimization</option>
+              <option value="All Types">{t('leaderApprovalQueue.allTypes')}</option>
+              <option value="Content Proposals">{t('leaderApprovalQueue.contentProposals')}</option>
+              <option value="Budget Optimization">{t('leaderApprovalQueue.budgetOptimization')}</option>
             </select>
 
             <select
@@ -348,19 +352,19 @@ export default function LeaderApprovalQueue({ onSelectContentReview, onSelectBud
               onChange={(e) => setSelectedStatus(e.target.value)}
               className="h-10 px-3 rounded-lg bg-[#0a0e18] border border-[#464554]/50 text-xs text-[#dfe2f1] focus:outline-none focus:border-[#8083ff]"
             >
-              <option>All Statuses</option>
-              <option>Pending</option>
-              <option>Approved</option>
-              <option>Rejected</option>
+              <option value="All Statuses">{t('leaderApprovalQueue.allStatuses')}</option>
+              <option value="Pending">{t('leaderApprovalQueue.pending')}</option>
+              <option value="Approved">{t('leaderApprovalQueue.approved')}</option>
+              <option value="Rejected">{t('leaderApprovalQueue.rejected')}</option>
             </select>
 
             <button
               type="button"
               onClick={handleResetFilters}
-              title="Reset all filters"
+              title={t('leaderApprovalQueue.resetAllFilters')}
               className="h-10 px-3 rounded-lg bg-[#0a0e18] hover:bg-[#262a35] text-xs font-semibold text-[#908fa0] hover:text-[#dfe2f1] border border-[#464554]/50 transition-colors flex items-center gap-1.5"
             >
-              <span>✕</span> Reset
+              <span>✕</span> {t('leaderApprovalQueue.reset')}
             </button>
           </div>
         </div>
@@ -369,10 +373,10 @@ export default function LeaderApprovalQueue({ onSelectContentReview, onSelectBud
         <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#464554]/30">
           <div className="flex items-center gap-1.5 p-1 rounded-lg bg-[#0a0e18] border border-[#464554]/30">
             {[
-              { key: 'All', count: counts.all, color: 'bg-[#8083ff] text-[#0d0096]' },
-              { key: 'Pending', count: counts.pending, color: 'bg-amber-500/20 text-amber-300' },
-              { key: 'Approved', count: counts.approved, color: 'bg-emerald-500/20 text-emerald-300' },
-              { key: 'Rejected', count: counts.rejected, color: 'bg-rose-500/20 text-rose-300' },
+              { key: 'All', label: t('leaderApprovalQueue.tabAll'), count: counts.all, color: 'bg-[#8083ff] text-[#0d0096]' },
+              { key: 'Pending', label: t('leaderApprovalQueue.pending'), count: counts.pending, color: 'bg-amber-500/20 text-amber-300' },
+              { key: 'Approved', label: t('leaderApprovalQueue.approved'), count: counts.approved, color: 'bg-emerald-500/20 text-emerald-300' },
+              { key: 'Rejected', label: t('leaderApprovalQueue.rejected'), count: counts.rejected, color: 'bg-rose-500/20 text-rose-300' },
             ].map((tab) => (
               <button
                 type="button"
@@ -384,7 +388,7 @@ export default function LeaderApprovalQueue({ onSelectContentReview, onSelectBud
                     : 'text-[#c7c4d7] hover:bg-[#262a35] hover:text-[#dfe2f1]'
                 }`}
               >
-                <span>{tab.key}</span>
+                <span>{tab.label}</span>
                 <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-bold ${tab.color}`}>
                   {tab.count}
                 </span>
@@ -393,7 +397,7 @@ export default function LeaderApprovalQueue({ onSelectContentReview, onSelectBud
           </div>
 
           <div className="text-xs text-[#908fa0]">
-            Showing <strong className="text-[#dfe2f1]">{filteredProposals.length}</strong> of {proposals.length} records
+            {t('leaderApprovalQueue.recordsCount', { shown: filteredProposals.length, total: proposals.length })}
           </div>
         </div>
       </div>
@@ -406,16 +410,16 @@ export default function LeaderApprovalQueue({ onSelectContentReview, onSelectBud
             <div className="w-16 h-16 rounded-2xl bg-[#262a35] border border-[#464554]/50 flex items-center justify-center text-3xl mb-4">
               ✨
             </div>
-            <h3 className="text-lg font-bold text-[#dfe2f1]">Queue is Empty</h3>
+            <h3 className="text-lg font-bold text-[#dfe2f1]">{t('leaderApprovalQueue.emptyTitle')}</h3>
             <p className="text-xs text-[#908fa0] mt-1 max-w-sm leading-relaxed">
-              No proposals match your current filter settings. Reset filters or wait for new campaign submissions from the squad pipeline.
+              {t('leaderApprovalQueue.emptyDesc')}
             </p>
             <button
               type="button"
               onClick={handleResetFilters}
               className="mt-4 px-4 py-2 rounded-lg bg-[#8083ff] text-xs font-bold text-[#0d0096] shadow-sm"
             >
-              Reset All Filters
+              {t('leaderApprovalQueue.resetAllFilters')}
             </button>
           </div>
         ) : (
@@ -423,14 +427,14 @@ export default function LeaderApprovalQueue({ onSelectContentReview, onSelectBud
             <table className="w-full text-left border-collapse text-xs">
               <thead>
                 <tr className="bg-[#1c1f2a] border-b border-[#464554]/40 text-[#908fa0] uppercase tracking-wider text-[10px]">
-                  <th className="py-3 px-4">Proposal Name &amp; ID</th>
-                  <th className="py-3 px-3">Type &amp; Channel</th>
-                  <th className="py-3 px-3">Author / Squad</th>
-                  <th className="py-3 px-3">Campaign</th>
-                  <th className="py-3 px-3">Budget Impact</th>
-                  <th className="py-3 px-3">Priority</th>
-                  <th className="py-3 px-3">Status</th>
-                  <th className="py-3 px-4 text-right">Actions</th>
+                  <th className="py-3 px-4">{t('leaderApprovalQueue.colProposalName')}</th>
+                  <th className="py-3 px-3">{t('leaderApprovalQueue.colTypeChannel')}</th>
+                  <th className="py-3 px-3">{t('leaderApprovalQueue.colAuthorSquad')}</th>
+                  <th className="py-3 px-3">{t('leaderApprovalQueue.colCampaign')}</th>
+                  <th className="py-3 px-3">{t('leaderApprovalQueue.colBudgetImpact')}</th>
+                  <th className="py-3 px-3">{t('leaderApprovalQueue.colPriority')}</th>
+                  <th className="py-3 px-3">{t('leaderApprovalQueue.colStatus')}</th>
+                  <th className="py-3 px-4 text-right">{t('leaderApprovalQueue.colActions')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#464554]/20">
@@ -516,7 +520,7 @@ export default function LeaderApprovalQueue({ onSelectContentReview, onSelectBud
                         }`}
                       >
                         {item.status === 'Pending' && <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />}
-                        {item.status}
+                        {item.status === 'Pending' ? t('leaderApprovalQueue.pending') : item.status === 'Approved' ? t('leaderApprovalQueue.approved') : t('leaderApprovalQueue.rejected')}
                       </span>
                     </td>
 
@@ -537,7 +541,7 @@ export default function LeaderApprovalQueue({ onSelectContentReview, onSelectBud
                           }}
                           className="px-2.5 py-1 rounded-md bg-[#262a35] hover:bg-[#313540] text-xs font-bold text-[#8083ff] transition-colors border border-[#464554]/40"
                         >
-                          Review →
+                          {t('leaderApprovalQueue.reviewBtn')}
                         </button>
 
                         {/* Quick Approve / Reject for Pending items */}
@@ -547,16 +551,16 @@ export default function LeaderApprovalQueue({ onSelectContentReview, onSelectBud
                               <button
                                 type="button"
                                 onClick={() => handleQuickEscalate(item)}
-                                title="Threshold Exceeded: Escalate to Marketing Manager"
+                                title={t('leaderApprovalQueue.escalateTooltip')}
                                 className="px-2 py-1 rounded-md bg-[#8083ff]/15 hover:bg-[#8083ff]/25 text-[11px] font-bold text-[#c0c1ff] border border-[#8083ff]/30"
                               >
-                                ⇪ Escalate
+                                {t('leaderApprovalQueue.escalateBtn')}
                               </button>
                             ) : (
                               <button
                                 type="button"
                                 onClick={() => handleQuickApprove(item)}
-                                title="Quick Approve"
+                                title={t('leaderApprovalQueue.quickApproveTooltip')}
                                 className="w-7 h-7 rounded-md bg-emerald-950 hover:bg-emerald-900 text-emerald-400 font-bold flex items-center justify-center border border-emerald-500/30"
                               >
                                 ✓
@@ -566,7 +570,7 @@ export default function LeaderApprovalQueue({ onSelectContentReview, onSelectBud
                             <button
                               type="button"
                               onClick={() => handleQuickReject(item)}
-                              title="Quick Reject"
+                              title={t('leaderApprovalQueue.quickRejectTooltip')}
                               className="w-7 h-7 rounded-md bg-rose-950 hover:bg-rose-900 text-rose-400 font-bold flex items-center justify-center border border-rose-500/30"
                             >
                               ✕
@@ -588,12 +592,12 @@ export default function LeaderApprovalQueue({ onSelectContentReview, onSelectBud
         isOpen={showRejectModal}
         onClose={() => setShowRejectModal(false)}
         proposal={activeProposalForModal}
-        onConfirm={({ reason }) => {
+        onConfirm={({ reason: _reason }) => {
           if (activeProposalForModal) {
             setProposals((prev) =>
               prev.map((p) => (p.id === activeProposalForModal.id ? { ...p, status: 'Rejected' } : p))
             )
-            notify?.(`Proposal ${activeProposalForModal.id} marked as Rejected: ${reason}`)
+            notify?.(t('leaderApprovalQueue.quickRejectToast', { id: activeProposalForModal.id }))
           }
         }}
       />
@@ -602,9 +606,9 @@ export default function LeaderApprovalQueue({ onSelectContentReview, onSelectBud
         isOpen={showEscalateModal}
         onClose={() => setShowEscalateModal(false)}
         proposal={activeProposalForModal}
-        onConfirm={({ justification, urgency }) => {
+        onConfirm={({ justification: _justification, urgency: _urgency }) => {
           if (activeProposalForModal) {
-            notify?.(`Proposal ${activeProposalForModal.id} escalated to Manager (${urgency}): ${justification}`)
+            notify?.(t('leaderApprovalQueue.thresholdEscalateToast', { id: activeProposalForModal.id }))
           }
         }}
       />

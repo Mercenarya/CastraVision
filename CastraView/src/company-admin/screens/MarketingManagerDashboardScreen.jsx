@@ -4,6 +4,7 @@
  */
 
 import { useState } from 'react'
+import { useLanguage } from '@/hooks/useLanguage'
 import {
   IconBuilding,
   IconMembers,
@@ -25,6 +26,7 @@ export default function MarketingManagerDashboardScreen({
   onOpenInvite,
   notify,
 }) {
+  const { t } = useLanguage()
   const [pendingList] = useState(
     proposals.filter((p) => p.status === 'pending' || p.status === 'edited')
   )
@@ -62,7 +64,7 @@ export default function MarketingManagerDashboardScreen({
             <span>WORKSPACE GOVERNANCE • MARKETING MANAGER CONSOLE</span>
           </div>
 
-          <h1 className="ca-dashboard-title">Marketing Manager Dashboard</h1>
+          <h1 className="ca-dashboard-title">{t('marketingManager.dashboard.title')}</h1>
           <p className="ca-dashboard-subtitle">
             Governing {workspace.name} enterprise workspace, member privileges,
             proposal approvals, and compliance audit trail.
@@ -77,7 +79,7 @@ export default function MarketingManagerDashboardScreen({
             onClick={onOpenInvite}
           >
             <IconUserPlus size={16} />
-            <span>+ Invite Member</span>
+            <span>+ {t('marketingManager.members.inviteBtn')}</span>
           </button>
 
           <button
@@ -86,7 +88,7 @@ export default function MarketingManagerDashboardScreen({
             onClick={() => onNavigate('roles')}
           >
             <IconRoles size={16} />
-            <span>Manage Roles</span>
+            <span>{t('marketingManager.pageTitles.roles')}</span>
           </button>
 
           <button
@@ -95,7 +97,7 @@ export default function MarketingManagerDashboardScreen({
             onClick={() => onNavigate('profile')}
           >
             <IconSettings size={16} />
-            <span>Workspace Settings</span>
+            <span>{t('marketingManager.pageTitles.profile')}</span>
           </button>
         </div>
       </div>
@@ -105,7 +107,7 @@ export default function MarketingManagerDashboardScreen({
         {/* Card 1: Current Workspace */}
         <div className="ca-kpi-card">
           <div className="ca-kpi-top">
-            <span className="ca-kpi-label">CURRENT WORKSPACE</span>
+            <span className="ca-kpi-label">{t('marketingManager.pageTitles.overview')}</span>
             <div className="ca-kpi-icon-box ca-icon-box-teal">
               <IconBuilding size={16} />
             </div>
@@ -122,7 +124,7 @@ export default function MarketingManagerDashboardScreen({
         {/* Card 2: Workspace Members */}
         <div className="ca-kpi-card">
           <div className="ca-kpi-top">
-            <span className="ca-kpi-label">WORKSPACE MEMBERS</span>
+            <span className="ca-kpi-label">{t('marketingManager.members.title')}</span>
             <div className="ca-kpi-icon-box ca-icon-box-blue">
               <IconMembers size={16} />
             </div>
@@ -150,7 +152,7 @@ export default function MarketingManagerDashboardScreen({
         {/* Card 3: Pending Approvals */}
         <div className="ca-kpi-card">
           <div className="ca-kpi-top">
-            <span className="ca-kpi-label">PENDING APPROVALS</span>
+            <span className="ca-kpi-label">{t('marketingManager.approvals.title')}</span>
             <div className="ca-kpi-icon-box ca-icon-box-cyan">
               <IconApprovals size={16} />
             </div>
@@ -177,7 +179,7 @@ export default function MarketingManagerDashboardScreen({
         {/* Card 4: Audit Events (30D) */}
         <div className="ca-kpi-card">
           <div className="ca-kpi-top">
-            <span className="ca-kpi-label">AUDIT EVENTS (30D)</span>
+            <span className="ca-kpi-label">{t('marketingManager.audit.title')}</span>
             <div className="ca-kpi-icon-box ca-icon-box-slate">
               <IconAudit size={16} />
             </div>
@@ -211,7 +213,7 @@ export default function MarketingManagerDashboardScreen({
             </div>
             <div>
               <div className="ca-health-title-row">
-                <h2 className="ca-health-title">Workspace Scope & Operational Health</h2>
+                <h2 className="ca-health-title">{t('marketingManager.dashboard.campaignHealthTitle')}</h2>
                 <span className="ca-badge-tenant-pill">Strict Tenant Isolation</span>
               </div>
               <p className="ca-health-subtitle">
@@ -316,7 +318,7 @@ export default function MarketingManagerDashboardScreen({
               </div>
               <div>
                 <div className="ca-split-title-row">
-                  <h2 className="ca-split-title">Pending Approvals (FR04)</h2>
+                  <h2 className="ca-split-title">{t('marketingManager.dashboard.pendingProposalsTitle')}</h2>
                   <span className="ca-badge-pending-pill">{pendingList.length} Pending Review</span>
                 </div>
                 <p className="ca-split-subtitle">
@@ -330,7 +332,7 @@ export default function MarketingManagerDashboardScreen({
               className="ca-section-link-btn"
               onClick={() => onNavigate('approvals')}
             >
-              <span>View Queue</span>
+              <span>{t('marketingManager.dashboard.viewAllProposals')}</span>
               <IconArrowRight size={13} />
             </button>
           </div>
@@ -398,7 +400,7 @@ export default function MarketingManagerDashboardScreen({
             onClick={() => onNavigate('approvals')}
           >
             <IconRoles size={15} />
-            <span>View All 6 Proposals in Approval Queue</span>
+            <span>{t('marketingManager.dashboard.viewAllProposals')}</span>
             <IconArrowRight size={14} />
           </button>
         </section>
@@ -413,7 +415,7 @@ export default function MarketingManagerDashboardScreen({
               </div>
               <div>
                 <div className="ca-split-title-row">
-                  <h2 className="ca-split-title">Audit Trail (FR11)</h2>
+                  <h2 className="ca-split-title">{t('marketingManager.dashboard.recentAudits')}</h2>
                   <span className="ca-audit-glowing-dot" title="Live Log Stream" />
                 </div>
                 <p className="ca-split-subtitle">Real-time cryptographic audit events</p>
@@ -425,7 +427,7 @@ export default function MarketingManagerDashboardScreen({
               className="ca-section-link-btn"
               onClick={() => onNavigate('audit')}
             >
-              <span>View Log</span>
+              <span>{t('marketingManager.dashboard.viewAllAudits')}</span>
               <IconArrowRight size={13} />
             </button>
           </div>
@@ -494,7 +496,7 @@ export default function MarketingManagerDashboardScreen({
             onClick={() => onNavigate('audit')}
           >
             <IconAudit size={15} />
-            <span>View Full Audit Log (142 Events)</span>
+            <span>{t('marketingManager.dashboard.viewAllAudits')}</span>
             <IconArrowRight size={14} />
           </button>
         </section>

@@ -101,12 +101,12 @@ export function BusinessProfileTab({
         setOriginalData(initialProfile)
         setIsExistingProfile(true)
       } else {
-        setFetchError(err.message || 'Không thể tải hồ sơ doanh nghiệp.')
+        setFetchError(err.message || t('settings.businessProfile.errorLoading'))
       }
     } finally {
       setLoading(false)
     }
-  }, [workspaceId, workspaceName, initialProfile, onProfileUpdated])
+  }, [workspaceId, workspaceName, initialProfile, onProfileUpdated, t])
 
   useEffect(() => {
     loadProfile()
@@ -139,13 +139,13 @@ export function BusinessProfileTab({
     setHasChanges(false)
     setValidationError('')
     setLocalSuccess('')
-    if (notify) notify('Đã hoàn tác thay đổi hồ sơ doanh nghiệp.')
+    if (notify) notify(t('settings.businessProfile.undoToast'))
   }
 
   const handleSubmit = async (e) => {
     e.preventDefault()
     if (!canEdit) {
-      setValidationError('Tài khoản của bạn chỉ có quyền xem hồ sơ doanh nghiệp.')
+      setValidationError(t('settings.businessProfile.readOnlyWarning'))
       return
     }
 
@@ -154,25 +154,25 @@ export function BusinessProfileTab({
 
     // Client-side validations
     if (!draft.business_name?.trim()) {
-      setValidationError('Tên doanh nghiệp là bắt buộc.')
+      setValidationError(t('settings.businessProfile.nameRequired'))
       return
     }
     if (!draft.industry?.trim()) {
-      setValidationError('Ngành hàng là bắt buộc.')
+      setValidationError(t('settings.businessProfile.industryRequired'))
       return
     }
     if (!draft.business_size) {
-      setValidationError('Vui lòng chọn quy mô doanh nghiệp.')
+      setValidationError(t('settings.businessProfile.sizeRequired'))
       return
     }
     if (!draft.target_customers?.trim()) {
-      setValidationError('Vui lòng mô tả khách hàng mục tiêu.')
+      setValidationError(t('settings.businessProfile.targetRequired'))
       return
     }
 
     const budgetNum = Number(draft.monthly_budget || 0)
     if (budgetNum < 0 || budgetNum > 1000000000) {
-      setValidationError('Ngân sách hàng tháng phải từ 0 đến 1.000.000.000 (1 tỷ VND).')
+      setValidationError(t('settings.businessProfile.budgetRangeError'))
       return
     }
 
@@ -192,11 +192,11 @@ export function BusinessProfileTab({
       setDraft(savedResult || draft)
       setHasChanges(false)
       setIsExistingProfile(true)
-      setLocalSuccess('Đã lưu hồ sơ doanh nghiệp vào Supabase thành công.')
-      if (notify) notify('Lưu hồ sơ doanh nghiệp thành công.')
+      setLocalSuccess(t('settings.businessProfile.saveSuccess'))
+      if (notify) notify(t('settings.businessProfile.saveSuccessNotify'))
       if (onProfileUpdated) onProfileUpdated(savedResult || draft)
     } catch (saveErr) {
-      setValidationError(saveErr.message || 'Không thể lưu hồ sơ doanh nghiệp.')
+      setValidationError(saveErr.message || t('settings.businessProfile.saveError'))
     } finally {
       setIsSaving(false)
     }
@@ -230,8 +230,8 @@ export function BusinessProfileTab({
             </div>
             <p className="text-xs text-[#c7c4d7] mt-0.5">
               {canEdit
-                ? t('settings.businessProfile.subtitle', 'Cấu hình thông tin nhận diện thương hiệu, khách hàng mục tiêu và ngân sách tiếp thị.')
-                : t('settings.businessProfile.readOnlySubtitle', 'Xem thông tin nhận diện thương hiệu và ngân sách tiếp thị của không gian làm việc.')}
+                ? t('settings.businessProfile.subtitle')
+                : t('settings.businessProfile.readOnlySubtitle')}
             </p>
           </div>
         </div>
@@ -261,7 +261,7 @@ export function BusinessProfileTab({
         ) : (
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#262a35] border border-[#464554] text-xs text-[#c7c4d7]">
             <Lock className="w-3.5 h-3.5 text-[#ffb4ab]" />
-            <span>Quyền xem: {membership?.role?.toUpperCase() || actorRole?.toUpperCase()}</span>
+            <span>{t('settings.businessProfile.readOnlyPermission', { role: membership?.role?.toUpperCase() || actorRole?.toUpperCase() })}</span>
           </div>
         )}
       </div>
@@ -270,11 +270,13 @@ export function BusinessProfileTab({
       <div className="mx-6 mt-6 p-3.5 rounded-lg bg-[#262a35] border border-[#464554] text-xs text-[#dfe2f1] flex items-start gap-3">
         <Info className="w-4 h-4 text-[#4cd7f6] flex-shrink-0 mt-0.5" />
         <div className="space-y-0.5">
-          <p className="font-semibold text-[#4cd7f6]">Dữ liệu không gian làm việc Supabase (RLS Scoped)</p>
+          <p className="font-semibold text-[#4cd7f6]">{t('settings.businessProfile.rlsNoticeTitle')}</p>
           <p className="text-[#c7c4d7]">
-            Hồ sơ doanh nghiệp được lưu trữ trong bảng <code className="text-[#8083ff] font-mono">public.business_profiles</code>,
-            gắn trực tiếp với Không gian làm việc (<code className="text-[#8083ff] font-mono">{workspaceName}</code>) và bảo vệ bằng Row Level Security.
-            {!canEdit && ' Tài khoản của bạn không có quyền cập nhật hồ sơ này.'}
+            {t('settings.businessProfile.rlsNoticeDesc', {
+              table: 'public.business_profiles',
+              workspace: workspaceName,
+            })}
+            {!canEdit && t('settings.businessProfile.rlsNoticeNoEdit')}
           </p>
         </div>
       </div>
@@ -284,9 +286,9 @@ export function BusinessProfileTab({
         <div className="mx-6 mt-4 p-3.5 rounded-lg bg-[#4cd7f6]/10 border border-[#4cd7f6]/30 text-xs text-[#dfe2f1] flex items-start gap-2.5">
           <Eye className="w-4 h-4 text-[#4cd7f6] flex-shrink-0 mt-0.5" />
           <div>
-            <span className="font-semibold text-[#4cd7f6]">Chế độ chỉ xem: </span>
+            <span className="font-semibold text-[#4cd7f6]">{t('settings.businessProfile.readOnlyNoticeTitle')}</span>
             <span className="text-[#c7c4d7]">
-              Bạn đang xem hồ sơ doanh nghiệp dùng chung của toàn bộ Không gian làm việc. Chỉ tài khoản Marketing Manager (quản trị viên) mới có quyền chỉnh sửa và lưu thay đổi.
+              {t('settings.businessProfile.readOnlyNoticeDesc')}
             </span>
           </div>
         </div>
@@ -297,11 +299,11 @@ export function BusinessProfileTab({
         <div className="mx-6 mt-4 p-3.5 rounded-lg bg-[#ffb4ab]/10 border border-[#ffb4ab]/30 text-xs text-[#dfe2f1] flex items-start gap-2.5">
           <AlertCircle className="w-4 h-4 text-[#ffb4ab] flex-shrink-0 mt-0.5" />
           <div>
-            <span className="font-semibold text-[#ffb4ab]">Hồ sơ chưa khởi tạo: </span>
+            <span className="font-semibold text-[#ffb4ab]">{t('settings.businessProfile.uninitializedTitle')}</span>
             <span className="text-[#c7c4d7]">
               {canEdit
-                ? 'Không gian làm việc này chưa có hồ sơ doanh nghiệp. Vui lòng điền thông tin và bấm "Khởi tạo hồ sơ" để lưu bản ghi đầu tiên.'
-                : 'Không gian làm việc chưa được thiết lập hồ sơ doanh nghiệp. Vui lòng liên hệ Marketing Manager để hoàn tất thiết lập.'}
+                ? t('settings.businessProfile.uninitializedManagerDesc')
+                : t('settings.businessProfile.uninitializedMemberDesc')}
             </span>
           </div>
         </div>
@@ -327,25 +329,25 @@ export function BusinessProfileTab({
       {loading ? (
         <div className="p-12 flex flex-col items-center justify-center gap-3 text-[#c7c4d7]">
           <Loader2 className="w-6 h-6 animate-spin text-[#8083ff]" />
-          <span className="text-sm">Đang tải hồ sơ doanh nghiệp từ Supabase…</span>
+          <span className="text-sm">{t('settings.businessProfile.loadingFromDb')}</span>
         </div>
       ) : (
         /* Form Content */
         <form onSubmit={handleSubmit} className="p-6 space-y-6">
-          {/* Section 1: Thông tin cơ bản */}
+          {/* Section 1: Basic Information */}
           <div className="space-y-4">
             <div className="flex items-center gap-2 pb-2 border-b border-[#464554]/40">
               <Building2 className="w-4 h-4 text-[#8083ff]" />
               <h3 className="text-xs font-bold text-[#dfe2f1] uppercase font-mono tracking-wider">
-                1. Thông tin doanh nghiệp
+                {t('settings.businessProfile.section1')}
               </h3>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {/* Tên doanh nghiệp */}
+              {/* Business name */}
               <div className="flex flex-col gap-1.5 sm:col-span-2">
                 <label htmlFor="biz-name" className="text-xs font-medium text-[#c7c4d7]">
-                  Tên doanh nghiệp / Workspace <span className="text-[#ffb4ab]">*</span>
+                  {t('settings.businessProfile.companyNameLabel')} <span className="text-[#ffb4ab]">*</span>
                 </label>
                 <input
                   id="biz-name"
@@ -356,15 +358,15 @@ export function BusinessProfileTab({
                   maxLength={120}
                   value={draft.business_name || ''}
                   onChange={(e) => setField('business_name', e.target.value)}
-                  placeholder="Ví dụ: SneakerX Việt Nam hoặc Acme Corp"
+                  placeholder={t('settings.businessProfile.companyNamePlaceholder')}
                   className="w-full h-11 px-3.5 bg-[#0a0e18] text-[#dfe2f1] placeholder:text-[#908fa0] rounded-lg text-sm border border-[#464554] focus:outline-none focus:border-[#8083ff] transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                 />
               </div>
 
-              {/* Ngành hàng */}
+              {/* Industry */}
               <div className="flex flex-col gap-1.5">
                 <label htmlFor="biz-industry" className="text-xs font-medium text-[#c7c4d7]">
-                  Ngành hàng <span className="text-[#ffb4ab]">*</span>
+                  {t('settings.businessProfile.industryLabel')} <span className="text-[#ffb4ab]">*</span>
                 </label>
                 <input
                   id="biz-industry"
@@ -375,15 +377,15 @@ export function BusinessProfileTab({
                   maxLength={120}
                   value={draft.industry || ''}
                   onChange={(e) => setField('industry', e.target.value)}
-                  placeholder="Ví dụ: Thời trang, F&B, Bán lẻ…"
+                  placeholder={t('settings.businessProfile.industryPlaceholder')}
                   className="w-full h-11 px-3.5 bg-[#0a0e18] text-[#dfe2f1] placeholder:text-[#908fa0] rounded-lg text-sm border border-[#464554] focus:outline-none focus:border-[#8083ff] transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                 />
               </div>
 
-              {/* Quy mô doanh nghiệp */}
+              {/* Business size */}
               <div className="flex flex-col gap-1.5">
                 <label htmlFor="biz-size" className="text-xs font-medium text-[#c7c4d7]">
-                  Quy mô doanh nghiệp <span className="text-[#ffb4ab]">*</span>
+                  {t('settings.businessProfile.sizeLabel')} <span className="text-[#ffb4ab]">*</span>
                 </label>
                 <select
                   id="biz-size"
@@ -393,7 +395,7 @@ export function BusinessProfileTab({
                   onChange={(e) => setField('business_size', e.target.value)}
                   className="w-full h-11 px-3.5 bg-[#0a0e18] text-[#dfe2f1] rounded-lg text-sm border border-[#464554] focus:outline-none focus:border-[#8083ff] transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                 >
-                  <option value="">Chọn quy mô nhân sự...</option>
+                  <option value="">{t('settings.businessProfile.sizeSelectPrompt')}</option>
                   {Object.entries(SIZES).map(([val, label]) => (
                     <option key={val} value={val}>
                       {val} ({label})
@@ -402,10 +404,10 @@ export function BusinessProfileTab({
                 </select>
               </div>
 
-              {/* Khách hàng mục tiêu */}
+              {/* Target customers */}
               <div className="flex flex-col gap-1.5 sm:col-span-2">
                 <label htmlFor="biz-target" className="text-xs font-medium text-[#c7c4d7]">
-                  Khách hàng mục tiêu <span className="text-[#ffb4ab]">*</span>
+                  {t('settings.businessProfile.targetLabel')} <span className="text-[#ffb4ab]">*</span>
                 </label>
                 <textarea
                   id="biz-target"
@@ -416,27 +418,27 @@ export function BusinessProfileTab({
                   rows={3}
                   value={draft.target_customers || ''}
                   onChange={(e) => setField('target_customers', e.target.value)}
-                  placeholder="Mô tả nhóm tuổi, hành vi, sở thích, phân khúc khách hàng..."
+                  placeholder={t('settings.businessProfile.targetPlaceholder')}
                   className="w-full p-3.5 bg-[#0a0e18] text-[#dfe2f1] placeholder:text-[#908fa0] rounded-lg text-sm border border-[#464554] focus:outline-none focus:border-[#8083ff] transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                 />
               </div>
             </div>
           </div>
 
-          {/* Section 2: Mục tiêu & Chiến lược */}
+          {/* Section 2: Goals & Strategy */}
           <div className="space-y-4 pt-4 border-t border-[#464554]/50">
             <div className="flex items-center gap-2 pb-2 border-b border-[#464554]/40">
               <DollarSign className="w-4 h-4 text-[#4cd7f6]" />
               <h3 className="text-xs font-bold text-[#dfe2f1] uppercase font-mono tracking-wider">
-                2. Mục tiêu & Ngân sách tiếp thị
+                {t('settings.businessProfile.section2')}
               </h3>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {/* Sản phẩm / Dịch vụ */}
+              {/* Product / Service */}
               <div className="flex flex-col gap-1.5 sm:col-span-2">
                 <label htmlFor="biz-product" className="text-xs font-medium text-[#c7c4d7]">
-                  Sản phẩm / dịch vụ chính
+                  {t('settings.businessProfile.productLabel')}
                 </label>
                 <input
                   id="biz-product"
@@ -445,15 +447,15 @@ export function BusinessProfileTab({
                   maxLength={500}
                   value={draft.product_service || ''}
                   onChange={(e) => setField('product_service', e.target.value)}
-                  placeholder="Sản phẩm hoặc dịch vụ trọng tâm sẽ quảng bá..."
+                  placeholder={t('settings.businessProfile.productPlaceholder')}
                   className="w-full h-11 px-3.5 bg-[#0a0e18] text-[#dfe2f1] placeholder:text-[#908fa0] rounded-lg text-sm border border-[#464554] focus:outline-none focus:border-[#8083ff] transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                 />
               </div>
 
-              {/* Mục tiêu chính */}
+              {/* Primary goal */}
               <div className="flex flex-col gap-1.5 sm:col-span-2">
                 <label htmlFor="biz-goal" className="text-xs font-medium text-[#c7c4d7]">
-                  Mục tiêu tiếp thị chính
+                  {t('settings.businessProfile.primaryGoalLabel')}
                 </label>
                 <input
                   id="biz-goal"
@@ -462,15 +464,15 @@ export function BusinessProfileTab({
                   maxLength={300}
                   value={draft.primary_goal || ''}
                   onChange={(e) => setField('primary_goal', e.target.value)}
-                  placeholder="Ví dụ: Tăng trưởng doanh thu đa kênh, tối ưu ROAS..."
+                  placeholder={t('settings.businessProfile.primaryGoalPlaceholder')}
                   className="w-full h-11 px-3.5 bg-[#0a0e18] text-[#dfe2f1] placeholder:text-[#908fa0] rounded-lg text-sm border border-[#464554] focus:outline-none focus:border-[#8083ff] transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                 />
               </div>
 
-              {/* Ngân sách hàng tháng */}
+              {/* Monthly budget */}
               <div className="flex flex-col gap-1.5">
                 <label htmlFor="biz-budget" className="text-xs font-medium text-[#c7c4d7]">
-                  Ngân sách mỗi tháng
+                  {t('settings.businessProfile.monthlyBudgetLabel')}
                 </label>
                 <input
                   id="biz-budget"
@@ -480,15 +482,15 @@ export function BusinessProfileTab({
                   max="1000000000"
                   value={draft.monthly_budget || ''}
                   onChange={(e) => setField('monthly_budget', e.target.value)}
-                  placeholder="Ví dụ: 50000000"
+                  placeholder={t('settings.businessProfile.monthlyBudgetPlaceholder')}
                   className="w-full h-11 px-3.5 bg-[#0a0e18] text-[#dfe2f1] placeholder:text-[#908fa0] rounded-lg text-sm border border-[#464554] focus:outline-none focus:border-[#8083ff] transition-all font-mono disabled:opacity-60 disabled:cursor-not-allowed"
                 />
               </div>
 
-              {/* Đơn vị tiền */}
+              {/* Currency */}
               <div className="flex flex-col gap-1.5">
                 <label htmlFor="biz-currency" className="text-xs font-medium text-[#c7c4d7]">
-                  Đơn vị tiền tệ
+                  {t('settings.businessProfile.currencyLabel')}
                 </label>
                 <select
                   id="biz-currency"
@@ -497,20 +499,20 @@ export function BusinessProfileTab({
                   onChange={(e) => setField('currency', e.target.value)}
                   className="w-full h-11 px-3.5 bg-[#0a0e18] text-[#dfe2f1] rounded-lg text-sm border border-[#464554] focus:outline-none focus:border-[#8083ff] transition-all font-mono disabled:opacity-60 disabled:cursor-not-allowed"
                 >
-                  <option value="VND">VND (Việt Nam Đồng)</option>
-                  <option value="USD">USD (Đô la Mỹ)</option>
+                  <option value="VND">VND</option>
+                  <option value="USD">USD</option>
                 </select>
               </div>
 
-              {/* Kênh tiếp thị ưu tiên */}
+              {/* Preferred channels */}
               <div className="sm:col-span-2 pt-2">
                 <div className="flex items-center gap-2 mb-2">
                   <Layers className="w-4 h-4 text-[#8083ff]" />
                   <span className="text-xs font-medium text-[#c7c4d7]">
-                    Kênh tiếp thị ưu tiên
+                    {t('settings.businessProfile.channelsLabel')}
                   </span>
                   {!canEdit && (
-                    <span className="text-[10px] text-[#908fa0] italic">(Chỉ xem)</span>
+                    <span className="text-[10px] text-[#908fa0] italic">{t('settings.businessProfile.readOnlyBadgeShort')}</span>
                   )}
                 </div>
                 <div className={!canEdit ? 'pointer-events-none opacity-85' : ''}>
@@ -532,7 +534,7 @@ export function BusinessProfileTab({
                 disabled={!hasChanges || isActionBusy}
                 className="px-4 py-2 rounded-lg border border-[#464554] hover:bg-[#262a35] text-[#dfe2f1] text-sm font-medium transition-colors disabled:opacity-50"
               >
-                Hủy thay đổi
+                {t('settings.businessProfile.cancelChanges')}
               </button>
               <button
                 type="submit"
@@ -540,7 +542,7 @@ export function BusinessProfileTab({
                 className="px-5 py-2 rounded-lg bg-[#28a745] hover:bg-[#218838] text-white text-sm font-semibold flex items-center gap-1.5 transition-colors shadow-sm disabled:opacity-50"
               >
                 {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-                <span>{isSaving ? 'Đang lưu…' : isExistingProfile ? 'Lưu hồ sơ ✓' : 'Khởi tạo hồ sơ ✓'}</span>
+                <span>{isSaving ? t('common.saving') : isExistingProfile ? t('settings.businessProfile.saveProfile') : t('settings.businessProfile.initProfile')}</span>
               </button>
             </div>
           )}

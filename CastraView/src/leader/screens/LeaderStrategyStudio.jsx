@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useLanguage } from '@/hooks/useLanguage'
 import PropTypes from 'prop-types'
 import {
   Brain,
@@ -116,6 +117,7 @@ const TACTICAL_ALLOCATION = [
  * docs/Leader FORM/stitch_castravision_core_workflows_ui/leader_workspace_strategy_studio/leader_workspace_strategy_studio.html
  */
 export default function LeaderStrategyStudio({ setPage, notify }) {
+  const { t } = useLanguage()
   // Global Inference Constraint Toggles
   const [brandSafety, setBrandSafety] = useState(true)
   const [budgetRealloc, setBudgetRealloc] = useState(false)
@@ -168,24 +170,24 @@ export default function LeaderStrategyStudio({ setPage, notify }) {
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#8083ff] shadow-sm shadow-[#8083ff]/50" />
                 <span className="text-[11px] font-mono uppercase tracking-wider text-[#c7c4d7] font-semibold">
-                  Autonomous Architecture Control
+                  {t('leaderPages.strategyStudio.title')}
                 </span>
               </div>
               <h1 className="text-xl sm:text-2xl font-bold text-[#dfe2f1] tracking-tight m-0">
                 Macro Strategy Overview &amp; AI Governance
               </h1>
               <p className="text-xs sm:text-sm text-[#c7c4d7] m-0">
-                Review AI-generated macro marketing strategies, evaluate risk matrices, and enforce global inference guardrails across growth squads.
+                {t('leaderPages.strategyStudio.subtitle')}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <button
                 type="button"
                 className="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[#464554] text-[#dfe2f1] text-[13px] font-semibold hover:bg-[#262a35] transition-colors"
-                onClick={() => notify?.('New Global Strategy optimization cycle initialized.')}
+                onClick={() => notify?.(`${t('leaderPages.strategyStudio.newStrategy')} optimization cycle initialized.`)}
               >
                 <PlusCircle className="w-4 h-4 text-[#8083ff]" />
-                <span>New Global Strategy</span>
+                <span>{t('leaderPages.strategyStudio.newStrategy')}</span>
               </button>
               <button
                 type="button"
@@ -193,7 +195,7 @@ export default function LeaderStrategyStudio({ setPage, notify }) {
                 onClick={() => notify?.('Supervised Governance parameters: Tier-1 inference policies active.')}
               >
                 <Sliders className="w-4 h-4 text-[#03b5d3]" />
-                <span>Governance Settings</span>
+                <span>{t('leaderPages.strategyStudio.governanceSettings')}</span>
               </button>
             </div>
           </div>
@@ -205,7 +207,7 @@ export default function LeaderStrategyStudio({ setPage, notify }) {
           <div className="bg-[#1c1f2a] border border-[#464554] rounded-lg p-5 flex flex-col justify-between">
             <div className="flex items-center justify-between text-[#c7c4d7]">
               <span className="text-[11px] font-mono uppercase tracking-wider font-semibold">
-                Aggregate Strategy Confidence
+                {t('leaderPages.strategyStudio.aggregateConfidence')}
               </span>
               <Brain className="w-4 h-4 text-[#03b5d3]" />
             </div>
@@ -225,7 +227,7 @@ export default function LeaderStrategyStudio({ setPage, notify }) {
           <div className="bg-[#1c1f2a] border border-[#464554] rounded-lg p-5 flex flex-col justify-between">
             <div className="flex items-center justify-between text-[#c7c4d7]">
               <span className="text-[11px] font-mono uppercase tracking-wider font-semibold">
-                Active Algorithmic Directives
+                {t('leaderPages.strategyStudio.activeDirectives')}
               </span>
               <Layers className="w-4 h-4 text-[#8083ff]" />
             </div>

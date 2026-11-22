@@ -83,7 +83,9 @@ export function SystemAdminSidebar({ activeTab, onNavigate, isDrawer = false, on
                 type="button"
                 className={`sa-nav-item ${isActive ? 'active' : ''}`}
                 onClick={() => {
-                  onNavigate(item.id)
+                  if (!isActive) {
+                    onNavigate(item.id)
+                  }
                   if (isDrawer && onClose) onClose()
                 }}
               >

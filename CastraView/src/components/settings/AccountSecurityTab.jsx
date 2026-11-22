@@ -128,7 +128,7 @@ export function AccountSecurityTab({
   const handleResetPersonal = () => {
     setFullName(initialFullName)
     setJobTitle(initialJobTitle)
-    setPersonalMsg({ text: 'Đã hoàn tác các thay đổi chưa lưu.', type: 'info' })
+    setPersonalMsg({ text: t('settings.accountSecurity.undoSuccess'), type: 'info' })
     setTimeout(() => setPersonalMsg({ text: '', type: '' }), 3000)
   }
 
@@ -138,7 +138,7 @@ export function AccountSecurityTab({
     const cleanJobTitle = jobTitle.trim()
 
     if (!cleanFullName) {
-      setPersonalMsg({ text: 'Họ và tên không được để trống.', type: 'error' })
+      setPersonalMsg({ text: t('settings.accountSecurity.fullNameRequired'), type: 'error' })
       return
     }
 
@@ -159,7 +159,9 @@ export function AccountSecurityTab({
         if (authError) {
           // Operation A failed: preserve existing profile data, report error, do not proceed to Operation B
           setPersonalMsg({
-            text: `Lỗi cập nhật tài khoản: ${authError.message || 'Không thể lưu Auth metadata'}.`,
+            text: t('settings.accountSecurity.authErrorPrefix', {
+              error: authError.message || t('settings.accountSecurity.authErrorDefault')
+            }),
             type: 'error',
           })
           return
@@ -191,14 +193,16 @@ export function AccountSecurityTab({
         // --- Evaluate persistence results ---
         if (!profileSyncError) {
           // Both operations succeeded
-          const fullSuccessMsg = 'Cập nhật thông tin cá nhân và đồng bộ hồ sơ công khai thành công.'
+          const fullSuccessMsg = t('settings.accountSecurity.fullSuccess')
           setPersonalMsg({ text: fullSuccessMsg, type: 'success' })
           if (notify) notify(fullSuccessMsg)
         } else {
           // Partial Failure: Auth succeeded, but public.profiles failed
-          const partialMsg = `Thông tin tài khoản đã được lưu, nhưng đồng bộ hồ sơ công khai (public.profiles) chưa hoàn tất: ${profileSyncError.message || 'Lỗi quyền RLS'}.`
+          const partialMsg = t('settings.accountSecurity.partialWarning', {
+            error: profileSyncError.message || 'RLS'
+          })
           setPersonalMsg({ text: partialMsg, type: 'warning' })
-          if (notify) notify('Đã lưu thông tin xác thực (đồng bộ hồ sơ công khai thất bại).')
+          if (notify) notify(t('settings.accountSecurity.partialNotify'))
         }
       } else {
         // Fallback for demo or local session
@@ -212,13 +216,13 @@ export function AccountSecurityTab({
             },
           })
         }
-        const demoMsg = 'Đã cập nhật thông tin cá nhân (chế độ Demo).'
+        const demoMsg = t('settings.accountSecurity.demoSuccess')
         setPersonalMsg({ text: demoMsg, type: 'success' })
         if (notify) notify(demoMsg)
       }
     } catch (err) {
       setPersonalMsg({
-        text: err.message || 'Không thể cập nhật thông tin cá nhân.',
+        text: err.message || t('settings.accountSecurity.personalErrorDefault'),
         type: 'error',
       })
     } finally {
@@ -233,27 +237,25 @@ export function AccountSecurityTab({
 
     // 1. Validation check
     if (!currentPassword) {
-      setPasswordError('Vui lòng nhập mật khẩu hiện tại.')
+      setPasswordError(t('settings.accountSecurity.currentPasswordRequired'))
       return
     }
     if (!allRulesPassed) {
-      setPasswordError('Mật khẩu mới chưa thỏa mãn đủ tiêu chuẩn bảo mật.')
+      setPasswordError(t('settings.accountSecurity.securityStandardError'))
       return
     }
     if (!passwordsMatch) {
-      setPasswordError('Mật khẩu xác nhận không khớp với mật khẩu mới.')
+      setPasswordError(t('settings.accountSecurity.mismatchError'))
       return
     }
     if (newPassword === currentPassword) {
-      setPasswordError('Mật khẩu mới không được trùng với mật khẩu hiện tại.')
+      setPasswordError(t('settings.accountSecurity.samePasswordError'))
       return
     }
 
     // 2. Demo mode check: strictly DO NOT simulate password updates
     if (!supabase || isDemoUser || !user?.id) {
-      setPasswordError(
-        'Tính năng đổi mật khẩu yêu cầu tài khoản Supabase thực và không khả dụng trong chế độ Demo.'
-      )
+      setPasswordError(t('settings.accountSecurity.demoPasswordUnavailable'))
       return
     }
 
@@ -266,7 +268,7 @@ export function AccountSecurityTab({
       })
 
       if (signInErr) {
-        setPasswordError('Mật khẩu hiện tại không chính xác.')
+        setPasswordError(t('settings.accountSecurity.wrongCurrentPassword'))
         setUpdatingPassword(false)
         return
       }
@@ -277,19 +279,19 @@ export function AccountSecurityTab({
       })
 
       if (updateErr) {
-        setPasswordError(updateErr.message || 'Không thể cập nhật mật khẩu.')
+        setPasswordError(updateErr.message || t('settings.accountSecurity.passwordSystemError'))
         setUpdatingPassword(false)
         return
       }
 
       // 5. Success confirmation
-      setPasswordSuccess('Mật khẩu đã được cập nhật thành công.')
+      setPasswordSuccess(t('settings.accountSecurity.changePasswordSuccess'))
       setCurrentPassword('')
       setNewPassword('')
       setConfirmPassword('')
-      if (notify) notify('Đổi mật khẩu thành công.')
+      if (notify) notify(t('settings.accountSecurity.changePasswordNotify'))
     } catch (err) {
-      setPasswordError(err.message || 'Lỗi hệ thống khi cập nhật mật khẩu.')
+      setPasswordError(err.message || t('settings.accountSecurity.passwordSystemError'))
     } finally {
       setUpdatingPassword(false)
     }
@@ -374,7 +376,7 @@ export function AccountSecurityTab({
                   htmlFor="input-fullname"
                   className="text-xs font-medium text-[#c7c4d7]"
                 >
-                  Họ và tên
+                  {t('settings.accountSecurity.fullName')}
                 </label>
                 <div className="relative">
                   <input
@@ -384,7 +386,7 @@ export function AccountSecurityTab({
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     className="w-full h-11 px-3.5 bg-[#0a0e18] text-[#dfe2f1] placeholder:text-[#908fa0] rounded-lg text-sm border border-[#464554] focus:outline-none focus:border-[#8083ff] transition-all"
-                    placeholder="Nhập họ và tên..."
+                    placeholder={t('settings.accountSecurity.fullNamePlaceholder')}
                   />
                 </div>
               </div>
@@ -395,7 +397,7 @@ export function AccountSecurityTab({
                   htmlFor="input-jobtitle"
                   className="text-xs font-medium text-[#c7c4d7]"
                 >
-                  Chức danh
+                  {t('settings.accountSecurity.jobTitle')}
                 </label>
                 <div className="relative">
                   <input
@@ -405,7 +407,7 @@ export function AccountSecurityTab({
                     value={jobTitle}
                     onChange={(e) => setJobTitle(e.target.value)}
                     className="w-full h-11 px-3.5 bg-[#0a0e18] text-[#dfe2f1] placeholder:text-[#908fa0] rounded-lg text-sm border border-[#464554] focus:outline-none focus:border-[#8083ff] transition-all"
-                    placeholder="Nhập chức danh..."
+                    placeholder={t('settings.accountSecurity.jobTitlePlaceholder')}
                   />
                 </div>
               </div>
@@ -417,7 +419,7 @@ export function AccountSecurityTab({
                   className="text-xs font-medium text-[#908fa0] flex items-center gap-1.5"
                 >
                   <Lock className="w-3.5 h-3.5 text-[#908fa0]" />
-                  <span>Địa chỉ Email</span>
+                  <span>{t('settings.accountSecurity.email')}</span>
                 </label>
                 <div className="relative">
                   <input
@@ -439,7 +441,7 @@ export function AccountSecurityTab({
                   className="text-xs font-medium text-[#908fa0] flex items-center gap-1.5"
                 >
                   <Lock className="w-3.5 h-3.5 text-[#908fa0]" />
-                  <span>Vai trò hiện tại</span>
+                  <span>{t('settings.accountSecurity.role')}</span>
                 </label>
                 <div className="relative">
                   <input
@@ -520,7 +522,7 @@ export function AccountSecurityTab({
                 htmlFor="pwd-current"
                 className="text-xs font-medium text-[#c7c4d7]"
               >
-                Mật khẩu hiện tại
+                {t('settings.accountSecurity.currentPassword')}
               </label>
               <div className="relative">
                 <input
@@ -529,7 +531,7 @@ export function AccountSecurityTab({
                   required
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
-                  placeholder="Nhập mật khẩu hiện tại..."
+                  placeholder={t('settings.accountSecurity.currentPasswordPlaceholder')}
                   className="w-full h-11 pl-3.5 pr-10 bg-[#0a0e18] text-[#dfe2f1] placeholder:text-[#908fa0] rounded-lg text-sm border border-[#464554] focus:outline-none focus:border-[#8083ff] transition-all"
                 />
                 <button
@@ -552,7 +554,7 @@ export function AccountSecurityTab({
                 htmlFor="pwd-new"
                 className="text-xs font-medium text-[#c7c4d7]"
               >
-                Mật khẩu mới
+                {t('settings.accountSecurity.newPassword')}
               </label>
               <div className="relative">
                 <input
@@ -561,7 +563,7 @@ export function AccountSecurityTab({
                   required
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  placeholder="Nhập mật khẩu mới..."
+                  placeholder={t('settings.accountSecurity.newPasswordPlaceholder')}
                   className="w-full h-11 pl-3.5 pr-10 bg-[#0a0e18] text-[#dfe2f1] placeholder:text-[#908fa0] rounded-lg text-sm border border-[#464554] focus:outline-none focus:border-[#8083ff] transition-all"
                 />
                 <button
@@ -584,7 +586,7 @@ export function AccountSecurityTab({
                 htmlFor="pwd-confirm"
                 className="text-xs font-medium text-[#c7c4d7]"
               >
-                Xác nhận mật khẩu mới
+                {t('settings.accountSecurity.confirmPassword')}
               </label>
               <div className="relative">
                 <input
@@ -593,7 +595,7 @@ export function AccountSecurityTab({
                   required
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  placeholder="Xác nhận lại mật khẩu..."
+                  placeholder={t('settings.accountSecurity.confirmPasswordPlaceholder')}
                   className="w-full h-11 pl-3.5 pr-10 bg-[#0a0e18] text-[#dfe2f1] placeholder:text-[#908fa0] rounded-lg text-sm border border-[#464554] focus:outline-none focus:border-[#8083ff] transition-all"
                 />
                 <button
@@ -611,7 +613,7 @@ export function AccountSecurityTab({
               {showMismatch && (
                 <p className="text-[#ffb4ab] text-xs flex items-center gap-1 mt-1">
                   <AlertCircle className="w-3.5 h-3.5" />
-                  <span>Mật khẩu xác nhận không khớp</span>
+                  <span>{t('settings.accountSecurity.passwordMismatch')}</span>
                 </p>
               )}
             </div>
@@ -619,7 +621,7 @@ export function AccountSecurityTab({
             {/* Password Requirements Checklist */}
             <div className="p-3.5 rounded-lg bg-[#0a0e18] border border-[#464554]/60 space-y-2">
               <span className="text-[11px] font-mono uppercase tracking-wider text-[#908fa0] font-semibold">
-                Tiêu chuẩn mật khẩu
+                {t('settings.accountSecurity.standardsTitle')}
               </span>
               <ul className="space-y-1.5 text-xs">
                 <li
@@ -632,7 +634,7 @@ export function AccountSecurityTab({
                   ) : (
                     <Circle className="w-3.5 h-3.5 text-[#908fa0]" />
                   )}
-                  <span>Tối thiểu 8 ký tự</span>
+                  <span>{t('settings.accountSecurity.ruleMinLength')}</span>
                 </li>
                 <li
                   className={`flex items-center gap-2 ${
@@ -644,7 +646,7 @@ export function AccountSecurityTab({
                   ) : (
                     <Circle className="w-3.5 h-3.5 text-[#908fa0]" />
                   )}
-                  <span>Chứa ít nhất một chữ in hoa (A-Z)</span>
+                  <span>{t('settings.accountSecurity.ruleUppercase')}</span>
                 </li>
                 <li
                   className={`flex items-center gap-2 ${
@@ -656,7 +658,7 @@ export function AccountSecurityTab({
                   ) : (
                     <Circle className="w-3.5 h-3.5 text-[#908fa0]" />
                   )}
-                  <span>Chứa số (0-9) hoặc ký tự đặc biệt (!@#$…)</span>
+                  <span>{t('settings.accountSecurity.ruleSpecialChar')}</span>
                 </li>
               </ul>
             </div>

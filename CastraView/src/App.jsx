@@ -22,7 +22,6 @@ import CompetitorInsightsPage from './pages/CompetitorInsightsPage'
 import BudgetOptimizationPage from './pages/BudgetOptimizationPage'
 import RecommendationReviewPage from './pages/RecommendationReviewPage'
 import ReportsPage from './pages/ReportsPage'
-import DashboardPreviewPage from './preview/DashboardPreviewPage'
 import SettingsPage from './pages/SettingsPage'
 import ChannelPicker from './components/ChannelPicker'
 import { supabase } from './lib/supabase'
@@ -75,7 +74,7 @@ function Heading({ eyebrow, title, subtitle, children }) {
 function Notice({ kind = 'error', children }) { return <div className={`notice ${kind}`} role={kind === 'error' ? 'alert' : 'status'}>{children}</div> }
 function Toast({ message, clear }) { return message && <div className="toast" role="status"><b>✓</b>{message}<button onClick={clear} aria-label="Dismiss notification">×</button></div> }
 
-function AuthScreen({ mode, setMode, onLogin, busy, error }) {
+function AuthScreen({ mode, setMode, onLogin, onDemoLogin, busy, error }) {
   const { t, language, setLanguage } = useLanguage()
   const signup = mode === 'signup'
   const [email, setEmail] = useState('')
@@ -199,6 +198,76 @@ function AuthScreen({ mode, setMode, onLogin, busy, error }) {
               {signup ? t('auth.switchSignIn') : t('auth.switchSignUp')}
             </button>
           </div>
+
+          {onDemoLogin && (
+            <div style={{ marginTop: '20px', paddingTop: '16px', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+              <div style={{ fontSize: '12px', fontWeight: 600, color: '#94a3b8', textAlign: 'center', marginBottom: '10px' }}>
+                {language === 'vi' ? '⚡ Tài khoản chính thức' : '⚡ Official Test Accounts'}
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+                <button
+                  type="button"
+                  onClick={() => onDemoLogin('system_admin')}
+                  style={{
+                    background: '#131d2e',
+                    border: '1px solid #1e293b',
+                    borderRadius: '8px',
+                    padding: '8px',
+                    textAlign: 'left',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <div style={{ fontSize: '11px', fontWeight: 700, color: '#60a5fa' }}>System Admin</div>
+                  <div style={{ fontSize: '10px', color: '#94a3b8', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>tritran0932523321@gmail.com</div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onDemoLogin('manager')}
+                  style={{
+                    background: '#131d2e',
+                    border: '1px solid #1e293b',
+                    borderRadius: '8px',
+                    padding: '8px',
+                    textAlign: 'left',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <div style={{ fontSize: '11px', fontWeight: 700, color: '#a78bfa' }}>Marketing Manager</div>
+                  <div style={{ fontSize: '10px', color: '#94a3b8', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>GRFDonk@gmail.com</div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onDemoLogin('leader')}
+                  style={{
+                    background: '#131d2e',
+                    border: '1px solid #1e293b',
+                    borderRadius: '8px',
+                    padding: '8px',
+                    textAlign: 'left',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <div style={{ fontSize: '11px', fontWeight: 700, color: '#34d399' }}>Leader</div>
+                  <div style={{ fontSize: '10px', color: '#94a3b8', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>tranthanhtri2@gmail.com</div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onDemoLogin('member')}
+                  style={{
+                    background: '#131d2e',
+                    border: '1px solid #1e293b',
+                    borderRadius: '8px',
+                    padding: '8px',
+                    textAlign: 'left',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <div style={{ fontSize: '11px', fontWeight: 700, color: '#fbbf24' }}>Employee</div>
+                  <div style={{ fontSize: '10px', color: '#94a3b8', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>Bengin2@gmail.com</div>
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       </main>
       <footer className="auth-footer">
@@ -853,7 +922,8 @@ function clearDemoSession() {
 }
 
 function getValidPageForRole(pageKey, role) {
-  if (!pageKey || typeof pageKey !== 'string') return 'overview'
+  const fallback = role === 'system_admin' ? 'sa-dashboard' : 'overview'
+  if (!pageKey || typeof pageKey !== 'string') return fallback
   const cleanKey = pageKey.trim().toLowerCase()
 
   const ROLE_ALLOWED_PAGES = {
@@ -869,7 +939,7 @@ function getValidPageForRole(pageKey, role) {
       'budget', 'insights', 'import',
     ]),
     manager: new Set([
-      'overview', 'members', 'roles', 'approvals', 'audit', 'budget',
+      'overview', 'admin', 'members', 'roles', 'approvals', 'audit', 'audit-details', 'budget',
       'budget-review', 'reports', 'insights', 'import', 'content', 'profile',
     ]),
     system_admin: new Set([
@@ -881,7 +951,7 @@ function getValidPageForRole(pageKey, role) {
   if (allowed && allowed.has(cleanKey)) {
     return cleanKey
   }
-  return 'overview'
+  return fallback
 }
 
 function WorkspaceApp() {
@@ -899,18 +969,21 @@ function WorkspaceApp() {
   const [error, setError] = useState('')
   const [toast, setToast] = useState('')
   const [selectedProposal, setSelectedProposal] = useState(null)
+  const bootedRef = useRef(false)
 
   const actorRole = resolveActorRole(user, membership)
 
   const setPage = useCallback((nextPage) => {
-    setPageState(nextPage)
+    if (!nextPage || typeof nextPage !== 'string') return
+    const targetPage = nextPage.trim()
     try {
-      if (typeof window !== 'undefined' && window.localStorage && typeof nextPage === 'string') {
-        window.localStorage.setItem(PAGE_STORAGE_KEY, nextPage)
+      if (typeof window !== 'undefined' && window.localStorage) {
+        window.localStorage.setItem(PAGE_STORAGE_KEY, targetPage)
       }
     } catch {
       // Safe fallback
     }
+    setPageState((currentPage) => (currentPage === targetPage ? currentPage : targetPage))
   }, [])
 
   const handleDemoLogin = useCallback((roleKey, targetPage = null) => {
@@ -1048,6 +1121,9 @@ function WorkspaceApp() {
   }, [setPage])
 
   useEffect(() => {
+    if (bootedRef.current) return
+    bootedRef.current = true
+
     async function boot() {
       try {
         // 1. Absolute Priority: Real Supabase Session
@@ -1114,19 +1190,27 @@ function WorkspaceApp() {
           setUser(nextSession.user)
           await loadUserRoleAndData(nextSession.user)
         } else if (!nextSession) {
-          setUser(null)
-          setMembership(null)
-          setProfile(null)
-          setStrategy(null)
-          setPageState('overview')
-          clearDemoSession()
+          const hasDevDemo =
+            import.meta.env.DEV &&
+            typeof window !== 'undefined' &&
+            Boolean(localStorage.getItem(DEMO_STORAGE_KEY)) &&
+            DEMO_ROLES.includes(localStorage.getItem(DEMO_STORAGE_KEY))
+
+          if (!hasDevDemo) {
+            setUser(null)
+            setMembership(null)
+            setProfile(null)
+            setStrategy(null)
+            setPageState('overview')
+            clearDemoSession()
+          }
         }
       })
       return () => {
         listener?.subscription?.unsubscribe()
       }
     }
-  }, [handleDemoLogin, loadUserRoleAndData, membership, refreshData])
+  }, [handleDemoLogin, loadUserRoleAndData, refreshData])
 
   async function handleLogin(email, password, isSignup = false) {
     setBusy(true)
@@ -1174,7 +1258,19 @@ function WorkspaceApp() {
         }
       }
 
-      // 2. Fallback to Django API session if Supabase is not configured or user is stored locally
+      // 2. Fallback to official demo accounts in DEV mode if email matches
+      if (import.meta.env.DEV) {
+        const matchedRole = Object.keys(DEMO_USERS).find(
+          (k) => DEMO_USERS[k].email.toLowerCase() === email.trim().toLowerCase()
+        )
+        if (matchedRole) {
+          handleDemoLogin(matchedRole)
+          setToast(`Signed in as ${matchedRole.toUpperCase()}`)
+          return
+        }
+      }
+
+      // 3. Fallback to Django API session if Supabase is not configured or user is stored locally
       try {
         const endpoint = isSignup ? 'auth/register/' : 'auth/login/'
         const res = await api(endpoint, {
@@ -1265,6 +1361,7 @@ function WorkspaceApp() {
         mode={authMode}
         setMode={setAuthMode}
         onLogin={handleLogin}
+        onDemoLogin={handleDemoLogin}
         busy={busy}
         error={error || backendError}
       />
@@ -1596,41 +1693,10 @@ function WorkspaceApp() {
   )
 }
 
-function AppContent() {
-  // ─── Development Preview Route (/dashboard-preview) ───────────────────────
-  const isPreviewPath =
-    typeof window !== 'undefined' &&
-    (window.location.pathname === '/dashboard-preview' ||
-      window.location.pathname.startsWith('/dashboard-preview/') ||
-      window.location.hash === '#/dashboard-preview')
-
-  if (isPreviewPath) {
-    if (import.meta.env.DEV) {
-      return <DashboardPreviewPage onExit={() => { window.location.href = '/' }} />
-    }
-    return (
-      <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', background: '#070b14', color: '#f1f5f9', fontFamily: 'sans-serif', padding: 24, textAlign: 'center' }}>
-        <div style={{ maxWidth: 440, padding: 32, background: '#0e1726', border: '1px solid #1e293b', borderRadius: 12 }}>
-          <div style={{ fontSize: 40, marginBottom: 16 }}>🔒</div>
-          <h1 style={{ fontSize: 20, marginBottom: 8, fontWeight: 700 }}>404 — Not Found</h1>
-          <p style={{ color: '#94a3b8', fontSize: 14, marginBottom: 20 }}>
-            The requested development preview page is not accessible in production.
-          </p>
-          <a href="/" style={{ display: 'inline-block', padding: '10px 18px', background: '#4f46e5', color: '#fff', borderRadius: 8, textDecoration: 'none', fontSize: 13, fontWeight: 600 }}>
-            Return to Login
-          </a>
-        </div>
-      </div>
-    )
-  }
-
-  return <WorkspaceApp />
-}
-
 function App() {
   return (
     <LanguageProvider>
-      <AppContent />
+      <WorkspaceApp />
     </LanguageProvider>
   )
 }

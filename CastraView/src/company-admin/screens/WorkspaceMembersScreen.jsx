@@ -1,4 +1,5 @@
 import { useMemo, useState, useEffect, useRef } from 'react'
+import { useLanguage } from '@/hooks/useLanguage'
 import {
   PageHeader,
   PrimaryButton,
@@ -32,6 +33,7 @@ export default function WorkspaceMembersScreen({
   notify,
   currentUser,
 }) {
+  const { t } = useLanguage()
   const [search, setSearch] = useState('')
   const [roleFilter, setRoleFilter] = useState('All Roles')
   const [statusFilter, setStatusFilter] = useState('All Statuses')
@@ -199,20 +201,20 @@ export default function WorkspaceMembersScreen({
       {/* ─── 1. PAGE HEADER (Figma Exact) ──────────────────────────────────── */}
       <PageHeader
         badge="● FR06 RBAC ENGINE • CASTRAVISION ENGINE V4.2.1 • Policy Active"
-        title="Workspace Members & Access Control"
-        subtitle="Manage workspace members, assign RBAC privileges (Admin, Manager, Member), and govern workspace access."
+        title={t('marketingManager.members.title')}
+        subtitle={t('marketingManager.members.subtitle')}
         actions={
           <div className="ca-members-header-actions">
             <SecondaryButton onClick={handleExportDirectory}>
               <IconDownload size={15} style={{ marginRight: 6 }} />
-              Export Directory
+              {t('marketingManager.members.exportDirectory')}
             </SecondaryButton>
             <SecondaryButton onClick={() => onNavigate?.('roles')}>
               <IconShield size={15} style={{ marginRight: 6 }} />
-              Role Permissions Matrix
+              {t('marketingManager.members.rolePermissionsMatrix')}
             </SecondaryButton>
             <PrimaryButton onClick={onOpenInvite}>
-              + Invite Member
+              + {t('marketingManager.members.inviteMember')}
             </PrimaryButton>
           </div>
         }
@@ -225,12 +227,12 @@ export default function WorkspaceMembersScreen({
             <IconShield size={18} />
           </div>
           <div>
-            <strong style={{ color: '#ffffff' }}>Policy Notice:</strong> The last Marketing Manager cannot be removed or demoted from this tenant.
+            <strong style={{ color: '#ffffff' }}>{t('marketingManager.members.policyNoticePrefix')}</strong> {t('marketingManager.members.policyNoticeText')}
           </div>
         </div>
         <div className="ca-policy-enforced-pill">
           <IconLock size={12} />
-          <span>ENFORCED BY PLATFORM ROUTER</span>
+          <span>{t('marketingManager.members.enforcedByRouter')}</span>
         </div>
       </div>
 
@@ -245,10 +247,10 @@ export default function WorkspaceMembersScreen({
             <div className="ca-workspace-titles">
               <div className="ca-workspace-name-badges">
                 <span className="ca-workspace-brand-name">{workspace.name || 'Acme Corp'}</span>
-                <span className="ca-tier-pill-purple">ENTERPRISE TIER</span>
+                <span className="ca-tier-pill-purple">{t('marketingManager.members.enterpriseTier')}</span>
                 <span className="ca-session-pill-cyan">
                   <span className="ca-session-dot" />
-                  Active Session
+                  {t('marketingManager.members.activeSession')}
                 </span>
               </div>
               <span className="ca-workspace-uid-sub">
@@ -260,15 +262,15 @@ export default function WorkspaceMembersScreen({
           <div className="ca-members-stat-strip">
             <div className="ca-member-metric-col">
               <span className="ca-member-metric-num">{totalCount}</span>
-              <span className="ca-member-metric-label">TOTAL MEMBERS</span>
+              <span className="ca-member-metric-label">{t('marketingManager.members.kpiTotalMembers')}</span>
             </div>
             <div className="ca-member-metric-col">
               <span className="ca-member-metric-num">{activeCount}</span>
-              <span className="ca-member-metric-label">ACTIVE</span>
+              <span className="ca-member-metric-label">{t('marketingManager.members.kpiActive')}</span>
             </div>
             <div className="ca-member-metric-col">
               <span className="ca-member-metric-num">{pendingCount}</span>
-              <span className="ca-member-metric-label">PENDING</span>
+              <span className="ca-member-metric-label">{t('marketingManager.members.kpiPending')}</span>
             </div>
           </div>
         </div>
@@ -276,8 +278,8 @@ export default function WorkspaceMembersScreen({
         {/* Right Card: Role Distribution & Allocation */}
         <div className="ca-role-distribution-card">
           <div className="ca-distribution-header">
-            <span className="ca-distribution-title">Role Distribution & Allocation</span>
-            <span className="ca-compliance-status">100% capacity compliant</span>
+            <span className="ca-distribution-title">{t('marketingManager.members.roleDistribution')}</span>
+            <span className="ca-compliance-status">{t('marketingManager.members.capacityCompliant')}</span>
           </div>
 
           {/* Segmented bar */}
@@ -300,15 +302,15 @@ export default function WorkspaceMembersScreen({
           <div className="ca-distribution-legend">
             <span className="ca-dist-legend-item">
               <span className="ca-legend-dot" style={{ background: '#8b5cf6' }} />
-              <strong>Marketing Managers ({adminCount})</strong> — Full control & compliance authority
+              <strong>Marketing Managers ({adminCount})</strong> — {t('marketingManager.members.managerScopeDesc')}
             </span>
             <span className="ca-dist-legend-item">
               <span className="ca-legend-dot" style={{ background: '#06b6d4' }} />
-              <strong>Leaders ({managerCount})</strong> — Campaign execution & review
+              <strong>Leaders ({managerCount})</strong> — {t('marketingManager.members.leaderScopeDesc')}
             </span>
             <span className="ca-dist-legend-item">
               <span className="ca-legend-dot" style={{ background: '#4f46e5' }} />
-              <strong>Employees ({memberCount})</strong> — Standard read & edit scope
+              <strong>Employees ({memberCount})</strong> — {t('marketingManager.members.employeeScopeDesc')}
             </span>
           </div>
 
@@ -319,7 +321,7 @@ export default function WorkspaceMembersScreen({
                 <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
                 <polyline points="17 6 23 6 23 12" />
               </svg>
-              <span>Access churn rate over 30 days: <strong>0.00%</strong></span>
+              <span>{t('marketingManager.members.churnRate')} <strong>0.00%</strong></span>
             </div>
             <svg width="90" height="20" viewBox="0 0 90 20" fill="none">
               <path
@@ -348,7 +350,7 @@ export default function WorkspaceMembersScreen({
             <input
               type="text"
               className="ca-search-box-input"
-              placeholder="Search by name or email..."
+              placeholder={t('marketingManager.members.searchPlaceholder')}
               value={search}
               onChange={(e) => {
                 setSearch(e.target.value)
@@ -376,10 +378,10 @@ export default function WorkspaceMembersScreen({
               setPage(1)
             }}
           >
-            <option value="All Roles">Role: All Roles</option>
-            <option value="Admin">Role: Marketing Manager</option>
-            <option value="Manager">Role: Leader</option>
-            <option value="Member">Role: Employee</option>
+            <option value="All Roles">{t('marketingManager.members.filterAllRoles')}</option>
+            <option value="Admin">{t('marketingManager.members.filterAdmin')}</option>
+            <option value="Manager">{t('marketingManager.members.filterLeader')}</option>
+            <option value="Member">{t('marketingManager.members.filterEmployee')}</option>
           </select>
 
           {/* Status Filter Dropdown */}
@@ -391,9 +393,9 @@ export default function WorkspaceMembersScreen({
               setPage(1)
             }}
           >
-            <option value="All Statuses">Status: All Statuses</option>
-            <option value="Active">Status: Active</option>
-            <option value="Pending">Status: Pending</option>
+            <option value="All Statuses">{t('marketingManager.members.filterAllStatuses')}</option>
+            <option value="Active">{t('marketingManager.members.filterActive')}</option>
+            <option value="Pending">{t('marketingManager.members.filterPending')}</option>
           </select>
 
           {/* Reset Filters Link */}
@@ -403,7 +405,7 @@ export default function WorkspaceMembersScreen({
               className="ca-reset-filters-btn"
               onClick={handleResetFilters}
             >
-              Reset filters
+              {t('common.reset')}
             </button>
           )}
         </div>
@@ -411,7 +413,7 @@ export default function WorkspaceMembersScreen({
         <div className="ca-filter-bar-right">
           <div className="ca-showing-count-indicator">
             <span className="ca-showing-dot" />
-            <span>Showing {filteredMembers.length} of {totalCount} workspace members</span>
+            <span>{t('marketingManager.members.showingMembers', { count: filteredMembers.length, total: totalCount })}</span>
           </div>
         </div>
       </div>
@@ -424,7 +426,7 @@ export default function WorkspaceMembersScreen({
             <div className="ca-empty-search-icon-circle">
               <IconUserSearch size={32} />
             </div>
-            <h3 className="ca-empty-search-title">No members found matching your search</h3>
+            <h3 className="ca-empty-search-title">{t('marketingManager.members.noMembersFound')}</h3>
             <p className="ca-empty-search-desc">
               No active seats or pending invitations matched &ldquo;<strong>{search || 'your filters'}</strong>&rdquo;. Check for typos or try clearing your active search filters.
             </p>
@@ -547,14 +549,14 @@ export default function WorkspaceMembersScreen({
                               className="ca-menu-item-btn"
                               onClick={() => handleOpenChangeRole(m)}
                             >
-                              <span>Change Role</span>
+                              <span>{t('marketingManager.members.actionChangeRole')}</span>
                             </button>
                             <button
                               type="button"
                               className="ca-menu-item-btn ca-menu-item-destructive"
                               onClick={() => handleOpenRemove(m)}
                             >
-                              <span>Remove Member</span>
+                              <span>{t('marketingManager.members.actionRemove')}</span>
                             </button>
                           </div>
                         )}

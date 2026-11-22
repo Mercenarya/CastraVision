@@ -1,0 +1,47 @@
+{
+  "authAndSessionSafety": {
+    "invalidRoleRejected": true,
+    "validDevRolePermitted": true,
+    "logoutClearsState": true
+  },
+  "navigationAndRuntime": {
+    "saMgmtEn": true,
+    "saOverviewEn": true,
+    "saBackWorksEn": true,
+    "saMgmtVi": false,
+    "saOverviewVi": false,
+    "saBackWorksVi": false,
+    "leaderDashboardEn": true,
+    "leaderDashboardVi": true,
+    "employeeDashboardEn": true,
+    "employeeDashboardVi": true
+  },
+  "translationRegression": {
+    "members": {
+      "en": true,
+      "vi": true
+    },
+    "roles": {
+      "en": true,
+      "vi": false
+    },
+    "approvals": {
+      "en": true,
+      "vi": true
+    },
+    "audit": {
+      "en": true,
+      "vi": true
+    },
+    "createCompany": {
+      "en": true,
+      "vi": true
+    },
+    "insights": {
+      "en": false,
+      "vi": true
+    }
+  },
+  "screenshots": [],
+  "consoleErrors": []
+}

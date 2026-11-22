@@ -122,7 +122,9 @@ export default function RoleSidebar({
                       : 'w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[#c7c4d7] hover:text-[#dfe2f1] hover:bg-[#262a35]/60 text-[13px] font-medium transition-all group text-left'
                   }
                   onClick={() => {
-                    onNavigate?.(item.key)
+                    if (activeKey !== item.key) {
+                      onNavigate?.(item.key)
+                    }
                     if (isDrawer && onClose) onClose()
                   }}
                   aria-current={isActive ? 'page' : undefined}
