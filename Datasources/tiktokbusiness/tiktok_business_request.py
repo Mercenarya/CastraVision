@@ -152,7 +152,7 @@ def _request_tiktok_report_page(params: Dict[str, Any]) -> Dict[str, Any]:
         "Access-Token": str(ACCESS_TOKEN).strip(),
         "Content-Type": "application/json",
     }
-    
+
     response = requests.get(
         REPORT_INTEGRATED_ENDPOINT,
         headers=headers,
@@ -229,13 +229,13 @@ def normalize_tiktok_insights(raw_data: List[Dict[str, Any]]) -> pd.DataFrame:
         impressions = int(metrics.get("impressions", 0) or 0)
         clicks = int(metrics.get("clicks", 0) or 0)
         reach = int(metrics.get("reach", 0) or 0)
-        
+
         # Chuyển đổi và doanh thu
         conversions = float(metrics.get("conversion", 0) or 0)
         # TikTok có thể ghi nhận 'total_purchase_value' hoặc 'complete_payment_value'
         revenue = float(
-            metrics.get("total_purchase_value") 
-            or metrics.get("complete_payment_value") 
+            metrics.get("total_purchase_value")
+            or metrics.get("complete_payment_value")
             or 0.0
         )
 

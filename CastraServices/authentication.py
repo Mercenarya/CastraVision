@@ -66,9 +66,7 @@ def _verified_subject(token: str) -> UUID:
         algorithm = str(header.get("alg", ""))
         if algorithm not in settings.SUPABASE_JWT_ALGORITHMS:
             raise AuthenticationError("INVALID_TOKEN", "The token algorithm is not allowed.")
-        signing_key = _jwk_client(settings.SUPABASE_JWKS_URL).get_signing_key_from_jwt(
-            token
-        )
+        signing_key = _jwk_client(settings.SUPABASE_JWKS_URL).get_signing_key_from_jwt(token)
         claims = jwt.decode(
             token,
             signing_key.key,
@@ -85,10 +83,35 @@ def _verified_subject(token: str) -> UUID:
 
 
 def authenticate_request(request: HttpRequest) -> RequestAuthContext:
-    token = _bearer_token(request)
-    user_id = _verified_subject(token)
+    from .identity import platform_role, verified_identity
+
+    token, user = verified_identity(request)
+    user_id = UUID(user["id"])
+    if platform_role(user):
+        raise WorkspaceAuthorizationError(
+            "WORKSPACE_FORBIDDEN", "Platform accounts cannot use business APIs."
+        )
     try:
-        membership = user_client(token).single_workspace_membership(user_id)
+        selected = request.headers.get("X-Workspace-ID")
+        if selected:
+            try:
+                workspace_id = UUID(selected)
+            except ValueError as exc:
+                raise WorkspaceAuthorizationError(
+                    "WORKSPACE_REQUIRED", "Select a valid Workspace."
+                ) from exc
+            access = user_client(token).rpc(
+                "platform_workspace_access", {"p_id": str(workspace_id)}
+            )
+            if not isinstance(access, dict) or type(access.get("active")) is not bool:
+                raise SupabaseAPIError("Workspace status response is invalid.")
+            if access.get("member") and not access["active"]:
+                raise WorkspaceAuthorizationError(
+                    "WORKSPACE_INACTIVE", "Doanh nghiệp đang bị tạm khóa."
+                )
+            membership = user_client(token).workspace_membership(user_id, workspace_id)
+        else:
+            membership = user_client(token).single_workspace_membership(user_id)
     except MembershipNotFound as exc:
         raise WorkspaceAuthorizationError(
             "WORKSPACE_REQUIRED", "Complete workspace onboarding before continuing."

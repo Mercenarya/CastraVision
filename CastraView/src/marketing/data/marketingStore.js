@@ -928,4 +928,3 @@ export function useManagerAssignments() {
 export function useProposals() {
   return useSyncExternalStore(subscribeToMarketingStore, getActiveProposals)
 }
-

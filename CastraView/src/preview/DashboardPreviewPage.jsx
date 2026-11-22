@@ -4,7 +4,8 @@
  * This is a development inspection tool, NOT a replacement for production authentication or RBAC.
  */
 
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { createMembershipPreview } from '../mocks/membershipPreview'
 import './preview.css'
 import CrossChannelCampaignOverview from './CrossChannelCampaignOverview'
 import MarketingManagerLayout from '../company-admin/MarketingManagerLayout'
@@ -21,14 +22,14 @@ import ReportsPage from '../pages/ReportsPage'
 
 // ─── Development Preview Mock Datasets ──────────────────────────────────────
 const MOCK_PREVIEW_PROFILE = {
-  business_name: 'Acme Fashion & Retail',
-  industry: 'Thời trang & Bán lẻ',
-  business_size: 'Medium',
-  target_customers: 'Khách hàng trẻ 18–35 tuổi yêu thích giày sneaker và thời trang streetwear năng động',
-  product_service: 'Sneakers & Streetwear Apparel',
-  primary_goal: 'Tăng trưởng doanh thu đa kênh trên Meta Ads, Google Ads và TikTok Ads',
-  monthly_budget: '50000000',
-  currency: 'VND',
+  business_name: 'Acme Corp',
+  industry: 'Enterprise SaaS',
+  business_size: 'Enterprise',
+  target_customers: 'VP Marketing, Growth Directors, and Enterprise Performance Teams',
+  product_service: 'Autonomous Multi-Channel AI Marketing Platform',
+  primary_goal: 'Scale DTC & B2B pipeline acquisition across Meta and Google Ads',
+  monthly_budget: '50000',
+  currency: 'USD',
   preferred_channels: ['Meta', 'Google Ads', 'TikTok'],
 }
 
@@ -40,36 +41,41 @@ const MOCK_PREVIEW_MEMBERSHIP = {
 
 const MOCK_PREVIEW_USERS = {
   marketing_manager: {
-    email: 'grfdonk@gmail.com',
-    full_name: 'GRF Donk (Marketing Manager)',
-    role: 'manager',
+    id: 'preview-mgr-001',
+    company_id: 'preview-comp-001',
+    email: 'sarah.jenkins@acmecorp.com',
+    full_name: 'Sarah Jenkins',
+    role: 'admin',
     workspaceRole: 'admin',
   },
   leader: {
-    email: 'tranthanhtri2@gmail.com',
-    full_name: 'Tran Thanh Tri (Leader)',
-    role: 'leader',
+    id: 'preview-ldr-001',
+    company_id: 'preview-comp-001',
+    email: 'marcus.vance@acmecorp.com',
+    full_name: 'Marcus Vance',
+    role: 'manager',
     workspaceRole: 'manager',
   },
   employee: {
-    email: 'bengin2@gmail.com',
-    full_name: 'Bengin (Member)',
+    id: 'preview-emp-001',
+    company_id: 'preview-comp-001',
+    email: 'member@acmecorp.com',
+    full_name: 'Alex Mercer',
     role: 'member',
     workspaceRole: 'member',
   },
 }
 
 const MOCK_PREVIEW_IMPORTS = [
-  { id: 'imp-001', filename: 'meta_ads_insights_test_202611.csv', row_count: 2, date: '2026-11-06' },
-  { id: 'imp-002', filename: 'google_ads_campaigns_test_202611.csv', row_count: 2, date: '2026-11-06' },
-  { id: 'imp-003', filename: 'omnichannel_marketing_summary_202611.xlsx', row_count: 6, date: '2026-11-07' },
+  { id: 'imp-001', filename: 'q3_omnichannel_performance.csv', row_count: 1420, date: '2026-10-24' },
+  { id: 'imp-002', filename: 'september_meta_roas_export.xlsx', row_count: 860, date: '2026-10-15' },
 ]
 
 const MOCK_PREVIEW_STRATEGY = {
   strategy: {
     recommended_channel: 'Meta Ads',
-    target_cpa: '37.258 ₫',
-    primary_angle: 'Chiến dịch Thu Đông tập trung video ngắn 15s và re-targeting giỏ hàng trên Meta & Google P-Max.',
+    target_cpa: '$18.50',
+    primary_angle: 'Accelerate SME customer acquisition with closed-loop AI analytics.',
   },
 }
 
@@ -80,6 +86,7 @@ export const PREVIEW_ROLES = [
 ]
 
 export default function DashboardPreviewPage({ onExit, role: defaultRole = 'marketing_manager' }) {
+  const personnelService = useMemo(() => createMembershipPreview(), [])
   const getInitialRole = () => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search)
@@ -211,7 +218,9 @@ export default function DashboardPreviewPage({ onExit, role: defaultRole = 'mark
         {/* 1. MARKETING MANAGER DASHBOARD */}
         {activeRole === 'marketing_manager' && (
           <MarketingManagerLayout
-            user={currentUser}
+            membership={{ role: 'admin', workspaceId: 'preview-workspace' }}
+            user={{ ...currentUser, id: 'preview-mm' }}
+            personnelService={personnelService}
             profile={MOCK_PREVIEW_PROFILE}
             page={previewPage}
             setPage={setPreviewPage}

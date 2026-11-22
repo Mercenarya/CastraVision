@@ -20,7 +20,7 @@ flowchart TD
     subgraph L2["2. TẦNG XỬ LÝ & BẢO MẬT (sandbox/dashboard_request.py)"]
         INIT["Khởi tạo: Nạp .env, Secret Key, Fernet Cipher"]
         ENCRYPT["Mã hóa thông tin xác thực tài khoản"]
-      
+
         subgraph ETL["Pipeline Thu Thập & Chuẩn Hóa Dữ Liệu"]
             FETCH_FB["Gọi Meta API hoặc Fallback Mock"]
             FETCH_GG["Gọi Google Ads hoặc Fallback Mock"]
@@ -47,7 +47,7 @@ flowchart TD
     subgraph L4["4. TẦNG TRÌNH DIỄN GIAO DIỆN (Display & Frontend)"]
         CLI_CONSOLE["Giao diện Console Terminal<br/>(Bảng KPI, Progress Bar, Phân bổ ngân sách)"]
         BACKEND_API["Backend Service / Mock API Server"]
-      
+
         subgraph CASTRAVIEW["CastraView (React 19 + Tailwind CSS)"]
             ROLE_ROUTER["Phân quyền vai trò theo Supabase Auth"]
             MGR_DASH["Marketing Manager: Cross-Channel Overview"]

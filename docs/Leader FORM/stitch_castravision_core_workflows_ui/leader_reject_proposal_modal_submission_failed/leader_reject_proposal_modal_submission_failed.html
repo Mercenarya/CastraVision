@@ -213,7 +213,7 @@
         confirmBtn.addEventListener('click', function() {
           const trimmed = textarea ? textarea.value.trim() : '';
           if (trimmed.length < 10) return;
-          
+
           confirmBtn.innerHTML = '<span class="material-symbols-outlined text-[16px] animate-spin">progress_activity</span><span>Logging Rejection...</span>';
           confirmBtn.disabled = true;
 

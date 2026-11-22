@@ -22,7 +22,9 @@ values
   ('22000000-0000-0000-0000-000000000002', '12000000-0000-0000-0000-000000000002', 'admin'),
   ('22000000-0000-0000-0000-000000000002', '12000000-0000-0000-0000-000000000003', 'admin');
 
-set local role authenticated;
+-- Test the underlying last-admin trigger even for an authorized DB operator.
+-- Authenticated direct writes are separately denied in membership privacy tests.
+set local role service_role;
 select set_config(
   'request.jwt.claims',
   '{"sub":"12000000-0000-0000-0000-000000000001","role":"authenticated"}',
