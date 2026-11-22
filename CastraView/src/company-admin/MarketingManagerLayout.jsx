@@ -3,16 +3,22 @@
  * Integrates the standardized Sidebar, Header, and views matching approved Figma designs.
  */
 
-import { useState, useEffect } from 'react'
-import { useLanguage } from '@/hooks/useLanguage'
+import { useState, useEffect, useCallback } from 'react'
+import LiveManagerDashboard from './screens/LiveManagerDashboard'
+import LiveAuditLog from './screens/LiveAuditLog'
+import ManagerSearch from './ManagerSearch'
+import { managerSummary } from '../services/marketingManager'
+import { useManagerQuery } from '../hooks/useManagerQuery'
+import WorkflowPerformance from '../leader/screens/WorkflowPerformance'
 import './company-admin.css'
 import MarketingManagerSidebar from './MarketingManagerSidebar'
 import MarketingManagerHeader from './MarketingManagerHeader'
-import InviteMemberModal from './screens/InviteMemberModal'
 import MarketingManagerDashboardScreen from './screens/MarketingManagerDashboardScreen'
-import WorkspaceMembersScreen from './screens/WorkspaceMembersScreen'
+import PersonnelPage from '../pages/membership/PersonnelPage'
+import { membershipService } from '../services/membership'
+import MembershipNotifications from '../pages/membership/MembershipNotifications'
 import RoleManagementScreen from './screens/RoleManagementScreen'
-import ApprovalQueueScreen from './screens/ApprovalQueueScreen'
+import WorkflowInbox from '../leader/WorkflowInbox'
 import AuditLogScreen from './screens/AuditLogScreen'
 import AuditLogDetailsScreen from './screens/AuditLogDetailsScreen'
 import {
@@ -29,14 +35,16 @@ import {
 
 export default function MarketingManagerLayout({
   user,
+  membership = null,
   profile,
   page = 'overview',
   setPage,
   onSignOut,
   notify,
+  personnelService = membershipService,
+  onSelectWorkspace,
   children,
 }) {
-  const { t } = useLanguage()
   const [workspace] = useState(() => ({
     ...INITIAL_WORKSPACE,
     name: profile?.business_name || INITIAL_WORKSPACE.name,
@@ -45,12 +53,27 @@ export default function MarketingManagerLayout({
       : INITIAL_WORKSPACE.fullName,
   }))
 
-  const [members, setMembers] = useState(INITIAL_MEMBERS)
-  const [proposals, setProposals] = useState(INITIAL_PROPOSALS)
+  const [members] = useState(INITIAL_MEMBERS)
+  const [proposals] = useState(INITIAL_PROPOSALS)
   const [auditLogs] = useState(INITIAL_AUDIT_LOGS)
   const [selectedAuditRecord, setSelectedAuditRecord] = useState(null)
   const [inviteModalOpen, setInviteModalOpen] = useState(false)
+  const [notificationTarget, setNotificationTarget] = useState(null)
+  const [headerSearch, setHeaderSearch] = useState('')
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [searchSelection, setSearchSelection] = useState(null)
+  const [summaryRevision, setSummaryRevision] = useState(0)
+  useEffect(() => {
+    const update = () => setSummaryRevision(value => value + 1)
+    window.addEventListener('castra:workflow-changed', update)
+    return () => window.removeEventListener('castra:workflow-changed', update)
+  }, [])
+  const liveWorkspaceId = membership?.workspaceId
+  const isLive = /^[0-9a-f-]{36}$/i.test(liveWorkspaceId || '')
+  const summaryLoad = useCallback(signal => isLive ? managerSummary(liveWorkspaceId, signal) : Promise.resolve(null), [isLive, liveWorkspaceId])
+  const summary = useManagerQuery(`${membership?.workspaceId}:${page}:${summaryRevision}`, summaryLoad)
+  const liveName = isLive ? membership.workspaceName : workspace.name
+  const pendingCount = isLive ? (summary.data?.pending ?? '—') : proposals.filter(p => p.status === 'pending' || p.status === 'edited').length
 
   // Manage drawer keyboard accessibility (Escape) and prevent background scrolling
   useEffect(() => {
@@ -78,47 +101,15 @@ export default function MarketingManagerLayout({
         : page
 
   function handleNavigate(targetPage) {
+    setSearchSelection(null)
     if (setPage) {
       setPage(targetPage)
     }
   }
 
   function handleOpenInvite() {
+    handleNavigate('members')
     setInviteModalOpen(true)
-  }
-
-  async function handleInviteMember({ email: _email, role: _role } = {}) {
-    // Phase 4.1: Strictly prevent creating fake member records or claiming email delivery
-    // when no authoritative backend invitation endpoint exists.
-    notify?.(t('marketingManager.inviteNotAvailable'), 'warning')
-    return {
-      success: false,
-      error: 'Invitations are not available yet. Email delivery has not been configured.',
-    }
-  }
-
-  function handleUpdateMemberRole(memberId, newRole) {
-    setMembers((prev) =>
-      prev.map((m) => {
-        if (m.id === memberId) {
-          return {
-            ...m,
-            role: newRole,
-            permissionsSummary:
-              newRole === 'Admin'
-                ? 'Full access, RBAC, Approvals, Billing & Audit'
-                : newRole === 'Manager'
-                  ? 'FR04 Proposal Approval, Edit Proposals, Strategy'
-                  : 'FR02 Strategy & FR03 Content Creation, Data Import',
-          }
-        }
-        return m
-      })
-    )
-  }
-
-  function handleRemoveMember(memberId) {
-    setMembers((prev) => prev.filter((m) => m.id !== memberId))
   }
 
   const pageTitleMap = {
@@ -143,12 +134,12 @@ export default function MarketingManagerLayout({
       ? 'Audit Log Record Details'
       : pageTitleMap[page] || 'Marketing Manager Console'
 
-  const activeWorkspaceRole = resolveWorkspaceRole(user, profile)
-  const canApprove = canAccessFR04ApprovalQueue(user, profile)
-  const canViewAudit = canAccessFR11AuditLog(user, profile)
+  const activeWorkspaceRole = resolveWorkspaceRole(user, membership)
+  const canApprove = canAccessFR04ApprovalQueue(user, membership)
+  const canViewAudit = canAccessFR11AuditLog(user, membership)
 
   return (
-    <div className="std-shell flex h-screen overflow-hidden bg-[#0f131d] text-[#dfe2f1] antialiased">
+    <div className="flex h-screen overflow-hidden bg-[#0f131d] text-[#dfe2f1] font-sans antialiased">
       {/* ── UNIFIED SIDEBAR (Shared across all Marketing Manager screens) ── */}
       <MarketingManagerSidebar
         activeKey={selectedAuditRecord && page === 'audit' ? 'audit' : activeKey}
@@ -156,11 +147,9 @@ export default function MarketingManagerLayout({
           setSelectedAuditRecord(null)
           handleNavigate(target)
         }}
-        pendingApprovalsCount={
-          proposals.filter((p) => p.status === 'pending' || p.status === 'edited').length
-        }
-        workspaceName={workspace.name}
-        planName={workspace.tierShort}
+        pendingApprovalsCount={pendingCount}
+        workspaceName={liveName}
+        planName={isLive ? membership.workspaceId : workspace.tierShort}
         canApprove={canApprove}
         canViewAudit={canViewAudit}
       />
@@ -182,11 +171,9 @@ export default function MarketingManagerLayout({
                 handleNavigate(target)
                 setMobileMenuOpen(false)
               }}
-              pendingApprovalsCount={
-                proposals.filter((p) => p.status === 'pending' || p.status === 'edited').length
-              }
-              workspaceName={workspace.name}
-              planName={workspace.tierShort}
+              pendingApprovalsCount={pendingCount}
+              workspaceName={liveName}
+              planName={isLive ? membership.workspaceId : workspace.tierShort}
               canApprove={canApprove}
               canViewAudit={canViewAudit}
               isDrawer
@@ -197,22 +184,33 @@ export default function MarketingManagerLayout({
       )}
 
       {/* ── MAIN CONTENT WRAPPER ── */}
-      <div className="std-main-wrap flex-1 flex flex-col min-w-0 h-full overflow-hidden bg-[#0f131d]">
+      <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden bg-[#0f131d]">
         {/* ── UNIFIED HEADER (Shared across all Marketing Manager screens) ── */}
         <MarketingManagerHeader
-          workspaceName={workspace.name}
+          workspaceName={liveName}
+          onNavigate={handleNavigate}
           currentPageTitle={currentTitle}
+          searchValue={headerSearch}
+          onSearchChange={setHeaderSearch}
           user={user}
           onSignOut={onSignOut}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
-          onNavigate={handleNavigate}
+          notifications={<MembershipNotifications userId={user?.id} service={personnelService} onOpenResource={async item => {
+            window.history.replaceState({}, '', window.location.pathname + window.location.search + '#personnel-requests')
+            if (item.workspaceId !== membership?.workspaceId) onSelectWorkspace?.(item.workspaceId)
+            setNotificationTarget(item.requestId || item.invitationId || 'requests')
+            handleNavigate('members')
+          }} />}
         />
 
         {/* ── PAGE CONTENT CANVAS ── */}
         <main className="flex-1 bg-[#0f131d] overflow-y-auto custom-scrollbar p-6 lg:p-8 space-y-6">
           <div className="max-w-7xl mx-auto space-y-6 w-full">
+            {isLive && <ManagerSearch key={membership.workspaceId} query={headerSearch} workspaceId={membership.workspaceId} onSelect={item => { setSearchSelection(item); setHeaderSearch('') }} />}
+            {searchSelection && (searchSelection.type === 'proposal' ? <WorkflowInbox key={searchSelection.id} initialId={searchSelection.id} /> : <WorkflowPerformance key={searchSelection.id} initialCampaign={searchSelection.id} onCreated={id => setSearchSelection({ type: 'proposal', id })} />)}
+            {!searchSelection && <>
             {/* Screen 1: Marketing Manager Console Dashboard / Overview */}
-            {(page === 'overview' || page === 'admin') && (
+            {!searchSelection && (page === 'overview' || page === 'admin') && (isLive ? <LiveManagerDashboard query={summary} membership={membership} user={user} onNavigate={handleNavigate} onInvite={handleOpenInvite} /> : (
               (children && (!Array.isArray(children) || children.some(Boolean)))
                 ? children
                 : (
@@ -225,21 +223,22 @@ export default function MarketingManagerLayout({
                     notify={notify}
                   />
                 )
-            )}
+            ))}
 
-            {/* Screen 6: Workspace Members & Access Control */}
-            {page === 'members' && (
-              <WorkspaceMembersScreen
-                workspace={workspace}
-                members={members}
-                onOpenInvite={handleOpenInvite}
-                onNavigate={handleNavigate}
-                onUpdateMemberRole={handleUpdateMemberRole}
-                onRemoveMember={handleRemoveMember}
-                notify={notify}
-                currentUser={user}
-              />
-            )}
+          {/* Screen 6: Workspace Members & Access Control */}
+          {page === 'members' && (
+            <PersonnelPage
+              key={`${membership?.workspaceId}:${notificationTarget || ''}`}
+              initialTab={notificationTarget || window.location.hash === '#personnel-requests' ? 'requests' : 'members'}
+              initialSearch={notificationTarget && notificationTarget !== 'requests' ? notificationTarget : ''}
+              workspaceId={membership?.workspaceId}
+              userId={user?.id}
+              service={personnelService}
+              openInvite={inviteModalOpen}
+              onInviteClose={() => setInviteModalOpen(false)}
+              notify={notify}
+            />
+          )}
 
             {/* Screen 5: Role Management & RBAC */}
             {page === 'roles' && (
@@ -251,20 +250,14 @@ export default function MarketingManagerLayout({
               />
             )}
 
-            {/* Screen 7: Proposal Approval Queue (FR04 Gated) */}
-            {page === 'approvals' && (
-              <ApprovalQueueScreen
-                user={user}
-                workspaceRole={activeWorkspaceRole}
-                onNavigate={handleNavigate}
-                notify={notify}
-                proposals={proposals}
-                setProposals={setProposals}
-              />
-            )}
+          {/* Screen 7: Proposal Approval Queue (FR04 Gated) */}
+          {page === 'approvals' && (
+            <WorkflowInbox />
+          )}
 
             {/* Screen 2 & 3: Audit Log and Details */}
-            {page === 'audit' && !selectedAuditRecord && (
+            {page === 'audit' && isLive && <LiveAuditLog key={membership.workspaceId} workspaceId={membership.workspaceId} />}
+            {page === 'audit' && !isLive && !selectedAuditRecord && (
               <AuditLogScreen
                 auditLogs={auditLogs}
                 onSelectRecord={(rec) => setSelectedAuditRecord(rec)}
@@ -290,19 +283,13 @@ export default function MarketingManagerLayout({
             {!['overview', 'admin', 'members', 'roles', 'approvals', 'audit'].includes(page) && (
               children
             )}
+            </>}
           </div>
         </main>
       </div>
 
 
       {/* ── REUSABLE INVITE MEMBER MODAL ── */}
-      <InviteMemberModal
-        isOpen={inviteModalOpen}
-        onClose={() => setInviteModalOpen(false)}
-        onInvite={handleInviteMember}
-        existingMembers={members}
-        workspaceName={workspace.name}
-      />
     </div>
   )
 }

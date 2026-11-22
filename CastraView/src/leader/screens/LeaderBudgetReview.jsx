@@ -1,5 +1,4 @@
 import React, { useState } from 'react'
-import { useLanguage } from '@/hooks/useLanguage'
 import PropTypes from 'prop-types'
 import {
   RejectProposalModal,
@@ -17,7 +16,6 @@ import {
  * - leader_budget_proposal_review_allocation_validation_error
  */
 export default function LeaderBudgetReview({ proposal: initialProposal, onBack, onComplete, setPage, notify }) {
-  const { t } = useLanguage()
   const handleBack = () => {
     if (onBack) onBack()
     else setPage?.('approvals')
@@ -149,7 +147,7 @@ export default function LeaderBudgetReview({ proposal: initialProposal, onBack, 
           <div className="flex items-center gap-2">
             <span className="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 font-bold text-[11px] flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
-              {t('leaderPages.budgetReview.pendingReview')}
+              PENDING REVIEW
             </span>
             <button
               type="button"
@@ -166,12 +164,12 @@ export default function LeaderBudgetReview({ proposal: initialProposal, onBack, 
           <div className="flex flex-col gap-1">
             <div className="flex items-center gap-2 text-xs">
               <span className="px-2 py-0.5 rounded bg-[#03b5d3]/20 text-[#4cd7f6] font-bold text-[10px] uppercase tracking-wider">
-                {t('leaderPages.budgetReview.proposalTitle')}
+                BUDGET ALLOCATION PROPOSAL
               </span>
-              <span className="text-[#908fa0] text-[11px]">{t('leaderPages.budgetReview.versionTag')}</span>
+              <span className="text-[#908fa0] text-[11px]">Version 1.0 (Autonomous Pipeline)</span>
             </div>
             <h1 className="text-xl lg:text-2xl font-bold tracking-tight text-[#dfe2f1]">
-              {t('leaderPages.budgetReview.heading')}
+              Proposal Review — Dynamic Budget Reallocation
             </h1>
           </div>
 
@@ -198,7 +196,7 @@ export default function LeaderBudgetReview({ proposal: initialProposal, onBack, 
                 onClick={() => setShowRejectModal(true)}
                 className="px-3.5 py-2 rounded-lg bg-[#3F1219] hover:bg-[#5C1B25] text-rose-300 text-xs font-semibold border border-rose-500/40 transition-colors"
               >
-                {t('leaderPages.budgetReview.rejectReason')}
+                Reject with Reason
               </button>
 
               {/* Direct Approve: Locked if exceeds 20% */}
@@ -226,14 +224,14 @@ export default function LeaderBudgetReview({ proposal: initialProposal, onBack, 
                     : 'bg-[#262a35] hover:bg-[#313540] text-[#c0c1ff] border border-[#8083ff]/40'
                 }`}
               >
-                <span>⇪</span> {t('leaderPages.budgetReview.escalateManager')}
+                <span>⇪</span> Escalate to Manager
               </button>
             </div>
           </div>
         </div>
       </div>
 
-      {/* ── {t('leaderPages.budgetReview.governanceNotice')} ── */}
+      {/* ── FR04 Human-in-the-Loop Governance Notice ── */}
       <div className="p-4 rounded-xl bg-[#171b26] border border-[#8083ff]/30 flex items-start gap-3.5 shadow-sm">
         <div className="w-9 h-9 rounded-lg bg-[#262a35] flex items-center justify-center text-[#8083ff] font-bold text-base shrink-0 border border-[#8083ff]/20">
           ⚖

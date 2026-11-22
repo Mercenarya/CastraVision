@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import PropTypes from 'prop-types'
-import { useLanguage } from '@/hooks/useLanguage'
 import {
   RejectProposalModal,
   RequestRevisionModal,
@@ -17,8 +16,6 @@ import {
  * - leader_edit_content_proposal
  */
 export default function LeaderContentReview({ proposal: initialProposal, onBack, onComplete, setPage, notify }) {
-  const { t } = useLanguage()
-
   const handleBack = () => {
     if (onBack) onBack()
     else setPage?.('approvals')
@@ -67,11 +64,11 @@ export default function LeaderContentReview({ proposal: initialProposal, onBack,
 
   const handleSaveEdit = () => {
     if (draftHeadline.length > 50) {
-      setValidationError(t('leaderContentReview.valHeadlineMax'))
+      setValidationError('Headline exceeds maximum limit of 50 characters.')
       return
     }
     if (draftHook.length < 10) {
-      setValidationError(t('leaderContentReview.valHookMin'))
+      setValidationError('Hook copy is too short. Must be at least 10 characters.')
       return
     }
     setValidationError('')
@@ -84,7 +81,7 @@ export default function LeaderContentReview({ proposal: initialProposal, onBack,
       isModified: true,
     }))
     setIsEditing(false)
-    notify?.(t('leaderContentReview.notifySavedEdit'))
+    notify?.('Leader modifications saved to proposal draft.')
   }
 
   const handleCancelEdit = () => {
@@ -110,18 +107,18 @@ export default function LeaderContentReview({ proposal: initialProposal, onBack,
             onClick={handleBack}
             className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#1c1f2a] text-[#c7c4d7] hover:text-[#dfe2f1] hover:bg-[#262a35] transition-colors text-xs font-semibold border border-[#464554]/40"
           >
-            {t('leaderContentReview.backToQueue')}
+            ← Back to Queue
           </button>
           <span className="text-[#464554]">•</span>
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-[#908fa0]">{t('leaderContentReview.proposalId')}</span>
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#908fa0]">PROPOSAL ID:</span>
             <span className="px-2 py-0.5 rounded bg-[#262a35] text-[#8083ff] font-mono font-bold text-xs">
               {proposal.id}
             </span>
           </div>
           {proposal.isModified && (
             <span className="px-2 py-0.5 rounded bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 font-mono text-[10px] font-bold">
-              {t('leaderContentReview.leaderModified')}
+              ● LEADER MODIFIED
             </span>
           )}
         </div>
@@ -133,14 +130,14 @@ export default function LeaderContentReview({ proposal: initialProposal, onBack,
             onClick={() => setShowHistoryDrawer(true)}
             className="px-3 py-1.5 rounded-lg bg-[#1c1f2a] hover:bg-[#262a35] text-xs font-semibold text-[#c7c4d7] border border-[#464554]/40 flex items-center gap-1.5 transition-colors"
           >
-            <span className="text-[#8083ff]">🕒</span> {t('leaderContentReview.auditHistory')}
+            <span className="text-[#8083ff]">🕒</span> Audit History
           </button>
           <button
             type="button"
             onClick={() => setShowEscalateModal(true)}
             className="px-3.5 py-1.5 rounded-lg border border-[#8083ff]/40 bg-[#8083ff]/10 hover:bg-[#8083ff]/20 text-[#c0c1ff] text-xs font-semibold transition-colors flex items-center gap-1.5"
           >
-            <span>⇪</span> {t('leaderContentReview.escalateToManager')}
+            <span>⇪</span> Escalate to Manager
           </button>
         </div>
       </div>
@@ -148,7 +145,7 @@ export default function LeaderContentReview({ proposal: initialProposal, onBack,
       {/* ── Metadata Strip / Campaign Context Card ── */}
       <div className="w-full bg-[#171b26] rounded-xl p-4 md:p-5 border border-[#464554]/40 shadow-sm grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 text-xs">
         <div className="flex flex-col gap-1">
-          <span className="text-[10px] uppercase font-mono tracking-wider text-[#908fa0]">{t('leaderContentReview.metaCreator')}</span>
+          <span className="text-[10px] uppercase font-mono tracking-wider text-[#908fa0]">Campaign Creator</span>
           <div className="flex items-center gap-2">
             <span className="w-5 h-5 rounded-full bg-[#8083ff] text-[#0d0096] font-bold text-[10px] flex items-center justify-center shrink-0">
               {proposal.authorInitials || 'ML'}
@@ -159,33 +156,33 @@ export default function LeaderContentReview({ proposal: initialProposal, onBack,
         </div>
 
         <div className="flex flex-col gap-1">
-          <span className="text-[10px] uppercase font-mono tracking-wider text-[#908fa0]">{t('leaderContentReview.metaPlacement')}</span>
+          <span className="text-[10px] uppercase font-mono tracking-wider text-[#908fa0]">Target Placement</span>
           <span className="font-semibold text-[#4cd7f6]">{proposal.channel}</span>
           <span className="text-[11px] text-[#908fa0]">{proposal.aspectRatio}</span>
         </div>
 
         <div className="flex flex-col gap-1">
-          <span className="text-[10px] uppercase font-mono tracking-wider text-[#908fa0]">{t('leaderContentReview.metaCampaign')}</span>
+          <span className="text-[10px] uppercase font-mono tracking-wider text-[#908fa0]">Assigned Campaign</span>
           <span className="font-semibold text-[#dfe2f1] truncate">{proposal.campaign}</span>
           <span className="text-[11px] text-[#908fa0]">{proposal.date}</span>
         </div>
 
         <div className="flex flex-col gap-1">
-          <span className="text-[10px] uppercase font-mono tracking-wider text-[#908fa0]">{t('leaderContentReview.metaConfidence')}</span>
+          <span className="text-[10px] uppercase font-mono tracking-wider text-[#908fa0]">AI Confidence</span>
           <div className="flex items-center gap-1.5">
             <span className="font-bold text-[#8083ff] text-sm">{proposal.confidence}%</span>
-            <span className="text-[10px] text-emerald-400 font-semibold">{t('leaderContentReview.metaHighRelevancy')}</span>
+            <span className="text-[10px] text-emerald-400 font-semibold">High Relevancy</span>
           </div>
           <span className="text-[10px] text-[#908fa0]">Engine v3.2 Sprint-22</span>
         </div>
 
         <div className="flex flex-col gap-1 col-span-2 md:col-span-1">
-          <span className="text-[10px] uppercase font-mono tracking-wider text-[#908fa0]">{t('leaderContentReview.metaSlaStatus')}</span>
+          <span className="text-[10px] uppercase font-mono tracking-wider text-[#908fa0]">Review SLA &amp; Status</span>
           <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-bold text-[10px] w-fit flex items-center gap-1">
             <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
             {proposal.status}
           </span>
-          <span className="text-[10px] text-[#908fa0]">{t('leaderContentReview.highestWait')}</span>
+          <span className="text-[10px] text-[#908fa0]">Highest wait: 2h 10m</span>
         </div>
       </div>
 
@@ -205,7 +202,7 @@ export default function LeaderContentReview({ proposal: initialProposal, onBack,
             <div className="px-5 py-3.5 bg-[#1c1f2a] border-b border-[#464554]/40 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="text-secondary text-sm font-bold">1.</span>
-                <h3 className="text-sm font-bold text-[#dfe2f1]">{t('leaderContentReview.section1Title')}</h3>
+                <h3 className="text-sm font-bold text-[#dfe2f1]">Hook (0–3s) &amp; Primary Headline</h3>
               </div>
               {!isEditing && (
                 <button
@@ -213,7 +210,7 @@ export default function LeaderContentReview({ proposal: initialProposal, onBack,
                   onClick={() => setIsEditing(true)}
                   className="px-2.5 py-1 rounded bg-[#262a35] hover:bg-[#313540] text-xs font-semibold text-[#8083ff] transition-colors border border-[#464554]/30"
                 >
-                  {t('leaderContentReview.editCopy')}
+                  ✎ Edit Copy
                 </button>
               )}
             </div>
@@ -223,11 +220,11 @@ export default function LeaderContentReview({ proposal: initialProposal, onBack,
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-semibold text-[#908fa0] uppercase tracking-wider text-[11px]">
-                    {t('leaderContentReview.hookLabel')}
+                    Hook Copy (First 3 Seconds)
                   </span>
                   {isEditing && (
                     <span className={`text-[11px] font-mono ${draftHook.length > 90 ? 'text-rose-400 font-bold' : 'text-[#908fa0]'}`}>
-                      {t('leaderContentReview.charsCounter', { count: draftHook.length, max: 90 })}
+                      {draftHook.length} / 90 chars
                     </span>
                   )}
                 </div>
@@ -249,11 +246,11 @@ export default function LeaderContentReview({ proposal: initialProposal, onBack,
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-semibold text-[#908fa0] uppercase tracking-wider text-[11px]">
-                    {t('leaderContentReview.headlineLabel')}
+                    Main Display Headline
                   </span>
                   {isEditing && (
                     <span className={`text-[11px] font-mono ${draftHeadline.length > 50 ? 'text-rose-400 font-bold' : 'text-[#908fa0]'}`}>
-                      {t('leaderContentReview.charsCounter', { count: draftHeadline.length, max: 50 })}
+                      {draftHeadline.length} / 50 chars
                     </span>
                   )}
                 </div>
@@ -278,14 +275,14 @@ export default function LeaderContentReview({ proposal: initialProposal, onBack,
             <div className="px-5 py-3.5 bg-[#1c1f2a] border-b border-[#464554]/40 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="text-secondary text-sm font-bold">2.</span>
-                <h3 className="text-sm font-bold text-[#dfe2f1]">{t('leaderContentReview.section2Title')}</h3>
+                <h3 className="text-sm font-bold text-[#dfe2f1]">Primary Caption Body &amp; Call to Action</h3>
               </div>
             </div>
 
             <div className="p-5 flex flex-col gap-4">
               <div className="flex flex-col gap-1.5">
                 <span className="font-semibold text-[#908fa0] uppercase tracking-wider text-[11px]">
-                  {t('leaderContentReview.bodyLabel')}
+                  Body Text / Ad Copy
                 </span>
                 {isEditing ? (
                   <textarea
@@ -304,7 +301,7 @@ export default function LeaderContentReview({ proposal: initialProposal, onBack,
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 <div className="flex flex-col gap-1">
                   <span className="font-semibold text-[#908fa0] uppercase tracking-wider text-[11px]">
-                    {t('leaderContentReview.ctaLabel')}
+                    Button CTA
                   </span>
                   {isEditing ? (
                     <input
@@ -321,7 +318,7 @@ export default function LeaderContentReview({ proposal: initialProposal, onBack,
                 </div>
                 <div className="flex flex-col gap-1">
                   <span className="font-semibold text-[#908fa0] uppercase tracking-wider text-[11px]">
-                    {t('leaderContentReview.visualNotesLabel')}
+                    Visual Asset Direction
                   </span>
                   <div className="p-2 rounded-lg bg-[#0a0e18] border border-[#464554]/30 text-[#908fa0] text-[11px] truncate">
                     {proposal.visualNotes}
@@ -337,14 +334,14 @@ export default function LeaderContentReview({ proposal: initialProposal, onBack,
                     onClick={handleCancelEdit}
                     className="px-3.5 py-1.5 rounded-lg bg-[#262a35] text-xs font-semibold text-[#dfe2f1]"
                   >
-                    {t('common.cancel')}
+                    Cancel
                   </button>
                   <button
                     type="button"
                     onClick={handleSaveEdit}
                     className="px-4 py-1.5 rounded-lg bg-[#8083ff] text-xs font-bold text-[#0d0096] shadow-sm"
                   >
-                    {t('leaderContentReview.saveChanges')}
+                    ✓ Save Changes
                   </button>
                 </div>
               )}
@@ -356,7 +353,7 @@ export default function LeaderContentReview({ proposal: initialProposal, onBack,
         <div className="lg:col-span-4 flex flex-col gap-4">
           {/* Target Audience Card */}
           <div className="rounded-xl bg-[#171b26] border border-[#464554]/40 p-4 flex flex-col gap-2.5">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[#908fa0]">{t('leaderContentReview.targetPersonaTitle')}</span>
+            <span className="text-[10px] font-mono uppercase tracking-wider text-[#908fa0]">Target Persona Segment</span>
             <p className="text-xs text-[#dfe2f1] font-medium leading-relaxed">
               {proposal.targetAudience}
             </p>
@@ -370,30 +367,30 @@ export default function LeaderContentReview({ proposal: initialProposal, onBack,
           {/* Brand Governance & Compliance Checklist Card */}
           <div className="rounded-xl bg-[#171b26] border border-[#464554]/40 p-4 flex flex-col gap-3">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[#908fa0]">{t('leaderContentReview.brandSafetyTitle')}</span>
-              <span className="px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-400 font-bold text-[9px]">{t('leaderContentReview.passedBadge')}</span>
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#908fa0]">Brand Safety &amp; Guardrails</span>
+              <span className="px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-400 font-bold text-[9px]">PASSED</span>
             </div>
             <div className="flex flex-col gap-2 text-xs">
               <div className="flex items-center justify-between p-2 rounded bg-[#0a0e18] border border-[#464554]/20">
-                <span className="text-[#dfe2f1]">{t('leaderContentReview.claimCheck')}</span>
-                <span className="text-emerald-400 font-bold text-[11px]">{t('leaderContentReview.claimCheckVal')}</span>
+                <span className="text-[#dfe2f1]">Prohibited Claims Check</span>
+                <span className="text-emerald-400 font-bold text-[11px]">0 Flags ✓</span>
               </div>
               <div className="flex items-center justify-between p-2 rounded bg-[#0a0e18] border border-[#464554]/20">
-                <span className="text-[#dfe2f1]">{t('leaderContentReview.toneAlignment')}</span>
-                <span className="text-emerald-400 font-bold text-[11px]">{t('leaderContentReview.toneAlignmentVal')}</span>
+                <span className="text-[#dfe2f1]">Tone &amp; Style Alignment</span>
+                <span className="text-emerald-400 font-bold text-[11px]">96% Match ✓</span>
               </div>
               <div className="flex items-center justify-between p-2 rounded bg-[#0a0e18] border border-[#464554]/20">
-                <span className="text-[#dfe2f1]">{t('leaderContentReview.discountCheck')}</span>
-                <span className="text-emerald-400 font-bold text-[11px]">{t('leaderContentReview.discountCheckVal')}</span>
+                <span className="text-[#dfe2f1]">Discount Token Verification</span>
+                <span className="text-emerald-400 font-bold text-[11px]">Valid 20% ✓</span>
               </div>
             </div>
           </div>
 
           {/* Sticky Decision Action Card */}
           <div className="rounded-xl bg-[#171b26] border border-[#8083ff]/40 p-5 flex flex-col gap-3 shadow-lg shadow-[#8083ff]/5 sticky top-20">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#dfe2f1]">{t('leaderContentReview.decisionTitle')}</h4>
+            <h4 className="text-xs font-bold uppercase tracking-wider text-[#dfe2f1]">Leader Decision Authority</h4>
             <p className="text-[11px] text-[#908fa0] leading-snug">
-              {t('leaderContentReview.decisionDesc')}
+              Review and sign off on this creative asset before downstream campaign dispatch.
             </p>
 
             <div className="flex flex-col gap-2 pt-2">
@@ -402,7 +399,7 @@ export default function LeaderContentReview({ proposal: initialProposal, onBack,
                 onClick={handleApprove}
                 className="w-full py-2.5 rounded-lg bg-[#8083ff] hover:bg-[#999cff] text-xs font-bold text-[#0d0096] flex items-center justify-center gap-2 transition-colors shadow-lg shadow-[#8083ff]/20"
               >
-                <span>✓</span> {t('leaderContentReview.approveBtn')}
+                <span>✓</span> Approve &amp; Authorize Dispatch
               </button>
 
               <button
@@ -410,7 +407,7 @@ export default function LeaderContentReview({ proposal: initialProposal, onBack,
                 onClick={() => setShowRevisionModal(true)}
                 className="w-full py-2 rounded-lg bg-[#262a35] hover:bg-[#313540] text-xs font-semibold text-[#dfe2f1] flex items-center justify-center gap-1.5 transition-colors border border-[#464554]/40"
               >
-                <span>✎</span> {t('leaderContentReview.reworkBtn')}
+                <span>✎</span> Request Specific Rework
               </button>
 
               <button
@@ -418,7 +415,7 @@ export default function LeaderContentReview({ proposal: initialProposal, onBack,
                 onClick={() => setShowRejectModal(true)}
                 className="w-full py-2 rounded-lg bg-rose-950/40 hover:bg-rose-900/60 text-rose-300 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors border border-rose-500/30"
               >
-                <span>✕</span> {t('leaderContentReview.rejectBtn')}
+                <span>✕</span> Reject with Reason
               </button>
             </div>
           </div>
@@ -431,7 +428,7 @@ export default function LeaderContentReview({ proposal: initialProposal, onBack,
         onClose={() => setShowRejectModal(false)}
         proposal={proposal}
         onConfirm={({ reason }) => {
-          notify?.(t('leaderContentReview.notifyRejected', { id: proposal.id, reason }))
+          notify?.(`Proposal ${proposal.id} rejected: ${reason}`)
           handleComplete()
         }}
       />
@@ -441,7 +438,7 @@ export default function LeaderContentReview({ proposal: initialProposal, onBack,
         onClose={() => setShowRevisionModal(false)}
         proposal={proposal}
         onConfirm={({ notes: _notes }) => {
-          notify?.(t('leaderContentReview.notifyRevisionDispatched', { id: proposal.id }))
+          notify?.(`Revision request dispatched for ${proposal.id}`)
           handleComplete()
         }}
       />
@@ -451,7 +448,7 @@ export default function LeaderContentReview({ proposal: initialProposal, onBack,
         onClose={() => setShowEscalateModal(false)}
         proposal={proposal}
         onConfirm={({ justification: _justification, urgency }) => {
-          notify?.(t('leaderContentReview.notifyEscalated', { id: proposal.id, urgency }))
+          notify?.(`Proposal ${proposal.id} escalated to Marketing Manager (${urgency})`)
           handleComplete()
         }}
       />

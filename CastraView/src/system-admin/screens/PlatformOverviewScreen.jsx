@@ -17,10 +17,19 @@ export function PlatformOverviewScreen({
   onNavigate,
   onSelectCompany,
   onRefresh,
+  externalSearch = '',
 }) {
   const { t } = useLanguage()
   const [searchTerm, setSearchTerm] = useState('')
-  const [currentPage, setCurrentPage] = useState(1)
+  const [pagination, setPagination] = useState({ search: externalSearch, page: 1 })
+  if (pagination.search !== externalSearch) {
+    setPagination({ search: externalSearch, page: 1 })
+  }
+  const currentPage = pagination.search === externalSearch ? pagination.page : 1
+  const setCurrentPage = next => setPagination(previous => ({
+    search: externalSearch,
+    page: typeof next === 'function' ? next(previous.search === externalSearch ? previous.page : 1) : next,
+  }))
   const [isRefreshing, setIsRefreshing] = useState(false)
   const pageSize = 5
 
@@ -32,18 +41,16 @@ export function PlatformOverviewScreen({
 
   // Filter companies by search query
   const filteredCompanies = useMemo(() => {
-    if (!searchTerm.trim()) return companies
-    const term = searchTerm.toLowerCase()
-    return companies.filter(
-      (c) =>
+    const terms = [externalSearch, searchTerm].map(term => term.trim().toLowerCase()).filter(Boolean)
+    return companies.filter(c => terms.every(term => (
         c.name.toLowerCase().includes(term) ||
         (c.accountEmail && c.accountEmail.toLowerCase().includes(term)) ||
         (c.adminEmail && c.adminEmail.toLowerCase().includes(term)) ||
         (c.id && c.id.toLowerCase().includes(term)) ||
         (c.domain && c.domain.toLowerCase().includes(term)) ||
         (c.internalDomain && c.internalDomain.toLowerCase().includes(term))
-    )
-  }, [companies, searchTerm])
+    )))
+  }, [companies, searchTerm, externalSearch])
 
   // Pagination calculation
   const totalRecords = filteredCompanies.length
@@ -66,7 +73,7 @@ export function PlatformOverviewScreen({
         <div className="sa-page-header-text">
           <div className="sa-telemetry-tag">
             <span className="sa-telemetry-cyan-dot" />
-            {t('systemAdminScreen.telemetryRootConsole')}
+            INFRASTRUCTURE TELEMETRY // ROOT CONSOLE
           </div>
           <h1 className="sa-page-title">{t('systemAdminScreen.overviewTitle')}</h1>
           <p className="sa-page-desc">
@@ -118,12 +125,12 @@ export function PlatformOverviewScreen({
       </div>
 
       {/* KPI Cards Grid */}
-      <div className="sa-kpi-grid">
+      < div className="sa-kpi-grid" >
         <MetricCard
-          label={t('systemAdminScreen.kpiTotalRegistered')}
+          label="TOTAL REGISTERED"
           value={metrics.totalRegistered}
-          subtext={t('systemAdminScreen.kpiTotalRegisteredSub')}
-          badge={t('systemAdminScreen.kpiRegisteredBadge')}
+          subtext="Tổng doanh nghiệp Active và Inactive"
+          badge="Danh bạ nền tảng"
           badgeType="green"
           icon={
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="2">
@@ -133,10 +140,10 @@ export function PlatformOverviewScreen({
           }
         />
         <MetricCard
-          label={t('systemAdminScreen.kpiActiveTenants')}
+          label="ACTIVE TENANTS"
           value={metrics.activeTenants}
-          subtext={t('systemAdminScreen.kpiActiveTenantsSub')}
-          badge={`● ${operationalRate}% ${t('systemAdminScreen.kpiOperationalBadge')}`}
+          subtext="Doanh nghiệp được phép sử dụng hệ thống"
+          badge={`● ${operationalRate}% OPERATIONAL`}
           badgeType="green-solid"
           icon={
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" strokeWidth="2">
@@ -146,10 +153,10 @@ export function PlatformOverviewScreen({
           }
         />
         <MetricCard
-          label={t('systemAdminScreen.kpiInactiveOnboarding')}
+          label="INACTIVE"
           value={metrics.inactiveTenants}
-          subtext={t('systemAdminScreen.kpiInactiveSub')}
-          badge={t('systemAdminScreen.kpiDormantBadge')}
+          subtext="Quyền sử dụng doanh nghiệp đang bị khóa"
+          badge="LOCKED"
           badgeType="dark"
           icon={
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="2">
@@ -159,10 +166,10 @@ export function PlatformOverviewScreen({
           }
         />
         <MetricCard
-          label={t('systemAdminScreen.kpiAggregateHeadcount')}
+          label="AGGREGATE ROSTER HEADCOUNT"
           value={metrics.aggregateHeadcount.toLocaleString()}
-          subtext={t('systemAdminScreen.kpiAggregateHeadcountSub')}
-          badge={t('systemAdminScreen.kpiAggregateBadge')}
+          subtext="Tổng số membership; không tải danh sách nhân viên"
+          badge="AGGREGATE"
           badgeType="blue"
           highlight={true}
           icon={
@@ -223,7 +230,7 @@ export function PlatformOverviewScreen({
               className="sa-table-header-link"
               onClick={() => onNavigate('sa-company-mgmt')}
             >
-              {t('systemAdminScreen.managementTitle')} →
+              Go to Company Management →
             </button>
           </div>
         </div>
@@ -232,19 +239,19 @@ export function PlatformOverviewScreen({
           <table className="sa-table">
             <thead>
               <tr>
-                <th>{t('systemAdminScreen.colCompanyName')}</th>
-                <th>{t('systemAdminScreen.colAccountEmail')}</th>
-                <th>{t('systemAdminScreen.colRoutingStatus')}</th>
-                <th>{t('systemAdminScreen.colEmployeeCount')}</th>
-                <th>{t('systemAdminScreen.colProvisionedOn')}</th>
-                <th style={{ textAlign: 'right' }}>{t('systemAdminScreen.colActions')}</th>
+                <th>COMPANY NAME</th>
+                <th>ACCOUNT EMAIL</th>
+                <th>OPERATIONAL STATUS</th>
+                <th>TOTAL EMPLOYEES</th>
+                <th>REGISTERED DATE</th>
+                <th style={{ textAlign: 'right' }}>ACTION</th>
               </tr>
             </thead>
             <tbody>
               {paginatedCompanies.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="sa-table-empty">
-                    {t('systemAdminScreen.noCompaniesFound')}
+                    No registered companies matched your search criteria.
                   </td>
                 </tr>
               ) : (
@@ -261,7 +268,7 @@ export function PlatformOverviewScreen({
                         <div className="sa-company-cell-info">
                           <span className="sa-company-name">{c.name}</span>
                           <span className="sa-company-subdomain">
-                            {c.internalDomain || `${c.id}.internal (simulated)`}
+                            {c.domain || c.slug || 'Chưa có domain'}
                           </span>
                         </div>
                       </div>
@@ -294,14 +301,14 @@ export function PlatformOverviewScreen({
                 ))
               )
               }
-            </tbody>
-          </table>
-        </div>
+            </tbody >
+          </table >
+        </div >
 
         {/* Pagination Footer */}
-        <div className="sa-pagination-bar">
+        < div className="sa-pagination-bar" >
           <div className="sa-pagination-info">
-            {t('systemAdminScreen.showingRecords', { count: paginatedCompanies.length, total: totalRecords })}
+            Displaying {paginatedCompanies.length} of {totalRecords} registered tenants • Sort: Most recently registered
           </div>
           <div className="sa-pagination-actions">
             <button
@@ -310,7 +317,7 @@ export function PlatformOverviewScreen({
               disabled={currentPage <= 1}
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
             >
-              {t('common.previous')}
+              Previous
             </button>
             {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
               <button
@@ -328,10 +335,10 @@ export function PlatformOverviewScreen({
               disabled={currentPage >= totalPages}
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
             >
-              {t('common.next')}
+              Next
             </button>
-          </div>
-        </div>
+          </div >
+        </div >
       </div >
 
       {/* Full-width Tenant Privacy Boundary Sentinel */}

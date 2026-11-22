@@ -12,7 +12,6 @@
  */
 
 import { useState } from 'react'
-import { useLanguage } from '@/hooks/useLanguage'
 import {
   IconClock,
   IconShield,
@@ -29,7 +28,6 @@ export default function AuditLogDetailsScreen({
   notify,
   workspace = { name: 'Acme Corp' },
 }) {
-  const { t } = useLanguage()
   const [diffViewMode, setDiffViewMode] = useState('side-by-side') // 'side-by-side' | 'inline'
   const [activeDetailTab, setActiveDetailTab] = useState(
     record?.detailsType || 'proposal_approved'
@@ -96,7 +94,7 @@ export default function AuditLogDetailsScreen({
                 style={{ margin: 0, fontSize: 13, padding: 0 }}
                 onClick={onBack}
               >
-                {t('marketingManager.auditDetails.backBtn')}
+                System Audit Log
               </button>
               <span>›</span>
               <span style={{ color: '#ffffff', fontWeight: 500 }}>

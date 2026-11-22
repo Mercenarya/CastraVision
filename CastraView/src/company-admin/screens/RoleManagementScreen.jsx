@@ -1,5 +1,4 @@
 import { useState, useMemo } from 'react'
-import { useLanguage } from '@/hooks/useLanguage'
 import {
   IconUsers,
   IconCheckCircle,
@@ -144,7 +143,7 @@ const PERMISSION_ROWS = [
 ]
 
 /**
- * RoleManagementScreen.jsx — Screen 5 / FR06: {t('marketingManager.roles.title')}
+ * RoleManagementScreen.jsx — Screen 5 / FR06: Role Management & Permissions
  * Exact reproduction of Figma reference:
  * docs/company_admin_dashboard_and_26_others/rolemanage_permission.jpg
  *
@@ -161,7 +160,6 @@ export default function RoleManagementScreen({
   onNavigate,
   notify,
 }) {
-  const { t } = useLanguage()
   // Category filter state: 'all' | 'membership' | 'proposals' | 'operations'
   const [activeTab, setActiveTab] = useState('all')
 
@@ -193,7 +191,7 @@ export default function RoleManagementScreen({
     if (val === 'allowed') {
       return (
         <span className="ca-status-pill-allowed">
-          ✓ {t('marketingManager.roles.allowed')}
+          ✓ Allowed
         </span>
       )
     }
@@ -202,7 +200,7 @@ export default function RoleManagementScreen({
         <span className="ca-status-pill-allowed">
           ✓ Allowed{' '}
           <span style={{ fontSize: 10, opacity: 0.85, fontWeight: 500, marginLeft: 2 }}>
-            {t('marketingManager.roles.exceptLast')}
+            (Except Last)
           </span>
         </span>
       )
@@ -211,18 +209,18 @@ export default function RoleManagementScreen({
       return (
         <span className="ca-status-pill-tbc">
           <IconClock size={12} />
-          {t('marketingManager.roles.toBeConfirmed')}
+          To Be Confirmed
         </span>
       )
     }
     return (
       <span className="ca-status-pill-denied">
-        ✕ {t('marketingManager.roles.denied')}
+        ✕ Denied
       </span>
     )
   }
 
-  // Handle {t('marketingManager.roles.exportSpec')}ification
+  // Handle Export Permissions Specification
   function handleExportSpec() {
     try {
       const spec = {
@@ -282,7 +280,7 @@ export default function RoleManagementScreen({
               letterSpacing: '-0.01em',
             }}
           >
-            {t('marketingManager.roles.title')}
+            Role Management & Permissions
           </h1>
           <p
             style={{
@@ -293,7 +291,7 @@ export default function RoleManagementScreen({
               lineHeight: 1.5,
             }}
           >
-            {t('marketingManager.roles.subtitle')}
+            Review official role definitions and RBAC permissions across Marketing Manager, Leader, and Employee.
           </p>
         </div>
 
@@ -306,7 +304,7 @@ export default function RoleManagementScreen({
             style={{ display: 'inline-flex', alignItems: 'center', gap: 6, height: 38, padding: '0 14px' }}
           >
             <IconAudit size={15} />
-            {t('marketingManager.pageTitles.audit')}
+            Audit Log
           </button>
           <button
             type="button"
@@ -315,7 +313,7 @@ export default function RoleManagementScreen({
             style={{ display: 'inline-flex', alignItems: 'center', gap: 6, height: 38, padding: '0 16px' }}
           >
             <IconDownload size={15} />
-            {t('marketingManager.roles.exportSpecBtn')}
+            Export Permissions Spec
           </button>
         </div>
       </div>
@@ -327,12 +325,12 @@ export default function RoleManagementScreen({
             <IconShield size={16} />
           </div>
           <div>
-            <span className="ca-guardrail-title">{t('marketingManager.roles.guardrailTitle')}</span>
-            <span>{t('marketingManager.roles.guardrailDesc')}</span>
+            <span className="ca-guardrail-title">Final Marketing Manager Guardrail:</span>
+            <span>The last Marketing Manager cannot be removed or demoted.</span>
           </div>
         </div>
         <span className="ca-guardrail-tag">
-          {t('marketingManager.roles.enforcedByRouter')}
+          Enforced by Router
         </span>
       </div>
 
@@ -342,7 +340,7 @@ export default function RoleManagementScreen({
         <div className="ca-role-col-card">
           <div>
             <div className="ca-role-col-header">
-              <span className="ca-role-badge-privilege">{t('marketingManager.roles.highestPrivilege')}</span>
+              <span className="ca-role-badge-privilege">Highest Privilege</span>
               <button
                 type="button"
                 className="ca-role-member-count-btn"
@@ -573,7 +571,7 @@ export default function RoleManagementScreen({
             <thead>
               <tr style={{ background: '#090e18' }}>
                 <th style={{ width: '38%', textAlign: 'left', padding: '12px 18px', fontSize: 10.5, letterSpacing: '0.06em' }}>
-                  {t('marketingManager.roles.colCapability')}
+                  ACTION / CAPABILITY
                 </th>
                 <th style={{ width: '26%', textAlign: 'left', padding: '12px 16px', fontSize: 10.5, letterSpacing: '0.06em' }}>
                   CATEGORY / SCOPE

@@ -1,5 +1,4 @@
 import React, { useState, useMemo } from 'react'
-import { useLanguage } from '@/hooks/useLanguage'
 import {
   MetricCard,
   StatusBadge,
@@ -17,12 +16,20 @@ export function CompanyManagementScreen({
   onNavigate,
   onSelectCompany,
   onRefresh,
+  externalSearch = '',
 }) {
-  const { t } = useLanguage()
   const [searchTerm, setSearchTerm] = useState('')
   const [statusFilter, setStatusFilter] = useState('ALL') // 'ALL' | 'ACTIVE' | 'INACTIVE'
   const [sortBy, setSortBy] = useState('newest') // 'newest' | 'oldest' | 'name-asc' | 'name-desc' | 'emp-desc'
-  const [currentPage, setCurrentPage] = useState(1)
+  const [pagination, setPagination] = useState({ search: externalSearch, page: 1 })
+  if (pagination.search !== externalSearch) {
+    setPagination({ search: externalSearch, page: 1 })
+  }
+  const currentPage = pagination.search === externalSearch ? pagination.page : 1
+  const setCurrentPage = next => setPagination(previous => ({
+    search: externalSearch,
+    page: typeof next === 'function' ? next(previous.search === externalSearch ? previous.page : 1) : next,
+  }))
   const [isRefreshing, setIsRefreshing] = useState(false)
   const pageSize = 8
 
@@ -49,8 +56,7 @@ export function CompanyManagementScreen({
     }
 
     // Search filter
-    if (searchTerm.trim()) {
-      const term = searchTerm.toLowerCase()
+    for (const term of [externalSearch, searchTerm].map(value => value.trim().toLowerCase()).filter(Boolean)) {
       result = result.filter(
         (c) =>
           c.name.toLowerCase().includes(term) ||
@@ -68,14 +74,14 @@ export function CompanyManagementScreen({
       if (sortBy === 'name-desc') return b.name.localeCompare(a.name)
       if (sortBy === 'emp-desc') return (b.employeeCount || 0) - (a.employeeCount || 0)
       if (sortBy === 'oldest') {
-        return new Date(a.provisionedOn || 0) - new Date(b.provisionedOn || 0)
+        return new Date(a.createdAt || a.provisionedOn || 0) - new Date(b.createdAt || b.provisionedOn || 0)
       }
       // default: newest
-      return new Date(b.provisionedOn || 0) - new Date(a.provisionedOn || 0)
+      return new Date(b.createdAt || b.provisionedOn || 0) - new Date(a.createdAt || a.provisionedOn || 0)
     })
 
     return result
-  }, [companies, statusFilter, searchTerm, sortBy])
+  }, [companies, statusFilter, searchTerm, sortBy, externalSearch])
 
   // Pagination
   const totalFiltered = processedCompanies.length
@@ -101,10 +107,10 @@ export function CompanyManagementScreen({
         <div className="sa-page-header-text">
           <div className="sa-page-title-row">
             <span className="sa-title-bar" />
-            <h1 className="sa-page-title">{t('systemAdminScreen.managementTitle')}</h1>
+            <h1 className="sa-page-title">Company Management</h1>
           </div>
           <p className="sa-page-desc">
-            {t('systemAdminScreen.managementSubtitle')}
+            Search, inspect, and provision registered tenant organizations across CastraVision platform.
           </p>
         </div>
         <div className="sa-page-actions">
@@ -127,7 +133,7 @@ export function CompanyManagementScreen({
               <polyline points="1 20 1 14 7 14" />
               <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
             </svg>
-            {t('systemAdminScreen.refreshBtn')}
+            Refresh
           </button>
           <button
             type="button"
@@ -146,7 +152,7 @@ export function CompanyManagementScreen({
               <line x1="12" y1="5" x2="12" y2="19" />
               <line x1="5" y1="12" x2="19" y2="12" />
             </svg>
-            {t('systemAdminScreen.createCompanyBtn')}
+            + Create Company
           </button>
         </div>
       </div>
@@ -154,10 +160,10 @@ export function CompanyManagementScreen({
       {/* KPI Cards Grid */}
       <div className="sa-kpi-grid">
         <MetricCard
-          label={t('systemAdminScreen.kpiTotalTenants')}
+          label="TOTAL REGISTERED TENANTS"
           value={metrics.totalRegistered}
-          unit={t('systemAdminScreen.kpiOrganizations')}
-          subtext={t('systemAdminScreen.kpiCoverage')}
+          unit="organizations"
+          subtext="Doanh nghiệp trong danh bạ nền tảng"
           dotColor="cyan"
           icon={
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="2">
@@ -169,11 +175,11 @@ export function CompanyManagementScreen({
           }
         />
         <MetricCard
-          label={t('systemAdminScreen.kpiActiveRouting')}
+          label="ACTIVE ROUTING STATES"
           value={metrics.activeTenants}
-          badge={t('systemAdminScreen.kpiOperational', { rate: operationalRate })}
+          badge={`${operationalRate}% operational`}
           badgeType="green-solid"
-          subtext={t('systemAdminScreen.kpiRoutingNominal')}
+          subtext="Doanh nghiệp đang được phép hoạt động"
           dotColor="green"
           icon={
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" strokeWidth="2">
@@ -185,10 +191,10 @@ export function CompanyManagementScreen({
           }
         />
         <MetricCard
-          label={t('systemAdminScreen.kpiInactiveSuspended')}
+          label="INACTIVE / SUSPENDED"
           value={metrics.inactiveTenants}
-          unit={t('systemAdminScreen.kpiNonEmittingNodes')}
-          subtext={t('systemAdminScreen.kpiAwaitingReactivation')}
+          unit="non-emitting nodes"
+          subtext="Doanh nghiệp đang bị tạm khóa"
           dotColor="slate"
           icon={
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="2">
@@ -199,24 +205,21 @@ export function CompanyManagementScreen({
           }
         />
         <MetricCard
-          label={t('systemAdminScreen.kpiAllocatedSeats')}
+          label="ALLOCATED TOTAL SEATS"
           value={
             metrics.allocatedSeats !== null && metrics.allocatedSeats !== undefined
               ? metrics.allocatedSeats.toLocaleString()
-              : t('systemAdminScreen.kpiUnavailable')
+              : 'Unavailable'
           }
           unit={
             metrics.allocatedSeats !== null && metrics.allocatedSeats !== undefined
-              ? `${t('systemAdminScreen.kpiDemoSeats')}${metrics.isPartialSeats ? t('systemAdminScreen.kpiPartial') : ''}`
+              ? `seats${metrics.isPartialSeats ? ' (partial)' : ''}`
               : ''
           }
           subtext={
             metrics.allocatedSeats !== null && metrics.allocatedSeats !== undefined
-              ? t('systemAdminScreen.kpiCapacityLedger', {
-                  reporting: metrics.seatReportingCount,
-                  total: metrics.totalRegistered,
-                })
-              : t('systemAdminScreen.kpiNoAllocationData')
+              ? `Demo capacity ledger (${metrics.seatReportingCount}/${metrics.totalRegistered} tenants reporting)`
+              : 'No tenant seat allocation data recorded'
           }
           dotColor={metrics.allocatedSeats !== null ? 'purple' : 'slate'}
           highlight={true}
@@ -250,7 +253,7 @@ export function CompanyManagementScreen({
             <input
               type="text"
               className="sa-input-search"
-              placeholder={t('systemAdminScreen.searchPlaceholder')}
+              placeholder="Search companies by name or account email..."
               value={searchTerm}
               onChange={(e) => {
                 setSearchTerm(e.target.value)
@@ -271,7 +274,7 @@ export function CompanyManagementScreen({
                   setCurrentPage(1)
                 }}
               >
-                {t('systemAdminScreen.allCompaniesFilter', { count: totalCount })}
+                All Companies ({totalCount})
               </button>
               <button
                 type="button"
@@ -281,7 +284,7 @@ export function CompanyManagementScreen({
                   setCurrentPage(1)
                 }}
               >
-                {t('systemAdminScreen.activeFilter', { count: activeCount })}
+                Active ({activeCount})
               </button>
               <button
                 type="button"
@@ -291,7 +294,7 @@ export function CompanyManagementScreen({
                   setCurrentPage(1)
                 }}
               >
-                {t('systemAdminScreen.inactiveFilter', { count: inactiveCount })}
+                Inactive ({inactiveCount})
               </button>
             </div>
 
@@ -320,11 +323,11 @@ export function CompanyManagementScreen({
                     setCurrentPage(1)
                   }}
                 >
-                  <option value="newest">{t('systemAdminScreen.sortNewest')}</option>
-                  <option value="oldest">{t('systemAdminScreen.sortOldest')}</option>
-                  <option value="name-asc">{t('systemAdminScreen.sortNameAsc')}</option>
-                  <option value="name-desc">{t('systemAdminScreen.sortNameDesc')}</option>
-                  <option value="emp-desc">{t('systemAdminScreen.sortEmpDesc')}</option>
+                  <option value="newest">Sort: Creation Date (Newest)</option>
+                  <option value="oldest">Sort: Creation Date (Oldest)</option>
+                  <option value="name-asc">Sort: Company Name (A–Z)</option>
+                  <option value="name-desc">Sort: Company Name (Z–A)</option>
+                  <option value="emp-desc">Sort: Employee Count (High to Low)</option>
                 </select>
                 <svg
                   className="sa-sort-chevron"
@@ -349,12 +352,12 @@ export function CompanyManagementScreen({
           <table className="sa-table">
             <thead>
               <tr>
-                <th>{t('systemAdminScreen.colCompanyName')}</th>
-                <th>{t('systemAdminScreen.colAccountEmail')}</th>
-                <th>{t('systemAdminScreen.colRoutingStatus')}</th>
-                <th>{t('systemAdminScreen.colEmployeeCount')}</th>
-                <th>{t('systemAdminScreen.colProvisionedOn')}</th>
-                <th style={{ textAlign: 'right' }}>{t('systemAdminScreen.colActions')}</th>
+                <th>COMPANY NAME</th>
+                <th>ACCOUNT EMAIL</th>
+                <th>ROUTING STATUS</th>
+                <th>EMPLOYEE COUNT</th>
+                <th>PROVISIONED ON</th>
+                <th style={{ textAlign: 'right' }}>ACTIONS</th>
               </tr>
             </thead>
             <tbody>
@@ -363,9 +366,9 @@ export function CompanyManagementScreen({
                   <td colSpan={6} className="sa-table-empty">
                     <div className="sa-empty-state">
                       <div className="sa-empty-icon">🔍</div>
-                      <div className="sa-empty-title">{t('systemAdminScreen.noCompaniesFound')}</div>
+                      <div className="sa-empty-title">No companies found</div>
                       <p className="sa-empty-desc">
-                        {t('systemAdminScreen.noCompaniesFoundDesc')}
+                        No company records matched your current filters. Try resetting search criteria or status filter.
                       </p>
                     </div>
                   </td>
@@ -398,7 +401,7 @@ export function CompanyManagementScreen({
                         <span className="sa-headcount-val">
                           {company.employeeCount ?? 0}
                         </span>
-                        <span className="sa-headcount-sub">{t('systemAdminScreen.rosterMembers')}</span>
+                        <span className="sa-headcount-sub">roster members</span>
                       </div>
                     </td>
                     <td>
@@ -413,7 +416,7 @@ export function CompanyManagementScreen({
                           onNavigate('sa-company-overview')
                         }}
                       >
-                        {t('systemAdminScreen.viewOverviewLink')}
+                        View Overview →
                       </button>
                     </td>
                   </tr>
@@ -426,11 +429,7 @@ export function CompanyManagementScreen({
         {/* Pagination Footer */}
         <div className="sa-pagination-bar">
           <div className="sa-pagination-info">
-            {t('systemAdminScreen.showingRecords', {
-              start: startIndex,
-              end: endIndex,
-              total: totalFiltered,
-            })}
+            Showing {startIndex} - {endIndex} of {totalFiltered} registered companies
           </div>
           <div className="sa-pagination-actions">
             <button
@@ -438,7 +437,7 @@ export function CompanyManagementScreen({
               className="sa-btn sa-btn-pagination"
               disabled={currentPage <= 1}
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-              aria-label={t('systemAdminScreen.prevPage')}
+              aria-label="Previous Page"
             >
               ‹
             </button>
@@ -457,7 +456,7 @@ export function CompanyManagementScreen({
               className="sa-btn sa-btn-pagination"
               disabled={currentPage >= totalPages}
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-              aria-label={t('systemAdminScreen.nextPage')}
+              aria-label="Next Page"
             >
               ›
             </button>

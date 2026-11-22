@@ -1,3 +1,4 @@
+import { useWorkflowError } from '@/hooks/useWorkflowError'
 import React, { useState } from 'react'
 import PropTypes from 'prop-types'
 import { useLanguage } from '@/hooks/useLanguage'
@@ -14,6 +15,7 @@ import {
   ShieldCheck,
 } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
+import { changeAccountPassword } from '@/services/accountSecurityService'
 
 /**
  * AccountSecurityTab
@@ -27,22 +29,17 @@ export function AccountSecurityTab({
   onUserUpdate,
 }) {
   const { t } = useLanguage()
+  const formatError = useWorkflowError()
 
   // ─── 1. Personal Information State ──────────────────────────────────────────
   const initialFullName =
+    user?.full_name ||
     user?.user_metadata?.full_name ||
     user?.displayName ||
     (user?.email ? user.email.split('@')[0] : 'User')
 
   const initialJobTitle =
-    user?.user_metadata?.job_title ||
-    (role === 'manager'
-      ? 'Senior Marketing Director'
-      : role === 'leader'
-      ? 'Growth Marketing Lead'
-      : role === 'system_admin'
-      ? 'Root System Administrator'
-      : 'Senior Content Specialist')
+    user?.job_title ?? user?.user_metadata?.job_title ?? ''
 
   const [fullName, setFullName] = useState(initialFullName)
   const [jobTitle, setJobTitle] = useState(initialJobTitle)
@@ -121,14 +118,13 @@ export function AccountSecurityTab({
     user?.id?.startsWith('sa-') ||
     user?.id?.startsWith('mgr-') ||
     user?.id?.startsWith('ldr-') ||
-    user?.id?.startsWith('mbr-') ||
-    !user?.aud
+    user?.id?.startsWith('mbr-')
   )
 
   const handleResetPersonal = () => {
     setFullName(initialFullName)
     setJobTitle(initialJobTitle)
-    setPersonalMsg({ text: t('settings.accountSecurity.undoSuccess'), type: 'info' })
+    setPersonalMsg({ text: t('employeeSettings.personalReset'), type: 'info' })
     setTimeout(() => setPersonalMsg({ text: '', type: '' }), 3000)
   }
 
@@ -138,7 +134,7 @@ export function AccountSecurityTab({
     const cleanJobTitle = jobTitle.trim()
 
     if (!cleanFullName) {
-      setPersonalMsg({ text: t('settings.accountSecurity.fullNameRequired'), type: 'error' })
+      setPersonalMsg({ text: t('employeeSettings.nameRequired'), type: 'error' })
       return
     }
 
@@ -159,9 +155,7 @@ export function AccountSecurityTab({
         if (authError) {
           // Operation A failed: preserve existing profile data, report error, do not proceed to Operation B
           setPersonalMsg({
-            text: t('settings.accountSecurity.authErrorPrefix', {
-              error: authError.message || t('settings.accountSecurity.authErrorDefault')
-            }),
+            text: t('employeeSettings.accountError', {message: authError.message || t('employeeSettings.authSaveError')}),
             type: 'error',
           })
           return
@@ -175,16 +169,18 @@ export function AccountSecurityTab({
         // --- Operation B: public.profiles table ---
         let profileSyncError = null
         try {
-          const { error: pErr } = await supabase
+          const { data: savedProfile, error: pErr } = await supabase
             .from('profiles')
             .update({
               full_name: cleanFullName,
               updated_at: new Date().toISOString(),
             })
             .eq('id', user.id)
+            .select('id')
+            .maybeSingle()
 
-          if (pErr) {
-            profileSyncError = pErr
+          if (pErr || !savedProfile) {
+            profileSyncError = pErr || new Error(t('employeeSettings.profileMissing'))
           }
         } catch (syncEx) {
           profileSyncError = syncEx
@@ -193,16 +189,14 @@ export function AccountSecurityTab({
         // --- Evaluate persistence results ---
         if (!profileSyncError) {
           // Both operations succeeded
-          const fullSuccessMsg = t('settings.accountSecurity.fullSuccess')
+          const fullSuccessMsg = t('employeeSettings.personalSaved')
           setPersonalMsg({ text: fullSuccessMsg, type: 'success' })
           if (notify) notify(fullSuccessMsg)
         } else {
           // Partial Failure: Auth succeeded, but public.profiles failed
-          const partialMsg = t('settings.accountSecurity.partialWarning', {
-            error: profileSyncError.message || 'RLS'
-          })
+          const partialMsg = t('employeeSettings.partialError', {message: profileSyncError.message || t('employeeSettings.rlsError')})
           setPersonalMsg({ text: partialMsg, type: 'warning' })
-          if (notify) notify(t('settings.accountSecurity.partialNotify'))
+          if (notify) notify(t('employeeSettings.partialNotice'))
         }
       } else {
         // Fallback for demo or local session
@@ -216,13 +210,13 @@ export function AccountSecurityTab({
             },
           })
         }
-        const demoMsg = t('settings.accountSecurity.demoSuccess')
+        const demoMsg = t('employeeSettings.demoPersonalSaved')
         setPersonalMsg({ text: demoMsg, type: 'success' })
         if (notify) notify(demoMsg)
       }
     } catch (err) {
       setPersonalMsg({
-        text: err.message || t('settings.accountSecurity.personalErrorDefault'),
+        text: err.message || t('employeeSettings.personalSaveError'),
         type: 'error',
       })
     } finally {
@@ -237,61 +231,43 @@ export function AccountSecurityTab({
 
     // 1. Validation check
     if (!currentPassword) {
-      setPasswordError(t('settings.accountSecurity.currentPasswordRequired'))
+      setPasswordError(t('employeeSettings.currentPasswordRequired'))
       return
     }
     if (!allRulesPassed) {
-      setPasswordError(t('settings.accountSecurity.securityStandardError'))
+      setPasswordError(t('employeeSettings.passwordRulesError'))
       return
     }
     if (!passwordsMatch) {
-      setPasswordError(t('settings.accountSecurity.mismatchError'))
+      setPasswordError(t('employeeSettings.passwordMismatchError'))
       return
     }
     if (newPassword === currentPassword) {
-      setPasswordError(t('settings.accountSecurity.samePasswordError'))
+      setPasswordError(t('employeeSettings.samePasswordError'))
       return
     }
 
     // 2. Demo mode check: strictly DO NOT simulate password updates
     if (!supabase || isDemoUser || !user?.id) {
-      setPasswordError(t('settings.accountSecurity.demoPasswordUnavailable'))
+      setPasswordError(
+        t('employeeSettings.demoPasswordError')
+      )
       return
     }
 
     setUpdatingPassword(true)
     try {
       // 3. Security verification: Verify current password first via re-authentication
-      const { error: signInErr } = await supabase.auth.signInWithPassword({
-        email: user.email,
-        password: currentPassword,
-      })
-
-      if (signInErr) {
-        setPasswordError(t('settings.accountSecurity.wrongCurrentPassword'))
-        setUpdatingPassword(false)
-        return
-      }
-
-      // 4. Update password
-      const { error: updateErr } = await supabase.auth.updateUser({
-        password: newPassword,
-      })
-
-      if (updateErr) {
-        setPasswordError(updateErr.message || t('settings.accountSecurity.passwordSystemError'))
-        setUpdatingPassword(false)
-        return
-      }
+      await changeAccountPassword(user.id, currentPassword, newPassword)
 
       // 5. Success confirmation
-      setPasswordSuccess(t('settings.accountSecurity.changePasswordSuccess'))
+      setPasswordSuccess(t('employeeSettings.passwordSaved'))
       setCurrentPassword('')
       setNewPassword('')
       setConfirmPassword('')
-      if (notify) notify(t('settings.accountSecurity.changePasswordNotify'))
+      if (notify) notify(t('employeeSettings.passwordSuccess'))
     } catch (err) {
-      setPasswordError(err.message || t('settings.accountSecurity.passwordSystemError'))
+      setPasswordError(formatError(err) || t('employeeSettings.passwordSaveError'))
     } finally {
       setUpdatingPassword(false)
     }
@@ -375,18 +351,17 @@ export function AccountSecurityTab({
                 <label
                   htmlFor="input-fullname"
                   className="text-xs font-medium text-[#c7c4d7]"
-                >
-                  {t('settings.accountSecurity.fullName')}
-                </label>
+                >{t('employeeSettings.fullName')}</label>
                 <div className="relative">
                   <input
                     id="input-fullname"
+                    maxLength={120}
                     type="text"
                     required
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     className="w-full h-11 px-3.5 bg-[#0a0e18] text-[#dfe2f1] placeholder:text-[#908fa0] rounded-lg text-sm border border-[#464554] focus:outline-none focus:border-[#8083ff] transition-all"
-                    placeholder={t('settings.accountSecurity.fullNamePlaceholder')}
+                    placeholder={t('employeeSettings.fullNamePlaceholder')}
                   />
                 </div>
               </div>
@@ -396,18 +371,16 @@ export function AccountSecurityTab({
                 <label
                   htmlFor="input-jobtitle"
                   className="text-xs font-medium text-[#c7c4d7]"
-                >
-                  {t('settings.accountSecurity.jobTitle')}
-                </label>
+                >{t('employeeSettings.jobTitle')}</label>
                 <div className="relative">
                   <input
                     id="input-jobtitle"
                     type="text"
-                    required
+                    maxLength={120}
                     value={jobTitle}
                     onChange={(e) => setJobTitle(e.target.value)}
                     className="w-full h-11 px-3.5 bg-[#0a0e18] text-[#dfe2f1] placeholder:text-[#908fa0] rounded-lg text-sm border border-[#464554] focus:outline-none focus:border-[#8083ff] transition-all"
-                    placeholder={t('settings.accountSecurity.jobTitlePlaceholder')}
+                    placeholder={t('employeeSettings.jobTitlePlaceholder')}
                   />
                 </div>
               </div>
@@ -419,7 +392,7 @@ export function AccountSecurityTab({
                   className="text-xs font-medium text-[#908fa0] flex items-center gap-1.5"
                 >
                   <Lock className="w-3.5 h-3.5 text-[#908fa0]" />
-                  <span>{t('settings.accountSecurity.email')}</span>
+                  <span>{t('employeeSettings.emailAddress')}</span>
                 </label>
                 <div className="relative">
                   <input
@@ -441,7 +414,7 @@ export function AccountSecurityTab({
                   className="text-xs font-medium text-[#908fa0] flex items-center gap-1.5"
                 >
                   <Lock className="w-3.5 h-3.5 text-[#908fa0]" />
-                  <span>{t('settings.accountSecurity.role')}</span>
+                  <span>{t('employeeSettings.currentRole')}</span>
                 </label>
                 <div className="relative">
                   <input
@@ -521,9 +494,7 @@ export function AccountSecurityTab({
               <label
                 htmlFor="pwd-current"
                 className="text-xs font-medium text-[#c7c4d7]"
-              >
-                {t('settings.accountSecurity.currentPassword')}
-              </label>
+              >{t('employeeSettings.currentPassword')}</label>
               <div className="relative">
                 <input
                   id="pwd-current"
@@ -531,7 +502,7 @@ export function AccountSecurityTab({
                   required
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
-                  placeholder={t('settings.accountSecurity.currentPasswordPlaceholder')}
+                  placeholder={t('employeeSettings.currentPasswordPlaceholder')}
                   className="w-full h-11 pl-3.5 pr-10 bg-[#0a0e18] text-[#dfe2f1] placeholder:text-[#908fa0] rounded-lg text-sm border border-[#464554] focus:outline-none focus:border-[#8083ff] transition-all"
                 />
                 <button
@@ -553,9 +524,7 @@ export function AccountSecurityTab({
               <label
                 htmlFor="pwd-new"
                 className="text-xs font-medium text-[#c7c4d7]"
-              >
-                {t('settings.accountSecurity.newPassword')}
-              </label>
+              >{t('employeeSettings.newPassword')}</label>
               <div className="relative">
                 <input
                   id="pwd-new"
@@ -563,7 +532,7 @@ export function AccountSecurityTab({
                   required
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  placeholder={t('settings.accountSecurity.newPasswordPlaceholder')}
+                  placeholder={t('employeeSettings.newPasswordPlaceholder')}
                   className="w-full h-11 pl-3.5 pr-10 bg-[#0a0e18] text-[#dfe2f1] placeholder:text-[#908fa0] rounded-lg text-sm border border-[#464554] focus:outline-none focus:border-[#8083ff] transition-all"
                 />
                 <button
@@ -585,9 +554,7 @@ export function AccountSecurityTab({
               <label
                 htmlFor="pwd-confirm"
                 className="text-xs font-medium text-[#c7c4d7]"
-              >
-                {t('settings.accountSecurity.confirmPassword')}
-              </label>
+              >{t('employeeSettings.confirmPassword')}</label>
               <div className="relative">
                 <input
                   id="pwd-confirm"
@@ -595,7 +562,7 @@ export function AccountSecurityTab({
                   required
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  placeholder={t('settings.accountSecurity.confirmPasswordPlaceholder')}
+                  placeholder={t('employeeSettings.confirmPasswordPlaceholder')}
                   className="w-full h-11 pl-3.5 pr-10 bg-[#0a0e18] text-[#dfe2f1] placeholder:text-[#908fa0] rounded-lg text-sm border border-[#464554] focus:outline-none focus:border-[#8083ff] transition-all"
                 />
                 <button
@@ -613,16 +580,14 @@ export function AccountSecurityTab({
               {showMismatch && (
                 <p className="text-[#ffb4ab] text-xs flex items-center gap-1 mt-1">
                   <AlertCircle className="w-3.5 h-3.5" />
-                  <span>{t('settings.accountSecurity.passwordMismatch')}</span>
+                  <span>{t('employeeSettings.passwordMismatch')}</span>
                 </p>
               )}
             </div>
 
             {/* Password Requirements Checklist */}
             <div className="p-3.5 rounded-lg bg-[#0a0e18] border border-[#464554]/60 space-y-2">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-[#908fa0] font-semibold">
-                {t('settings.accountSecurity.standardsTitle')}
-              </span>
+              <span className="text-[11px] font-mono uppercase tracking-wider text-[#908fa0] font-semibold">{t('employeeSettings.passwordRequirements')}</span>
               <ul className="space-y-1.5 text-xs">
                 <li
                   className={`flex items-center gap-2 ${
@@ -634,7 +599,7 @@ export function AccountSecurityTab({
                   ) : (
                     <Circle className="w-3.5 h-3.5 text-[#908fa0]" />
                   )}
-                  <span>{t('settings.accountSecurity.ruleMinLength')}</span>
+                  <span>{t('employeeSettings.passwordLength')}</span>
                 </li>
                 <li
                   className={`flex items-center gap-2 ${
@@ -646,7 +611,7 @@ export function AccountSecurityTab({
                   ) : (
                     <Circle className="w-3.5 h-3.5 text-[#908fa0]" />
                   )}
-                  <span>{t('settings.accountSecurity.ruleUppercase')}</span>
+                  <span>{t('employeeSettings.passwordUpper')}</span>
                 </li>
                 <li
                   className={`flex items-center gap-2 ${
@@ -658,7 +623,7 @@ export function AccountSecurityTab({
                   ) : (
                     <Circle className="w-3.5 h-3.5 text-[#908fa0]" />
                   )}
-                  <span>{t('settings.accountSecurity.ruleSpecialChar')}</span>
+                  <span>{t('employeeSettings.passwordNumber')}</span>
                 </li>
               </ul>
             </div>

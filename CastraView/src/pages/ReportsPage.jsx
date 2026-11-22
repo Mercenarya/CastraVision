@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { useLanguage } from '@/hooks/useLanguage'
 import PropTypes from 'prop-types'
 import {
   AlertCircle,
@@ -160,7 +159,6 @@ function escapeCsvField(val) {
 }
 
 export default function ReportsPage({ profile, notify }) {
-  const { t } = useLanguage()
   const [selectedTimeframe, setSelectedTimeframe] = useState('30 Days')
   const [startDate, setStartDate] = useState('2025-08-01')
   const [endDate, setEndDate] = useState('2025-08-30')
@@ -376,18 +374,18 @@ export default function ReportsPage({ profile, notify }) {
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#1c1f2a] border border-[#464554] text-[#4cd7f6] text-[11px] font-semibold tracking-wider uppercase font-mono">
               <span className="w-1.5 h-1.5 rounded-full bg-[#4cd7f6] animate-pulse" />
-              {t('sharedPages.reports.badgeReady')}
+              Reporting Engine Ready
             </span>
             <span className="text-[12px] text-[#c7c4d7] flex items-center gap-1 font-mono">
               <Clock className="w-3.5 h-3.5 text-[#908fa0]" />
-              {t('sharedPages.reports.syncedAgo')}
+              Synced 5 mins ago
             </span>
           </div>
           <h1 className="text-2xl lg:text-3xl font-bold text-[#dfe2f1] tracking-tight">
-            {t('sharedPages.reports.title')}
+            Export Periodic Reports
           </h1>
           <p className="text-sm text-[#c7c4d7] max-w-3xl">
-            {t('sharedPages.reports.subtitle')}
+            Generate and download comprehensive marketing performance reports across all active SME channels.
           </p>
         </div>
 
@@ -395,7 +393,7 @@ export default function ReportsPage({ profile, notify }) {
         <div className="flex flex-wrap items-center gap-2.5">
           <div className="h-9 px-3 bg-[#1c1f2a] border border-[#464554] text-[#dfe2f1] rounded-lg text-xs font-mono flex items-center gap-2">
             <Calendar className="w-3.5 h-3.5 text-[#4cd7f6]" />
-            <span>{t('sharedPages.reports.last30Days')}</span>
+            <span>Last 30 Days (Aug 1 - Aug 30, 2025)</span>
           </div>
           <button
             type="button"
@@ -403,7 +401,7 @@ export default function ReportsPage({ profile, notify }) {
             className="h-9 px-3 bg-[#1c1f2a] border border-[#464554] text-[#dfe2f1] hover:bg-[#262a35] rounded-lg text-xs font-medium flex items-center gap-2 transition-colors cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 text-[#8083ff] ${isRefreshing ? 'animate-spin' : ''}`} />
-            <span>{t('sharedPages.reports.refreshData')}</span>
+            <span>Refresh Data</span>
           </button>
         </div>
       </div>
@@ -415,9 +413,9 @@ export default function ReportsPage({ profile, notify }) {
           <div className="space-y-6">
             <div className="flex items-center justify-between pb-3 border-b border-[#464554]/60">
               <div>
-                <h2 className="text-base font-bold text-[#dfe2f1]">{t('sharedPages.reports.configureTitle')}</h2>
+                <h2 className="text-base font-bold text-[#dfe2f1]">Configure Your Report</h2>
                 <p className="text-xs text-[#c7c4d7] mt-0.5">
-                  {t('sharedPages.reports.configureDesc')}
+                  Select parameters, active campaigns, and target KPI metrics for compilation.
                 </p>
               </div>
               <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#262a35] text-[#4cd7f6] border border-[#464554]">
@@ -599,7 +597,7 @@ export default function ReportsPage({ profile, notify }) {
                   className="flex-1 sm:flex-initial h-9 px-4 bg-[#8083ff] hover:bg-[#6f72f0] text-[#0a0e18] text-xs font-bold rounded-lg flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <FileSpreadsheet className="w-3.5 h-3.5" />
-                  <span>{t('sharedPages.reports.exportCsv')}</span>
+                  <span>Export CSV</span>
                 </button>
               </div>
             </div>
@@ -801,7 +799,7 @@ export default function ReportsPage({ profile, notify }) {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={t('sharedPages.reports.searchPlaceholder')}
+                placeholder="Search reports..."
                 className="bg-[#0a0e18] border border-[#464554] rounded-lg pl-8 pr-3 py-1.5 text-xs text-[#dfe2f1] placeholder-[#908fa0] focus:outline-none focus:border-[#8083ff] w-44 sm:w-56 font-mono"
               />
             </div>

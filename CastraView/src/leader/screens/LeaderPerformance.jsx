@@ -1,4 +1,3 @@
-import { useLanguage } from '@/hooks/useLanguage'
 import { useState, useMemo } from 'react'
 import PropTypes from 'prop-types'
 import {
@@ -73,7 +72,6 @@ const TEAM_MEMBERS = [
 ]
 
 export default function LeaderPerformance({ setPage, notify }) {
-  const { t } = useLanguage()
   const [timeRange, setTimeRange] = useState('30d')
   const [memberFilter, setMemberFilter] = useState('')
   const [strategyApplied, setStrategyApplied] = useState(false)
@@ -130,16 +128,16 @@ export default function LeaderPerformance({ setPage, notify }) {
           <div>
             <div className="flex items-center gap-2 mb-1.5">
               <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#03b5d3]">
-                {t('leaderPages.performance.title')}
+                Performance Diagnostics
               </span>
               <span className="w-1.5 h-1.5 rounded-full bg-[#03b5d3]" />
-              <span className="text-[11px] font-mono text-[#c7c4d7]/70">{t('leaderPages.performance.nodeBadge')}</span>
+              <span className="text-[11px] font-mono text-[#c7c4d7]/70">NODE-ALPHA-90</span>
             </div>
             <h1 className="text-xl md:text-2xl font-bold text-[#dfe2f1] tracking-tight">
               Squad Performance &amp; AI Insights
             </h1>
             <p className="text-xs md:text-sm text-[#c7c4d7] mt-0.5">
-              {t('leaderPages.performance.subtitle')}
+              Cross-channel campaign analytics and deliverable throughput for Growth Squad Alpha.
             </p>
           </div>
 
@@ -164,14 +162,14 @@ export default function LeaderPerformance({ setPage, notify }) {
               className="flex items-center gap-1.5 border border-[#464554] text-[#dfe2f1] px-4 py-2 rounded-lg hover:bg-[#1c1f2a] text-xs md:text-sm font-medium transition-colors shadow-sm cursor-pointer"
             >
               <Download className="w-4 h-4 text-[#c7c4d7]" />
-              <span>{t('leaderPages.performance.exportReport')}</span>
+              <span>Export Report</span>
             </button>
           </div>
         </div>
 
         {/* TOP ROW: 4 KPI Cards in a grid */}
         <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {/* Card 1: {t('leaderPages.performance.totalSpend')} */}
+          {/* Card 1: Total Squad Spend */}
           <div className="bg-[#1c1f2a] border border-[#464554] rounded-lg p-5 flex flex-col justify-between shadow-sm">
             <div>
               <div className="flex items-center justify-between text-[#c7c4d7]">
@@ -532,7 +530,7 @@ export default function LeaderPerformance({ setPage, notify }) {
                   type="text"
                   value={memberFilter}
                   onChange={(e) => setMemberFilter(e.target.value)}
-                  placeholder={t('leaderPages.performance.filterPlaceholder')}
+                  placeholder="Filter squad members..."
                   className="bg-[#262a35] border border-[#464554] text-[#dfe2f1] placeholder:text-[#c7c4d7]/60 text-xs pl-8 pr-3 py-1.5 rounded-lg outline-none w-56 focus:border-[#8083ff] transition-colors"
                 />
               </div>

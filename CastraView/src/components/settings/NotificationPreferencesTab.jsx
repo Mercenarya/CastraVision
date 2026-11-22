@@ -97,7 +97,7 @@ export function NotificationPreferencesTab({ user, notify }) {
   const handleSave = () => {
     if (!storageKey || typeof window === 'undefined') {
       setFeedback({
-        text: t('settings.notificationPreferences.identitySaveError'),
+        text: t('employeeSettings.prefsNoIdentity'),
         type: 'error',
       })
       return
@@ -106,12 +106,12 @@ export function NotificationPreferencesTab({ user, notify }) {
     try {
       window.localStorage.setItem(storageKey, JSON.stringify(preferences))
       setCommittedPreferences(preferences)
-      const successMsg = t('settings.notificationPreferences.saveSuccessLocal')
+      const successMsg = t('employeeSettings.prefsSaved')
       setFeedback({ text: successMsg, type: 'success' })
       if (notify) notify(successMsg)
     } catch {
       setFeedback({
-        text: t('settings.notificationPreferences.saveErrorLocal'),
+        text: t('employeeSettings.prefsSaveError'),
         type: 'error',
       })
     }
@@ -119,16 +119,17 @@ export function NotificationPreferencesTab({ user, notify }) {
 
   // Reset to Defaults
   const handleReset = () => {
-    setPreferences(DEFAULT_PREFERENCES)
     if (storageKey && typeof window !== 'undefined') {
       try {
         window.localStorage.removeItem(storageKey)
       } catch {
-        // Ignore
+        setFeedback({ text: t('employeeSettings.prefsResetError'), type: 'error' })
+        return
       }
     }
+    setPreferences(DEFAULT_PREFERENCES)
     setCommittedPreferences(DEFAULT_PREFERENCES)
-    const resetMsg = t('settings.notificationPreferences.resetSuccess')
+    const resetMsg = t('employeeSettings.prefsReset')
     setFeedback({ text: resetMsg, type: 'info' })
     if (notify) notify(resetMsg)
   }
@@ -143,9 +144,7 @@ export function NotificationPreferencesTab({ user, notify }) {
               {t('settings.notificationPreferences.title')}
             </h2>
             {hasUnsavedChanges && (
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#ffb4ab]/15 text-[#ffb4ab] border border-[#ffb4ab]/30">
-                {t('settings.notificationPreferences.unsavedBadge')}
-              </span>
+              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#ffb4ab]/15 text-[#ffb4ab] border border-[#ffb4ab]/30">{t('employeeSettings.unsaved')}</span>
             )}
           </div>
           <p className="text-xs text-[#c7c4d7] mt-0.5">
@@ -179,9 +178,7 @@ export function NotificationPreferencesTab({ user, notify }) {
       {!userId && (
         <div className="mx-6 mt-6 p-4 rounded-lg bg-[#ffb4ab]/10 border border-[#ffb4ab]/30 text-[#ffb4ab] text-xs flex items-center gap-3">
           <AlertCircle className="w-4 h-4 flex-shrink-0" />
-          <span>
-            {t('settings.notificationPreferences.identityWarning')}
-          </span>
+          <span>{t('employeeSettings.prefsLogin')}</span>
         </div>
       )}
 
@@ -211,21 +208,15 @@ export function NotificationPreferencesTab({ user, notify }) {
         <div className="pt-0 space-y-4">
           <div className="flex items-center gap-2 pb-2 border-b border-[#464554]/40">
             <Megaphone className="w-4 h-4 text-[#8083ff]" />
-            <h3 className="text-xs font-bold text-[#dfe2f1] uppercase font-mono tracking-wider">
-              {t('settings.notificationPreferences.groupCampaign')}
-            </h3>
+            <h3 className="text-xs font-bold text-[#dfe2f1] uppercase font-mono tracking-wider">{t('employeeSettings.campaignNotifications')}</h3>
           </div>
 
           <div className="space-y-3">
             {/* Toggle 1.1 */}
             <div className="flex items-center justify-between p-3.5 rounded-lg bg-[#0a0e18] border border-[#464554]/60">
               <div className="space-y-0.5 pr-4">
-                <p className="text-sm font-medium text-[#dfe2f1]">
-                  {t('settings.notificationPreferences.campaignPerformance')}
-                </p>
-                <p className="text-xs text-[#c7c4d7]">
-                  {t('settings.notificationPreferences.campaignPerformanceDesc')}
-                </p>
+                <p className="text-sm font-medium text-[#dfe2f1]">{t('employeeSettings.campaignPerformance')}</p>
+                <p className="text-xs text-[#c7c4d7]">{t('employeeSettings.campaignPerformanceDescription')}</p>
               </div>
               <button
                 type="button"
@@ -251,12 +242,8 @@ export function NotificationPreferencesTab({ user, notify }) {
             {/* Toggle 1.2 */}
             <div className="flex items-center justify-between p-3.5 rounded-lg bg-[#0a0e18] border border-[#464554]/60">
               <div className="space-y-0.5 pr-4">
-                <p className="text-sm font-medium text-[#dfe2f1]">
-                  {t('settings.notificationPreferences.campaignStatus')}
-                </p>
-                <p className="text-xs text-[#c7c4d7]">
-                  {t('settings.notificationPreferences.campaignStatusDesc')}
-                </p>
+                <p className="text-sm font-medium text-[#dfe2f1]">{t('employeeSettings.campaignStatus')}</p>
+                <p className="text-xs text-[#c7c4d7]">{t('employeeSettings.campaignStatusDescription')}</p>
               </div>
               <button
                 type="button"
@@ -285,21 +272,15 @@ export function NotificationPreferencesTab({ user, notify }) {
         <div className="pt-6 space-y-4">
           <div className="flex items-center gap-2 pb-2 border-b border-[#464554]/40">
             <CheckSquare className="w-4 h-4 text-[#4cd7f6]" />
-            <h3 className="text-xs font-bold text-[#dfe2f1] uppercase font-mono tracking-wider">
-              {t('settings.notificationPreferences.groupApprovals')}
-            </h3>
+            <h3 className="text-xs font-bold text-[#dfe2f1] uppercase font-mono tracking-wider">{t('employeeSettings.approvalNotifications')}</h3>
           </div>
 
           <div className="space-y-3">
             {/* Toggle 2.1 */}
             <div className="flex items-center justify-between p-3.5 rounded-lg bg-[#0a0e18] border border-[#464554]/60">
               <div className="space-y-0.5 pr-4">
-                <p className="text-sm font-medium text-[#dfe2f1]">
-                  {t('settings.notificationPreferences.approvalPending')}
-                </p>
-                <p className="text-xs text-[#c7c4d7]">
-                  {t('settings.notificationPreferences.approvalPendingDesc')}
-                </p>
+                <p className="text-sm font-medium text-[#dfe2f1]">{t('employeeSettings.pendingContent')}</p>
+                <p className="text-xs text-[#c7c4d7]">{t('employeeSettings.pendingContentDescription')}</p>
               </div>
               <button
                 type="button"
@@ -325,12 +306,8 @@ export function NotificationPreferencesTab({ user, notify }) {
             {/* Toggle 2.2 */}
             <div className="flex items-center justify-between p-3.5 rounded-lg bg-[#0a0e18] border border-[#464554]/60">
               <div className="space-y-0.5 pr-4">
-                <p className="text-sm font-medium text-[#dfe2f1]">
-                  {t('settings.notificationPreferences.approvalRevision')}
-                </p>
-                <p className="text-xs text-[#c7c4d7]">
-                  {t('settings.notificationPreferences.approvalRevisionDesc')}
-                </p>
+                <p className="text-sm font-medium text-[#dfe2f1]">{t('employeeSettings.revisionContent')}</p>
+                <p className="text-xs text-[#c7c4d7]">{t('employeeSettings.revisionContentDescription')}</p>
               </div>
               <button
                 type="button"
@@ -356,12 +333,8 @@ export function NotificationPreferencesTab({ user, notify }) {
             {/* Toggle 2.3 */}
             <div className="flex items-center justify-between p-3.5 rounded-lg bg-[#0a0e18] border border-[#464554]/60">
               <div className="space-y-0.5 pr-4">
-                <p className="text-sm font-medium text-[#dfe2f1]">
-                  {t('settings.notificationPreferences.approvalResults')}
-                </p>
-                <p className="text-xs text-[#c7c4d7]">
-                  {t('settings.notificationPreferences.approvalResultsDesc')}
-                </p>
+                <p className="text-sm font-medium text-[#dfe2f1]">{t('employeeSettings.approvalResult')}</p>
+                <p className="text-xs text-[#c7c4d7]">{t('employeeSettings.approvalResultDescription')}</p>
               </div>
               <button
                 type="button"
@@ -390,21 +363,15 @@ export function NotificationPreferencesTab({ user, notify }) {
         <div className="pt-6 space-y-4">
           <div className="flex items-center gap-2 pb-2 border-b border-[#464554]/40">
             <TrendingUp className="w-4 h-4 text-[#8083ff]" />
-            <h3 className="text-xs font-bold text-[#dfe2f1] uppercase font-mono tracking-wider">
-              {t('settings.notificationPreferences.groupBudget')}
-            </h3>
+            <h3 className="text-xs font-bold text-[#dfe2f1] uppercase font-mono tracking-wider">{t('employeeSettings.budgetNotifications')}</h3>
           </div>
 
           <div className="space-y-3">
             {/* Toggle 3.1 */}
             <div className="flex items-center justify-between p-3.5 rounded-lg bg-[#0a0e18] border border-[#464554]/60">
               <div className="space-y-0.5 pr-4">
-                <p className="text-sm font-medium text-[#dfe2f1]">
-                  {t('settings.notificationPreferences.budgetDeviation')}
-                </p>
-                <p className="text-xs text-[#c7c4d7]">
-                  {t('settings.notificationPreferences.budgetDeviationDesc')}
-                </p>
+                <p className="text-sm font-medium text-[#dfe2f1]">{t('employeeSettings.budgetDeviation')}</p>
+                <p className="text-xs text-[#c7c4d7]">{t('employeeSettings.budgetDeviationDescription')}</p>
               </div>
               <button
                 type="button"
@@ -430,12 +397,8 @@ export function NotificationPreferencesTab({ user, notify }) {
             {/* Toggle 3.2 */}
             <div className="flex items-center justify-between p-3.5 rounded-lg bg-[#0a0e18] border border-[#464554]/60">
               <div className="space-y-0.5 pr-4">
-                <p className="text-sm font-medium text-[#dfe2f1]">
-                  {t('settings.notificationPreferences.budgetUsage')}
-                </p>
-                <p className="text-xs text-[#c7c4d7]">
-                  {t('settings.notificationPreferences.budgetUsageDesc')}
-                </p>
+                <p className="text-sm font-medium text-[#dfe2f1]">{t('employeeSettings.budgetUsage')}</p>
+                <p className="text-xs text-[#c7c4d7]">{t('employeeSettings.budgetUsageDescription')}</p>
               </div>
               <button
                 type="button"
@@ -464,21 +427,15 @@ export function NotificationPreferencesTab({ user, notify }) {
         <div className="pt-6 space-y-4">
           <div className="flex items-center gap-2 pb-2 border-b border-[#464554]/40">
             <Bell className="w-4 h-4 text-[#4cd7f6]" />
-            <h3 className="text-xs font-bold text-[#dfe2f1] uppercase font-mono tracking-wider">
-              {t('settings.notificationPreferences.groupGeneral')}
-            </h3>
+            <h3 className="text-xs font-bold text-[#dfe2f1] uppercase font-mono tracking-wider">{t('employeeSettings.generalNotifications')}</h3>
           </div>
 
           <div className="space-y-3">
             {/* Toggle 4.1 */}
             <div className="flex items-center justify-between p-3.5 rounded-lg bg-[#0a0e18] border border-[#464554]/60">
               <div className="space-y-0.5 pr-4">
-                <p className="text-sm font-medium text-[#dfe2f1]">
-                  {t('settings.notificationPreferences.generalAnnouncements')}
-                </p>
-                <p className="text-xs text-[#c7c4d7]">
-                  {t('settings.notificationPreferences.generalAnnouncementsDesc')}
-                </p>
+                <p className="text-sm font-medium text-[#dfe2f1]">{t('employeeSettings.workspaceAnnouncements')}</p>
+                <p className="text-xs text-[#c7c4d7]">{t('employeeSettings.workspaceAnnouncementsDescription')}</p>
               </div>
               <button
                 type="button"
@@ -504,12 +461,8 @@ export function NotificationPreferencesTab({ user, notify }) {
             {/* Toggle 4.2 */}
             <div className="flex items-center justify-between p-3.5 rounded-lg bg-[#0a0e18] border border-[#464554]/60">
               <div className="space-y-0.5 pr-4">
-                <p className="text-sm font-medium text-[#dfe2f1]">
-                  {t('settings.notificationPreferences.generalProductUpdates')}
-                </p>
-                <p className="text-xs text-[#c7c4d7]">
-                  {t('settings.notificationPreferences.generalProductUpdatesDesc')}
-                </p>
+                <p className="text-sm font-medium text-[#dfe2f1]">{t('employeeSettings.productUpdates')}</p>
+                <p className="text-xs text-[#c7c4d7]">{t('employeeSettings.productUpdatesDescription')}</p>
               </div>
               <button
                 type="button"
@@ -539,9 +492,7 @@ export function NotificationPreferencesTab({ user, notify }) {
       <div className="px-6 py-4 bg-[#171b26]/60 border-t border-[#464554] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex items-center gap-2 text-xs text-[#908fa0]">
           <Info className="w-3.5 h-3.5 text-[#8083ff] flex-shrink-0" />
-          <span>
-            {t('settings.notificationPreferences.footerStorageNote')}
-          </span>
+          <span>{t('employeeSettings.prefsScope')}</span>
         </div>
 
         <div className="flex items-center gap-3 w-full sm:w-auto justify-end">
@@ -551,7 +502,7 @@ export function NotificationPreferencesTab({ user, notify }) {
             className="px-4 py-2 rounded-lg border border-[#464554] hover:bg-[#353944] text-[#ffb4ab] text-xs font-semibold flex items-center gap-1.5 transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            <span>{t('common.reset')}</span>
+            <span>Đặt lại</span>
           </button>
           <button
             type="button"
@@ -560,7 +511,7 @@ export function NotificationPreferencesTab({ user, notify }) {
             className="px-5 py-2 rounded-lg bg-[#28a745] hover:bg-[#218838] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-sm disabled:opacity-50"
           >
             <Save className="w-3.5 h-3.5" />
-            <span>{t('settings.notificationPreferences.savePreferences')}</span>
+            <span>{t('employeeSettings.savePrefs')}</span>
           </button>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react'
+import React, { useState, useEffect, useMemo, useRef, useLayoutEffect } from 'react'
 import PropTypes from 'prop-types'
 import { useLanguage } from '@/hooks/useLanguage'
 import {
@@ -73,44 +73,45 @@ export function BusinessProfileTab({
   const [localSuccess, setLocalSuccess] = useState('')
 
   const workspaceId = membership?.workspaceId
-  const workspaceName = membership?.workspaceName || draft.business_name || 'CastraVision Workspace'
+  const workspaceName = membership?.workspaceName || 'CastraVision Workspace'
+  const context = useRef({ workspaceId, workspaceName, onProfileUpdated })
+  useLayoutEffect(() => {
+    context.current = { workspaceId, workspaceName, onProfileUpdated }
+    return () => { context.current = { workspaceId: null } }
+  }, [workspaceId, workspaceName, onProfileUpdated])
+  const [loadRevision, setLoadRevision] = useState(0)
 
   // Load profile from Supabase on mount or when workspace changes
-  const loadProfile = useCallback(async () => {
-    if (!workspaceId) return
-
-    setLoading(true)
-    setFetchError('')
-    try {
-      const result = await getBusinessProfile(workspaceId, workspaceName)
-      if (result?.profile) {
+  useEffect(() => {
+    let active = true
+    const name = context.current.workspaceName
+    Promise.resolve().then(async () => {
+      if (!active) return
+      setDraft(EMPTY_PROFILE)
+      setOriginalData(EMPTY_PROFILE)
+      setHasChanges(false)
+      setLocalSuccess('')
+      setValidationError('')
+      setFetchError('')
+      if (!workspaceId) { setLoading(false); setFetchError({ key: 'noWorkspace' }); return }
+      setLoading(true)
+      try {
+        const result = await getBusinessProfile(workspaceId, name)
+        if (!active) return
+        if (!result?.profile) throw new Error('PROFILE_UNAVAILABLE')
         setDraft(result.profile)
         setOriginalData(result.profile)
         setIsExistingProfile(result.exists)
         setHasChanges(false)
-        if (onProfileUpdated) {
-          onProfileUpdated(result.profile)
-        }
-      } else {
-        setIsExistingProfile(false)
+        context.current.onProfileUpdated?.(result.profile)
+      } catch (err) {
+        if (active) setFetchError(err.message && err.message !== 'PROFILE_UNAVAILABLE' ? { message: err.message } : { key: 'businessLoadError' })
+      } finally {
+        if (active) setLoading(false)
       }
-    } catch (err) {
-      // In demo mode or offline, fallback to initialProfile
-      if (initialProfile) {
-        setDraft(initialProfile)
-        setOriginalData(initialProfile)
-        setIsExistingProfile(true)
-      } else {
-        setFetchError(err.message || t('settings.businessProfile.errorLoading'))
-      }
-    } finally {
-      setLoading(false)
-    }
-  }, [workspaceId, workspaceName, initialProfile, onProfileUpdated, t])
-
-  useEffect(() => {
-    loadProfile()
-  }, [loadProfile])
+    })
+    return () => { active = false }
+  }, [workspaceId, loadRevision])
 
   const setField = (key, value) => {
     if (!canEdit) return
@@ -139,13 +140,14 @@ export function BusinessProfileTab({
     setHasChanges(false)
     setValidationError('')
     setLocalSuccess('')
-    if (notify) notify(t('settings.businessProfile.undoToast'))
+    if (notify) notify(t('employeeSettings.businessReset'))
   }
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    if (isSaving || busy || loading || fetchError) return
     if (!canEdit) {
-      setValidationError(t('settings.businessProfile.readOnlyWarning'))
+      setValidationError(t('employeeSettings.businessReadOnlyError'))
       return
     }
 
@@ -154,55 +156,57 @@ export function BusinessProfileTab({
 
     // Client-side validations
     if (!draft.business_name?.trim()) {
-      setValidationError(t('settings.businessProfile.nameRequired'))
+      setValidationError(t('employeeSettings.businessNameRequired'))
       return
     }
     if (!draft.industry?.trim()) {
-      setValidationError(t('settings.businessProfile.industryRequired'))
+      setValidationError(t('employeeSettings.industryRequired'))
       return
     }
     if (!draft.business_size) {
-      setValidationError(t('settings.businessProfile.sizeRequired'))
+      setValidationError(t('employeeSettings.sizeRequired'))
       return
     }
     if (!draft.target_customers?.trim()) {
-      setValidationError(t('settings.businessProfile.targetRequired'))
+      setValidationError(t('employeeSettings.customerRequired'))
       return
     }
 
     const budgetNum = Number(draft.monthly_budget || 0)
     if (budgetNum < 0 || budgetNum > 1000000000) {
-      setValidationError(t('settings.businessProfile.budgetRangeError'))
+      setValidationError(t('employeeSettings.budgetRange'))
       return
     }
 
     setIsSaving(true)
+    const savingWorkspace = workspaceId
     try {
       let savedResult
       if (saveProfile) {
         // Parent-provided save handler
-        await saveProfile(draft)
-        savedResult = draft
+        savedResult = await saveProfile(draft)
+        if (!savedResult) throw new Error(t('employeeSettings.saveUnconfirmed'))
       } else {
         // Direct Supabase service call
         savedResult = await persistBusinessProfile(workspaceId, draft, canEdit)
       }
 
+      if (context.current.workspaceId !== savingWorkspace) return
       setOriginalData(savedResult || draft)
       setDraft(savedResult || draft)
       setHasChanges(false)
       setIsExistingProfile(true)
-      setLocalSuccess(t('settings.businessProfile.saveSuccess'))
-      if (notify) notify(t('settings.businessProfile.saveSuccessNotify'))
+      setLocalSuccess(t('employeeSettings.businessSaved'))
+      if (notify) notify(t('employeeSettings.businessSuccess'))
       if (onProfileUpdated) onProfileUpdated(savedResult || draft)
     } catch (saveErr) {
-      setValidationError(saveErr.message || t('settings.businessProfile.saveError'))
+      if (context.current.workspaceId === savingWorkspace) setValidationError(saveErr.message || t('employeeSettings.businessSaveError'))
     } finally {
       setIsSaving(false)
     }
   }
 
-  const isActionBusy = busy || isSaving || loading
+  const isActionBusy = busy || isSaving || loading || Boolean(fetchError)
 
   return (
     <div className="bg-[#1c1f2a] rounded-xl border border-[#464554] overflow-hidden flex flex-col shadow-sm">
@@ -230,8 +234,8 @@ export function BusinessProfileTab({
             </div>
             <p className="text-xs text-[#c7c4d7] mt-0.5">
               {canEdit
-                ? t('settings.businessProfile.subtitle')
-                : t('settings.businessProfile.readOnlySubtitle')}
+                ? t('employeeSettings.profileSubtitle')
+                : t('employeeSettings.profileReadOnlySubtitle')}
             </p>
           </div>
         </div>
@@ -261,7 +265,7 @@ export function BusinessProfileTab({
         ) : (
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#262a35] border border-[#464554] text-xs text-[#c7c4d7]">
             <Lock className="w-3.5 h-3.5 text-[#ffb4ab]" />
-            <span>{t('settings.businessProfile.readOnlyPermission', { role: membership?.role?.toUpperCase() || actorRole?.toUpperCase() })}</span>
+            <span>{t('employeeSettings.viewPermission', {role: membership?.role?.toUpperCase() || actorRole?.toUpperCase()})}</span>
           </div>
         )}
       </div>
@@ -270,14 +274,7 @@ export function BusinessProfileTab({
       <div className="mx-6 mt-6 p-3.5 rounded-lg bg-[#262a35] border border-[#464554] text-xs text-[#dfe2f1] flex items-start gap-3">
         <Info className="w-4 h-4 text-[#4cd7f6] flex-shrink-0 mt-0.5" />
         <div className="space-y-0.5">
-          <p className="font-semibold text-[#4cd7f6]">{t('settings.businessProfile.rlsNoticeTitle')}</p>
-          <p className="text-[#c7c4d7]">
-            {t('settings.businessProfile.rlsNoticeDesc', {
-              table: 'public.business_profiles',
-              workspace: workspaceName,
-            })}
-            {!canEdit && t('settings.businessProfile.rlsNoticeNoEdit')}
-          </p>
+          <p>{t('employeeSettings.profileScope')}</p>
         </div>
       </div>
 
@@ -286,10 +283,8 @@ export function BusinessProfileTab({
         <div className="mx-6 mt-4 p-3.5 rounded-lg bg-[#4cd7f6]/10 border border-[#4cd7f6]/30 text-xs text-[#dfe2f1] flex items-start gap-2.5">
           <Eye className="w-4 h-4 text-[#4cd7f6] flex-shrink-0 mt-0.5" />
           <div>
-            <span className="font-semibold text-[#4cd7f6]">{t('settings.businessProfile.readOnlyNoticeTitle')}</span>
-            <span className="text-[#c7c4d7]">
-              {t('settings.businessProfile.readOnlyNoticeDesc')}
-            </span>
+            <span className="font-semibold text-[#4cd7f6]">{t('employeeSettings.readOnlyMode')}</span>
+            <span className="text-[#c7c4d7]">{t('employeeSettings.profileReadOnlyNotice')}</span>
           </div>
         </div>
       )}
@@ -299,11 +294,11 @@ export function BusinessProfileTab({
         <div className="mx-6 mt-4 p-3.5 rounded-lg bg-[#ffb4ab]/10 border border-[#ffb4ab]/30 text-xs text-[#dfe2f1] flex items-start gap-2.5">
           <AlertCircle className="w-4 h-4 text-[#ffb4ab] flex-shrink-0 mt-0.5" />
           <div>
-            <span className="font-semibold text-[#ffb4ab]">{t('settings.businessProfile.uninitializedTitle')}</span>
+            <span className="font-semibold text-[#ffb4ab]">{t('employeeSettings.profileUninitialized')}</span>
             <span className="text-[#c7c4d7]">
               {canEdit
-                ? t('settings.businessProfile.uninitializedManagerDesc')
-                : t('settings.businessProfile.uninitializedMemberDesc')}
+                ? t('employeeSettings.profileInitializeHelp')
+                : t('employeeSettings.profileContactHelp')}
             </span>
           </div>
         </div>
@@ -321,7 +316,8 @@ export function BusinessProfileTab({
       {(validationError || fetchError || error) && (
         <div className="mx-6 mt-4 p-3 rounded-lg text-xs flex items-center gap-2 bg-[#ffb4ab]/15 text-[#ffb4ab] border border-[#ffb4ab]/30">
           <AlertCircle className="w-4 h-4 flex-shrink-0" />
-          <span>{validationError || fetchError || error}</span>
+          <span>{validationError || (fetchError && (fetchError.key ? t('employeeSettings.' + fetchError.key) : fetchError.message)) || error}</span>
+          {fetchError && <button type="button" onClick={() => setLoadRevision(n => n + 1)}>{t('employeeFlow.retry')}</button>}
         </div>
       )}
 
@@ -329,25 +325,22 @@ export function BusinessProfileTab({
       {loading ? (
         <div className="p-12 flex flex-col items-center justify-center gap-3 text-[#c7c4d7]">
           <Loader2 className="w-6 h-6 animate-spin text-[#8083ff]" />
-          <span className="text-sm">{t('settings.businessProfile.loadingFromDb')}</span>
+          <span className="text-sm">{t('employeeSettings.profileLoading')}</span>
         </div>
       ) : (
         /* Form Content */
         <form onSubmit={handleSubmit} className="p-6 space-y-6">
-          {/* Section 1: Basic Information */}
+          {/* Section 1: Thông tin cơ bản */}
           <div className="space-y-4">
             <div className="flex items-center gap-2 pb-2 border-b border-[#464554]/40">
               <Building2 className="w-4 h-4 text-[#8083ff]" />
-              <h3 className="text-xs font-bold text-[#dfe2f1] uppercase font-mono tracking-wider">
-                {t('settings.businessProfile.section1')}
-              </h3>
+              <h3 className="text-xs font-bold text-[#dfe2f1] uppercase font-mono tracking-wider">{t('employeeSettings.businessSection')}</h3>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {/* Business name */}
+              {/* Tên doanh nghiệp */}
               <div className="flex flex-col gap-1.5 sm:col-span-2">
-                <label htmlFor="biz-name" className="text-xs font-medium text-[#c7c4d7]">
-                  {t('settings.businessProfile.companyNameLabel')} <span className="text-[#ffb4ab]">*</span>
+                <label htmlFor="biz-name" className="text-xs font-medium text-[#c7c4d7]">{t('employeeSettings.companyName')}<span className="text-[#ffb4ab]">*</span>
                 </label>
                 <input
                   id="biz-name"
@@ -358,15 +351,14 @@ export function BusinessProfileTab({
                   maxLength={120}
                   value={draft.business_name || ''}
                   onChange={(e) => setField('business_name', e.target.value)}
-                  placeholder={t('settings.businessProfile.companyNamePlaceholder')}
+                  placeholder={t('employeeSettings.companyNamePlaceholder')}
                   className="w-full h-11 px-3.5 bg-[#0a0e18] text-[#dfe2f1] placeholder:text-[#908fa0] rounded-lg text-sm border border-[#464554] focus:outline-none focus:border-[#8083ff] transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                 />
               </div>
 
-              {/* Industry */}
+              {/* Ngành hàng */}
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="biz-industry" className="text-xs font-medium text-[#c7c4d7]">
-                  {t('settings.businessProfile.industryLabel')} <span className="text-[#ffb4ab]">*</span>
+                <label htmlFor="biz-industry" className="text-xs font-medium text-[#c7c4d7]">{t('employeeSettings.industry')}<span className="text-[#ffb4ab]">*</span>
                 </label>
                 <input
                   id="biz-industry"
@@ -377,15 +369,14 @@ export function BusinessProfileTab({
                   maxLength={120}
                   value={draft.industry || ''}
                   onChange={(e) => setField('industry', e.target.value)}
-                  placeholder={t('settings.businessProfile.industryPlaceholder')}
+                  placeholder={t('employeeSettings.industryPlaceholder')}
                   className="w-full h-11 px-3.5 bg-[#0a0e18] text-[#dfe2f1] placeholder:text-[#908fa0] rounded-lg text-sm border border-[#464554] focus:outline-none focus:border-[#8083ff] transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                 />
               </div>
 
-              {/* Business size */}
+              {/* Quy mô doanh nghiệp */}
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="biz-size" className="text-xs font-medium text-[#c7c4d7]">
-                  {t('settings.businessProfile.sizeLabel')} <span className="text-[#ffb4ab]">*</span>
+                <label htmlFor="biz-size" className="text-xs font-medium text-[#c7c4d7]">{t('employeeSettings.companySize')}<span className="text-[#ffb4ab]">*</span>
                 </label>
                 <select
                   id="biz-size"
@@ -395,19 +386,18 @@ export function BusinessProfileTab({
                   onChange={(e) => setField('business_size', e.target.value)}
                   className="w-full h-11 px-3.5 bg-[#0a0e18] text-[#dfe2f1] rounded-lg text-sm border border-[#464554] focus:outline-none focus:border-[#8083ff] transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                 >
-                  <option value="">{t('settings.businessProfile.sizeSelectPrompt')}</option>
-                  {Object.entries(SIZES).map(([val, label]) => (
+                  <option value="">{t('employeeSettings.chooseSize')}</option>
+                  {Object.keys(SIZES).map(val => (
                     <option key={val} value={val}>
-                      {val} ({label})
+                      {t('employeeSettings.size.' + val)}
                     </option>
                   ))}
                 </select>
               </div>
 
-              {/* Target customers */}
+              {/* Khách hàng mục tiêu */}
               <div className="flex flex-col gap-1.5 sm:col-span-2">
-                <label htmlFor="biz-target" className="text-xs font-medium text-[#c7c4d7]">
-                  {t('settings.businessProfile.targetLabel')} <span className="text-[#ffb4ab]">*</span>
+                <label htmlFor="biz-target" className="text-xs font-medium text-[#c7c4d7]">{t('employeeSettings.customers')}<span className="text-[#ffb4ab]">*</span>
                 </label>
                 <textarea
                   id="biz-target"
@@ -418,28 +408,24 @@ export function BusinessProfileTab({
                   rows={3}
                   value={draft.target_customers || ''}
                   onChange={(e) => setField('target_customers', e.target.value)}
-                  placeholder={t('settings.businessProfile.targetPlaceholder')}
+                  placeholder={t('employeeSettings.customersPlaceholder')}
                   className="w-full p-3.5 bg-[#0a0e18] text-[#dfe2f1] placeholder:text-[#908fa0] rounded-lg text-sm border border-[#464554] focus:outline-none focus:border-[#8083ff] transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                 />
               </div>
             </div>
           </div>
 
-          {/* Section 2: Goals & Strategy */}
+          {/* Section 2: Mục tiêu & Chiến lược */}
           <div className="space-y-4 pt-4 border-t border-[#464554]/50">
             <div className="flex items-center gap-2 pb-2 border-b border-[#464554]/40">
               <DollarSign className="w-4 h-4 text-[#4cd7f6]" />
-              <h3 className="text-xs font-bold text-[#dfe2f1] uppercase font-mono tracking-wider">
-                {t('settings.businessProfile.section2')}
-              </h3>
+              <h3 className="text-xs font-bold text-[#dfe2f1] uppercase font-mono tracking-wider">{t('employeeSettings.goalsSection')}</h3>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {/* Product / Service */}
+              {/* Sản phẩm / Dịch vụ */}
               <div className="flex flex-col gap-1.5 sm:col-span-2">
-                <label htmlFor="biz-product" className="text-xs font-medium text-[#c7c4d7]">
-                  {t('settings.businessProfile.productLabel')}
-                </label>
+                <label htmlFor="biz-product" className="text-xs font-medium text-[#c7c4d7]">{t('employeeSettings.product')}</label>
                 <input
                   id="biz-product"
                   type="text"
@@ -447,16 +433,14 @@ export function BusinessProfileTab({
                   maxLength={500}
                   value={draft.product_service || ''}
                   onChange={(e) => setField('product_service', e.target.value)}
-                  placeholder={t('settings.businessProfile.productPlaceholder')}
+                  placeholder={t('employeeSettings.productPlaceholder')}
                   className="w-full h-11 px-3.5 bg-[#0a0e18] text-[#dfe2f1] placeholder:text-[#908fa0] rounded-lg text-sm border border-[#464554] focus:outline-none focus:border-[#8083ff] transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                 />
               </div>
 
-              {/* Primary goal */}
+              {/* Mục tiêu chính */}
               <div className="flex flex-col gap-1.5 sm:col-span-2">
-                <label htmlFor="biz-goal" className="text-xs font-medium text-[#c7c4d7]">
-                  {t('settings.businessProfile.primaryGoalLabel')}
-                </label>
+                <label htmlFor="biz-goal" className="text-xs font-medium text-[#c7c4d7]">{t('employeeSettings.goal')}</label>
                 <input
                   id="biz-goal"
                   type="text"
@@ -464,16 +448,14 @@ export function BusinessProfileTab({
                   maxLength={300}
                   value={draft.primary_goal || ''}
                   onChange={(e) => setField('primary_goal', e.target.value)}
-                  placeholder={t('settings.businessProfile.primaryGoalPlaceholder')}
+                  placeholder={t('employeeSettings.goalPlaceholder')}
                   className="w-full h-11 px-3.5 bg-[#0a0e18] text-[#dfe2f1] placeholder:text-[#908fa0] rounded-lg text-sm border border-[#464554] focus:outline-none focus:border-[#8083ff] transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                 />
               </div>
 
-              {/* Monthly budget */}
+              {/* Ngân sách hàng tháng */}
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="biz-budget" className="text-xs font-medium text-[#c7c4d7]">
-                  {t('settings.businessProfile.monthlyBudgetLabel')}
-                </label>
+                <label htmlFor="biz-budget" className="text-xs font-medium text-[#c7c4d7]">{t('employeeSettings.monthlyBudget')}</label>
                 <input
                   id="biz-budget"
                   type="number"
@@ -482,16 +464,14 @@ export function BusinessProfileTab({
                   max="1000000000"
                   value={draft.monthly_budget || ''}
                   onChange={(e) => setField('monthly_budget', e.target.value)}
-                  placeholder={t('settings.businessProfile.monthlyBudgetPlaceholder')}
+                  placeholder={t('employeeSettings.budgetPlaceholder')}
                   className="w-full h-11 px-3.5 bg-[#0a0e18] text-[#dfe2f1] placeholder:text-[#908fa0] rounded-lg text-sm border border-[#464554] focus:outline-none focus:border-[#8083ff] transition-all font-mono disabled:opacity-60 disabled:cursor-not-allowed"
                 />
               </div>
 
-              {/* Currency */}
+              {/* Đơn vị tiền */}
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="biz-currency" className="text-xs font-medium text-[#c7c4d7]">
-                  {t('settings.businessProfile.currencyLabel')}
-                </label>
+                <label htmlFor="biz-currency" className="text-xs font-medium text-[#c7c4d7]">{t('employeeSettings.currency')}</label>
                 <select
                   id="biz-currency"
                   disabled={!canEdit || isSaving}
@@ -499,20 +479,18 @@ export function BusinessProfileTab({
                   onChange={(e) => setField('currency', e.target.value)}
                   className="w-full h-11 px-3.5 bg-[#0a0e18] text-[#dfe2f1] rounded-lg text-sm border border-[#464554] focus:outline-none focus:border-[#8083ff] transition-all font-mono disabled:opacity-60 disabled:cursor-not-allowed"
                 >
-                  <option value="VND">VND</option>
-                  <option value="USD">USD</option>
+                  <option value="VND">{t('employeeSettings.vnd')}</option>
+                  <option value="USD">{t('employeeSettings.usd')}</option>
                 </select>
               </div>
 
-              {/* Preferred channels */}
+              {/* Kênh tiếp thị ưu tiên */}
               <div className="sm:col-span-2 pt-2">
                 <div className="flex items-center gap-2 mb-2">
                   <Layers className="w-4 h-4 text-[#8083ff]" />
-                  <span className="text-xs font-medium text-[#c7c4d7]">
-                    {t('settings.businessProfile.channelsLabel')}
-                  </span>
+                  <span className="text-xs font-medium text-[#c7c4d7]">{t('employeeSettings.preferredChannels')}</span>
                   {!canEdit && (
-                    <span className="text-[10px] text-[#908fa0] italic">{t('settings.businessProfile.readOnlyBadgeShort')}</span>
+                    <span className="text-[10px] text-[#908fa0] italic">{t('employeeSettings.readOnly')}</span>
                   )}
                 </div>
                 <div className={!canEdit ? 'pointer-events-none opacity-85' : ''}>
@@ -533,16 +511,14 @@ export function BusinessProfileTab({
                 onClick={handleReset}
                 disabled={!hasChanges || isActionBusy}
                 className="px-4 py-2 rounded-lg border border-[#464554] hover:bg-[#262a35] text-[#dfe2f1] text-sm font-medium transition-colors disabled:opacity-50"
-              >
-                {t('settings.businessProfile.cancelChanges')}
-              </button>
+              >{t('employeeSettings.cancelChanges')}</button>
               <button
                 type="submit"
                 disabled={isActionBusy}
                 className="px-5 py-2 rounded-lg bg-[#28a745] hover:bg-[#218838] text-white text-sm font-semibold flex items-center gap-1.5 transition-colors shadow-sm disabled:opacity-50"
               >
                 {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-                <span>{isSaving ? t('common.saving') : isExistingProfile ? t('settings.businessProfile.saveProfile') : t('settings.businessProfile.initProfile')}</span>
+                <span>{isSaving ? t('employeeSettings.saving') : isExistingProfile ? t('employeeSettings.saveProfile') : t('employeeSettings.initProfile')}</span>
               </button>
             </div>
           )}

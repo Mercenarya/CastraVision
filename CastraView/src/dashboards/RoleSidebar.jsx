@@ -111,7 +111,7 @@ export default function RoleSidebar({
             {navItems.map((item) => {
               const isActive = activeKey === item.key
               const Icon = item.icon
-              const translatedLabel = KEY_TO_I18N[item.key] ? t(KEY_TO_I18N[item.key]) : item.label
+              const translatedLabel = item.translationKey ? t(item.translationKey) : KEY_TO_I18N[item.key] ? t(KEY_TO_I18N[item.key]) : item.label
               return (
                 <button
                   key={item.key}
@@ -122,9 +122,7 @@ export default function RoleSidebar({
                       : 'w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[#c7c4d7] hover:text-[#dfe2f1] hover:bg-[#262a35]/60 text-[13px] font-medium transition-all group text-left'
                   }
                   onClick={() => {
-                    if (activeKey !== item.key) {
-                      onNavigate?.(item.key)
-                    }
+                    onNavigate?.(item.key)
                     if (isDrawer && onClose) onClose()
                   }}
                   aria-current={isActive ? 'page' : undefined}

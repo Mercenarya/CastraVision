@@ -42,14 +42,13 @@ export function LanguageDropdownSubmenu({ onLanguageChange, variant = 'tailwind'
         className="sa-profile-dropdown-item-wrapper"
         style={{ position: 'relative' }}
         onMouseEnter={() => setIsOpen(true)}
-        onMouseLeave={() => setIsOpen(false)}
       >
         <button
           type="button"
           className="sa-profile-dropdown-item"
           onClick={(e) => {
             e.stopPropagation()
-            setIsOpen((prev) => !prev)
+            setIsOpen(true)
           }}
           aria-haspopup="true"
           aria-expanded={isOpen}
@@ -138,14 +137,13 @@ export function LanguageDropdownSubmenu({ onLanguageChange, variant = 'tailwind'
       ref={itemRef}
       className="relative"
       onMouseEnter={() => setIsOpen(true)}
-      onMouseLeave={() => setIsOpen(false)}
     >
       <button
         type="button"
         className="w-full text-left px-3 py-2 text-[#c7c4d7] hover:text-[#dfe2f1] hover:bg-[#262a35] transition-colors flex items-center justify-between cursor-pointer text-[13px] rounded-lg"
         onClick={(e) => {
           e.stopPropagation()
-          setIsOpen((prev) => !prev)
+          setIsOpen(true)
         }}
         aria-haspopup="true"
         aria-expanded={isOpen}

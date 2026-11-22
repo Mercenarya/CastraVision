@@ -7,7 +7,10 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "test": "vitest run",
+    "preview": "vite preview",
+    "test:auth": "node --test src/auth/permissions.security.test.mjs src/auth/sessionContext.security.test.mjs src/services/apiClient.security.test.mjs",
+    "test:membership": "node --test src/services/membershipService.test.mjs src/auth/emailOnboarding.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.118.0",

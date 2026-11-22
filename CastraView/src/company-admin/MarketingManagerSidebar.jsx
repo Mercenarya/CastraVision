@@ -59,12 +59,12 @@ export default function MarketingManagerSidebar({
           role="button"
           tabIndex={0}
           onClick={() => {
-            if (activeKey !== 'overview') onNavigate('overview')
+            onNavigate('overview')
             if (isDrawer && onClose) onClose()
           }}
           onKeyDown={(e) => {
             if (e.key === 'Enter') {
-              if (activeKey !== 'overview') onNavigate('overview')
+              onNavigate('overview')
               if (isDrawer && onClose) onClose()
             }
           }}
@@ -136,9 +136,7 @@ export default function MarketingManagerSidebar({
                       : 'text-[#c7c4d7] hover:text-[#dfe2f1] hover:bg-[#262a35]/60'
                   }`}
                   onClick={() => {
-                    if (activeKey !== item.key) {
-                      onNavigate(item.key)
-                    }
+                    onNavigate(item.key)
                     if (isDrawer && onClose) onClose()
                   }}
                   aria-current={isActive ? 'page' : undefined}
@@ -193,8 +191,12 @@ export default function MarketingManagerSidebar({
       {/* Bottom Footer Area (Inside Sidebar) */}
       <div className="p-3 border-t border-[#464554] bg-[#171b26] flex-shrink-0">
         <div
-          className="bg-[#0a0e18] border border-[#464554]/70 rounded-lg p-2.5 flex items-center justify-between"
+          className="bg-[#0a0e18] border border-[#464554]/70 rounded-lg p-2.5 flex items-center justify-between cursor-pointer hover:border-[#8083ff]/50 transition-colors"
+          role="button"
+          tabIndex={0}
           title="Active Company Workspace"
+          onClick={() => onNavigate('overview')}
+          onKeyDown={(e) => e.key === 'Enter' && onNavigate('overview')}
         >
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-7 h-7 rounded bg-[#262a35] border border-[#464554] flex items-center justify-center text-[11px] font-bold text-[#dfe2f1] flex-shrink-0">
@@ -217,4 +219,3 @@ export default function MarketingManagerSidebar({
     </aside>
   )
 }
-

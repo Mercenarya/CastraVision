@@ -1,5 +1,4 @@
 import React from 'react'
-import { useLanguage } from '@/hooks/useLanguage'
 
 /**
  * MetricCard — 4-column KPI metric card used across System Admin screens
@@ -40,21 +39,12 @@ export function MetricCard({
  * StatusBadge — Operational badge for company status
  */
 export function StatusBadge({ status }) {
-  const { t } = useLanguage()
   const isInactive =
     status === 'Inactive' || status === 'Suspended' || status === 'Pending Setup'
-  const localizedStatus =
-    status === 'Active'
-      ? t('common.active')
-      : status === 'Inactive'
-        ? t('common.inactive')
-        : status === 'Pending Setup'
-          ? t('systemAdminScreen.statusPending')
-          : status
   return (
     <span className={`sa-status-badge ${isInactive ? 'inactive' : 'active'}`}>
       <span className="sa-status-dot" />
-      {localizedStatus}
+      {status}
     </span>
   )
 }
@@ -83,7 +73,6 @@ export function CompanyAvatar({ initials, bg = '#2563eb', size = 36, rounded = '
  * TenantPrivacyNotice — Full-width or compact tenant privacy sentinel notice
  */
 export function TenantPrivacyNotice({ variant = 'overview', compact = false }) {
-  const { t } = useLanguage()
   if (variant === 'management') {
     return (
       <div className={`sa-privacy-banner ${compact ? 'compact' : ''}`}>
@@ -95,13 +84,13 @@ export function TenantPrivacyNotice({ variant = 'overview', compact = false }) {
         </div>
         <div className="sa-privacy-content">
           <div className="sa-privacy-title-row">
-            <span className="sa-privacy-title">{t('systemAdminScreen.privacyNoticeMgmtTitle')}</span>
-            <span className="sa-privacy-badge dark">{t('systemAdminScreen.privacyNoticeZeroPii')}</span>
+            <span className="sa-privacy-title">PHẠM VI QUẢN TRỊ NỀN TẢNG</span>
+            <span className="sa-privacy-badge dark">ZERO PII POLICY</span>
           </div>
           <p className="sa-privacy-desc">
-            {t('systemAdminScreen.privacyNoticeMgmtDesc')}{' '}
+            Số thành viên là tổng hợp membership, không phải quota. Màn hình quản trị không cung cấp danh sách nhân viên hoặc nội dung chiến dịch.{' '}
             <span className="sa-privacy-note">
-              {t('systemAdminScreen.privacyNoticeNote')}
+              Quota và thông số hạ tầng chỉ xuất hiện khi có nguồn dữ liệu được cấu hình.
             </span>
           </p>
         </div>
@@ -119,13 +108,13 @@ export function TenantPrivacyNotice({ variant = 'overview', compact = false }) {
       </div>
       <div className="sa-privacy-content">
         <div className="sa-privacy-title-row">
-          <span className="sa-privacy-title">{t('systemAdminScreen.privacyNoticeEnforcedTitle')}</span>
-          <span className="sa-privacy-badge">{t('systemAdminScreen.privacyNoticeZeroKnowledge')}</span>
+          <span className="sa-privacy-title">Phạm vi quản trị doanh nghiệp</span>
+          <span className="sa-privacy-badge">METADATA & AGGREGATE</span>
         </div>
         <p className="sa-privacy-desc">
-          {t('systemAdminScreen.privacyNoticeEnforcedDesc')}{' '}
+          System Admin quản trị thông tin doanh nghiệp và số liệu tổng hợp; không có quyền truy cập nội dung chiến dịch hay danh sách nhân viên qua màn hình này.{' '}
           <span className="sa-privacy-note">
-            {t('systemAdminScreen.privacyNoticeNote')}
+            Chưa cấu hình nguồn đo uptime, storage hoặc xác minh DNS.
           </span>
         </p>
       </div>
