@@ -11,6 +11,20 @@ Sprint 1 triển khai một lát cắt chạy xuyên suốt cho FR01:
 Hợp đồng FR01 yêu cầu trường `business_size` với một trong bốn giá trị `Micro`, `Small`,
 `Medium`, `Large`. Trường này bắt buộc ở cả form và API.
 
+## Cấu hình môi trường
+
+Dùng một file `.env` tại thư mục gốc cho backend, frontend và Docker Compose:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Đặt các giá trị cần thiết trong file gốc này. Vite chỉ đọc và đưa các biến có tiền tố
+`VITE_` vào frontend; không đặt khóa backend như `OPENAI_API_KEY` hoặc
+`SUPABASE_SERVICE_ROLE_KEY` trong biến `VITE_*`. Nếu trước đây có
+`CastraView/.env`, hãy chuyển các biến `VITE_*` cần dùng sang `.env` gốc; Vite
+được cấu hình để nạp từ thư mục gốc.
+
 ## Chạy local không cần Docker
 
 ```powershell
@@ -38,17 +52,11 @@ Nếu chưa có `OPENAI_API_KEY`, API vẫn hoạt động với embedding hash 
 Docker Desktop trên Windows cần WSL 2. Sau khi Docker engine hoạt động:
 
 ```powershell
-Copy-Item .env.example .env
 docker compose up --build
 ```
 
 Compose tạo năm service: `frontend`, `backend`, `celery_worker`, `postgres` có pgvector và `redis`.
 Migration `CastraServices.0001_initial` tự chạy `CREATE EXTENSION IF NOT EXISTS vector` trên PostgreSQL.
-
-Backend chạy bằng Gunicorn; frontend được build tĩnh và phục vụ bằng Nginx. Compose dùng
-`requirements-runtime.txt` để image backend chỉ chứa dependency runtime. Các biến
-`DOCKER_DATABASE_URL`, `DOCKER_REDIS_URL`, `DOCKER_CELERY_BROKER_URL` và
-`DOCKER_CELERY_RESULT_BACKEND` chỉ cần điền khi muốn ghi đè service nội bộ của Compose.
 
 ## Nạp dữ liệu lịch sử / doanh nghiệp
 
@@ -109,7 +117,6 @@ ruff check CastraVision CastraServices
 pytest --cov=CastraServices
 cd CastraView
 npm run lint
-npm test
 npm run build
 ```
 
@@ -120,4 +127,4 @@ CI chạy cùng các bước với PostgreSQL pgvector và Redis service contain
 - Đồng bộ trực tiếp Meta/Google Ads/TikTok và ba agent chuyên biệt trong sơ đồ.
 - Reranker, hybrid search, evaluation dataset và monitoring chất lượng retrieval.
 - Lưu lịch sử chiến lược theo người dùng/RBAC.
-- HTTPS termination, secret manager và backup automation cho production.
+- Production web server, HTTPS, secret manager và backup automation.

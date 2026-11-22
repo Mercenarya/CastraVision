@@ -1,112 +1,106 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
-
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AuthContext } from './AuthContext'
 import { requireSupabase, supabaseConfigurationError } from '../lib/supabase'
-
-async function fetchMembership(client, userId) {
-  const { data, error } = await client
-    .from('workspace_members')
-    .select('workspace_id,role,workspaces(id,name)')
-    .eq('user_id', userId)
-    .limit(2)
-  if (error) throw new Error('Không thể tải phân quyền không gian làm việc.')
-  if (!data?.length) return null
-  if (data.length !== 1) {
-    throw new Error('Sprint 1 yêu cầu mỗi tài khoản chỉ có một không gian đang hoạt động.')
-  }
-  const item = data[0]
-  if (!['admin', 'manager', 'member'].includes(item.role)) {
-    throw new Error('Vai trò không gian làm việc không hợp lệ.')
-  }
-  return {
-    workspaceId: item.workspace_id,
-    workspaceName: item.workspaces?.name || 'CastraVision Workspace',
-    role: item.role,
-  }
-}
+import { api, onApiUnauthorized } from '../services/api'
+import { readAuthorization } from './sessionContext'
+import { getActiveWorkspaceId, setActiveWorkspaceId } from './activeWorkspace'
+import { createEmailOnboarding } from './emailOnboarding'
 
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(null)
-  const [membership, setMembership] = useState(null)
+  const [authorization, setAuthorization] = useState(null)
   const [ready, setReady] = useState(Boolean(supabaseConfigurationError))
   const [error, setError] = useState(supabaseConfigurationError)
+  const sessionUser = useRef(null)
 
-  const loadMembership = useCallback(async (activeSession) => {
-    if (!activeSession?.user) {
-      setMembership(null)
-      return null
-    }
-    const value = await fetchMembership(requireSupabase(), activeSession.user.id)
-    setMembership(value)
+  useEffect(() => {
+    if (supabaseConfigurationError) return undefined
+    const client = requireSupabase()
+    let active = true
+    let eventReceived = false
+    client.auth.getSession().then(({ data, error: failure }) => {
+      if (!active || eventReceived) return
+      if (failure) { setError('Không thể khôi phục phiên Supabase.'); setReady(true); return }
+      sessionUser.current = data.session?.user.id || null
+      setSession(data.session)
+      if (!data.session) setReady(true)
+    }).catch(() => { if (active) { setError('Không thể khôi phục phiên Supabase.'); setReady(true) } })
+    // Do not await Supabase calls inside this callback: SDK auth events hold a lock.
+    const { data: listener } = client.auth.onAuthStateChange((_event, next) => {
+      if (!active) return
+      eventReceived = true
+      const sameUser = Boolean(next && sessionUser.current === next.user.id)
+      sessionUser.current = next?.user.id || null
+      setAuthorization(current => current?.user.id === next?.user.id ? current : null)
+      setSession(next)
+      setError('')
+      setReady(current => !next || (current && sameUser))
+    })
+    const removeHandler = onApiUnauthorized(() => {
+      setAuthorization(null)
+      setError('Phiên Supabase không còn hợp lệ. Vui lòng đăng nhập lại.')
+      void client.auth.signOut({ scope: 'local' }).catch(() => {})
+    })
+    return () => { active = false; listener.subscription.unsubscribe(); removeHandler() }
+  }, [])
+
+  const loadContext = useCallback(async (currentSession) => {
+    const payload = await api('auth/session/')
+    const value = readAuthorization(payload, currentSession.user.id, getActiveWorkspaceId(currentSession.user.id))
+    setActiveWorkspaceId(value.user.id, value.workspaceId)
     return value
   }, [])
 
-  const refreshMembership = useCallback(
-    () => loadMembership(session),
-    [loadMembership, session],
-  )
-
   useEffect(() => {
-    if (supabaseConfigurationError) {
-      return undefined
-    }
-    const client = requireSupabase()
+    if (!session) return undefined
     let active = true
-    async function boot() {
-      try {
-        const { data, error: sessionError } = await client.auth.getSession()
-        if (sessionError) throw sessionError
-        if (!active) return
-        setSession(data.session)
-        if (data.session) await loadMembership(data.session)
-      } catch {
-        if (active) setError('Không thể khôi phục phiên Supabase.')
-      } finally {
-        if (active) setReady(true)
-      }
-    }
-    boot()
-    const { data: listener } = client.auth.onAuthStateChange((_event, nextSession) => {
-      setSession(nextSession)
-      setError('')
-      Promise.resolve(loadMembership(nextSession)).catch(() => {
-        setError('Không thể tải phân quyền không gian làm việc.')
-      })
-    })
-    return () => {
-      active = false
-      listener.subscription.unsubscribe()
-    }
-  }, [loadMembership])
+    loadContext(session).then(value => {
+      if (active) { setAuthorization(value); setError('') }
+    }).catch(cause => {
+      if (active) { setAuthorization(null); setError(cause.message) }
+    }).finally(() => { if (active) setReady(true) })
+    return () => { active = false }
+  }, [session, loadContext])
 
+  const membership = authorization?.memberships.find(x => x.workspaceId === authorization.workspaceId) || null
   const value = useMemo(() => ({
-    ready,
-    error,
-    session,
-    user: session?.user || null,
+    ready, error, session,
+    user: authorization ? { ...authorization.user, role: membership?.role || null } : null,
     membership,
+    memberships: authorization?.memberships || [],
+    suspendedWorkspaces: authorization?.suspendedWorkspaces || [],
     role: membership?.role || null,
     workspaceId: membership?.workspaceId || null,
-    needsOnboarding: Boolean(session?.user && !membership),
-    refreshMembership,
-    async signIn(email, password) {
-      const { error: authError } = await requireSupabase().auth.signInWithPassword({ email, password })
-      if (authError) throw new Error('Email hoặc mật khẩu không đúng.')
+    platformRole: authorization?.platformRole || null,
+    passwordSetupRequired: authorization?.passwordSetupRequired || false,
+    needsOnboarding: Boolean(authorization && !authorization.platformRole && !membership),
+    async refreshMembership() {
+      if (!session) return null
+      const context = await loadContext(session)
+      setAuthorization(context)
+      return context
     },
-    async signUp(email, password, fullName = '') {
-      const { data, error: authError } = await requireSupabase().auth.signUp({
-        email,
-        password,
-        options: { data: { full_name: fullName } },
-      })
-      if (authError) throw new Error(authError.message)
+    selectWorkspace(id) {
+      if (!authorization?.memberships.some(x => x.workspaceId === id)) throw new Error('Workspace không được cấp quyền.')
+      setActiveWorkspaceId(authorization.user.id, id)
+      setAuthorization(current => ({ ...current, workspaceId: id }))
+    },
+    async signIn(email, password) {
+      setError('')
+      const { data, error: failure } = await requireSupabase().auth.signInWithPassword({ email, password })
+      if (failure) throw new Error('Email hoặc mật khẩu không đúng, hoặc tài khoản chưa xác nhận email.')
+      // onAuthStateChange owns the session transition, including ready/loading.
       return data
     },
+    requestEmailLink(email, options) { return createEmailOnboarding({ auth: requireSupabase().auth, origin: window.location.origin }).sendLink(email, options) },
+    signUp(email) { return createEmailOnboarding({ auth: requireSupabase().auth, origin: window.location.origin }).sendLink(email) },
+    setPassword(password, confirmation) { return createEmailOnboarding({ auth: requireSupabase().auth, origin: window.location.origin }).setPassword(password, confirmation) },
     async signOut() {
-      const { error: authError } = await requireSupabase().auth.signOut()
-      if (authError) throw new Error('Không thể đăng xuất an toàn.')
+      const { error: failure } = await requireSupabase().auth.signOut({ scope: 'local' })
+      if (failure) throw new Error('Chưa thể đăng xuất an toàn. Vui lòng thử lại.')
+      setSession(null)
+      setAuthorization(null)
     },
-  }), [error, membership, ready, refreshMembership, session])
-
+  }), [authorization, error, loadContext, membership, ready, session])
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
