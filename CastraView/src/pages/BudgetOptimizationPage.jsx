@@ -386,7 +386,7 @@ export default function BudgetOptimizationPage({
             onClick={handleRefresh}
             className="h-9 px-3 bg-[#1c1f2a] border border-[#464554] text-[#dfe2f1] hover:bg-[#262a35] rounded-lg text-xs font-medium flex items-center gap-2 transition-colors cursor-pointer"
           >
-            <RefreshCw className={`w-3.5 h-3.5 text-[#8083ff] ${isRefreshing ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
             <span>{isVi ? 'Làm mới phân tích' : 'Refresh Analysis'}</span>
           </button>
           <button
@@ -762,7 +762,7 @@ export default function BudgetOptimizationPage({
               onClick={handleReset}
               className="px-3 py-1.5 rounded bg-[#0a0e18] border border-[#464554] hover:bg-[#262a35] text-[#dfe2f1] text-xs font-mono flex items-center gap-1.5 transition-colors cursor-pointer"
             >
-              <RotateCcw className="w-3 h-3 text-[#908fa0]" />
+              <RotateCcw className="w-3 h-3" />
               <span>{isVi ? 'Đặt lại phân bổ' : 'Reset Allocation'}</span>
             </button>
             <button

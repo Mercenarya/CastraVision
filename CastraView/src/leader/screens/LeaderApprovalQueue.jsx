@@ -155,7 +155,7 @@ export default function LeaderApprovalQueue({
               onClick={exportRows}
               className="border-[#3e4459] bg-[#1e2330] text-[#dfe2f1] hover:bg-[#282f40]"
             >
-              <Download className="mr-1.5 h-4 w-4 text-[#9aa2be]" />
+              <Download className="mr-1.5 h-4 w-4" />
               {isVi ? 'Xuất danh sách' : 'Export Queue'}
             </Button>
           )}
@@ -166,7 +166,7 @@ export default function LeaderApprovalQueue({
             onClick={query.reload}
             className="border-[#3e4459] bg-[#1e2330] text-[#dfe2f1] hover:bg-[#282f40]"
           >
-            <RefreshCw className="mr-1.5 h-4 w-4 text-[#9aa2be]" />
+            <RefreshCw className="mr-1.5 h-4 w-4" />
             {isVi ? 'Làm mới' : 'Refresh'}
           </Button>
         </div>

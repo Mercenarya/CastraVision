@@ -215,7 +215,7 @@ export default function PersonnelPage({
             onClick={() => refresh()}
             className="border-[#3e4459] bg-[#1e2330] text-[#dfe2f1] hover:bg-[#282f40]"
           >
-            <RefreshCw className="mr-1.5 h-4 w-4 text-[#9aa2be]" />
+            <RefreshCw className="mr-1.5 h-4 w-4" />
             <span>{isVi ? 'Làm mới' : 'Refresh'}</span>
           </Button>
         </div>

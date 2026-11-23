@@ -134,7 +134,7 @@ export default function LeaderContentReview({ proposal: initialProposal, onBack,
             onClick={() => setShowHistoryDrawer(true)}
             className="px-3 py-1.5 rounded-lg bg-[#1c1f2a] hover:bg-[#262a35] text-xs font-semibold text-[#c7c4d7] border border-[#464554]/40 flex items-center gap-1.5 transition-colors"
           >
-            <span className="text-[#8083ff]">🕒</span> {isVi ? 'Lịch sử Kiểm toán' : 'Audit History'}
+            <span>🕒</span> {isVi ? 'Lịch sử Kiểm toán' : 'Audit History'}
           </button>
           <button
             type="button"

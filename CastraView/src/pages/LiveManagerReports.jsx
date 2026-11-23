@@ -10,6 +10,9 @@ import {
   FileSpreadsheet,
   Layers,
   Sliders,
+  Calendar,
+  Check,
+  Info,
 } from 'lucide-react'
 import { useLanguage } from '@/hooks/useLanguage'
 import { useWorkflowQuery } from '../hooks/useLeaderWorkflow'
@@ -165,7 +168,7 @@ export default function LiveManagerReports({ workspaceId }) {
             disabled={busy || campaigns.loading}
             className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface border border-outline-variant text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
           >
-            <RefreshCw className={`w-3.5 h-3.5 text-secondary ${campaigns.loading ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${campaigns.loading ? 'animate-spin' : ''}`} />
             <span>{isVi ? 'Làm mới dữ liệu' : 'Refresh Data'}</span>
           </button>
         </div>
@@ -208,7 +211,7 @@ export default function LiveManagerReports({ workspaceId }) {
                     : 'Select reporting period, active campaigns, and evaluation metrics.'}
                 </p>
               </div>
-              <span className="text-xs font-mono px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant border border-outline-variant">
+              <span className="text-xs font-mono px-2.5 py-1 rounded bg-primary-container/15 text-primary-container border border-primary-container/30 font-semibold">
                 {isVi ? 'Định dạng: PDF & CSV' : 'Formats: PDF & CSV'}
               </span>
             </div>
@@ -219,12 +222,12 @@ export default function LiveManagerReports({ workspaceId }) {
                 <span className="text-sm font-semibold text-on-surface">
                   {isVi ? '1. Kỳ báo cáo' : '1. Reporting Period'}
                 </span>
-                <span className="text-xs font-mono text-secondary">
+                <span className="text-xs font-mono text-primary-container font-semibold">
                   {isVi ? `Từ ${from} đến ${to}` : `From ${from} to ${to}`}
                 </span>
               </div>
               {/* Segmented Pills */}
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5 bg-surface-container-lowest p-1 rounded-lg border border-outline-variant">
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5 bg-surface-container-lowest p-1.5 rounded-lg border border-outline-variant">
                 {[
                   ['7d', isVi ? '7 ngày qua' : 'Last 7 Days'],
                   ['30d', isVi ? '30 ngày qua' : 'Last 30 Days'],
@@ -236,10 +239,10 @@ export default function LiveManagerReports({ workspaceId }) {
                     key={key}
                     type="button"
                     onClick={() => applyTimeframe(key)}
-                    className={`py-1.5 px-2 rounded text-xs font-medium transition-colors text-center cursor-pointer ${
+                    className={`py-1.5 px-2 rounded-md text-xs font-medium transition-all text-center cursor-pointer ${
                       timeframeMode === key
                         ? 'bg-primary-container text-on-primary-container font-bold shadow-sm'
-                        : 'text-on-surface-variant hover:text-on-surface'
+                        : 'text-on-surface/80 hover:text-on-surface hover:bg-surface-container-high'
                     }`}
                   >
                     {label}
@@ -248,12 +251,16 @@ export default function LiveManagerReports({ workspaceId }) {
               </div>
 
               {/* Date Inputs */}
-              <div className="grid grid-cols-2 gap-3 mt-1">
-                <div className="flex flex-col bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2">
-                  <span className="text-[10px] text-outline font-mono uppercase">
-                    {isVi ? 'Từ ngày (Bắt đầu)' : 'Start Date'}
-                  </span>
-                  <div className="flex items-center justify-between mt-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <div className="flex flex-col gap-1.5">
+                  <div
+                    style={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}
+                    className="flex flex-row items-center gap-2 text-xs font-semibold text-on-surface"
+                  >
+                    <Calendar className="w-3.5 h-3.5 text-primary-container shrink-0" />
+                    <span>{isVi ? 'Từ ngày (Bắt đầu)' : 'Start Date'}</span>
+                  </div>
+                  <div className="flex items-center rounded-lg border border-outline-variant bg-surface-container-lowest hover:border-outline focus-within:border-primary-container focus-within:ring-1 focus-within:ring-primary-container transition-all px-3 py-2">
                     <input
                       type="date"
                       value={from}
@@ -261,16 +268,20 @@ export default function LiveManagerReports({ workspaceId }) {
                         setFrom(e.target.value)
                         setTimeframeMode('custom')
                       }}
-                      className="bg-transparent text-xs text-on-surface font-mono font-medium focus:outline-none w-full cursor-pointer [color-scheme:dark]"
+                      className="w-full bg-transparent border-none p-0 text-xs text-on-surface font-mono font-medium focus:outline-none focus:ring-0 cursor-pointer [color-scheme:dark]"
                     />
                   </div>
                 </div>
 
-                <div className="flex flex-col bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2">
-                  <span className="text-[10px] text-outline font-mono uppercase">
-                    {isVi ? 'Đến ngày (Kết thúc)' : 'End Date'}
-                  </span>
-                  <div className="flex items-center justify-between mt-1">
+                <div className="flex flex-col gap-1.5">
+                  <div
+                    style={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}
+                    className="flex flex-row items-center gap-2 text-xs font-semibold text-on-surface"
+                  >
+                    <Calendar className="w-3.5 h-3.5 text-primary-container shrink-0" />
+                    <span>{isVi ? 'Đến ngày (Kết thúc)' : 'End Date'}</span>
+                  </div>
+                  <div className="flex items-center rounded-lg border border-outline-variant bg-surface-container-lowest hover:border-outline focus-within:border-primary-container focus-within:ring-1 focus-within:ring-primary-container transition-all px-3 py-2">
                     <input
                       type="date"
                       value={to}
@@ -279,7 +290,7 @@ export default function LiveManagerReports({ workspaceId }) {
                         setTo(e.target.value)
                         setTimeframeMode('custom')
                       }}
-                      className="bg-transparent text-xs text-on-surface font-mono font-medium focus:outline-none w-full cursor-pointer [color-scheme:dark]"
+                      className="w-full bg-transparent border-none p-0 text-xs text-on-surface font-mono font-medium focus:outline-none focus:ring-0 cursor-pointer [color-scheme:dark]"
                     />
                   </div>
                 </div>
@@ -292,22 +303,22 @@ export default function LiveManagerReports({ workspaceId }) {
                 <span className="text-sm font-semibold text-on-surface">
                   {isVi ? '2. Chiến dịch áp dụng' : '2. Applicable Campaigns'}
                 </span>
-                <div className="flex items-center gap-2 text-xs font-mono">
+                <div className="flex items-center gap-2.5 text-xs font-mono">
                   <button
                     type="button"
                     onClick={selectAllCampaigns}
-                    className="text-secondary hover:underline cursor-pointer"
+                    className="text-primary-container font-semibold hover:underline cursor-pointer"
                   >
                     {isVi ? '[Chọn tất cả]' : '[Select All]'}
                   </button>
                   <button
                     type="button"
                     onClick={clearCampaigns}
-                    className="text-on-surface-variant hover:underline cursor-pointer"
+                    className="text-on-surface-variant hover:text-on-surface hover:underline cursor-pointer"
                   >
                     {isVi ? '[Bỏ chọn]' : '[Clear]'}
                   </button>
-                  <span className="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant">
+                  <span className="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-semibold border border-outline-variant">
                     {selected.length} / {campaigns.data?.items?.length || 0} {isVi ? 'đã chọn' : 'selected'}
                   </span>
                 </div>
@@ -323,35 +334,46 @@ export default function LiveManagerReports({ workspaceId }) {
                   {campaigns.data.items.map((c) => {
                     const isChecked = selected.includes(c.id)
                     return (
-                      <label
+                      <div
                         key={c.id}
-                        className={`flex items-center justify-between px-3 py-2 rounded-md text-xs transition-colors cursor-pointer ${
+                        onClick={() => toggleCampaign(c.id)}
+                        style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}
+                        className={`px-3 py-2 rounded-md text-xs transition-colors cursor-pointer select-none ${
                           isChecked
                             ? 'bg-surface-container-high text-on-surface font-medium border border-outline-variant/70'
                             : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'
                         }`}
                       >
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          <input
-                            type="checkbox"
-                            checked={isChecked}
-                            onChange={() => toggleCampaign(c.id)}
-                            className="rounded border-outline text-primary-container focus:ring-0 bg-surface-container"
-                          />
+                        <div
+                          style={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}
+                          className="gap-2.5 min-w-0 flex-1"
+                        >
+                          <div
+                            className={`w-4 h-4 rounded flex items-center justify-center shrink-0 transition-colors ${
+                              isChecked
+                                ? 'bg-primary-container text-on-primary-container'
+                                : 'border border-outline bg-surface-container'
+                            }`}
+                          >
+                            {isChecked && <Check className="w-3 h-3 stroke-[3]" />}
+                          </div>
                           <span className="truncate">{c.name}</span>
                         </div>
-                        <span className="font-mono text-[10px] text-outline flex-shrink-0 ml-2">
+                        <span className="font-mono text-[10px] text-primary-container flex-shrink-0 ml-2 uppercase font-semibold">
                           {c.status || 'ACTIVE'}
                         </span>
-                      </label>
+                      </div>
                     )
                   })}
                 </div>
               ) : (
-                <div className="p-3 bg-surface-container-lowest border border-outline-variant rounded-lg text-xs text-on-surface-variant">
-                  {isVi
-                    ? 'Chưa có chiến dịch nào được chọn. Báo cáo sẽ tổng hợp toàn bộ chiến dịch có dữ liệu.'
-                    : 'No specific campaigns selected. All campaigns with verified data will be aggregated.'}
+                <div className="p-3 bg-surface-container-lowest border border-outline-variant rounded-lg text-xs text-on-surface flex items-start gap-2.5">
+                  <Info className="w-4 h-4 text-primary-container shrink-0 mt-0.5" />
+                  <span className="leading-relaxed">
+                    {isVi
+                      ? 'Chưa có chiến dịch nào được chọn. Báo cáo sẽ tổng hợp toàn bộ chiến dịch có dữ liệu.'
+                      : 'No specific campaigns selected. All campaigns with verified data will be aggregated.'}
+                  </span>
                 </div>
               )}
             </div>
@@ -362,11 +384,27 @@ export default function LiveManagerReports({ workspaceId }) {
                 <span className="text-sm font-semibold text-on-surface">
                   {isVi ? '3. Chỉ số đo lường' : '3. Measurement Metrics'}
                 </span>
-                <span className="text-xs font-mono text-on-surface-variant px-1.5 py-0.5 rounded bg-surface-container-high">
-                  {chosen.length} / {Object.keys(metricLabels).length} {isVi ? 'chỉ số đã bật' : 'metrics active'}
-                </span>
+                <div className="flex items-center gap-2.5 text-xs font-mono">
+                  <button
+                    type="button"
+                    onClick={() => setChosen(Object.keys(metricLabels))}
+                    className="text-primary-container font-semibold hover:underline cursor-pointer"
+                  >
+                    {isVi ? '[Chọn tất cả]' : '[Select All]'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setChosen([])}
+                    className="text-on-surface-variant hover:text-on-surface hover:underline cursor-pointer"
+                  >
+                    {isVi ? '[Bỏ chọn]' : '[Clear]'}
+                  </button>
+                  <span className="text-xs font-mono text-on-surface font-semibold px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant">
+                    {chosen.length} / {Object.keys(metricLabels).length} {isVi ? 'chỉ số đã bật' : 'metrics active'}
+                  </span>
+                </div>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {Object.entries(metricLabels).map(([key, label]) => {
                   const active = chosen.includes(key)
                   return (
@@ -374,19 +412,22 @@ export default function LiveManagerReports({ workspaceId }) {
                       key={key}
                       type="button"
                       onClick={() => toggleMetric(key)}
-                      className={`flex items-center gap-2 px-3 py-2 rounded-lg border text-xs transition-all text-left cursor-pointer ${
+                      className={`flex items-center gap-3 px-3.5 py-2.5 rounded-lg border text-xs transition-all text-left cursor-pointer ${
                         active
-                          ? 'bg-surface-container-high border-secondary/50 text-on-surface font-semibold shadow-xs'
-                          : 'bg-surface-container-lowest border-outline-variant/60 text-outline hover:text-on-surface-variant'
+                          ? 'bg-primary-container/10 border-primary-container/60 text-on-surface font-semibold shadow-xs'
+                          : 'bg-surface-container-lowest border-outline-variant/60 text-on-surface/80 hover:text-on-surface hover:border-outline hover:bg-surface-container-high/40'
                       }`}
                     >
-                      <input
-                        type="checkbox"
-                        checked={active}
-                        readOnly
-                        className="rounded border-outline text-secondary focus:ring-0 bg-surface-container pointer-events-none"
-                      />
-                      <span className="truncate">{label}</span>
+                      <div
+                        className={`w-4 h-4 rounded flex items-center justify-center shrink-0 transition-colors ${
+                          active
+                            ? 'bg-primary-container text-on-primary-container'
+                            : 'border border-outline bg-surface-container'
+                        }`}
+                      >
+                        {active && <Check className="w-3 h-3 stroke-[3]" />}
+                      </div>
+                      <span className="leading-snug flex-1 font-medium select-none">{label}</span>
                     </button>
                   )
                 })}
@@ -458,12 +499,12 @@ export default function LiveManagerReports({ workspaceId }) {
               >
                 {busy ? (
                   <>
-                    <RefreshCw className="w-4 h-4 animate-spin text-secondary" />
+                    <RefreshCw className="w-4 h-4 animate-spin" />
                     <span>{isVi ? 'Đang kết xuất CSV…' : 'Exporting CSV…'}</span>
                   </>
                 ) : (
                   <>
-                    <Download className="w-4 h-4 text-secondary" />
+                    <Download className="w-4 h-4" />
                     <span>{isVi ? 'Xuất File CSV' : 'Export Raw CSV'}</span>
                   </>
                 )}
@@ -478,7 +519,7 @@ export default function LiveManagerReports({ workspaceId }) {
           <div className="bg-surface-container border border-outline-variant rounded-lg p-5 space-y-4 shadow-sm">
             <div className="flex items-center justify-between border-b border-outline-variant/60 pb-3">
               <h2 className="text-sm font-bold text-on-surface flex items-center gap-2">
-                <Layers className="w-4 h-4 text-secondary" />
+                <Layers className="w-4 h-4 text-primary-container" />
                 <span>{isVi ? 'Tóm tắt cấu hình hiện tại' : 'Current Configuration Summary'}</span>
               </h2>
             </div>
@@ -501,7 +542,7 @@ export default function LiveManagerReports({ workspaceId }) {
               </div>
               <div className="flex items-center justify-between py-1 border-b border-outline-variant/40">
                 <span className="text-on-surface-variant">{isVi ? 'Chỉ số đo lường:' : 'Selected Metrics:'}</span>
-                <span className="font-mono text-secondary font-semibold">
+                <span className="font-mono text-primary-container font-semibold">
                   {chosen.length} {isVi ? 'chỉ số' : 'metrics'}
                 </span>
               </div>
@@ -548,7 +589,7 @@ export default function LiveManagerReports({ workspaceId }) {
                         <span className="text-xs font-bold text-on-surface font-mono truncate">
                           {item.id}
                         </span>
-                        <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-surface-container-high text-secondary border border-outline-variant uppercase">
+                        <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-surface-container-high text-primary-container border border-outline-variant uppercase font-semibold">
                           {item.format || 'PDF'}
                         </span>
                       </div>

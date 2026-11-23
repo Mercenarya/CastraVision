@@ -175,7 +175,7 @@ export default function LiveAuditLog({ workspaceId }) {
             onClick={exportLogs}
             className="border-[#3e4459] bg-[#1e2330] text-[#dfe2f1] hover:bg-[#282f40]"
           >
-            <Download className="mr-1.5 h-4 w-4 text-[#9aa2be]" />
+            <Download className="mr-1.5 h-4 w-4" />
             <span>{exporting ? (isVi ? 'Đang xuất…' : 'Exporting…') : (isVi ? 'Xuất CSV' : 'Export CSV')}</span>
           </Button>
 
@@ -187,7 +187,7 @@ export default function LiveAuditLog({ workspaceId }) {
             disabled={result.loading}
             className="border-[#3e4459] bg-[#1e2330] text-[#dfe2f1] hover:bg-[#282f40]"
           >
-            <RefreshCw className={`mr-1.5 h-4 w-4 text-[#9aa2be] ${result.loading ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`mr-1.5 h-4 w-4 ${result.loading ? 'animate-spin' : ''}`} />
             <span>{isVi ? 'Làm mới' : 'Refresh'}</span>
           </Button>
         </div>

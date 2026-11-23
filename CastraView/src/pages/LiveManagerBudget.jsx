@@ -290,7 +290,7 @@ export default function LiveManagerBudget() {
             disabled={isRefreshing}
             className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface border border-outline-variant text-xs font-semibold transition-colors cursor-pointer"
           >
-            <RefreshCw className={`w-3.5 h-3.5 text-secondary ${isRefreshing ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
             <span>{isVi ? 'Làm mới phân tích' : 'Refresh Analysis'}</span>
           </Button>
           <Button
@@ -598,7 +598,7 @@ export default function LiveManagerBudget() {
               onClick={exportCsv}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface border border-outline-variant text-xs font-medium transition-colors cursor-pointer"
             >
-              <Download className="w-3.5 h-3.5 text-secondary" />
+              <Download className="w-3.5 h-3.5" />
               <span>{isVi ? 'Xuất CSV' : 'Export CSV'}</span>
             </Button>
           </div>
@@ -691,7 +691,7 @@ export default function LiveManagerBudget() {
             onClick={() => setTimeframe('quarter')}
             className="px-4 py-2 rounded-lg bg-surface-container-lowest hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface border border-outline-variant text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
           >
-            <RotateCcw className="w-3.5 h-3.5 text-on-surface-variant" />
+            <RotateCcw className="w-3.5 h-3.5" />
             <span>{isVi ? 'Đặt lại phân bổ' : 'Reset Allocation'}</span>
           </Button>
           <div className="flex items-center gap-3">

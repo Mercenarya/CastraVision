@@ -196,7 +196,7 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
             onClick={() => setHistoryOpen(prev => !prev)}
             className="border-[#3e4459] bg-[#1e2330] text-[#dfe2f1] hover:bg-[#282f40]"
           >
-            <History className="mr-1.5 h-3.5 w-3.5 text-[#9aa2be]" />
+            <History className="mr-1.5 h-3.5 w-3.5" />
             <span>
               {isVi
                 ? `Lịch sử Phiên bản (${proposal.history?.length || 1})`

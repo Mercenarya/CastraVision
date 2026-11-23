@@ -125,7 +125,7 @@ export default function LiveManagerCompetitors({ workspaceId }) {
             disabled={loading}
             className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface border border-outline-variant text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
           >
-            <RefreshCw className={`w-3.5 h-3.5 text-secondary ${loading ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>{isVi ? 'Làm mới dữ liệu' : 'Refresh Data'}</span>
           </button>
           <button

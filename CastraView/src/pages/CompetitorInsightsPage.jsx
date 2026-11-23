@@ -110,16 +110,16 @@ export default function CompetitorInsightsPage({ notify }) {
             onClick={() => notify?.('Date range selector opened.')}
             className="h-9 px-3 bg-[#1c1f2a] border border-[#464554] text-[#dfe2f1] rounded-lg text-xs font-mono flex items-center gap-2 hover:bg-[#262a35] transition-colors cursor-pointer"
           >
-            <Calendar className="w-3.5 h-3.5 text-[#4cd7f6]" />
+            <Calendar className="w-3.5 h-3.5" />
             <span>{selectedPeriod}</span>
-            <ChevronDown className="w-3.5 h-3.5 text-[#908fa0]" />
+            <ChevronDown className="w-3.5 h-3.5" />
           </button>
           <button
             type="button"
             onClick={handleRefresh}
             className="h-9 px-3 bg-[#1c1f2a] border border-[#464554] text-[#dfe2f1] hover:bg-[#262a35] rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
           >
-            <RefreshCw className={`w-3.5 h-3.5 text-[#8083ff] ${isRefreshing ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
             <span>Refresh Data</span>
           </button>
           <button

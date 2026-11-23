@@ -94,7 +94,7 @@ export default function LiveManagerDashboard({ query, membership, user, onNaviga
             className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#1e2330] hover:bg-[#282f40] text-[#dfe2f1] border border-[#3e4459] text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
             title={isVi ? 'Tải lại số liệu từ máy chủ' : 'Reload metrics from server'}
           >
-            <RefreshCw className={`w-3.5 h-3.5 text-[#94a3b8] ${loading ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>{isVi ? 'Làm mới' : 'Refresh'}</span>
           </button>
           <button
@@ -102,7 +102,7 @@ export default function LiveManagerDashboard({ query, membership, user, onNaviga
             onClick={() => onNavigate('roles')}
             className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#1e2330] hover:bg-[#282f40] text-[#dfe2f1] border border-[#3e4459] text-xs font-semibold transition-colors cursor-pointer"
           >
-            <Sliders className="w-3.5 h-3.5 text-[#8083ff]" />
+            <Sliders className="w-3.5 h-3.5" />
             <span>{isVi ? 'Quản lý vai trò' : 'Manage Roles'}</span>
           </button>
           <button
@@ -110,7 +110,7 @@ export default function LiveManagerDashboard({ query, membership, user, onNaviga
             onClick={() => onNavigate('profile')}
             className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#1e2330] hover:bg-[#282f40] text-[#dfe2f1] border border-[#3e4459] text-xs font-semibold transition-colors cursor-pointer"
           >
-            <Settings className="w-3.5 h-3.5 text-[#03b5d3]" />
+            <Settings className="w-3.5 h-3.5" />
             <span>{isVi ? 'Cài đặt Workspace' : 'Workspace Settings'}</span>
           </button>
           <button
@@ -349,7 +349,7 @@ export default function LiveManagerDashboard({ query, membership, user, onNaviga
                   onClick={() => onNavigate('members')}
                   className="px-3 py-1.5 rounded-lg bg-[#1e2330] hover:bg-[#282f40] text-[#dfe2f1] border border-[#3e4459] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
-                  <Users className="w-3.5 h-3.5 text-[#8083ff]" />
+                  <Users className="w-3.5 h-3.5" />
                   <span>{isVi ? 'Quản lý nhân sự' : 'Manage Members'}</span>
                 </button>
                 <button
@@ -357,7 +357,7 @@ export default function LiveManagerDashboard({ query, membership, user, onNaviga
                   onClick={() => onNavigate('roles')}
                   className="px-3 py-1.5 rounded-lg bg-[#1e2330] hover:bg-[#282f40] text-[#dfe2f1] border border-[#3e4459] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
-                  <Sliders className="w-3.5 h-3.5 text-[#03b5d3]" />
+                  <Sliders className="w-3.5 h-3.5" />
                   <span>{isVi ? 'Bảng ma trận vai trò' : 'Role Matrix'}</span>
                 </button>
                 <button
@@ -365,7 +365,7 @@ export default function LiveManagerDashboard({ query, membership, user, onNaviga
                   onClick={() => onNavigate('profile')}
                   className="px-3 py-1.5 rounded-lg bg-[#1e2330] hover:bg-[#282f40] text-[#dfe2f1] border border-[#3e4459] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
-                  <Settings className="w-3.5 h-3.5 text-[#94a3b8]" />
+                  <Settings className="w-3.5 h-3.5" />
                   <span>{isVi ? 'Cài đặt hồ sơ' : 'Workspace Settings'}</span>
                 </button>
               </div>
