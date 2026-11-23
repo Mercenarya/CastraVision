@@ -4,6 +4,7 @@
  */
 
 import { useState, useEffect, useCallback } from 'react'
+import { useLanguage } from '@/hooks/useLanguage'
 import LiveManagerDashboard from './screens/LiveManagerDashboard'
 import LiveAuditLog from './screens/LiveAuditLog'
 import ManagerSearch from './ManagerSearch'
@@ -45,11 +46,12 @@ export default function MarketingManagerLayout({
     window.addEventListener('castra:workflow-changed', update)
     return () => window.removeEventListener('castra:workflow-changed', update)
   }, [])
+  const { isVietnamese } = useLanguage()
   const liveWorkspaceId = membership?.workspaceId
   const isLive = /^[0-9a-f-]{36}$/i.test(liveWorkspaceId || '')
   const summaryLoad = useCallback(signal => isLive ? managerSummary(liveWorkspaceId, signal) : Promise.resolve(null), [isLive, liveWorkspaceId])
   const summary = useManagerQuery(`${membership?.workspaceId}:${page}:${summaryRevision}`, summaryLoad)
-  const liveName = isLive ? membership.workspaceName : (profile?.business_name || 'Chưa chọn Không gian làm việc')
+  const liveName = isLive ? membership.workspaceName : (profile?.business_name || (isVietnamese ? 'Chưa chọn Không gian làm việc' : 'No Workspace Selected'))
   const pendingCount = isLive ? (summary.data?.pending ?? '—') : '—'
 
   // Manage drawer keyboard accessibility (Escape) and prevent background scrolling
@@ -90,23 +92,23 @@ export default function MarketingManagerLayout({
   }
 
   const pageTitleMap = {
-    overview: 'Cross-Channel Campaign Overview',
-    admin: 'Marketing Manager Console',
-    members: 'Workspace Members & Access Control',
-    roles: 'Role Management & RBAC Permissions',
-    audit: 'System Audit Log',
-    'audit-details': 'Audit Log Record Details',
-    approvals: 'Proposal Approval Queue',
-    budget: 'Budget Optimization & ROAS',
-    'budget-review': 'Budget Recommendation Review',
-    reports: 'Omnichannel Performance Reports',
-    insights: 'Competitor Intelligence & Insights',
-    import: 'Campaign Data Import',
-    content: 'Content Studio',
-    profile: 'Business Profile & Settings',
+    overview: isVietnamese ? 'Tổng quan Chiến dịch Đa kênh' : 'Cross-Channel Campaign Overview',
+    admin: isVietnamese ? 'Bảng điều khiển Marketing Manager' : 'Marketing Manager Console',
+    members: isVietnamese ? 'Thành viên & Phân quyền Workspace' : 'Workspace Members & Access Control',
+    roles: isVietnamese ? 'Quản lý Vai trò & Quyền RBAC' : 'Role Management & RBAC Permissions',
+    audit: isVietnamese ? 'Nhật ký Hoạt động Hệ thống' : 'System Audit Log',
+    'audit-details': isVietnamese ? 'Chi tiết Bản ghi Kiểm toán' : 'Audit Log Record Details',
+    approvals: isVietnamese ? 'Hàng đợi Phê duyệt Đề xuất' : 'Proposal Approval Queue',
+    budget: isVietnamese ? 'Tối ưu Ngân sách & ROAS' : 'Budget Optimization & ROAS',
+    'budget-review': isVietnamese ? 'Đánh giá Đề xuất Ngân sách' : 'Budget Recommendation Review',
+    reports: isVietnamese ? 'Báo cáo Hiệu suất Đa kênh' : 'Omnichannel Performance Reports',
+    insights: isVietnamese ? 'Phân tích Đối thủ & Xu hướng Thị trường' : 'Competitor Intelligence & Insights',
+    import: isVietnamese ? 'Nhập Dữ liệu Chiến dịch' : 'Campaign Data Import',
+    content: isVietnamese ? 'Xưởng Sáng tạo Nội dung' : 'Content Studio',
+    profile: isVietnamese ? 'Hồ sơ Doanh nghiệp & Cài đặt' : 'Business Profile & Settings',
   }
 
-  const currentTitle = pageTitleMap[page] || 'Marketing Manager Console'
+  const currentTitle = pageTitleMap[page] || (isVietnamese ? 'Bảng điều khiển Marketing Manager' : 'Marketing Manager Console')
 
   const canApprove = canAccessFR04ApprovalQueue(user, membership)
   const canViewAudit = canAccessFR11AuditLog(user, membership)
@@ -187,10 +189,13 @@ export default function MarketingManagerLayout({
                     <div className="w-16 h-16 rounded-full bg-warning/10 text-warning flex items-center justify-center text-3xl">
                       🏢
                     </div>
-                    <h2 className="text-xl font-bold text-[#dfe2f1]">Chưa chọn Không gian làm việc</h2>
+                    <h2 className="text-xl font-bold text-[#dfe2f1]">
+                      {isVietnamese ? 'Chưa chọn Không gian làm việc' : 'No Workspace Selected'}
+                    </h2>
                     <p className="text-sm text-[#94a3b8] max-w-md">
-                      Bạn chưa chọn hoặc chưa có Không gian làm việc hợp lệ để hiển thị dữ liệu chiến dịch.
-                      Vui lòng chọn một Không gian làm việc hoặc liên hệ Quản trị viên để được cấp quyền.
+                      {isVietnamese
+                        ? 'Bạn chưa chọn hoặc chưa có Không gian làm việc hợp lệ để hiển thị dữ liệu chiến dịch. Vui lòng chọn một Không gian làm việc hoặc liên hệ Quản trị viên để được cấp quyền.'
+                        : 'You have not selected or do not have a valid Workspace to display campaign data. Please select a Workspace or contact an Administrator for access.'}
                     </p>
                     {onSelectWorkspace && (
                       <button
@@ -198,7 +203,7 @@ export default function MarketingManagerLayout({
                         onClick={() => onSelectWorkspace?.()}
                         className="px-4 py-2 text-sm font-semibold text-white bg-primary rounded-lg hover:bg-primary/90 transition-colors"
                       >
-                        Chọn Không gian làm việc
+                        {isVietnamese ? 'Chọn Không gian làm việc' : 'Select Workspace'}
                       </button>
                     )}
                   </div>
@@ -239,9 +244,13 @@ export default function MarketingManagerLayout({
                       <div className="w-16 h-16 rounded-full bg-warning/10 text-warning flex items-center justify-center text-3xl">
                         👥
                       </div>
-                      <h2 className="text-xl font-bold text-[#dfe2f1]">Phân quyền thành viên chưa sẵn sàng</h2>
+                      <h2 className="text-xl font-bold text-[#dfe2f1]">
+                        {isVietnamese ? 'Phân quyền thành viên chưa sẵn sàng' : 'Member Permissions Not Ready'}
+                      </h2>
                       <p className="text-sm text-[#94a3b8] max-w-md">
-                        Cần có Không gian làm việc hợp lệ để quản lý vai trò và thành viên.
+                        {isVietnamese
+                          ? 'Cần có Không gian làm việc hợp lệ để quản lý vai trò và thành viên.'
+                          : 'A valid Workspace is required to manage roles and members.'}
                       </p>
                     </div>
                   )
@@ -263,9 +272,13 @@ export default function MarketingManagerLayout({
                     <div className="w-16 h-16 rounded-full bg-warning/10 text-warning flex items-center justify-center text-3xl">
                       📋
                     </div>
-                    <h2 className="text-xl font-bold text-[#dfe2f1]">Nhật ký hoạt động chưa sẵn sàng</h2>
+                    <h2 className="text-xl font-bold text-[#dfe2f1]">
+                      {isVietnamese ? 'Nhật ký hoạt động chưa sẵn sàng' : 'Activity Log Not Ready'}
+                    </h2>
                     <p className="text-sm text-[#94a3b8] max-w-md">
-                      Cần có Không gian làm việc hợp lệ để truy vấn lịch sử nhật ký kiểm toán từ hệ thống.
+                      {isVietnamese
+                        ? 'Cần có Không gian làm việc hợp lệ để truy vấn lịch sử nhật ký kiểm toán từ hệ thống.'
+                        : 'A valid Workspace is required to query audit log history from the system.'}
                     </p>
                   </div>
                 )

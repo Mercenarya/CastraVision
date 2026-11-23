@@ -23,7 +23,7 @@ export default function MarketingManagerHeader({
   notifications,
   onNavigate,
 }) {
-  const { t } = useLanguage()
+  const { t, isVietnamese } = useLanguage()
   const [menuOpen, setMenuOpen] = useState(false)
   const menuRef = useRef(null)
 
@@ -100,7 +100,9 @@ export default function MarketingManagerHeader({
             className="hover:text-[#dfe2f1] cursor-pointer transition-colors"
             onClick={() => onNavigate?.('overview')}
           >
-            {workspaceName}
+            {workspaceName === 'Workspace'
+              ? (isVietnamese ? 'Không gian làm việc' : 'Workspace')
+              : workspaceName}
           </span>
           <svg
             className="w-3.5 h-3.5 text-[#464554]"
@@ -126,7 +128,7 @@ export default function MarketingManagerHeader({
             <input
               type="search"
               className="bg-transparent border-0 outline-none text-[#dfe2f1] placeholder-[#908fa0] w-full text-xs"
-              placeholder="Tìm chiến dịch, đề xuất…"
+              placeholder={isVietnamese ? 'Tìm chiến dịch, đề xuất…' : 'Search campaigns, proposals…'}
               maxLength={120}
               value={searchValue}
               onChange={(e) => onSearchChange(e.target.value)}

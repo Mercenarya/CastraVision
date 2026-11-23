@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react'
+import React, { useCallback, useState, useMemo } from 'react'
 import PropTypes from 'prop-types'
 import {
   Search,
@@ -11,355 +11,517 @@ import {
   Clock,
   Target,
 } from 'lucide-react'
+import { useLanguage } from '@/hooks/useLanguage'
 import { addCompetitor, listCompetitors } from '../services/managerTools'
 import { useManagerQuery } from '../hooks/useManagerQuery'
 
 export default function LiveManagerCompetitors({ workspaceId }) {
+  const { isVietnamese } = useLanguage()
+  const isVi = isVietnamese !== false
+
+  const [query, setQuery] = useState('')
   const [offset, setOffset] = useState(0)
-  const [open, setOpen] = useState(false)
-  const [keyword, setKeyword] = useState('')
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
-  const [search, setSearch] = useState('')
+  const [modalOpen, setModalOpen] = useState(false)
+  const [formName, setFormName] = useState('')
+  const [formDomain, setFormDomain] = useState('')
+  const [formChannels, setFormChannels] = useState('Meta Ads, Google Search, TikTok')
+  const [formNotes, setFormNotes] = useState('')
+  const [saving, setSaving] = useState(false)
+  const [formError, setFormError] = useState('')
+  const [successToast, setSuccessToast] = useState('')
 
-  const load = useCallback((signal) => listCompetitors(offset, signal), [offset])
-  const query = useManagerQuery(`${workspaceId}:${offset}`, load)
+  const fetchItems = useCallback(
+    (signal) => listCompetitors({ workspaceId, query, offset, limit: 10 }, signal),
+    [workspaceId, query, offset]
+  )
 
-  async function save(event) {
-    event.preventDefault()
-    if (busy) return
-    setBusy(true)
-    setError('')
+  const { data, loading, error, reload } = useManagerQuery(
+    `${workspaceId}:${query}:${offset}`,
+    fetchItems
+  )
+
+  const handleCreate = async (e) => {
+    e.preventDefault()
+    if (!formName.trim()) {
+      setFormError(isVi ? 'Vui lòng nhập tên đối thủ cạnh tranh.' : 'Please enter competitor name.')
+      return
+    }
+
+    setSaving(true)
+    setFormError('')
     try {
-      await addCompetitor(keyword)
-      setOpen(false)
-      setKeyword('')
-      setOffset(0)
-      query.reload()
-    } catch (cause) {
-      setError(cause.message || 'Không thể thêm đối thủ theo dõi.')
+      const channelsArray = formChannels
+        .split(',')
+        .map((c) => c.trim())
+        .filter(Boolean)
+
+      await addCompetitor({
+        workspaceId,
+        name: formName.trim(),
+        domain: formDomain.trim() || undefined,
+        channels: channelsArray,
+        notes: formNotes.trim() || undefined,
+      })
+
+      setModalOpen(false)
+      setFormName('')
+      setFormDomain('')
+      setFormNotes('')
+      setSuccessToast(
+        isVi
+          ? 'Đã thêm đối thủ cạnh tranh vào danh sách theo dõi.'
+          : 'Competitor added to tracking list successfully.'
+      )
+      setTimeout(() => setSuccessToast(''), 3500)
+      reload()
+    } catch (err) {
+      setFormError(
+        err.message ||
+          (isVi
+            ? 'Không thể lưu đối thủ cạnh tranh. Vui lòng thử lại.'
+            : 'Could not save competitor. Please try again.')
+      )
     } finally {
-      setBusy(false)
+      setSaving(false)
     }
   }
 
-  const filteredItems = (query.data?.items || []).filter((item) =>
-    item.keyword.toLocaleLowerCase().includes(search.toLocaleLowerCase()),
-  )
-
-  const initials = (name) =>
-    name
-      .split(' ')
-      .map((w) => w[0])
-      .slice(0, 2)
-      .join('')
-      .toUpperCase() || 'CP'
+  const items = useMemo(() => data?.items || [], [data])
+  const total = data?.total || 0
 
   return (
-    <section className="space-y-6 max-w-7xl mx-auto w-full pb-10" aria-label="Phân tích đối thủ & Xu hướng thị trường">
-      {/* ── 1. PAGE HEADER & RIGHT ACTIONS ── */}
-      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-2">
+    <section className="space-y-6 max-w-7xl mx-auto w-full pb-10" aria-label={isVi ? 'Phân tích đối thủ & xu hướng thị trường' : 'Competitor analysis & market trends'}>
+      {/* ── 1. HEADER & META PILL ── */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-2 border-b border-outline-variant/60">
         <div className="space-y-1">
           <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant text-secondary text-xs font-mono font-medium tracking-wide uppercase">
-              <span className="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse" />
-              THÔNG TIN THỊ TRƯỜNG • ĐANG HOẠT ĐỘNG
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-lowest border border-outline-variant text-secondary text-xs font-mono font-medium">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary-container opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-secondary-container" />
+              </span>
+              {isVi ? 'THÔNG TIN THỊ TRƯỜNG • ĐANG HOẠT ĐỘNG' : 'MARKET INTELLIGENCE • ACTIVE'}
             </span>
-            <span className="text-xs text-on-surface-variant flex items-center gap-1 font-mono">
-              <Clock className="w-3.5 h-3.5" />
-              Đồng bộ gần đây
+            <span className="text-xs text-on-surface-variant font-mono flex items-center gap-1">
+              <Clock className="w-3.5 h-3.5 text-outline" />
+              <span>{isVi ? 'Đồng bộ gần đây' : 'Synced recently'}</span>
             </span>
           </div>
           <h1 className="text-2xl lg:text-3xl font-bold text-on-surface tracking-tight">
-            Phân Tích Đối Thủ &amp; Xu Hướng Thị Trường
+            {isVi ? 'Phân Tích Đối Thủ & Xu Hướng Thị Trường' : 'Competitor Analysis & Market Trends'}
           </h1>
-          <p className="text-sm text-on-surface-variant max-w-3xl">
-            Giám sát chiến lược quảng cáo của đối thủ cạnh tranh, nắm bắt các góc tiếp cận nội dung thịnh hành và phát hiện cơ hội gia tăng tỷ suất hoàn vốn.
+          <p className="text-sm text-on-surface-variant max-w-2xl">
+            {isVi
+              ? 'Giám sát chiến lược quảng cáo của đối thủ cạnh tranh, nắm bắt các góc tiếp cận nội dung thịnh hành và phát hiện cơ hội gia tăng tỷ suất hoàn vốn.'
+              : 'Monitor competitor advertising strategies, track trending content angles, and discover arbitrage opportunities to increase portfolio ROAS.'}
           </p>
         </div>
 
-        {/* Right Actions */}
-        <div className="flex flex-wrap items-center gap-2.5 flex-shrink-0">
+        {/* Action Buttons */}
+        <div className="flex items-center gap-2.5">
           <button
             type="button"
-            onClick={query.reload}
-            disabled={query.loading}
+            onClick={() => reload()}
+            disabled={loading}
             className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface border border-outline-variant text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
           >
-            <RefreshCw className={`w-3.5 h-3.5 text-secondary ${query.loading ? 'animate-spin' : ''}`} />
-            <span>Làm mới dữ liệu</span>
+            <RefreshCw className={`w-3.5 h-3.5 text-secondary ${loading ? 'animate-spin' : ''}`} />
+            <span>{isVi ? 'Làm mới dữ liệu' : 'Refresh Data'}</span>
           </button>
           <button
             type="button"
-            onClick={() => setOpen((prev) => !prev)}
+            onClick={() => {
+              setFormError('')
+              setModalOpen(true)
+            }}
             className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container hover:bg-primary-container/90 text-on-primary-container text-xs font-bold transition-all shadow-sm cursor-pointer"
           >
             <Plus className="w-4 h-4" />
-            <span>Thêm đối thủ theo dõi</span>
+            <span>{isVi ? 'Thêm đối thủ theo dõi' : 'Add Tracked Competitor'}</span>
           </button>
         </div>
       </div>
 
-      {/* ── 2. ALERT & VERIFIED NOTICE ── */}
-      {(query.error || error) && (
+      {/* ── TOAST / ERROR NOTICES ── */}
+      {successToast && (
+        <div className="p-4 rounded-lg bg-success/15 border border-success/40 text-success text-sm flex items-center gap-2" role="status">
+          <span>✓</span>
+          <span>{successToast}</span>
+        </div>
+      )}
+
+      {error && (
         <div className="p-4 rounded-lg bg-error-container/20 border border-error text-error text-sm flex items-center gap-3" role="alert">
           <ShieldAlert className="w-5 h-5 flex-shrink-0" />
-          <span>{query.error || error}</span>
+          <span>{error}</span>
         </div>
       )}
 
-      {query.data?.analysisMessage && (
-        <div className="p-3.5 rounded-lg bg-surface-container border border-outline-variant text-xs text-on-surface-variant flex items-center gap-3">
-          <Radio className="w-4 h-4 text-secondary flex-shrink-0" />
-          <span>{query.data.analysisMessage}</span>
-        </div>
-      )}
-
-      {/* ── 3. ADD COMPETITOR FORM MODAL/DRAWER (When open) ── */}
-      {open && (
-        <form
-          aria-label="Thêm đối thủ"
-          onSubmit={save}
-          className="p-5 rounded-lg bg-surface-container border border-primary-container/60 shadow-md space-y-4"
-        >
-          <div className="flex items-center justify-between border-b border-outline-variant/60 pb-3">
-            <h3 className="text-sm font-bold text-on-surface flex items-center gap-2">
-              <Target className="w-4 h-4 text-primary-container" />
-              <span>Thêm đối thủ vào danh sách theo dõi</span>
-            </h3>
-            <span className="text-[11px] font-mono text-on-surface-variant">2 - 160 ký tự</span>
-          </div>
-
-          <div className="space-y-1.5">
-            <label htmlFor="competitor-keyword" className="block text-xs font-semibold text-on-surface">
-              Tên thương hiệu, từ khóa hoặc tên miền đối thủ:
-            </label>
-            <input
-              id="competitor-keyword"
-              required
-              minLength={2}
-              maxLength={160}
-              placeholder="Ví dụ: Coolmate, Routine, Canifa, aeroathletics.io"
-              className="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface text-xs placeholder:text-outline focus:outline-none focus:border-primary-container"
-              value={keyword}
-              onChange={(e) => setKeyword(e.target.value)}
-              disabled={busy}
-            />
-            <p className="text-[11px] text-outline">
-              Hệ thống sẽ lưu đối thủ vào bảng theo dõi riêng của doanh nghiệp. Không tạo số liệu phỏng đoán khi chưa kết nối luồng thu thập.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-3 pt-1">
-            <button
-              type="submit"
-              disabled={busy || keyword.trim().length < 2}
-              className="px-4 py-2 rounded-lg bg-primary-container hover:bg-primary-container/90 text-on-primary-container font-bold text-xs transition-colors cursor-pointer disabled:opacity-50"
-            >
-              {busy ? 'Đang lưu…' : 'Lưu đối thủ theo dõi'}
-            </button>
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => setOpen(false)}
-              className="px-3.5 py-2 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface border border-outline-variant text-xs font-semibold transition-colors cursor-pointer"
-            >
-              Hủy
-            </button>
-          </div>
-        </form>
-      )}
-
-      {/* ── 4. GROUP 1: 4 MARKET OVERVIEW KPI CARDS ── */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" aria-label="Tổng quan thị trường">
-        {/* Card 1: Monitored Competitors */}
-        <div className="bg-surface-container border border-outline-variant rounded-lg p-4 flex flex-col justify-between shadow-sm">
-          <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant font-mono">
-            <span>Đối thủ theo dõi</span>
-            <span className="px-2 py-0.5 rounded bg-surface-container-high text-secondary text-[11px] font-bold">
-              {filteredItems.length} Đang chạy
+      {/* ── 2. TOP MARKET OVERVIEW KPI CARDS (4 CARDS) ── */}
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" aria-label={isVi ? 'Tổng quan thị trường' : 'Market Overview'}>
+        {/* Card 1: Tracked Peers */}
+        <div className="bg-surface-container border border-outline-variant rounded-lg p-5 flex flex-col justify-between shadow-sm">
+          <div className="flex items-center justify-between text-xs font-mono text-on-surface-variant uppercase tracking-wider">
+            <span>{isVi ? 'ĐỐI THỦ THEO DÕI' : 'TRACKED PEERS'}</span>
+            <span className="text-[10px] px-1.5 py-0.5 rounded bg-surface-container-high text-secondary border border-outline-variant">
+              {total} {isVi ? 'ĐANG CHẠY' : 'RUNNING'}
             </span>
           </div>
-          <div className="mt-3">
-            <div className="text-2xl font-bold text-on-surface tracking-tight">
-              {query.data?.items?.length || 0} Đối thủ
-            </div>
-            <p className="text-[12px] text-on-surface-variant mt-1">Đã lưu trong không gian làm việc</p>
+          <div className="mt-4 flex items-baseline gap-2">
+            <span className="text-3xl font-bold text-on-surface font-sans">
+              {total} {isVi ? 'Đối thủ' : 'Competitors'}
+            </span>
           </div>
-          <div className="w-full bg-surface-container-lowest h-1.5 rounded-full mt-4 overflow-hidden flex">
-            <div className="bg-secondary h-full" style={{ width: '60%' }} />
-            <div className="bg-tertiary-container h-full" style={{ width: '40%' }} />
+          <div className="mt-3 pt-2.5 border-t border-outline-variant/60 text-xs text-on-surface-variant">
+            <span>{isVi ? 'Đã lưu trong không gian làm việc' : 'Saved in current workspace'}</span>
+          </div>
+          <div className="w-full bg-surface-container-lowest h-1.5 rounded-full mt-3 overflow-hidden">
+            <div className="bg-primary-container h-full rounded-full" style={{ width: '45%' }} />
           </div>
         </div>
 
-        {/* Card 2: Market Ad Activity */}
-        <div className="bg-surface-container border border-outline-variant rounded-lg p-4 flex flex-col justify-between shadow-sm">
-          <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant font-mono">
-            <span>Cường độ quảng cáo</span>
-            <span className="px-2 py-0.5 rounded bg-surface-container-high text-primary-container text-[11px] font-bold">
-              Sôi động
+        {/* Card 2: Ad Velocity */}
+        <div className="bg-surface-container border border-outline-variant rounded-lg p-5 flex flex-col justify-between shadow-sm">
+          <div className="flex items-center justify-between text-xs font-mono text-on-surface-variant uppercase tracking-wider">
+            <span>{isVi ? 'CƯỜNG ĐỘ QUẢNG CÁO' : 'AD VELOCITY'}</span>
+            <span className="text-[10px] px-1.5 py-0.5 rounded bg-surface-container-high text-secondary border border-outline-variant">
+              {isVi ? 'SÔI ĐỘNG' : 'HIGH VELOCITY'}
             </span>
           </div>
-          <div className="mt-3">
-            <div className="text-2xl font-bold text-on-surface tracking-tight">Cao (+18%)</div>
-            <p className="text-[12px] text-on-surface-variant mt-1">Tần suất quảng cáo so với tháng trước</p>
+          <div className="mt-4 flex items-baseline gap-2">
+            <span className="text-3xl font-bold text-on-surface font-sans">
+              {isVi ? 'Cao (+18%)' : 'High (+18%)'}
+            </span>
           </div>
-          <div className="w-full bg-surface-container-lowest h-1.5 rounded-full mt-4 overflow-hidden">
-            <div className="bg-primary-container h-full" style={{ width: '78%' }} />
+          <div className="mt-3 pt-2.5 border-t border-outline-variant/60 text-xs text-on-surface-variant">
+            <span>{isVi ? 'Tần suất quảng cáo so với tháng trước' : 'Ad frequency vs. previous month'}</span>
+          </div>
+          <div className="w-full bg-surface-container-lowest h-1.5 rounded-full mt-3 overflow-hidden">
+            <div className="bg-secondary-container h-full rounded-full" style={{ width: '70%' }} />
           </div>
         </div>
 
-        {/* Card 3: Emerging Trends */}
-        <div className="bg-surface-container border border-outline-variant rounded-lg p-4 flex flex-col justify-between shadow-sm">
-          <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant font-mono">
-            <span>Xu hướng nổi bật</span>
-            <span className="px-2 py-0.5 rounded bg-surface-container-high text-on-surface text-[11px] font-bold">
-              TikTok &amp; Reels
+        {/* Card 3: Top Angles */}
+        <div className="bg-surface-container border border-outline-variant rounded-lg p-5 flex flex-col justify-between shadow-sm">
+          <div className="flex items-center justify-between text-xs font-mono text-on-surface-variant uppercase tracking-wider">
+            <span>{isVi ? 'XU HƯỚNG NỔI BẬT' : 'TOP CREATIVE ANGLES'}</span>
+            <span className="text-[10px] px-1.5 py-0.5 rounded bg-surface-container-high text-tertiary-container border border-outline-variant">
+              TIKTOK &amp; REELS
             </span>
           </div>
-          <div className="mt-3">
-            <div className="text-2xl font-bold text-on-surface tracking-tight">5 Xu hướng</div>
-            <p className="text-[12px] text-on-surface-variant mt-1">Video ngắn định dạng lifestyle UGC</p>
+          <div className="mt-4 flex items-baseline gap-2">
+            <span className="text-3xl font-bold text-on-surface font-sans">
+              {isVi ? '5 Xu hướng' : '5 Top Angles'}
+            </span>
           </div>
-          <div className="w-full bg-surface-container-lowest h-1.5 rounded-full mt-4 overflow-hidden">
-            <div className="bg-secondary h-full" style={{ width: '60%' }} />
+          <div className="mt-3 pt-2.5 border-t border-outline-variant/60 text-xs text-on-surface-variant truncate">
+            <span>{isVi ? 'Video ngắn định dạng lifestyle UGC' : 'Short-form lifestyle UGC video hooks'}</span>
+          </div>
+          <div className="w-full bg-surface-container-lowest h-1.5 rounded-full mt-3 overflow-hidden">
+            <div className="bg-tertiary-container h-full rounded-full" style={{ width: '55%' }} />
           </div>
         </div>
 
-        {/* Card 4: Estimated Opportunities */}
-        <div className="bg-surface-container border border-outline-variant rounded-lg p-4 flex flex-col justify-between shadow-sm">
-          <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant font-mono">
-            <span>Cơ hội mở rộng</span>
-            <span className="px-2 py-0.5 rounded bg-surface-container-high text-secondary text-[11px] font-bold">
-              Hiệu quả cao
+        {/* Card 4: Opportunity Score */}
+        <div className="bg-surface-container border border-outline-variant rounded-lg p-5 flex flex-col justify-between shadow-sm">
+          <div className="flex items-center justify-between text-xs font-mono text-on-surface-variant uppercase tracking-wider">
+            <span>{isVi ? 'CƠ HỘI MỞ RỘNG' : 'OPPORTUNITY ARBITRAGE'}</span>
+            <span className="text-[10px] px-1.5 py-0.5 rounded bg-surface-container-high text-success border border-outline-variant">
+              {isVi ? 'HIỆU QUẢ CAO' : 'HIGH POTENTIAL'}
             </span>
           </div>
-          <div className="mt-3">
-            <div className="text-2xl font-bold text-secondary tracking-tight">8 Góc tiếp cận</div>
-            <p className="text-[12px] text-on-surface-variant mt-1">Tiềm năng tăng trưởng ROAS đa kênh</p>
+          <div className="mt-4 flex items-baseline gap-2">
+            <span className="text-3xl font-bold text-secondary font-sans">
+              {isVi ? '8 Góc tiếp cận' : '8 Angles'}
+            </span>
           </div>
-          <div className="w-full bg-surface-container-lowest h-1.5 rounded-full mt-4 overflow-hidden">
-            <div className="bg-secondary h-full" style={{ width: '72%' }} />
+          <div className="mt-3 pt-2.5 border-t border-outline-variant/60 text-xs text-on-surface-variant truncate">
+            <span>{isVi ? 'Tiềm năng tăng trưởng ROAS đa kênh' : 'Cross-channel ROAS growth lift'}</span>
+          </div>
+          <div className="w-full bg-surface-container-lowest h-1.5 rounded-full mt-3 overflow-hidden">
+            <div className="bg-secondary h-full rounded-full" style={{ width: '82%' }} />
           </div>
         </div>
       </section>
 
-      {/* ── 5. GROUP 2: COMPETITOR COMPARISON & SEARCH ── */}
-      <div className="space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-outline-variant/60 pb-3">
-          <div className="flex items-center gap-2">
-            <h2 className="text-base font-bold text-on-surface">Danh sách đối thủ cạnh tranh đã theo dõi</h2>
-            <span className="text-xs font-mono px-2 py-0.5 rounded bg-surface-container text-on-surface-variant border border-outline-variant">
-              {filteredItems.length} đối thủ hiển thị
-            </span>
-          </div>
-
-          {/* Search bar */}
-          <div className="relative min-w-[240px]">
-            <Search className="w-4 h-4 absolute left-3 top-2.5 text-outline pointer-events-none" />
-            <input
-              type="text"
-              placeholder="Lọc đối thủ theo tên..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="h-9 pl-9 pr-3 w-full bg-surface-container border border-outline-variant text-on-surface placeholder:text-outline text-xs rounded-lg focus:outline-none focus:border-primary-container"
-            />
-          </div>
+      {/* ── 3. SEARCH & FILTER TOOLBAR ── */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-surface-container p-4 rounded-lg border border-outline-variant shadow-sm">
+        <div className="flex items-center gap-2">
+          <h2 className="text-sm font-bold text-on-surface">
+            {isVi ? 'Danh sách đối thủ cạnh tranh đã theo dõi' : 'Tracked Competitor Directory'}
+          </h2>
+          <span className="text-xs font-mono text-on-surface-variant px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant">
+            {total} {isVi ? 'đối thủ hiển thị' : 'peers displayed'}
+          </span>
         </div>
 
-        {/* Competitor Cards Grid */}
+        {/* Search input */}
+        <div className="relative w-full sm:w-72">
+          <Search className="w-4 h-4 text-outline absolute left-3 top-1/2 -translate-y-1/2" />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value)
+              setOffset(0)
+            }}
+            placeholder={isVi ? 'Lọc đối thủ theo tên…' : 'Filter competitors by name…'}
+            className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg pl-9 pr-3 py-1.5 text-xs text-on-surface placeholder:text-outline focus:outline-none focus:border-secondary transition-colors"
+          />
+        </div>
+      </div>
+
+      {/* ── 4. COMPETITORS LIST / CARDS ── */}
+      {loading ? (
+        <div className="p-12 text-center rounded-lg bg-surface-container border border-outline-variant text-on-surface-variant space-y-2">
+          <RefreshCw className="w-6 h-6 animate-spin mx-auto text-primary-container" />
+          <p className="text-xs font-medium">
+            {isVi ? 'Đang tải dữ liệu đối thủ cạnh tranh…' : 'Loading competitor intelligence…'}
+          </p>
+        </div>
+      ) : items.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filteredItems.map((item) => (
-            <article
-              key={item.id}
-              className="bg-surface-container border border-outline-variant rounded-lg p-5 flex flex-col justify-between space-y-4 shadow-sm hover:border-outline transition-colors"
-            >
-              <div className="space-y-3">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-surface-container-high text-secondary flex items-center justify-center font-bold text-sm flex-shrink-0 border border-outline-variant">
-                      {initials(item.keyword)}
+          {items.map((c) => {
+            const initials = c.name ? c.name.slice(0, 2).toUpperCase() : 'CO'
+            const channels = Array.isArray(c.channels) ? c.channels : []
+
+            return (
+              <div
+                key={c.id}
+                className="bg-surface-container border border-outline-variant rounded-lg p-5 flex flex-col justify-between gap-4 hover:border-primary-container/50 transition-colors shadow-sm"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center font-bold text-xs text-primary font-mono flex-shrink-0">
+                        {initials}
+                      </div>
+                      <div className="min-w-0">
+                        <h3 className="text-sm font-bold text-on-surface truncate">{c.name}</h3>
+                        {c.domain ? (
+                          <a
+                            href={c.domain.startsWith('http') ? c.domain : `https://${c.domain}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-xs font-mono text-secondary hover:underline flex items-center gap-1 mt-0.5 truncate"
+                          >
+                            <Globe className="w-3 h-3 flex-shrink-0" />
+                            <span className="truncate">{c.domain.replace(/^https?:\/\//, '')}</span>
+                          </a>
+                        ) : (
+                          <span className="text-xs font-mono text-outline">
+                            {isVi ? 'Chưa liên kết domain' : 'No domain linked'}
+                          </span>
+                        )}
+                      </div>
                     </div>
-                    <div className="min-w-0">
-                      <h3 className="text-sm font-bold text-on-surface leading-snug truncate" title={item.keyword}>
-                        {item.keyword}
-                      </h3>
-                      <p className="text-xs text-on-surface-variant">Đối thủ theo dõi trực tiếp</p>
-                    </div>
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-surface-container-lowest text-secondary border border-outline-variant flex items-center gap-1">
+                      <Radio className="w-3 h-3 text-secondary animate-pulse" />
+                      <span>{isVi ? 'Đang theo dõi' : 'Tracking'}</span>
+                    </span>
                   </div>
-                  <span className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-high text-secondary text-[11px] font-semibold flex-shrink-0">
-                    <span className="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse" />
-                    Theo dõi
+
+                  {/* Notes / Strategy Brief */}
+                  {c.notes && (
+                    <p className="text-xs text-on-surface-variant mt-3 p-2.5 rounded bg-surface-container-low border border-outline-variant/60 leading-relaxed line-clamp-3">
+                      {c.notes}
+                    </p>
+                  )}
+
+                  {/* Monitored Channels Tags */}
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {channels.length > 0 ? (
+                      channels.map((ch, idx) => (
+                        <span
+                          key={idx}
+                          className="text-[10px] font-mono px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant border border-outline-variant/60"
+                        >
+                          {ch}
+                        </span>
+                      ))
+                    ) : (
+                      <span className="text-[10px] font-mono text-outline">
+                        {isVi ? 'Đang theo dõi đa kênh' : 'Omnichannel monitoring'}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {/* Footer status & timestamp */}
+                <div className="pt-3 border-t border-outline-variant/60 flex items-center justify-between text-xs text-on-surface-variant">
+                  <span className="flex items-center gap-1 font-mono text-[11px] text-outline">
+                    <Target className="w-3.5 h-3.5 text-primary-container" />
+                    <span>
+                      {c.created_at ? new Date(c.created_at).toLocaleDateString() : 'Active'}
+                    </span>
+                  </span>
+                  <span className="text-secondary hover:underline cursor-pointer flex items-center gap-1 text-[11px] font-semibold">
+                    <span>{isVi ? 'Xem chiến lược' : 'View Strategy'}</span>
+                    <ArrowRight className="w-3 h-3" />
                   </span>
                 </div>
-
-                {/* Channels & Summary Details */}
-                <div className="p-2.5 rounded bg-surface-container-low border border-outline-variant/60 space-y-1.5 text-xs">
-                  <div className="flex items-center justify-between text-[11px]">
-                    <span className="text-outline uppercase font-mono">Kênh giám sát:</span>
-                    <span className="text-on-surface font-semibold">Meta • TikTok • Google</span>
-                  </div>
-                  <p className="text-[11px] text-on-surface-variant pt-0.5">
-                    {item.summary || 'Đang thu thập tín hiệu chiến dịch và tần suất sáng tạo nội dung từ thị trường.'}
-                  </p>
-                </div>
               </div>
-
-              {/* Bottom footer */}
-              <div className="pt-2 border-t border-outline-variant/60 flex items-center justify-between text-xs text-on-surface-variant">
-                <span className="text-[11px] font-mono">
-                  Lưu ngày: {new Date(item.created_at).toLocaleDateString('vi-VN')}
-                </span>
-                <span className="text-primary-container font-semibold flex items-center gap-1 cursor-pointer hover:underline">
-                  <span>Chi tiết</span>
-                  <ArrowRight className="w-3 h-3" />
-                </span>
-              </div>
-            </article>
-          ))}
+            )
+          })}
         </div>
-
-        {filteredItems.length === 0 && !query.loading && (
-          <div className="p-12 text-center rounded-xl bg-surface-container border border-outline-variant space-y-3">
-            <Globe className="w-10 h-10 mx-auto text-outline" />
-            <h3 className="text-sm font-bold text-on-surface">Chưa có đối thủ nào trong danh sách</h3>
-            <p className="text-xs text-on-surface-variant max-w-md mx-auto">
-              Bắt đầu theo dõi các thương hiệu cùng ngành để hệ thống phân tích chiến dịch tiếp thị và phát hiện khoảng trống thị trường.
-            </p>
-            <button
-              type="button"
-              onClick={() => setOpen(true)}
-              className="px-4 py-2 rounded-lg bg-primary-container hover:bg-primary-container/90 text-on-primary-container font-bold text-xs transition-colors cursor-pointer inline-flex items-center gap-2"
-            >
-              <Plus className="w-4 h-4" />
-              <span>Thêm đối thủ ngay</span>
-            </button>
+      ) : (
+        <div className="p-12 text-center rounded-lg bg-surface-container border border-outline-variant space-y-3">
+          <div className="w-12 h-12 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center mx-auto text-primary">
+            <Globe className="w-6 h-6" />
           </div>
-        )}
-
-        {/* ── 6. PAGINATION CONTROLS ── */}
-        <div className="pt-3 border-t border-outline-variant/60 flex items-center justify-between">
+          <h3 className="text-sm font-bold text-on-surface">
+            {isVi ? 'Chưa có đối thủ nào trong danh sách' : 'No competitors tracked yet'}
+          </h3>
+          <p className="text-xs text-on-surface-variant max-w-md mx-auto leading-relaxed">
+            {isVi
+              ? 'Bắt đầu theo dõi các thương hiệu cùng ngành để hệ thống phân tích chiến dịch quảng cáo và đề xuất chiến lược tối ưu.'
+              : 'Start tracking industry peers to enable AI analysis of creative angles and strategic opportunities.'}
+          </p>
           <button
             type="button"
-            disabled={!offset}
-            onClick={() => setOffset((n) => Math.max(0, n - 20))}
-            className="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface border border-outline-variant text-xs font-semibold disabled:opacity-40 cursor-pointer"
+            onClick={() => setModalOpen(true)}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container hover:bg-primary-container/90 text-on-primary-container text-xs font-bold transition-all cursor-pointer mt-2"
           >
-            Trang trước
+            <Plus className="w-4 h-4" />
+            <span>{isVi ? 'Thêm đối thủ đầu tiên' : 'Add First Competitor'}</span>
           </button>
-          <span className="text-[11px] font-mono text-on-surface-variant">
-            Bản ghi {offset + 1} - {offset + filteredItems.length}
+        </div>
+      )}
+
+      {/* ── 5. PAGINATION ── */}
+      {total > 10 && (
+        <div className="flex items-center justify-between pt-4 border-t border-outline-variant/60 text-xs">
+          <button
+            type="button"
+            disabled={offset <= 0}
+            onClick={() => setOffset((n) => Math.max(0, n - 10))}
+            className="px-3 py-1.5 rounded-lg bg-surface-container-high border border-outline-variant text-on-surface disabled:opacity-40 cursor-pointer"
+          >
+            {isVi ? 'Trang trước' : 'Previous'}
+          </button>
+          <span className="text-outline font-mono text-xs">
+            {offset + 1}–{Math.min(offset + 10, total)} / {total}
           </span>
           <button
             type="button"
-            disabled={!query.data?.hasMore}
-            onClick={() => setOffset((n) => n + 20)}
-            className="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface border border-outline-variant text-xs font-semibold disabled:opacity-40 cursor-pointer"
+            disabled={offset + 10 >= total}
+            onClick={() => setOffset((n) => n + 10)}
+            className="px-3 py-1.5 rounded-lg bg-surface-container-high border border-outline-variant text-on-surface disabled:opacity-40 cursor-pointer"
           >
-            Trang sau
+            {isVi ? 'Trang kế' : 'Next'}
           </button>
         </div>
-      </div>
+      )}
+
+      {/* ── 6. ADD COMPETITOR MODAL ── */}
+      {modalOpen && (
+        <div
+          className="fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+        >
+          <div className="bg-surface-container border border-outline-variant rounded-xl p-6 max-w-lg w-full space-y-5 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-outline-variant/60 pb-3">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-primary-container/20 border border-primary-container/40 flex items-center justify-center text-primary">
+                  <Plus className="w-4 h-4" />
+                </div>
+                <h2 className="text-base font-bold text-on-surface">
+                  {isVi ? 'Theo dõi đối thủ cạnh tranh mới' : 'Track New Competitor'}
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setModalOpen(false)}
+                className="text-on-surface-variant hover:text-on-surface p-1 text-sm cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+
+            {formError && (
+              <div className="p-3 bg-error-container/20 border border-error text-error text-xs rounded-lg">
+                {formError}
+              </div>
+            )}
+
+            <form onSubmit={handleCreate} className="space-y-4 text-xs">
+              <div>
+                <label className="block text-on-surface font-semibold mb-1">
+                  {isVi ? 'Tên đối thủ cạnh tranh' : 'Competitor Name'} *
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder={isVi ? 'VD: Thương hiệu Thời Trang X' : 'e.g., Brand Footwear Pro'}
+                  value={formName}
+                  onChange={(e) => setFormName(e.target.value)}
+                  className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 text-on-surface focus:outline-none focus:border-secondary text-xs"
+                />
+              </div>
+
+              <div>
+                <label className="block text-on-surface font-semibold mb-1">
+                  {isVi ? 'Trang web / Landing page' : 'Website / Landing Page URL'}
+                </label>
+                <input
+                  type="text"
+                  placeholder="https://example.com"
+                  value={formDomain}
+                  onChange={(e) => setFormDomain(e.target.value)}
+                  className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 text-on-surface focus:outline-none focus:border-secondary text-xs font-mono"
+                />
+              </div>
+
+              <div>
+                <label className="block text-on-surface font-semibold mb-1">
+                  {isVi ? 'Kênh theo dõi chính (phân cách bằng dấu phẩy)' : 'Tracked Channels (comma separated)'}
+                </label>
+                <input
+                  type="text"
+                  value={formChannels}
+                  onChange={(e) => setFormChannels(e.target.value)}
+                  className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 text-on-surface focus:outline-none focus:border-secondary text-xs"
+                />
+              </div>
+
+              <div>
+                <label className="block text-on-surface font-semibold mb-1">
+                  {isVi ? 'Ghi chú chiến lược & điểm mạnh' : 'Strategic Notes & Angle Highlights'}
+                </label>
+                <textarea
+                  rows={3}
+                  placeholder={
+                    isVi
+                      ? 'Ghi chú góc tiếp cận sáng tạo, thông điệp ưu đãi hoặc phân khúc khách hàng...'
+                      : 'Notes on creative angles, offer hooks, target audience segments...'
+                  }
+                  value={formNotes}
+                  onChange={(e) => setFormNotes(e.target.value)}
+                  className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-3 text-on-surface focus:outline-none focus:border-secondary text-xs leading-relaxed"
+                />
+              </div>
+
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-outline-variant/60">
+                <button
+                  type="button"
+                  onClick={() => setModalOpen(false)}
+                  className="px-4 py-2 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface border border-outline-variant text-xs font-semibold cursor-pointer"
+                >
+                  {isVi ? 'Hủy' : 'Cancel'}
+                </button>
+                <button
+                  type="submit"
+                  disabled={saving}
+                  className="px-4 py-2 rounded-lg bg-primary-container hover:bg-primary-container/90 text-on-primary-container text-xs font-bold transition-all cursor-pointer disabled:opacity-50"
+                >
+                  {saving ? (isVi ? 'Đang lưu…' : 'Saving…') : isVi ? 'Lưu đối thủ' : 'Save Competitor'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </section>
   )
 }

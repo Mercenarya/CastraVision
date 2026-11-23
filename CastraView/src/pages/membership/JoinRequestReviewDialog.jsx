@@ -7,11 +7,53 @@ export default function JoinRequestReviewDialog({ request, decision, teams, serv
   const [teamId, setTeamId] = useState('')
   const [reason, setReason] = useState('')
   const approve = decision === 'approve'
-  return <MutationDialog title={approve ? 'Duyệt gia nhập công ty' : 'Từ chối yêu cầu'} description={`${request.applicantName || 'Người đăng ký'} · ${request.applicantEmail}`} onClose={onClose} destructive={!approve} submitLabel={approve ? 'Duyệt và cấp Employee' : 'Xác nhận từ chối'} onSubmit={async () => {
-    await service.reviewJoinRequest(request.id, { decision, teamId: teamId || null, reason })
-    await onSaved(approve ? 'Đã cấp quyền Employee.' : 'Đã từ chối yêu cầu.')
-  }}>
-    {approve ? <><p className="text-sm text-muted-foreground">Chỉ sau khi duyệt, người dùng mới có quyền truy cập Workspace này.</p><label className="grid gap-2 text-sm">Nhóm làm việc<NativeSelect value={teamId} onChange={e => setTeamId(e.target.value)}><option value="">Chưa phân nhóm</option>{teams.map(x => <option key={x.id} value={x.id}>{x.name}</option>)}</NativeSelect></label></> :
-      <label className="grid gap-2 text-sm">Lý do từ chối<Textarea required maxLength={500} value={reason} onChange={e => setReason(e.target.value)} placeholder="Giải thích để người đăng ký biết cần bổ sung điều gì…" /></label>}
-  </MutationDialog>
+
+  return (
+    <MutationDialog
+      title={approve ? 'Approve Workspace Join Request' : 'Reject Join Request'}
+      description={`${request.applicantName || 'Applicant'} · ${request.applicantEmail}`}
+      onClose={onClose}
+      destructive={!approve}
+      submitLabel={approve ? 'Approve & Provision Member' : 'Confirm Rejection'}
+      onSubmit={async () => {
+        await service.reviewJoinRequest(request.id, { decision, teamId: teamId || null, reason })
+        await onSaved(approve ? 'Member provisioned successfully.' : 'Join request rejected.')
+      }}
+    >
+      {approve ? (
+        <>
+          <p className="text-sm text-[#9aa2be]">
+            Upon approval, the applicant will be granted standard Employee access to this workspace.
+          </p>
+          <label className="grid gap-2 text-sm text-[#dfe2f1]">
+            Team Assignment
+            <NativeSelect
+              value={teamId}
+              onChange={e => setTeamId(e.target.value)}
+              className="border-[#2b3245] bg-[#121622] text-white"
+            >
+              <option value="">Unassigned (Workspace Root)</option>
+              {teams.map(x => (
+                <option key={x.id} value={x.id}>
+                  {x.name}
+                </option>
+              ))}
+            </NativeSelect>
+          </label>
+        </>
+      ) : (
+        <label className="grid gap-2 text-sm text-[#dfe2f1]">
+          Rejection Reason (Required)
+          <Textarea
+            required
+            maxLength={500}
+            value={reason}
+            onChange={e => setReason(e.target.value)}
+            placeholder="Explain why this request is rejected or what further information is needed..."
+            className="border-[#2b3245] bg-[#121622] text-white"
+          />
+        </label>
+      )}
+    </MutationDialog>
+  )
 }
