@@ -1,9 +1,11 @@
 import { Button } from '@/components/ui/button'
+import ManagerPerformanceOverview from './ManagerPerformanceOverview'
 
 export default function LiveManagerDashboard({ query, membership, user, onNavigate, onInvite }) {
   const { data, loading, error, reload } = query
   return <section className="space-y-6">
-    <div className="flex flex-wrap justify-between gap-4"><div><p className="text-info text-sm">QUẢN TRỊ DOANH NGHIỆP</p><h1 className="text-3xl font-semibold">Marketing Manager Dashboard</h1><p>{membership.workspaceName}</p></div><div className="flex gap-2"><Button onClick={onInvite}>Mời nhân sự</Button><Button variant="outline" onClick={() => onNavigate('profile')}>Cài đặt doanh nghiệp</Button><Button variant="outline" onClick={reload}>Làm mới</Button></div></div>
+    <ManagerPerformanceOverview workspaceName={membership.workspaceName} onNavigate={onNavigate} />
+    <div className="flex flex-wrap justify-between gap-4"><div><p className="text-info text-sm">QUẢN TRỊ DOANH NGHIỆP</p><h2 className="text-xl font-semibold">Nhân sự & quản trị doanh nghiệp</h2><p>{membership.workspaceName}</p></div><div className="flex gap-2"><Button onClick={onInvite}>Mời nhân sự</Button><Button variant="outline" onClick={() => onNavigate('profile')}>Cài đặt doanh nghiệp</Button><Button variant="outline" onClick={reload}>Làm mới</Button></div></div>
     {loading && <p role="status">Đang tải dữ liệu doanh nghiệp…</p>}
     {error && <p role="alert" className="text-destructive">{error}</p>}
     {data && <><div className="grid gap-4 md:grid-cols-4">{[
