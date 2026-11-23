@@ -121,8 +121,8 @@ export default function MarketingManagerHeader({
       <div className="flex items-center gap-3 sm:gap-5 shrink-0">
         {/* Global Search Field (optional) */}
         {onSearchChange && (
-          <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0a0e18] border border-[#464554]/60 text-xs text-[#c7c4d7] w-64 shrink-0">
-            <IconSearch size={14} className="text-[#908fa0]" />
+          <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0a0e18] border border-[#464554]/60 text-xs text-[#c7c4d7] w-48 xl:w-64 shrink-0">
+            <IconSearch size={14} className="text-[#908fa0] shrink-0" />
             <input
               type="search"
               className="bg-transparent border-0 outline-none text-[#dfe2f1] placeholder-[#908fa0] w-full text-xs"
@@ -136,45 +136,53 @@ export default function MarketingManagerHeader({
         )}
 
         {/* System Status Indicator */}
-        <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0a0e18] border border-[#464554]/60 shrink-0 whitespace-nowrap">
+        <div
+          className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0a0e18] border border-[#464554]/60 shrink-0 whitespace-nowrap min-w-fit select-none"
+          style={{ whiteSpace: 'nowrap', minWidth: 'max-content', flexShrink: 0 }}
+        >
           <span className="relative flex h-2 w-2 shrink-0">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#03b5d3] opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-[#03b5d3]" />
           </span>
-          <span className="text-[12px] font-medium text-[#c7c4d7] whitespace-nowrap">{t('header.allSystemsNominal')}</span>
+          <span
+            className="text-[12px] font-medium text-[#c7c4d7] whitespace-nowrap inline-block shrink-0"
+            style={{ whiteSpace: 'nowrap' }}
+          >
+            {t('header.allSystemsNominal')}
+          </span>
         </div>
 
-        <div className="hidden md:block h-5 w-px bg-[#464554] shrink-0" />
+        <div className="hidden lg:block h-5 w-px bg-[#464554] shrink-0" />
 
         {/* Notifications Icon Button */}
         {notifications}
 
-        <div className="h-5 w-px bg-[#464554]" />
+        <div className="h-5 w-px bg-[#464554] shrink-0" />
 
         {/* User Profile Widget: Sarah Jenkins (Manager) */}
-        <div className="relative" ref={menuRef}>
+        <div className="relative shrink-0" ref={menuRef}>
           <button
             type="button"
-            className="flex items-center gap-3 pl-1 cursor-pointer focus:outline-none"
+            className="flex items-center gap-3 pl-1 cursor-pointer focus:outline-none shrink-0"
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-expanded={menuOpen}
             aria-haspopup="true"
             title={`Signed in as ${displayName} (${displayRole})`}
           >
-            <div className="relative">
+            <div className="relative shrink-0">
               <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#6366f1] to-[#8083ff] text-white flex items-center justify-center font-bold text-xs shadow-md shadow-[#8083ff]/10">
                 {initials}
               </div>
               <div className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-[#03b5d3] rounded-full ring-2 ring-[#171b26]" />
             </div>
-            <div className="hidden md:flex flex-col text-left">
+            <div className="hidden md:flex flex-col text-left shrink-0">
               <div className="flex items-center gap-1.5 leading-none">
-                <span className="text-[13px] font-semibold text-[#dfe2f1]">{displayName}</span>
-                <span className="px-1.5 py-0.5 rounded bg-[#8083ff]/15 border border-[#8083ff]/30 text-[9px] font-mono font-bold text-[#8083ff] uppercase leading-none">
+                <span className="text-[13px] font-semibold text-[#dfe2f1] truncate max-w-[130px]">{displayName}</span>
+                <span className="px-1.5 py-0.5 rounded bg-[#8083ff]/15 border border-[#8083ff]/30 text-[9px] font-mono font-bold text-[#8083ff] uppercase leading-none shrink-0">
                   {t('roles.managerBadge')}
                 </span>
               </div>
-              <span className="text-[11px] text-[#c7c4d7]/70 font-mono mt-1">
+              <span className="text-[11px] text-[#c7c4d7]/70 font-mono mt-1 truncate max-w-[150px]">
                 {user?.email || 's.jenkins@acmecorp.com'}
               </span>
             </div>
