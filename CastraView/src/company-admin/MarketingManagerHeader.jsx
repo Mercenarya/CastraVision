@@ -124,7 +124,7 @@ export default function MarketingManagerHeader({
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#03b5d3] opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-[#03b5d3]" />
           </span>
-          <span className="text-[12px] font-medium text-[#c7c4d7] whitespace-nowrap">{t('header.allSystemsNominal')}</span>
+          <span className="text-[12px] font-medium text-white whitespace-nowrap">{t('header.allSystemsNominal')}</span>
         </div>
 
         <div className="hidden md:block h-5 w-px bg-[#464554] shrink-0" />

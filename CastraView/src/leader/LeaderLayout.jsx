@@ -181,7 +181,7 @@ export default function LeaderLayout({
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#28A745] opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#28A745]" />
               </span>
-              <span className="text-[12px] font-medium text-[#c7c4d7] whitespace-nowrap">
+              <span className="text-[12px] font-medium text-white whitespace-nowrap">
                 Leader Workspace
               </span>
             </div>

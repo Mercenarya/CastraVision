@@ -136,7 +136,7 @@ export default function LiveManagerReports({ workspaceId }) {
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-2 border-b border-outline-variant/60">
         <div className="space-y-1">
           <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-lowest border border-outline-variant text-secondary text-xs font-mono font-medium">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-lowest border border-outline-variant text-white text-xs font-mono font-medium">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary-container opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-secondary-container" />
@@ -444,7 +444,7 @@ export default function LiveManagerReports({ workspaceId }) {
                   <FileText className="w-5 h-5 text-primary" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-on-surface">
+                  <h3 className="text-sm font-semibold text-on-surface">
                     {isVi ? 'Định dạng PDF Tiêu Chuẩn' : 'Standard Executive PDF'}
                   </h3>
                   <p className="text-xs text-on-surface-variant mt-1 leading-relaxed">
@@ -477,11 +477,11 @@ export default function LiveManagerReports({ workspaceId }) {
             {/* CSV Card */}
             <div className="bg-surface-container border border-outline-variant rounded-lg p-5 flex flex-col justify-between gap-4 shadow-sm">
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-lg bg-secondary-container/20 border border-secondary/40 flex items-center justify-center text-secondary flex-shrink-0">
-                  <FileSpreadsheet className="w-5 h-5 text-secondary" />
+                <div className="w-10 h-10 rounded-lg bg-secondary-container/20 border border-secondary-container/40 flex items-center justify-center text-secondary-fixed-dim flex-shrink-0">
+                  <FileSpreadsheet className="w-5 h-5 text-secondary-fixed-dim" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-on-surface">
+                  <h3 className="text-sm font-semibold text-on-surface">
                     {isVi ? 'Dữ liệu thô CSV' : 'Raw Data CSV Export'}
                   </h3>
                   <p className="text-xs text-on-surface-variant mt-1 leading-relaxed">
@@ -518,7 +518,7 @@ export default function LiveManagerReports({ workspaceId }) {
           {/* Summary Preview Box */}
           <div className="bg-surface-container border border-outline-variant rounded-lg p-5 space-y-4 shadow-sm">
             <div className="flex items-center justify-between border-b border-outline-variant/60 pb-3">
-              <h2 className="text-sm font-bold text-on-surface flex items-center gap-2">
+              <h2 className="text-sm font-semibold text-on-surface flex items-center gap-2">
                 <Layers className="w-4 h-4 text-primary-container" />
                 <span>{isVi ? 'Tóm tắt cấu hình hiện tại' : 'Current Configuration Summary'}</span>
               </h2>
@@ -558,7 +558,7 @@ export default function LiveManagerReports({ workspaceId }) {
           {/* Report History Panel */}
           <div className="bg-surface-container border border-outline-variant rounded-lg p-5 flex flex-col gap-4 shadow-sm flex-1">
             <div className="flex items-center justify-between border-b border-outline-variant/60 pb-3">
-              <h2 className="text-sm font-bold text-on-surface flex items-center gap-2">
+              <h2 className="text-sm font-semibold text-on-surface flex items-center gap-2">
                 <Clock className="w-4 h-4 text-primary-container" />
                 <span>{isVi ? 'Lịch sử báo cáo đã lưu' : 'Saved Report History'}</span>
               </h2>
