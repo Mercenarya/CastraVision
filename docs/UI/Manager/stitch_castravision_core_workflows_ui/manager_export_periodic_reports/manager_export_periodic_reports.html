@@ -852,11 +852,11 @@
   function triggerExport(format) {
     const toast = document.getElementById('toast-export-success');
     if (!toast) return;
-    
+
     toast.classList.remove('hidden');
     const label = toast.querySelector('span.text-xs');
     const desc = toast.querySelector('span.text-\\[11px\\]');
-    
+
     if (format === 'PDF') {
       label.textContent = "Compiling Executive PDF Report...";
       desc.textContent = "Generating performance summary charts and KPI cards...";

@@ -1,16 +1,21 @@
 import { useState } from 'react'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
+import { useLanguage } from '@/hooks/useLanguage'
 
 export default function MutationDialog({
   title,
   description,
   onClose,
   onSubmit,
-  submitLabel = 'Save Changes',
+  submitLabel,
   children,
   destructive = false,
 }) {
+  const { isVietnamese } = useLanguage()
+  const isVi = isVietnamese !== false
+  const defaultSubmitLabel = isVi ? 'Lưu thay đổi' : 'Save Changes'
+
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
 
@@ -57,7 +62,7 @@ export default function MutationDialog({
               disabled={busy}
               className="border-[#3e4459] bg-[#1e2330] text-[#dfe2f1] hover:bg-[#282f40]"
             >
-              Cancel
+              {isVi ? 'Hủy' : 'Cancel'}
             </Button>
             <Button
               type="submit"
@@ -68,7 +73,7 @@ export default function MutationDialog({
                   : 'bg-emerald-600 text-white hover:bg-emerald-500'
               }
             >
-              {busy ? 'Processing…' : submitLabel}
+              {busy ? (isVi ? 'Đang xử lý…' : 'Processing…') : (submitLabel || defaultSubmitLabel)}
             </Button>
           </DialogFooter>
         </form>

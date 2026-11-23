@@ -1,0 +1,92 @@
+{
+  "project": "oviqgptccjjdaaqxabwv",
+  "company": "GreenStep Việt Nam — Demo",
+  "workspaceId": "42f901f0-39d5-443b-a951-a10f55e9cddc",
+  "managerInvitationId": "f4c779e4-c610-4b48-8732-e7e12b0dc57f",
+  "teamId": "6bfd2764-f0e9-4195-8fcd-6f8b63959308",
+  "campaignId": "27d8154d-3271-4abb-b508-68e8b689fa41",
+  "draftProposalId": "c679583a-db20-4b57-ae01-e95e2d4a0df6",
+  "draftTaskId": "d251b914-6b0a-4c6e-9bd9-7e79ce20822e",
+  "pendingProposalId": "cf0a35d9-d658-429c-a868-2dbcccc93e92",
+  "pendingTaskId": "f05c69da-38da-4ccd-a33e-0f8dcccfbb62",
+  "checks": [
+    {
+      "case": "Operator verified System Admin",
+      "pass": true
+    },
+    {
+      "case": "manager real password login",
+      "pass": true
+    },
+    {
+      "case": "leader real password login",
+      "pass": true
+    },
+    {
+      "case": "employee real password login",
+      "pass": true
+    },
+    {
+      "case": "manager verified company role",
+      "pass": true
+    },
+    {
+      "case": "leader verified company role",
+      "pass": true
+    },
+    {
+      "case": "employee verified company role",
+      "pass": true
+    },
+    {
+      "case": "draft proposal persisted",
+      "pass": true
+    },
+    {
+      "case": "draft task linked",
+      "pass": true
+    },
+    {
+      "case": "pending proposal persisted",
+      "pass": true
+    },
+    {
+      "case": "pending task linked",
+      "pass": true
+    },
+    {
+      "case": "Leader sees pending demo",
+      "pass": true
+    },
+    {
+      "case": "Employee cannot access platform",
+      "pass": true
+    },
+    {
+      "case": "Employee cannot assign tasks",
+      "pass": true
+    },
+    {
+      "case": "System Admin cannot read company profile",
+      "pass": true
+    }
+  ],
+  "ready": true,
+  "accounts": [
+    {
+      "role": "Marketing Manager",
+      "email": "greenstep.manager.20261121@castravision.test",
+      "id": "c43f2207-a2d6-4236-b2cf-da124c9dd2c7"
+    },
+    {
+      "role": "Leader",
+      "email": "greenstep.leader.20261121@castravision.test",
+      "id": "97cf2f6d-dd60-4b1b-bf10-bd8a2cf3e32d"
+    },
+    {
+      "role": "Employee",
+      "email": "greenstep.employee.20261121@castravision.test",
+      "id": "21777e46-f03e-4d2f-860c-d3451fd97339"
+    }
+  ]
+}

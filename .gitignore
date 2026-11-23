@@ -11,10 +11,17 @@ __pycache__/
 *.log
 db.sqlite3
 .env
+.env.*
+!.env.example
+!**/.env.example
+.archify/
+Datasources/googleads/ggads_client.yaml
+Datasources/googleads/client_secret.json
+Datasources/googleads/client_js.json
+supabase/.branches/
+supabase/.temp/
 .coverage
 htmlcov/
 CastraView/node_modules/
 CastraView/.vite/
 CastraView/dist/
-# Google Ads OAuth credentials
-/Datasources/googleads/client_secret.json

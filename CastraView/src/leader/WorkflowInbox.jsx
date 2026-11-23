@@ -1,11 +1,15 @@
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
+import { useLanguage } from '@/hooks/useLanguage'
 import LeaderApprovalQueue from './screens/LeaderApprovalQueue'
 import LeaderProposalReview from './components/LeaderProposalReview'
 import WorkflowNotifications from './screens/WorkflowNotifications'
 import { useWorkflowQuery } from '../hooks/useLeaderWorkflow'
 
 export default function WorkflowInbox({ mine = false, mode = 'proposals', initialId = null, onSelectTask }) {
+  const { isVietnamese } = useLanguage()
+  const isVi = isVietnamese !== false
+
   const [id, setId] = useState(initialId)
   const [revision, setRevision] = useState(0)
   const [tab, setTab] = useState(mode)
@@ -29,7 +33,7 @@ export default function WorkflowInbox({ mine = false, mode = 'proposals', initia
             className="mt-3 border-[#3e4459] bg-[#1e2330] text-[#dfe2f1] hover:bg-[#282f40]"
             onClick={context.reload}
           >
-            Retry
+            {isVi ? 'Thử lại' : 'Retry'}
           </Button>
         </div>
       </div>
@@ -49,13 +53,15 @@ export default function WorkflowInbox({ mine = false, mode = 'proposals', initia
       ) : tab === 'notifications' ? (
         <div className="space-y-4 p-6">
           <div className="flex items-center justify-between">
-            <h1 className="text-xl font-bold text-white">Notifications</h1>
+            <h1 className="text-xl font-bold text-white">
+              {isVi ? 'Thông báo Đề xuất' : 'Notifications'}
+            </h1>
             <Button
               variant="outline"
               className="border-[#3e4459] bg-[#1e2330] text-[#dfe2f1] hover:bg-[#282f40]"
               onClick={() => setTab('proposals')}
             >
-              ← Back to Proposals
+              {isVi ? '← Quay lại Đề xuất' : '← Back to Proposals'}
             </Button>
           </div>
           <WorkflowNotifications

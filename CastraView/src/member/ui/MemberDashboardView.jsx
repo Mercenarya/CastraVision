@@ -12,7 +12,7 @@ export function MemberDashboardView({ data, loading, error, onRefresh, onOpenPag
       <div className="flex gap-2"><Button variant="outline" onClick={onRefresh}>{t('common.refresh')}</Button><Button onClick={() => onOpenPage?.('content')}>{t('employeeLive.compose')}</Button></div>
     </header>
     <section className="grid gap-4 sm:grid-cols-3 xl:grid-cols-5" aria-label={t('employeeLive.overview')}>
-      {[['activeTasks', tasks?.summary.active], ['completedTasks', tasks?.summary.completed]].map(([label, value]) => <article className="rounded-xl border border-border bg-card p-5" key={label}><p className="text-sm text-muted-foreground">{t(`employeeLive.${label}`)}</p><p className="text-3xl font-bold">{value ?? '—'}</p></article>)}
+      {[['activeTasks', tasks?.summary?.active], ['completedTasks', tasks?.summary?.completed]].map(([label, value]) => <article className="rounded-xl border border-border bg-card p-5" key={label}><p className="text-sm text-muted-foreground">{t(`employeeLive.${label}`)}</p><p className="text-3xl font-bold">{value ?? '—'}</p></article>)}
       {[['pending', 'pending'], ['revision', 'revision_requested'], ['approved', 'approved']].map(([label, key]) => <article className="rounded-xl border border-border bg-card p-5" key={key}><p className="text-sm text-muted-foreground">{t(`employeeLive.${label}`)}</p><p className="text-3xl font-bold">{counts[key] ?? '—'}</p></article>)}
     </section>
     <section className="space-y-3 rounded-xl border border-border bg-card p-5"><div className="flex justify-between"><h2 className="font-semibold">{t('employeeLive.priorityTasks')}</h2><Button variant="outline" onClick={() => onOpenPage?.('tasks')}>{t('common.viewAll')}</Button></div>

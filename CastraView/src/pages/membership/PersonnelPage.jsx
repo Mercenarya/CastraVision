@@ -18,6 +18,7 @@ import {
   X as CloseIcon,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { useLanguage } from '@/hooks/useLanguage'
 import { membershipService } from '@/services/membership'
 import { ROLE_NAMES, STATUS_NAMES } from '@/services/membershipContract'
 import { useMembershipWorkspace } from '@/hooks/useMembershipWorkspace'
@@ -38,6 +39,49 @@ export default function PersonnelPage({
   initialTab = 'members',
   initialSearch = '',
 }) {
+  const { isVietnamese } = useLanguage()
+  const isVi = isVietnamese !== false
+
+  const roleLabels = useMemo(
+    () =>
+      isVi
+        ? {
+            admin: 'Quản lý Tiếp thị (Admin)',
+            manager: 'Trưởng nhóm (Leader)',
+            member: 'Chuyên viên (Employee)',
+          }
+        : {
+            admin: 'Marketing Manager (Admin)',
+            manager: 'Leader (Manager)',
+            member: 'Employee (Member)',
+          },
+    [isVi]
+  )
+
+  const statusLabels = useMemo(
+    () =>
+      isVi
+        ? {
+            pending: 'Chờ duyệt',
+            approved: 'Đã duyệt',
+            rejected: 'Đã từ chối',
+            cancelled: 'Đã hủy',
+            accepted: 'Đã chấp nhận',
+            revoked: 'Đã thu hồi',
+            expired: 'Đã hết hạn',
+          }
+        : {
+            pending: 'Pending',
+            approved: 'Approved',
+            rejected: 'Rejected',
+            cancelled: 'Cancelled',
+            accepted: 'Accepted',
+            revoked: 'Revoked',
+            expired: 'Expired',
+          },
+    [isVi]
+  )
+
   const [showTasks, setShowTasks] = useState(false)
   const [tab, setTab] = useState(initialTab)
   const [search, setSearch] = useState(initialSearch)
@@ -102,9 +146,13 @@ export default function PersonnelPage({
       const result = await service.resendInvitation(id)
       await refresh()
       if (result.deliveryStatus !== 'sent') {
-        throw new Error('Email delivery not confirmed. Invitation retained for retry.')
+        throw new Error(
+          isVi
+            ? 'Chưa thể xác nhận gửi email. Lời mời được giữ lại để thử lại sau.'
+            : 'Email delivery not confirmed. Invitation retained for retry.'
+        )
       }
-      notify?.('Resent invitation email.')
+      notify?.(isVi ? 'Đã gửi lại email lời mời.' : 'Resent invitation email.')
     } catch (cause) {
       setError(cause.message)
     }
@@ -134,17 +182,19 @@ export default function PersonnelPage({
         <div>
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#9aa2be]">
             <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
-            <span>FR06 RBAC Engine</span>
+            <span>{isVi ? 'Động cơ Phân quyền FR06 RBAC' : 'FR06 RBAC Engine'}</span>
             <span>•</span>
             <span>CastraVision v4.2.1</span>
             <span>•</span>
-            <span className="text-emerald-400">Policy Active</span>
+            <span className="text-emerald-400">{isVi ? 'Chính sách Đang hoạt động' : 'Policy Active'}</span>
           </div>
           <h1 className="mt-1 text-2xl font-bold tracking-tight text-white">
-            Workspace Members & Access Control
+            {isVi ? 'Thành viên Không gian làm việc & Kiểm soát Truy cập' : 'Workspace Members & Access Control'}
           </h1>
           <p className="mt-1 text-sm text-[#9aa2be]">
-            Manage member roles, permissions, team assignments, and tenant boundaries.
+            {isVi
+              ? 'Quản lý vai trò thành viên, quyền hạn, phân công nhóm và ranh giới tổ chức.'
+              : 'Manage member roles, permissions, team assignments, and tenant boundaries.'}
           </p>
         </div>
 
@@ -156,7 +206,7 @@ export default function PersonnelPage({
             className="bg-indigo-600 text-white shadow-sm hover:bg-indigo-500"
           >
             <MailPlus className="mr-1.5 h-4 w-4" />
-            <span>Invite Member</span>
+            <span>{isVi ? 'Mời Thành viên' : 'Invite Member'}</span>
           </Button>
 
           <Button
@@ -166,7 +216,7 @@ export default function PersonnelPage({
             className="border-[#3e4459] bg-[#1e2330] text-[#dfe2f1] hover:bg-[#282f40]"
           >
             <RefreshCw className="mr-1.5 h-4 w-4 text-[#9aa2be]" />
-            <span>Refresh</span>
+            <span>{isVi ? 'Làm mới' : 'Refresh'}</span>
           </Button>
         </div>
       </div>
@@ -178,12 +228,15 @@ export default function PersonnelPage({
             <Shield className="h-5 w-5" />
           </div>
           <p className="text-xs text-[#9aa2be] sm:text-sm">
-            <span className="font-semibold text-white">Policy Notice:</span> The last Workspace Admin cannot be removed, demoted, or deactivated. At least one active admin must remain provisioned at all times.
+            <span className="font-semibold text-white">{isVi ? 'Thông báo Chính sách:' : 'Policy Notice:'}</span>{' '}
+            {isVi
+              ? 'Quản trị viên Workspace cuối cùng không thể bị xóa, hạ quyền hoặc vô hiệu hóa. Phải luôn duy trì ít nhất một quản trị viên hoạt động.'
+              : 'The last Workspace Admin cannot be removed, demoted, or deactivated. At least one active admin must remain provisioned at all times.'}
           </p>
         </div>
         <div className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs font-semibold text-indigo-300">
           <Lock className="h-3 w-3" />
-          <span>ENFORCED BY PLATFORM ROUTER</span>
+          <span>{isVi ? 'BẢO VỆ BỞI PLATFORM ROUTER' : 'ENFORCED BY PLATFORM ROUTER'}</span>
         </div>
       </div>
 
@@ -192,52 +245,58 @@ export default function PersonnelPage({
         {/* TOTAL MEMBERS */}
         <div className="rounded-xl border border-[#2b3245] bg-[#171b26] p-4">
           <div className="flex items-center justify-between text-xs font-medium uppercase tracking-wider text-[#9aa2be]">
-            <span>Total Members</span>
+            <span>{isVi ? 'Tổng số Thành viên' : 'Total Members'}</span>
             <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-500/10 text-indigo-400">
               <Users className="h-4 w-4" />
             </div>
           </div>
           <div className="mt-2 text-2xl font-bold text-white">{data?.personnel?.total || 0}</div>
-          <div className="mt-1 text-xs text-[#9aa2be]">Enrolled workspace members</div>
+          <div className="mt-1 text-xs text-[#9aa2be]">
+            {isVi ? 'Thành viên đã tham gia workspace' : 'Enrolled workspace members'}
+          </div>
         </div>
 
         {/* ACTIVE MEMBERS */}
         <div className="rounded-xl border border-[#2b3245] bg-[#171b26] p-4">
           <div className="flex items-center justify-between text-xs font-medium uppercase tracking-wider text-[#9aa2be]">
-            <span>Active Operators</span>
+            <span>{isVi ? 'Tác tử Hoạt động' : 'Active Operators'}</span>
             <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-400">
               <CheckCircle2 className="h-4 w-4" />
             </div>
           </div>
           <div className="mt-2 text-2xl font-bold text-emerald-400">{items.length}</div>
-          <div className="mt-1 text-xs text-emerald-400/80">Active seat assignments</div>
+          <div className="mt-1 text-xs text-emerald-400/80">
+            {isVi ? 'Chỗ ngồi đang hoạt động' : 'Active seat assignments'}
+          </div>
         </div>
 
         {/* WORKSPACE TEAMS */}
         <div className="rounded-xl border border-[#2b3245] bg-[#171b26] p-4">
           <div className="flex items-center justify-between text-xs font-medium uppercase tracking-wider text-[#9aa2be]">
-            <span>Teams Created</span>
+            <span>{isVi ? 'Nhóm Đã tạo' : 'Teams Created'}</span>
             <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500/10 text-amber-400">
               <Layers className="h-4 w-4" />
             </div>
           </div>
           <div className="mt-2 text-2xl font-bold text-amber-400">{data?.teams?.length || 0}</div>
-          <div className="mt-1 text-xs text-amber-400/80">Operational functional units</div>
+          <div className="mt-1 text-xs text-amber-400/80">
+            {isVi ? 'Đơn vị chức năng vận hành' : 'Operational functional units'}
+          </div>
         </div>
 
         {/* SEAT UTILIZATION */}
         <div className="rounded-xl border border-[#2b3245] bg-[#171b26] p-4">
           <div className="flex items-center justify-between text-xs font-medium uppercase tracking-wider text-[#9aa2be]">
-            <span>Seat Allocation</span>
+            <span>{isVi ? 'Phân bổ Chỗ ngồi' : 'Seat Allocation'}</span>
             <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-400">
               <UserCheck className="h-4 w-4" />
             </div>
           </div>
           <div className="mt-2 text-2xl font-bold text-cyan-400">
-            {data?.personnel?.total || 0} Member{data?.personnel?.total === 1 ? '' : 's'}
+            {data?.personnel?.total || 0} {isVi ? 'Thành viên' : (data?.personnel?.total === 1 ? 'Member' : 'Members')}
           </div>
           <div className="mt-1 text-xs text-[#9aa2be]">
-            Limit: Not configured
+            {isVi ? 'Giới hạn: Chưa cấu hình' : 'Limit: Not configured'}
           </div>
         </div>
       </div>
@@ -245,10 +304,10 @@ export default function PersonnelPage({
       {/* ── 4. NAVIGATION TABS ── */}
       <div className="flex flex-wrap gap-2 border-b border-[#2b3245] pb-2 text-xs">
         {[
-          { id: 'members', label: 'Workspace Members', icon: Users },
-          { id: 'requests', label: 'Pending Join Requests', icon: UserCheck },
-          { id: 'invitations', label: 'Pending Invitations', icon: MailPlus },
-          { id: 'matrix', label: 'RBAC Role Matrix', icon: ShieldCheck },
+          { id: 'members', label: isVi ? 'Thành viên Workspace' : 'Workspace Members', icon: Users },
+          { id: 'requests', label: isVi ? 'Yêu cầu Gia nhập Đang chờ' : 'Pending Join Requests', icon: UserCheck },
+          { id: 'invitations', label: isVi ? 'Lời mời Đang chờ' : 'Pending Invitations', icon: MailPlus },
+          { id: 'matrix', label: isVi ? 'Ma trận Quyền RBAC' : 'RBAC Role Matrix', icon: ShieldCheck },
         ].map(({ id, label, icon: Icon }) => (
           <button
             key={id}
@@ -279,7 +338,7 @@ export default function PersonnelPage({
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9aa2be]" />
               <input
                 type="text"
-                placeholder="Search name or email..."
+                placeholder={isVi ? 'Tìm tên hoặc email…' : 'Search name or email...'}
                 value={search}
                 onChange={(e) => filter(setSearch, e.target.value)}
                 className="w-full rounded-lg border border-[#2b3245] bg-[#121622] py-1.5 pl-9 pr-3 text-xs text-white placeholder-[#68708c] focus:border-indigo-500 focus:outline-none"
@@ -293,10 +352,10 @@ export default function PersonnelPage({
                 onChange={(e) => filter(setRole, e.target.value)}
                 className="w-full rounded-lg border border-[#2b3245] bg-[#121622] px-3 py-1.5 text-xs text-white focus:border-indigo-500 focus:outline-none"
               >
-                <option value="">All Roles</option>
-                <option value="admin">Marketing Manager (Admin)</option>
-                <option value="manager">Leader (Manager)</option>
-                <option value="member">Employee (Member)</option>
+                <option value="">{isVi ? 'Tất cả Vai trò' : 'All Roles'}</option>
+                <option value="admin">{isVi ? 'Quản lý Tiếp thị (Admin)' : 'Marketing Manager (Admin)'}</option>
+                <option value="manager">{isVi ? 'Trưởng nhóm (Leader)' : 'Leader (Manager)'}</option>
+                <option value="member">{isVi ? 'Nhân viên (Employee)' : 'Employee (Member)'}</option>
               </select>
             </div>
 
@@ -307,7 +366,7 @@ export default function PersonnelPage({
                 onChange={(e) => filter(setTeamId, e.target.value)}
                 className="w-full rounded-lg border border-[#2b3245] bg-[#121622] px-3 py-1.5 text-xs text-white focus:border-indigo-500 focus:outline-none"
               >
-                <option value="">All Teams</option>
+                <option value="">{isVi ? 'Tất cả Nhóm' : 'All Teams'}</option>
                 {data?.teams?.map((x) => (
                   <option key={x.id} value={x.id}>
                     {x.name}
@@ -324,13 +383,13 @@ export default function PersonnelPage({
                 onChange={(e) => filter(setStatus, e.target.value)}
                 className="w-full rounded-lg border border-[#2b3245] bg-[#121622] px-3 py-1.5 text-xs text-white focus:border-indigo-500 focus:outline-none disabled:opacity-40"
               >
-                <option value="">All Statuses</option>
+                <option value="">{isVi ? 'Tất cả Trạng thái' : 'All Statuses'}</option>
                 {(tab === 'requests'
                   ? ['pending', 'approved', 'rejected', 'cancelled']
                   : ['pending', 'accepted', 'revoked', 'expired']
                 ).map((x) => (
                   <option key={x} value={x}>
-                    {STATUS_NAMES[x] || x}
+                    {statusLabels[x] || STATUS_NAMES[x] || x}
                   </option>
                 ))}
               </select>
@@ -348,7 +407,7 @@ export default function PersonnelPage({
                   }}
                   className="shrink-0 text-xs text-[#9aa2be] hover:text-white"
                 >
-                  Reset
+                  {isVi ? 'Đặt lại' : 'Reset'}
                 </Button>
               )}
             </div>
@@ -366,7 +425,7 @@ export default function PersonnelPage({
             onClick={() => refresh()}
             className="ml-3 border-[#3e4459] bg-[#1e2330] text-[#dfe2f1] hover:bg-[#282f40]"
           >
-            Retry
+            {isVi ? 'Thử lại' : 'Retry'}
           </Button>
         </div>
       )}
@@ -381,16 +440,22 @@ export default function PersonnelPage({
             <div className="rounded-xl border border-indigo-500/30 bg-[#171b26] p-5">
               <div className="flex items-center justify-between">
                 <span className="rounded-full bg-indigo-500/10 px-2.5 py-1 text-xs font-semibold text-indigo-400 border border-indigo-500/30">
-                  Workspace Admin
+                  {isVi ? 'Quản trị viên Workspace' : 'Workspace Admin'}
                 </span>
                 <Shield className="h-4 w-4 text-indigo-400" />
               </div>
-              <h3 className="mt-3 text-base font-bold text-white">Marketing Manager</h3>
+              <h3 className="mt-3 text-base font-bold text-white">
+                {isVi ? 'Quản lý Tiếp thị (Marketing Manager)' : 'Marketing Manager'}
+              </h3>
               <p className="mt-1 text-xs text-[#9aa2be]">
-                Full administrative authority over workspace settings, billing, personnel roles, and final stage-gate approvals.
+                {isVi
+                  ? 'Toàn quyền quản trị đối với thiết lập workspace, thanh toán, vai trò nhân sự và phê duyệt cửa kiểm soát cuối cùng.'
+                  : 'Full administrative authority over workspace settings, billing, personnel roles, and final stage-gate approvals.'}
               </p>
               <div className="mt-4 pt-3 border-t border-[#2b3245] text-[11px] text-[#9aa2be]">
-                Highest privilege tier. Cannot be revoked if last remaining admin.
+                {isVi
+                  ? 'Cấp đặc quyền cao nhất. Không thể bị thu hồi nếu là quản trị viên duy nhất còn lại.'
+                  : 'Highest privilege tier. Cannot be revoked if last remaining admin.'}
               </div>
             </div>
 
@@ -398,16 +463,22 @@ export default function PersonnelPage({
             <div className="rounded-xl border border-cyan-500/30 bg-[#171b26] p-5">
               <div className="flex items-center justify-between">
                 <span className="rounded-full bg-cyan-500/10 px-2.5 py-1 text-xs font-semibold text-cyan-400 border border-cyan-500/30">
-                  Team Leader
+                  {isVi ? 'Trưởng nhóm Chiến dịch' : 'Team Leader'}
                 </span>
                 <UserCheck className="h-4 w-4 text-cyan-400" />
               </div>
-              <h3 className="mt-3 text-base font-bold text-white">Campaign Leader</h3>
+              <h3 className="mt-3 text-base font-bold text-white">
+                {isVi ? 'Trưởng nhóm (Campaign Leader)' : 'Campaign Leader'}
+              </h3>
               <p className="mt-1 text-xs text-[#9aa2be]">
-                Supervises campaign executions, reviews employee draft submissions, and adjusts allocations within 20% limit.
+                {isVi
+                  ? 'Giám sát thực thi chiến dịch, duyệt bản thảo đề xuất của nhân viên và điều chỉnh ngân sách trong ngưỡng 20%.'
+                  : 'Supervises campaign executions, reviews employee draft submissions, and adjusts allocations within 20% limit.'}
               </p>
               <div className="mt-4 pt-3 border-t border-[#2b3245] text-[11px] text-[#9aa2be]">
-                Can approve standard content and initiate escalation to Workspace Admin.
+                {isVi
+                  ? 'Có thể phê duyệt nội dung tiêu chuẩn và chuyển tiếp lên Quản trị viên Workspace.'
+                  : 'Can approve standard content and initiate escalation to Workspace Admin.'}
               </div>
             </div>
 
@@ -415,16 +486,22 @@ export default function PersonnelPage({
             <div className="rounded-xl border border-slate-500/30 bg-[#171b26] p-5">
               <div className="flex items-center justify-between">
                 <span className="rounded-full bg-slate-500/10 px-2.5 py-1 text-xs font-semibold text-slate-300 border border-slate-500/30">
-                  Specialist
+                  {isVi ? 'Chuyên viên Tiếp thị' : 'Specialist'}
                 </span>
                 <Users className="h-4 w-4 text-slate-400" />
               </div>
-              <h3 className="mt-3 text-base font-bold text-white">Marketing Specialist</h3>
+              <h3 className="mt-3 text-base font-bold text-white">
+                {isVi ? 'Chuyên viên (Marketing Specialist)' : 'Marketing Specialist'}
+              </h3>
               <p className="mt-1 text-xs text-[#9aa2be]">
-                Generates ad variations, crafts draft proposals, and views authorized campaign performance metrics.
+                {isVi
+                  ? 'Tạo các biến thể quảng cáo, lập dự thảo đề xuất và xem các số liệu hiệu quả chiến dịch được phân quyền.'
+                  : 'Generates ad variations, crafts draft proposals, and views authorized campaign performance metrics.'}
               </p>
               <div className="mt-4 pt-3 border-t border-[#2b3245] text-[11px] text-[#9aa2be]">
-                Standard operational access. Direct live publishing is strictly restricted.
+                {isVi
+                  ? 'Quyền truy cập tác vụ tiêu chuẩn. Việc xuất bản trực tiếp bị kiểm soát nghiêm ngặt.'
+                  : 'Standard operational access. Direct live publishing is strictly restricted.'}
               </div>
             </div>
           </div>
@@ -432,29 +509,75 @@ export default function PersonnelPage({
           {/* RBAC Permission Matrix Table */}
           <div className="overflow-hidden rounded-xl border border-[#2b3245] bg-[#171b26]">
             <div className="border-b border-[#2b3245] px-5 py-3.5">
-              <h3 className="font-semibold text-white">RBAC Permission Matrix</h3>
+              <h3 className="font-semibold text-white">
+                {isVi ? 'Ma trận Quyền hạn RBAC' : 'RBAC Permission Matrix'}
+              </h3>
               <p className="text-xs text-[#9aa2be]">
-                Enforced by Supabase Row-Level Security (RLS) and Platform Router Gateway.
+                {isVi
+                  ? 'Thực thi bởi Supabase Row-Level Security (RLS) và Cổng điều hướng Platform Router.'
+                  : 'Enforced by Supabase Row-Level Security (RLS) and Platform Router Gateway.'}
               </p>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead className="border-b border-[#2b3245] bg-[#121622] uppercase tracking-wider text-[#9aa2be]">
                   <tr>
-                    <th className="px-5 py-3">Permission Capability</th>
-                    <th className="px-4 py-3 text-center">Admin (Manager)</th>
-                    <th className="px-4 py-3 text-center">Leader</th>
-                    <th className="px-4 py-3 text-center">Employee</th>
+                    <th className="px-5 py-3">{isVi ? 'Năng lực & Quyền hạn' : 'Permission Capability'}</th>
+                    <th className="px-4 py-3 text-center">{isVi ? 'Quản trị viên (Admin)' : 'Admin (Manager)'}</th>
+                    <th className="px-4 py-3 text-center">{isVi ? 'Trưởng nhóm (Leader)' : 'Leader'}</th>
+                    <th className="px-4 py-3 text-center">{isVi ? 'Nhân viên (Employee)' : 'Employee'}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#2b3245]">
                   {[
-                    { cap: 'View Campaign Analytics & Reports', admin: true, leader: true, member: true },
-                    { cap: 'Generate AI Variations & Draft Proposals', admin: true, leader: true, member: true },
-                    { cap: 'Stage-Gate Proposal Approval (FR04)', admin: true, leader: true, member: false },
-                    { cap: 'Budget Reallocation Threshold (> 20%)', admin: true, leader: false, member: false },
-                    { cap: 'Invite & Assign Workspace Personnel (FR06)', admin: true, leader: false, member: false },
-                    { cap: 'Access Cryptographic Audit Trail (FR11)', admin: true, leader: false, member: false },
+                    {
+                      cap: isVi
+                        ? 'Xem Báo cáo & Phân tích Chiến dịch'
+                        : 'View Campaign Analytics & Reports',
+                      admin: true,
+                      leader: true,
+                      member: true,
+                    },
+                    {
+                      cap: isVi
+                        ? 'Tạo Biến thể AI & Soạn thảo Đề xuất'
+                        : 'Generate AI Variations & Draft Proposals',
+                      admin: true,
+                      leader: true,
+                      member: true,
+                    },
+                    {
+                      cap: isVi
+                        ? 'Phê duyệt Cửa kiểm soát Đề xuất (FR04)'
+                        : 'Stage-Gate Proposal Approval (FR04)',
+                      admin: true,
+                      leader: true,
+                      member: false,
+                    },
+                    {
+                      cap: isVi
+                        ? 'Ngưỡng Tái phân bổ Ngân sách (> 20%)'
+                        : 'Budget Reallocation Threshold (> 20%)',
+                      admin: true,
+                      leader: false,
+                      member: false,
+                    },
+                    {
+                      cap: isVi
+                        ? 'Mời & Phân công Nhân sự Workspace (FR06)'
+                        : 'Invite & Assign Workspace Personnel (FR06)',
+                      admin: true,
+                      leader: false,
+                      member: false,
+                    },
+                    {
+                      cap: isVi
+                        ? 'Truy cập Nhật ký Kiểm toán Mật mã (FR11)'
+                        : 'Access Cryptographic Audit Trail (FR11)',
+                      admin: true,
+                      leader: false,
+                      member: false,
+                    },
                   ].map((row, i) => (
                     <tr key={i} className="hover:bg-[#1e2330]/50 transition-colors">
                       <td className="px-5 py-3.5 font-medium text-white">{row.cap}</td>
@@ -499,17 +622,19 @@ export default function PersonnelPage({
               <div className="flex items-center gap-2">
                 <h2 className="font-semibold text-white">
                   {tab === 'members'
-                    ? 'Provisioned Workspace Members'
+                    ? (isVi ? 'Thành viên Workspace Đã cấp quyền' : 'Provisioned Workspace Members')
                     : tab === 'requests'
-                    ? 'Pending Join Requests'
-                    : 'Workspace Invitations'}
+                    ? (isVi ? 'Yêu cầu Gia nhập Đang chờ' : 'Pending Join Requests')
+                    : (isVi ? 'Lời mời Workspace' : 'Workspace Invitations')}
                 </h2>
                 <span className="rounded-full bg-indigo-500/10 px-2 py-0.5 text-xs font-semibold text-indigo-400">
-                  {total} Records
+                  {total} {isVi ? 'Bản ghi' : 'Records'}
                 </span>
               </div>
               <div className="text-xs text-[#9aa2be]">
-                Page {Math.floor(offset / 15) + 1} of {Math.max(1, Math.ceil(total / 15))}
+                {isVi
+                  ? `Trang ${Math.floor(offset / 15) + 1} / ${Math.max(1, Math.ceil(total / 15))}`
+                  : `Page ${Math.floor(offset / 15) + 1} of ${Math.max(1, Math.ceil(total / 15))}`}
               </div>
             </div>
 
@@ -519,11 +644,17 @@ export default function PersonnelPage({
                 <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#1e2330] text-[#9aa2be]">
                   <Filter className="h-6 w-6" />
                 </div>
-                <h3 className="mt-3 text-base font-semibold text-white">No records found</h3>
+                <h3 className="mt-3 text-base font-semibold text-white">
+                  {isVi ? 'Không tìm thấy bản ghi nào' : 'No records found'}
+                </h3>
                 <p className="mt-1 text-sm text-[#9aa2be]">
                   {hasFilters
-                    ? 'Try adjusting your search criteria or clearing filters.'
-                    : 'There are currently no records in this view.'}
+                    ? (isVi
+                        ? 'Hãy thử điều chỉnh tiêu chí tìm kiếm hoặc xóa bộ lọc.'
+                        : 'Try adjusting your search criteria or clearing filters.')
+                    : (isVi
+                        ? 'Hiện tại không có bản ghi nào trong khung nhìn này.'
+                        : 'There are currently no records in this view.')}
                 </p>
               </div>
             )}
@@ -534,15 +665,15 @@ export default function PersonnelPage({
                 <table className="w-full text-left text-xs">
                   <thead className="border-b border-[#2b3245] bg-[#121622] uppercase tracking-wider text-[#9aa2be]">
                     <tr>
-                      <th className="px-5 py-3">Member / User</th>
-                      <th className="px-4 py-3">Role / Status</th>
-                      <th className="px-4 py-3">Timestamp</th>
-                      <th className="px-5 py-3 text-right">Actions</th>
+                      <th className="px-5 py-3">{isVi ? 'Thành viên / Người dùng' : 'Member / User'}</th>
+                      <th className="px-4 py-3">{isVi ? 'Vai trò / Trạng thái' : 'Role / Status'}</th>
+                      <th className="px-4 py-3">{isVi ? 'Thời gian' : 'Timestamp'}</th>
+                      <th className="px-5 py-3 text-right">{isVi ? 'Hành động' : 'Actions'}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#2b3245]">
                     {items.map((item) => {
-                      const name = item.name || item.applicantName || item.email || item.applicantEmail || 'Member'
+                      const name = item.name || item.applicantName || item.email || item.applicantEmail || (isVi ? 'Thành viên' : 'Member')
                       const email = item.email || item.applicantEmail || '—'
                       const initials = getInitials(name)
                       const isLastAdmin = item.role === 'admin' && adminCount === 1
@@ -578,16 +709,16 @@ export default function PersonnelPage({
                                 }`}
                               >
                                 {tab === 'members'
-                                  ? ROLE_NAMES[item.role] || item.role
-                                  : STATUS_NAMES[item.status] || item.status}
+                                  ? roleLabels[item.role] || ROLE_NAMES[item.role] || item.role
+                                  : statusLabels[item.status] || STATUS_NAMES[item.status] || item.status}
                               </span>
                               {tab === 'invitations' && (
                                 <div className="text-[11px] text-[#9aa2be]">
                                   {item.deliveryStatus === 'sent'
-                                    ? 'Email sent'
+                                    ? (isVi ? 'Email đã gửi' : 'Email sent')
                                     : item.deliveryStatus === 'failed'
-                                    ? 'Email failed'
-                                    : 'Email pending'}
+                                    ? (isVi ? 'Email thất bại' : 'Email failed')
+                                    : (isVi ? 'Đang chờ gửi email' : 'Email pending')}
                                 </div>
                               )}
                             </div>
@@ -596,11 +727,14 @@ export default function PersonnelPage({
                           {/* Timestamp */}
                           <td className="px-4 py-3.5 whitespace-nowrap font-mono text-[#9aa2be]">
                             {item.joinedAt || item.requestedAt || item.lastSentAt
-                              ? new Date(item.joinedAt || item.requestedAt || item.lastSentAt).toLocaleDateString('en-US', {
-                                  month: 'short',
-                                  day: 'numeric',
-                                  year: 'numeric',
-                                })
+                              ? new Date(item.joinedAt || item.requestedAt || item.lastSentAt).toLocaleDateString(
+                                  isVi ? 'vi-VN' : 'en-US',
+                                  {
+                                    month: 'short',
+                                    day: 'numeric',
+                                    year: 'numeric',
+                                  }
+                                )
                               : '—'}
                           </td>
 
@@ -611,7 +745,7 @@ export default function PersonnelPage({
                                 (isLastAdmin ? (
                                   <span className="inline-flex items-center gap-1 rounded bg-[#1e2330] px-2 py-1 text-[11px] text-[#9aa2be]">
                                     <Lock className="h-3 w-3" />
-                                    <span>Last Admin Protected</span>
+                                    <span>{isVi ? 'Được bảo vệ (Admin cuối)' : 'Last Admin Protected'}</span>
                                   </span>
                                 ) : (
                                   <>
@@ -621,14 +755,14 @@ export default function PersonnelPage({
                                       onClick={() => setAction({ kind: 'assign', item })}
                                       className="border-[#3e4459] bg-[#1e2330] text-[#dfe2f1] hover:bg-[#282f40]"
                                     >
-                                      Assign
+                                      {isVi ? 'Phân công' : 'Assign'}
                                     </Button>
                                     <Button
                                       size="sm"
                                       onClick={() => setAction({ kind: 'remove', item })}
                                       className="bg-rose-600 text-white hover:bg-rose-500"
                                     >
-                                      Revoke
+                                      {isVi ? 'Thu hồi' : 'Revoke'}
                                     </Button>
                                   </>
                                 ))}
@@ -640,14 +774,14 @@ export default function PersonnelPage({
                                     onClick={() => setAction({ kind: 'review', decision: 'approve', item })}
                                     className="bg-emerald-600 text-white hover:bg-emerald-500"
                                   >
-                                    Approve
+                                    {isVi ? 'Phê duyệt' : 'Approve'}
                                   </Button>
                                   <Button
                                     size="sm"
                                     onClick={() => setAction({ kind: 'review', decision: 'reject', item })}
                                     className="bg-rose-600 text-white hover:bg-rose-500"
                                   >
-                                    Reject
+                                    {isVi ? 'Từ chối' : 'Reject'}
                                   </Button>
                                 </>
                               )}
@@ -660,14 +794,14 @@ export default function PersonnelPage({
                                     onClick={() => resend(item.id)}
                                     className="border-[#3e4459] bg-[#1e2330] text-[#dfe2f1] hover:bg-[#282f40]"
                                   >
-                                    Resend
+                                    {isVi ? 'Gửi lại' : 'Resend'}
                                   </Button>
                                   <Button
                                     size="sm"
                                     onClick={() => setAction({ kind: 'revoke', item })}
                                     className="bg-rose-600 text-white hover:bg-rose-500"
                                   >
-                                    Revoke
+                                    {isVi ? 'Thu hồi' : 'Revoke'}
                                   </Button>
                                 </>
                               )}
@@ -685,9 +819,19 @@ export default function PersonnelPage({
             {total > 0 && (
               <div className="flex flex-col items-center justify-between gap-3 border-t border-[#2b3245] px-5 py-3 text-xs text-[#9aa2be] sm:flex-row">
                 <div>
-                  Showing <span className="font-semibold text-white">{offset + 1}</span> to{' '}
-                  <span className="font-semibold text-white">{Math.min(offset + 15, total)}</span> of{' '}
-                  <span className="font-semibold text-white">{total}</span> records
+                  {isVi ? (
+                    <>
+                      Hiển thị <span className="font-semibold text-white">{offset + 1}</span> đến{' '}
+                      <span className="font-semibold text-white">{Math.min(offset + 15, total)}</span> trong tổng số{' '}
+                      <span className="font-semibold text-white">{total}</span> bản ghi
+                    </>
+                  ) : (
+                    <>
+                      Showing <span className="font-semibold text-white">{offset + 1}</span> to{' '}
+                      <span className="font-semibold text-white">{Math.min(offset + 15, total)}</span> of{' '}
+                      <span className="font-semibold text-white">{total}</span> records
+                    </>
+                  )}
                 </div>
                 <div className="flex items-center gap-2">
                   <Button
@@ -698,7 +842,7 @@ export default function PersonnelPage({
                     className="border-[#3e4459] bg-[#1e2330] text-[#dfe2f1] hover:bg-[#282f40] disabled:opacity-40"
                   >
                     <ChevronLeft className="mr-1 h-3.5 w-3.5" />
-                    Previous
+                    {isVi ? 'Trang trước' : 'Previous'}
                   </Button>
                   <Button
                     variant="outline"
@@ -707,7 +851,7 @@ export default function PersonnelPage({
                     onClick={() => setOffset((x) => x + 15)}
                     className="border-[#3e4459] bg-[#1e2330] text-[#dfe2f1] hover:bg-[#282f40] disabled:opacity-40"
                   >
-                    Next
+                    {isVi ? 'Trang kế' : 'Next'}
                     <ChevronRight className="ml-1 h-3.5 w-3.5" />
                   </Button>
                 </div>
@@ -725,7 +869,9 @@ export default function PersonnelPage({
             />
             <div className="rounded-xl border border-[#2b3245] bg-[#171b26] p-5">
               <div className="flex items-center justify-between">
-                <h3 className="font-semibold text-white">Workspace Teams</h3>
+                <h3 className="font-semibold text-white">
+                  {isVi ? 'Các Nhóm / Team trong Workspace' : 'Workspace Teams'}
+                </h3>
                 <Button
                   size="sm"
                   variant="outline"
@@ -735,13 +881,15 @@ export default function PersonnelPage({
                   }}
                   className="border-[#3e4459] bg-[#1e2330] text-[#dfe2f1] hover:bg-[#282f40]"
                 >
-                  Create Team
+                  {isVi ? 'Tạo Nhóm' : 'Create Team'}
                 </Button>
               </div>
               <p className="my-3 text-xs text-[#9aa2be]">
                 {data.teams.length
                   ? data.teams.map((x) => x.name).join(' • ')
-                  : 'No teams created yet. Approvals remain at workspace root level.'}
+                  : (isVi
+                      ? 'Chưa có nhóm nào được tạo. Quy trình phê duyệt được thực hiện ở cấp gốc workspace.'
+                      : 'No teams created yet. Approvals remain at workspace root level.')}
               </p>
             </div>
           </div>
@@ -753,7 +901,9 @@ export default function PersonnelPage({
               onClick={() => setShowTasks((v) => !v)}
               className="border-[#3e4459] bg-[#1e2330] text-[#dfe2f1] hover:bg-[#282f40]"
             >
-              {showTasks ? 'Close Campaign Tasks' : 'Campaign Task Assignments'}
+              {showTasks
+                ? (isVi ? 'Đóng Tác vụ Chiến dịch' : 'Close Campaign Tasks')
+                : (isVi ? 'Phân công Tác vụ Chiến dịch' : 'Campaign Task Assignments')}
             </Button>
             {showTasks && <TaskBoard operator />}
           </div>
@@ -768,15 +918,19 @@ export default function PersonnelPage({
               <Lock className="h-4 w-4" />
             </div>
             <div>
-              <h3 className="font-semibold text-white">Strict Tenant Isolation Boundary</h3>
+              <h3 className="font-semibold text-white">
+                {isVi ? 'Ranh giới Phân lập Đa người thuê Nghiêm ngặt' : 'Strict Tenant Isolation Boundary'}
+              </h3>
               <p className="mt-0.5 text-xs text-[#9aa2be]">
-                Data isolation verified: Members cannot access campaigns, audiences, or assets from other workspaces. All cross-tenant access attempts are strictly blocked by RLS policies.
+                {isVi
+                  ? 'Cô lập dữ liệu đã xác thực: Thành viên không thể truy cập chiến dịch, tệp khách hàng hoặc dữ liệu từ các không gian làm việc khác. Mọi nỗ lực truy cập chéo tổ chức đều bị chặn bởi các chính sách RLS.'
+                  : 'Data isolation verified: Members cannot access campaigns, audiences, or assets from other workspaces. All cross-tenant access attempts are strictly blocked by RLS policies.'}
               </p>
             </div>
           </div>
           <div className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-400">
             <Shield className="h-3.5 w-3.5" />
-            <span>ENCLAVE VERIFIED</span>
+            <span>{isVi ? 'XÁC THỰC ENCLAVE' : 'ENCLAVE VERIFIED'}</span>
           </div>
         </div>
       </div>
@@ -807,33 +961,40 @@ export default function PersonnelPage({
       )}
       {action?.kind === 'revoke' && (
         <MutationDialog
-          title="Revoke Invitation"
+          title={isVi ? 'Thu hồi Lời mời' : 'Revoke Invitation'}
           description={action.item.email}
           destructive
           onClose={close}
-          submitLabel="Revoke"
+          submitLabel={isVi ? 'Thu hồi' : 'Revoke'}
           onSubmit={async () => {
             await service.revokeInvitation(action.item.id)
-            await saved('Invitation revoked.')
+            await saved(isVi ? 'Đã thu hồi lời mời.' : 'Invitation revoked.')
           }}
         >
           <p className="text-sm text-[#9aa2be]">
-            This invitation link will be permanently invalidated and will no longer grant workspace membership.
+            {isVi
+              ? 'Liên kết lời mời này sẽ bị vô hiệu hóa vĩnh viễn và không còn quyền tham gia không gian làm việc.'
+              : 'This invitation link will be permanently invalidated and will no longer grant workspace membership.'}
           </p>
         </MutationDialog>
       )}
       {action?.kind === 'team' && (
         <MutationDialog
-          title="Create Workspace Team"
-          description="Teams are isolated strictly to the current workspace scope."
+          title={isVi ? 'Tạo Nhóm / Team Workspace' : 'Create Workspace Team'}
+          description={
+            isVi
+              ? 'Các nhóm được phân lập nghiêm ngặt trong phạm vi không gian làm việc hiện tại.'
+              : 'Teams are isolated strictly to the current workspace scope.'
+          }
+          submitLabel={isVi ? 'Tạo Nhóm' : 'Create Team'}
           onClose={close}
           onSubmit={async () => {
             await service.createTeam({ name: teamName })
-            await saved('Team created.')
+            await saved(isVi ? 'Đã tạo nhóm thành công.' : 'Team created.')
           }}
         >
           <label className="grid gap-2 text-sm text-[#dfe2f1]">
-            Team Name
+            {isVi ? 'Tên Nhóm / Team' : 'Team Name'}
             <input
               required
               maxLength={80}

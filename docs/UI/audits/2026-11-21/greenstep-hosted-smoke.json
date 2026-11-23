@@ -1,0 +1,93 @@
+{
+  "project": "oviqgptccjjdaaqxabwv",
+  "workspaceId": "42f901f0-39d5-443b-a951-a10f55e9cddc",
+  "checks": [
+    {
+      "case": "manager fresh login",
+      "pass": true
+    },
+    {
+      "case": "leader fresh login",
+      "pass": true
+    },
+    {
+      "case": "employee fresh login",
+      "pass": true
+    },
+    {
+      "case": "system fresh login",
+      "pass": true
+    },
+    {
+      "case": "Employee reads hosted rules",
+      "pass": true
+    },
+    {
+      "case": "Employee reads hosted draft",
+      "pass": true
+    },
+    {
+      "case": "Hosted Brand Safety clean content",
+      "pass": true
+    },
+    {
+      "case": "Hosted Brand Safety real warnings",
+      "pass": true
+    },
+    {
+      "case": "System Admin reads aggregate company",
+      "pass": true
+    },
+    {
+      "case": "Suspend demo only",
+      "pass": true
+    },
+    {
+      "case": "manager old JWT denied by API",
+      "pass": true
+    },
+    {
+      "case": "manager old JWT blocked by direct RLS",
+      "pass": true
+    },
+    {
+      "case": "manager old JWT blocked by RPC",
+      "pass": true
+    },
+    {
+      "case": "leader old JWT denied by API",
+      "pass": true
+    },
+    {
+      "case": "leader old JWT blocked by direct RLS",
+      "pass": true
+    },
+    {
+      "case": "leader old JWT blocked by RPC",
+      "pass": true
+    },
+    {
+      "case": "employee old JWT denied by API",
+      "pass": true
+    },
+    {
+      "case": "employee old JWT blocked by direct RLS",
+      "pass": true
+    },
+    {
+      "case": "employee old JWT blocked by RPC",
+      "pass": true
+    },
+    {
+      "case": "Demo reactivated",
+      "pass": true
+    },
+    {
+      "case": "Employee old JWT access restored",
+      "pass": true
+    }
+  ],
+  "passed": true,
+  "finalStatus": "Active",
+  "hosted": true
+}

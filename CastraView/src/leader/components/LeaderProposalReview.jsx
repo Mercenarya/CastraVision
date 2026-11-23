@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import {
   ArrowLeft,
   CheckCircle2,
@@ -18,18 +18,41 @@ import {
   ChevronUp,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { useLanguage } from '@/hooks/useLanguage'
 import { useWorkflowAction, useWorkflowQuery } from '../../hooks/useLeaderWorkflow'
 import { workflow } from '../../services/leaderWorkflow'
 import { budgetExceedsLimit, money } from '../../services/leaderWorkflowContract'
 
-const KIND_META = {
-  ad_content: { label: 'Ad Content', icon: FileText, color: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/30' },
-  budget_proposal: { label: 'Budget Reallocation', icon: DollarSign, color: 'text-violet-400 bg-violet-500/10 border-violet-500/30' },
-  strategy: { label: 'Strategic Campaign', icon: Compass, color: 'text-indigo-400 bg-indigo-500/10 border-indigo-500/30' },
-  pause_variant: { label: 'Variant Pause', icon: PauseCircle, color: 'text-amber-400 bg-amber-500/10 border-amber-500/30' },
-}
-
 export default function LeaderProposalReview({ id, onBack, onChanged, context }) {
+  const { isVietnamese } = useLanguage()
+  const isVi = isVietnamese !== false
+
+  const kindMetaMap = useMemo(
+    () => ({
+      ad_content: {
+        label: isVi ? 'Nội dung Quảng cáo' : 'Ad Content',
+        icon: FileText,
+        color: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/30',
+      },
+      budget_proposal: {
+        label: isVi ? 'Tái phân bổ Ngân sách' : 'Budget Reallocation',
+        icon: DollarSign,
+        color: 'text-violet-400 bg-violet-500/10 border-violet-500/30',
+      },
+      strategy: {
+        label: isVi ? 'Chiến lược Chiến dịch' : 'Strategic Campaign',
+        icon: Compass,
+        color: 'text-indigo-400 bg-indigo-500/10 border-indigo-500/30',
+      },
+      pause_variant: {
+        label: isVi ? 'Tạm dừng Biến thể' : 'Variant Pause',
+        icon: PauseCircle,
+        color: 'text-amber-400 bg-amber-500/10 border-amber-500/30',
+      },
+    }),
+    [isVi]
+  )
+
   const query = useWorkflowQuery('proposal', { id })
   const [editedDraft, setDraft] = useState(null)
   const [editing, setEditing] = useState(false)
@@ -72,7 +95,9 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
         id,
         payload: draft,
         expectedVersion: proposal.version,
-        note: 'Updated proposal parameters via manager console',
+        note: isVi
+          ? 'Đã cập nhật thông số đề xuất qua bảng điều khiển quản lý'
+          : 'Updated proposal parameters via manager console',
       })
     )
     if (result) {
@@ -128,23 +153,23 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
           className="border-[#3e4459] bg-[#1e2330] text-[#dfe2f1] hover:bg-[#282f40]"
         >
           <ArrowLeft className="mr-1.5 h-4 w-4" />
-          Back to Queue
+          {isVi ? 'Quay lại Hàng đợi' : 'Back to Queue'}
         </Button>
         <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-5 text-sm text-rose-400">
-          <p className="font-semibold">{query.error || 'Proposal not found'}</p>
+          <p className="font-semibold">{query.error || (isVi ? 'Không tìm thấy đề xuất' : 'Proposal not found')}</p>
           <Button
             variant="outline"
             className="mt-3 border-[#3e4459] bg-[#1e2330] text-[#dfe2f1] hover:bg-[#282f40]"
             onClick={query.reload}
           >
-            Retry
+            {isVi ? 'Thử lại' : 'Retry'}
           </Button>
         </div>
       </div>
     )
   }
 
-  const kindMeta = KIND_META[proposal.target_type] || {
+  const kindMeta = kindMetaMap[proposal.target_type] || {
     label: proposal.target_type,
     icon: FileText,
     color: 'text-slate-400 bg-slate-500/10 border-slate-500/30',
@@ -161,7 +186,7 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9aa2be] transition-colors hover:text-white"
         >
           <ArrowLeft className="h-4 w-4" />
-          <span>Back to Proposal Approval Queue</span>
+          <span>{isVi ? 'Quay lại Hàng đợi Đề xuất Phê duyệt' : 'Back to Proposal Approval Queue'}</span>
         </button>
 
         <div className="flex items-center gap-2">
@@ -172,7 +197,11 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
             className="border-[#3e4459] bg-[#1e2330] text-[#dfe2f1] hover:bg-[#282f40]"
           >
             <History className="mr-1.5 h-3.5 w-3.5 text-[#9aa2be]" />
-            <span>Version History ({proposal.history?.length || 1})</span>
+            <span>
+              {isVi
+                ? `Lịch sử Phiên bản (${proposal.history?.length || 1})`
+                : `Version History (${proposal.history?.length || 1})`}
+            </span>
             {historyOpen ? <ChevronUp className="ml-1 h-3.5 w-3.5" /> : <ChevronDown className="ml-1 h-3.5 w-3.5" />}
           </Button>
         </div>
@@ -195,13 +224,22 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
               </span>
               <span className="text-[#3e4459]">•</span>
               <span className="text-xs text-[#9aa2be]">
-                Created {new Date(proposal.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                {isVi
+                  ? `Đã tạo ${new Date(proposal.created_at).toLocaleDateString('vi-VN')}`
+                  : `Created ${new Date(proposal.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`}
               </span>
             </div>
 
             <h1 className="text-2xl font-bold tracking-tight text-white">{proposal.title}</h1>
             <p className="text-sm text-[#9aa2be]">
-              Campaign: <span className="font-medium text-white">{proposal.campaign_name || 'Global Campaign'}</span> • Author: <span className="font-medium text-white">{proposal.author_name || 'System Operator'}</span>
+              {isVi ? 'Chiến dịch: ' : 'Campaign: '}
+              <span className="font-medium text-white">
+                {proposal.campaign_name || (isVi ? 'Chiến dịch Toàn cục' : 'Global Campaign')}
+              </span>{' '}
+              • {isVi ? 'Tác giả: ' : 'Author: '}
+              <span className="font-medium text-white">
+                {proposal.author_name || (isVi ? 'Hệ thống vận hành' : 'System Operator')}
+              </span>
             </p>
           </div>
 
@@ -215,7 +253,7 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
                 className="bg-indigo-600 text-white hover:bg-indigo-500"
               >
                 <Send className="mr-1.5 h-4 w-4" />
-                Submit for Review
+                {isVi ? 'Gửi duyệt Đề xuất' : 'Submit for Review'}
               </Button>
             )}
 
@@ -229,7 +267,7 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
                   onClick={() => startDecision('revision')}
                   className="border-[#3e4459] bg-[#1e2330] text-[#dfe2f1] hover:bg-[#282f40]"
                 >
-                  Request Revision
+                  {isVi ? 'Yêu cầu Chỉnh sửa' : 'Request Revision'}
                 </Button>
 
                 {context.role === 'manager' && (
@@ -240,7 +278,7 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
                     onClick={() => startDecision('escalate')}
                     className="border-[#3e4459] bg-[#1e2330] text-[#dfe2f1] hover:bg-[#282f40]"
                   >
-                    Escalate to Admin
+                    {isVi ? 'Chuyển tiếp lên Admin' : 'Escalate to Admin'}
                   </Button>
                 )}
 
@@ -251,7 +289,7 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
                   className="bg-rose-600 text-white shadow-sm hover:bg-rose-500"
                 >
                   <XCircle className="mr-1.5 h-4 w-4" />
-                  Reject
+                  {isVi ? 'Từ chối' : 'Reject'}
                 </Button>
 
                 {canEdit && proposal.target_type !== 'strategy' && proposal.target_type !== 'pause_variant' && (
@@ -262,7 +300,7 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
                     className="border-[#3e4459] bg-[#1e2330] text-[#dfe2f1] hover:bg-[#282f40]"
                   >
                     <Edit3 className="mr-1.5 h-4 w-4 text-[#9aa2be]" />
-                    Edit Proposal
+                    {isVi ? 'Chỉnh sửa Đề xuất' : 'Edit Proposal'}
                   </Button>
                 )}
 
@@ -273,7 +311,7 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
                   className="bg-emerald-600 text-white shadow-sm hover:bg-emerald-500 disabled:opacity-40"
                 >
                   <CheckCircle2 className="mr-1.5 h-4 w-4" />
-                  Approve Proposal
+                  {isVi ? 'Phê duyệt Đề xuất' : 'Approve Proposal'}
                 </Button>
               </>
             )}
@@ -285,7 +323,12 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
           <div className="mt-4 flex items-center gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-300">
             <AlertTriangle className="h-5 w-5 shrink-0 text-amber-400" />
             <div>
-              <span className="font-semibold">Budget Guardrail Triggered:</span> This proposal modifies channel spend by more than 20%. Under workspace policy FR04, it requires dual-control approval by a Workspace Admin.
+              <span className="font-semibold">
+                {isVi ? 'Cảnh báo Ngưỡng Ngân sách:' : 'Budget Guardrail Triggered:'}
+              </span>{' '}
+              {isVi
+                ? 'Đề xuất này thay đổi chi tiêu kênh vượt quá 20%. Theo chính sách workspace FR04, cần có sự phê duyệt đồng kiểm soát của Quản trị viên Workspace.'
+                : 'This proposal modifies channel spend by more than 20%. Under workspace policy FR04, it requires dual-control approval by a Workspace Admin.'}
             </div>
           </div>
         )}
@@ -296,7 +339,7 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
         <div className="space-y-3 rounded-xl border border-[#2b3245] bg-[#171b26] p-5">
           <div className="flex items-center gap-2 text-sm font-semibold text-white">
             <History className="h-4 w-4 text-indigo-400" />
-            <span>Audit Revision History</span>
+            <span>{isVi ? 'Lịch sử Sửa đổi Kiểm toán' : 'Audit Revision History'}</span>
           </div>
           <div className="divide-y divide-[#2b3245]">
             {proposal.history.map(r => (
@@ -305,9 +348,13 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
                   <div className="flex items-center gap-2">
                     <span className="rounded bg-indigo-500/20 px-1.5 py-0.5 font-mono text-indigo-300">v{r.version}</span>
                     <span className="font-semibold text-white">{r.operation}</span>
-                    <span className="text-[#9aa2be]">by {r.actor_name || 'System Operator'}</span>
+                    <span className="text-[#9aa2be]">
+                      {isVi ? `bởi ${r.actor_name || 'Hệ thống vận hành'}` : `by ${r.actor_name || 'System Operator'}`}
+                    </span>
                   </div>
-                  <span className="text-[#9aa2be]">{new Date(r.created_at).toLocaleString()}</span>
+                  <span className="text-[#9aa2be]">
+                    {new Date(r.created_at).toLocaleString(isVi ? 'vi-VN' : 'en-US')}
+                  </span>
                 </div>
                 {r.note && <p className="mt-1 text-[#9aa2be] italic">"{r.note}"</p>}
               </div>
@@ -323,39 +370,39 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
           <div className="space-y-4 rounded-xl border border-[#2b3245] bg-[#171b26] p-5 lg:col-span-1">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#9aa2be]">
               <Layers className="h-4 w-4 text-indigo-400" />
-              <span>Context & Metadata</span>
+              <span>{isVi ? 'Bối cảnh & Siêu dữ liệu' : 'Context & Metadata'}</span>
             </div>
 
             <div className="space-y-3 pt-2 text-xs">
               <div>
-                <span className="text-[#9aa2be]">Campaign</span>
-                <p className="mt-0.5 font-medium text-white">{proposal.campaign_name || 'Global Campaign'}</p>
+                <span className="text-[#9aa2be]">{isVi ? 'Chiến dịch' : 'Campaign'}</span>
+                <p className="mt-0.5 font-medium text-white">{proposal.campaign_name || (isVi ? 'Chiến dịch Toàn cục' : 'Global Campaign')}</p>
               </div>
 
               <div>
-                <span className="text-[#9aa2be]">Proposal Type</span>
+                <span className="text-[#9aa2be]">{isVi ? 'Loại Đề xuất' : 'Proposal Type'}</span>
                 <p className="mt-0.5 font-medium text-white">{kindMeta.label}</p>
               </div>
 
               <div>
-                <span className="text-[#9aa2be]">Author</span>
-                <p className="mt-0.5 font-medium text-white">{proposal.author_name || 'System Operator'}</p>
+                <span className="text-[#9aa2be]">{isVi ? 'Tác giả' : 'Author'}</span>
+                <p className="mt-0.5 font-medium text-white">{proposal.author_name || (isVi ? 'Hệ thống vận hành' : 'System Operator')}</p>
               </div>
 
               <div>
-                <span className="text-[#9aa2be]">Current Status</span>
+                <span className="text-[#9aa2be]">{isVi ? 'Trạng thái Hiện tại' : 'Current Status'}</span>
                 <p className="mt-0.5 font-medium capitalize text-amber-400">{proposal.status}</p>
               </div>
 
               <div>
-                <span className="text-[#9aa2be]">Security Identifier</span>
+                <span className="text-[#9aa2be]">{isVi ? 'Mã Định danh Bảo mật' : 'Security Identifier'}</span>
                 <p className="mt-0.5 font-mono text-xs text-[#9aa2be] break-all">{proposal.id}</p>
               </div>
 
               <div className="pt-2 border-t border-[#2b3245]">
                 <div className="flex items-center gap-2 text-[#9aa2be]">
                   <Shield className="h-3.5 w-3.5 text-emerald-400" />
-                  <span>Tenant Boundary: Verified</span>
+                  <span>{isVi ? 'Ranh giới Không gian làm việc: Đã xác thực' : 'Tenant Boundary: Verified'}</span>
                 </div>
               </div>
             </div>
@@ -364,9 +411,11 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
           {/* Right Column: Payload Content / Assets / Budget */}
           <div className="space-y-4 rounded-xl border border-[#2b3245] bg-[#171b26] p-5 lg:col-span-2">
             <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#9aa2be]">
-              <span>Proposed Specifications</span>
+              <span>{isVi ? 'Thông số Đề xuất' : 'Proposed Specifications'}</span>
               {editing && (
-                <span className="text-emerald-400 font-semibold">• Editing Mode Active</span>
+                <span className="text-emerald-400 font-semibold">
+                  {isVi ? '• Đang bật Chế độ Chỉnh sửa' : '• Editing Mode Active'}
+                </span>
               )}
             </div>
 
@@ -376,7 +425,7 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
                 {/* Hook */}
                 <div>
                   <label className="text-xs font-medium text-[#9aa2be]">
-                    Hook / Opening Line
+                    {isVi ? 'Câu mở đầu (Hook)' : 'Hook / Opening Line'}
                   </label>
                   {editing ? (
                     <textarea
@@ -397,7 +446,9 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
 
                 {/* Headline */}
                 <div>
-                  <label className="text-xs font-medium text-[#9aa2be]">Headline</label>
+                  <label className="text-xs font-medium text-[#9aa2be]">
+                    {isVi ? 'Tiêu đề (Headline)' : 'Headline'}
+                  </label>
                   {editing ? (
                     <input
                       type="text"
@@ -416,7 +467,9 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
 
                 {/* Body Copy */}
                 <div>
-                  <label className="text-xs font-medium text-[#9aa2be]">Ad Body Copy</label>
+                  <label className="text-xs font-medium text-[#9aa2be]">
+                    {isVi ? 'Nội dung Quảng cáo (Body Copy)' : 'Ad Body Copy'}
+                  </label>
                   {editing ? (
                     <textarea
                       required
@@ -435,7 +488,9 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
 
                 {/* CTA */}
                 <div>
-                  <label className="text-xs font-medium text-[#9aa2be]">Call to Action (CTA)</label>
+                  <label className="text-xs font-medium text-[#9aa2be]">
+                    {isVi ? 'Nút Kêu gọi Hành động (CTA)' : 'Call to Action (CTA)'}
+                  </label>
                   {editing ? (
                     <input
                       type="text"
@@ -447,15 +502,25 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
                     />
                   ) : (
                     <div className="mt-1 inline-block rounded-md border border-[#3e4459] bg-[#1e2330] px-4 py-2 text-xs font-semibold text-white">
-                      {draft.cta || 'Learn More'}
+                      {draft.cta || (isVi ? 'Tìm hiểu thêm' : 'Learn More')}
                     </div>
                   )}
                 </div>
 
                 <div className="flex flex-wrap items-center gap-4 pt-2 text-xs text-[#9aa2be]">
-                  <span>Channel: <strong className="text-white">{draft.channel || 'Omnichannel'}</strong></span>
+                  <span>
+                    {isVi ? 'Kênh: ' : 'Channel: '}
+                    <strong className="text-white">{draft.channel || (isVi ? 'Đa kênh' : 'Omnichannel')}</strong>
+                  </span>
                   <span>•</span>
-                  <span>Source: <strong className="text-white">{draft.source === 'template' ? 'Template Matrix' : 'Human Author'}</strong></span>
+                  <span>
+                    {isVi ? 'Nguồn: ' : 'Source: '}
+                    <strong className="text-white">
+                      {draft.source === 'template'
+                        ? (isVi ? 'Ma trận Mẫu' : 'Template Matrix')
+                        : (isVi ? 'Tác giả Trực tiếp' : 'Human Author')}
+                    </strong>
+                  </span>
                 </div>
               </div>
             )}
@@ -464,9 +529,11 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
             {proposal.target_type === 'budget_proposal' && draft && (
               <div className="space-y-4 pt-1">
                 <div className="rounded-lg border border-[#2b3245] bg-[#121622] p-4">
-                  <div className="text-xs text-[#9aa2be]">Monthly Budget Envelope</div>
+                  <div className="text-xs text-[#9aa2be]">
+                    {isVi ? 'Tổng Ngân sách Tháng' : 'Monthly Budget Envelope'}
+                  </div>
                   <div className="mt-1 text-2xl font-bold text-white">
-                    {money(draft.totalBudget, proposal.campaign?.currency || 'USD', 'en-US')}
+                    {money(draft.totalBudget, proposal.campaign?.currency || 'USD', isVi ? 'vi-VN' : 'en-US')}
                   </div>
                 </div>
 
@@ -474,9 +541,9 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
                   <table className="w-full text-left text-xs">
                     <thead className="border-b border-[#2b3245] bg-[#121622] uppercase tracking-wider text-[#9aa2be]">
                       <tr>
-                        <th className="px-4 py-2.5">Channel</th>
-                        <th className="px-4 py-2.5">Current Spend</th>
-                        <th className="px-4 py-2.5">Proposed Spend</th>
+                        <th className="px-4 py-2.5">{isVi ? 'Kênh' : 'Channel'}</th>
+                        <th className="px-4 py-2.5">{isVi ? 'Chi tiêu Hiện tại' : 'Current Spend'}</th>
+                        <th className="px-4 py-2.5">{isVi ? 'Chi tiêu Đề xuất' : 'Proposed Spend'}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#2b3245]">
@@ -484,7 +551,7 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
                         <tr key={a.channel} className="hover:bg-[#1e2330]/50">
                           <td className="px-4 py-3 font-medium text-white">{a.channel}</td>
                           <td className="px-4 py-3 text-[#9aa2be]">
-                            {money(a.current, proposal.campaign?.currency || 'USD', 'en-US')}
+                            {money(a.current, proposal.campaign?.currency || 'USD', isVi ? 'vi-VN' : 'en-US')}
                           </td>
                           <td className="px-4 py-3 font-semibold text-emerald-400">
                             {editing ? (
@@ -504,7 +571,7 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
                                 }}
                               />
                             ) : (
-                              money(a.proposed, proposal.campaign?.currency || 'USD', 'en-US')
+                              money(a.proposed, proposal.campaign?.currency || 'USD', isVi ? 'vi-VN' : 'en-US')
                             )}
                           </td>
                         </tr>
@@ -514,12 +581,12 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
                 </div>
 
                 <div className="flex items-center justify-between text-xs text-[#9aa2be]">
-                  <span>Total Proposed Allocations:</span>
+                  <span>{isVi ? 'Tổng Chi tiêu Đề xuất:' : 'Total Proposed Allocations:'}</span>
                   <span className="text-sm font-bold text-white">
                     {money(
                       draft.allocations?.reduce((acc, item) => acc + Number(item.proposed || 0), 0),
                       proposal.campaign?.currency || 'USD',
-                      'en-US'
+                      isVi ? 'vi-VN' : 'en-US'
                     )}
                   </span>
                 </div>
@@ -530,14 +597,22 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
             {proposal.target_type === 'strategy' && draft && (
               <div className="space-y-4 pt-1 text-xs">
                 <div className="rounded-lg border border-indigo-500/30 bg-indigo-500/10 p-3 text-indigo-300">
-                  Provider: {draft.provider === 'openai' ? 'OpenAI GPT-4o Enterprise' : 'Deterministic Rule Engine'}
+                  {isVi ? 'Nhà cung cấp: ' : 'Provider: '}
+                  {draft.provider === 'openai'
+                    ? (isVi ? 'OpenAI GPT-4o Doanh nghiệp' : 'OpenAI GPT-4o Enterprise')
+                    : (isVi ? 'Động cơ Quy tắc Xác định' : 'Deterministic Rule Engine')}
                 </div>
                 <div className="rounded-lg border border-[#2b3245] bg-[#121622] p-4 text-sm text-white">
-                  {draft.strategy?.message || 'Strategic directive proposal'}
+                  {draft.strategy?.message || (isVi ? 'Đề xuất định hướng chiến lược' : 'Strategic directive proposal')}
                 </div>
                 <div className="rounded-lg border border-[#2b3245] bg-[#121622] p-4 text-xs text-[#9aa2be]">
-                  <strong className="text-white block mb-1">Strategic Rationale:</strong>
-                  {draft.strategy?.rationale || 'Data-driven reallocation recommended based on trailing 30d ROAS.'}
+                  <strong className="text-white block mb-1">
+                    {isVi ? 'Lý do Chiến lược:' : 'Strategic Rationale:'}
+                  </strong>
+                  {draft.strategy?.rationale ||
+                    (isVi
+                      ? 'Tái phân bổ theo số liệu thực tế dựa trên ROAS 30 ngày qua.'
+                      : 'Data-driven reallocation recommended based on trailing 30d ROAS.')}
                 </div>
               </div>
             )}
@@ -545,7 +620,15 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
             {/* Target Type 4: Pause Variant */}
             {proposal.target_type === 'pause_variant' && draft && (
               <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-300">
-                Action: Temporary pause requested for variant <strong>{draft.variantId}</strong> due to performance drop below tolerance threshold.
+                {isVi ? (
+                  <>
+                    Hành động: Yêu cầu tạm dừng biến thể <strong>{draft.variantId}</strong> do hiệu suất sụt giảm dưới ngưỡng cho phép.
+                  </>
+                ) : (
+                  <>
+                    Action: Temporary pause requested for variant <strong>{draft.variantId}</strong> due to performance drop below tolerance threshold.
+                  </>
+                )}
               </div>
             )}
 
@@ -557,7 +640,7 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
                   disabled={action.busy}
                   className="bg-emerald-600 text-white shadow-sm hover:bg-emerald-500"
                 >
-                  Save Changes
+                  {isVi ? 'Lưu Thay đổi' : 'Save Changes'}
                 </Button>
                 <Button
                   type="button"
@@ -568,7 +651,7 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
                   }}
                   className="border-[#3e4459] bg-[#1e2330] text-[#dfe2f1] hover:bg-[#282f40]"
                 >
-                  Cancel Edit
+                  {isVi ? 'Hủy Chỉnh sửa' : 'Cancel Edit'}
                 </Button>
               </div>
             )}
@@ -608,19 +691,25 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
               <div>
                 <h2 className="text-lg font-bold text-white capitalize">
                   {decision === 'reject'
-                    ? 'Reject Proposal'
+                    ? (isVi ? 'Từ chối Đề xuất' : 'Reject Proposal')
                     : decision === 'approve'
-                    ? 'Approve Proposal'
+                    ? (isVi ? 'Phê duyệt Đề xuất' : 'Approve Proposal')
                     : decision === 'revision'
-                    ? 'Request Revision'
-                    : 'Confirm Decision'}
+                    ? (isVi ? 'Yêu cầu Chỉnh sửa' : 'Request Revision')
+                    : (isVi ? 'Xác nhận Quyết định' : 'Confirm Decision')}
                 </h2>
                 <p className="text-xs text-[#9aa2be]">
                   {decision === 'reject'
-                    ? 'Provide a clear rationale. This reason will be recorded in the audit trail.'
+                    ? (isVi
+                        ? 'Nêu rõ lý do từ chối. Lý do này sẽ được ghi nhận vào nhật ký kiểm toán.'
+                        : 'Provide a clear rationale. This reason will be recorded in the audit trail.')
                     : decision === 'approve'
-                    ? 'This proposal will be marked approved and staged for live execution.'
-                    : 'Provide instructions for the author regarding required adjustments.'}
+                    ? (isVi
+                        ? 'Đề xuất này sẽ được đánh dấu đã duyệt và chuẩn bị thực thi trực tiếp.'
+                        : 'This proposal will be marked approved and staged for live execution.')
+                    : (isVi
+                        ? 'Cung cấp hướng dẫn chi tiết cho tác giả về các điểm cần điều chỉnh.'
+                        : 'Provide instructions for the author regarding required adjustments.')}
                 </p>
               </div>
             </div>
@@ -629,14 +718,18 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
             {!['approve', 'submit'].includes(decision) ? (
               <div>
                 <label className="text-xs font-medium text-[#9aa2be]">
-                  Rejection Reason / Revision Notes (Required)
+                  {isVi ? 'Lý do từ chối / Ghi chú chỉnh sửa (Bắt buộc)' : 'Rejection Reason / Revision Notes (Required)'}
                 </label>
                 <textarea
                   required
                   minLength={3}
                   maxLength={2000}
                   rows={4}
-                  placeholder="Explain why this proposal is rejected or what needs to be changed..."
+                  placeholder={
+                    isVi
+                      ? 'Giải thích lý do đề xuất bị từ chối hoặc các điểm cần thay đổi…'
+                      : 'Explain why this proposal is rejected or what needs to be changed...'
+                  }
                   className="mt-1.5 w-full rounded-lg border border-[#2b3245] bg-[#121622] p-3 text-sm text-white placeholder-[#68708c] focus:border-indigo-500 focus:outline-none"
                   value={note}
                   onChange={e => setNote(e.target.value)}
@@ -644,11 +737,17 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
               </div>
             ) : (
               <div>
-                <label className="text-xs font-medium text-[#9aa2be]">Approval Note (Optional)</label>
+                <label className="text-xs font-medium text-[#9aa2be]">
+                  {isVi ? 'Ghi chú Phê duyệt (Tùy chọn)' : 'Approval Note (Optional)'}
+                </label>
                 <textarea
                   maxLength={2000}
                   rows={2}
-                  placeholder="Optional note for the workspace audit log..."
+                  placeholder={
+                    isVi
+                      ? 'Ghi chú tùy chọn ghi nhận vào nhật ký kiểm toán…'
+                      : 'Optional note for the workspace audit log...'
+                  }
                   className="mt-1.5 w-full rounded-lg border border-[#2b3245] bg-[#121622] p-3 text-sm text-white placeholder-[#68708c] focus:border-indigo-500 focus:outline-none"
                   value={note}
                   onChange={e => setNote(e.target.value)}
@@ -671,7 +770,7 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
                 onClick={() => setDecision('')}
                 className="border-[#3e4459] bg-[#1e2330] text-[#dfe2f1] hover:bg-[#282f40]"
               >
-                Cancel
+                {isVi ? 'Hủy' : 'Cancel'}
               </Button>
               <Button
                 type="submit"
@@ -685,10 +784,10 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context })
                 }
               >
                 {decision === 'reject'
-                  ? 'Confirm Rejection'
+                  ? (isVi ? 'Xác nhận Từ chối' : 'Confirm Rejection')
                   : decision === 'approve'
-                  ? 'Confirm Approval'
-                  : 'Submit Decision'}
+                  ? (isVi ? 'Xác nhận Phê duyệt' : 'Confirm Approval')
+                  : (isVi ? 'Gửi Quyết định' : 'Submit Decision')}
               </Button>
             </div>
           </form>

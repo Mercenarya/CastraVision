@@ -1,4 +1,4 @@
-import { useState, useId } from 'react'
+import { useState, useId, useMemo } from 'react'
 import PropTypes from 'prop-types'
 import {
   ArrowRight,
@@ -10,6 +10,7 @@ import {
   TrendingUp,
   Wallet,
 } from 'lucide-react'
+import { useLanguage } from '@/hooks/useLanguage'
 
 const STORAGE_KEY_PREFIX = 'castravision_manager_budget_draft_v1'
 
@@ -91,6 +92,7 @@ const BASELINE_CHANNELS = [
   },
 ]
 
+
 function loadStoredDraft(storageKey, expectedUserId, expectedWorkspaceId) {
   if (
     typeof window === 'undefined' ||
@@ -157,6 +159,9 @@ export default function BudgetOptimizationPage({
   notify,
   setPage,
 }) {
+  const { isVietnamese } = useLanguage()
+  const isVi = isVietnamese !== false
+
   const userId = typeof user?.id === 'string' && user.id.trim() ? user.id.trim() : null
   const workspaceId =
     typeof membership?.workspaceId === 'string' && membership.workspaceId.trim()
@@ -175,6 +180,55 @@ export default function BudgetOptimizationPage({
   const [prevStorageKey, setPrevStorageKey] = useState(storageKey)
   const [isRefreshing, setIsRefreshing] = useState(false)
   const budgetInputPrefix = useId()
+
+  const channelMeta = useMemo(() => ({
+    meta: {
+      name: isVi ? 'Meta Ads (Instagram & Facebook)' : 'Meta Ads (Instagram & Facebook)',
+      category: isVi ? 'Advantage+ & Tiếp thị lại' : 'Advantage+ & Retargeting',
+      action: isVi ? 'Mở rộng quy mô' : 'Scale Budget',
+      directiveTitle: isVi ? 'Mở rộng Meta Advantage+' : 'Scale Meta Advantage+',
+      directiveText: isVi
+        ? 'Điều chuyển vốn vào Meta Ads. Các chiến dịch Advantage+ thể hiện hiệu quả cận biên cao nhất với ROAS dự kiến 4.80x.'
+        : 'Shift capital into Meta Ads. Advantage+ campaigns show highest marginal efficiency with 4.80x projected ROAS.',
+    },
+    google: {
+      name: isVi ? 'Google Search Ads' : 'Google Search Ads',
+      category: isVi ? 'Tìm kiếm chủ đích cao & PMax' : 'High-Intent Search & PMax',
+      action: isVi ? 'Tăng dư địa' : 'Scale Headroom',
+      directiveTitle: isVi ? 'Nắm bắt Tìm kiếm Chủ đích cao' : 'Capture High-Intent Search',
+      directiveText: isVi
+        ? 'Tái phân bổ vốn vào Google Search để nắm bắt các truy vấn phi thương hiệu có chủ đích thương mại cao. Tỷ lệ hiển thị chưa khai thác vượt 34%.'
+        : 'Reallocate capital into Google Search to capture high commercial intent non-branded queries. Unfilled impression share exceeds 34%.',
+    },
+    tiktok: {
+      name: isVi ? 'TikTok Video Ads' : 'TikTok Video Ads',
+      category: isVi ? 'Đầu phễu & Spark Ads' : 'Top-Funnel & Spark Ads',
+      action: isVi ? 'Cắt giảm mức độ' : 'Reduce Exposure',
+      directiveTitle: isVi ? 'Giảm thiểu Bão hòa TikTok' : 'Mitigate TikTok Saturation',
+      directiveText: isVi
+        ? 'Cắt giảm chi tiêu TikTok. Chỉ số suy giảm sáng tạo đã vượt 68%, đẩy CPA trung bình lên $34.20.'
+        : 'De-escalate TikTok spend. Creative fatigue index surpassed 68%, pushing blended CPA to $34.20.',
+    },
+    email: {
+      name: isVi ? 'Email & Tiếp thị Giữ chân' : 'Email & Retention Marketing',
+      category: isVi ? 'Tự động hóa vòng đời Klaviyo' : 'Klaviyo Lifecycle Automations',
+      action: isVi ? 'Duy trì trần chi tiêu' : 'Maintain Ceiling',
+      directiveTitle: isVi ? 'Bảo vệ Tự động hóa Vòng đời' : 'Protect Lifecycle Automations',
+      directiveText: isVi
+        ? 'Duy trì trần chi tiêu Email Marketing ở mức $10,000 như một kênh giữ chân khách hàng hiệu suất cao (5.20x ROAS).'
+        : 'Maintain Email Marketing spend ceiling at $10,000 as high-yield baseline retention channel (5.20x ROAS).',
+    },
+  }), [isVi])
+
+  const timeframeOptions = useMemo(
+    () => [
+      { key: '7 Days', label: isVi ? '7 Ngày' : '7 Days' },
+      { key: '14 Days', label: isVi ? '14 Ngày' : '14 Days' },
+      { key: '30 Days', label: isVi ? '30 Ngày' : '30 Days' },
+      { key: 'This Quarter', label: isVi ? 'Quý này' : 'This Quarter' },
+    ],
+    [isVi]
+  )
 
   // Safely synchronize draft when identity resolves or switches
   if (prevStorageKey !== storageKey) {
@@ -215,13 +269,18 @@ export default function BudgetOptimizationPage({
     setIsRefreshing(true)
     setTimeout(() => {
       setIsRefreshing(false)
-      notify?.('Budget optimization analysis refreshed.')
+      notify?.(isVi ? 'Đã làm mới phân tích tối ưu hóa ngân sách.' : 'Budget optimization analysis refreshed.')
     }, 600)
   }
 
   const handleSaveDraft = () => {
     if (!storageKey || !userId || !workspaceId) {
-      notify?.('Cannot save draft: workspace identity is not available.', 'error')
+      notify?.(
+        isVi
+          ? 'Không thể lưu bản nháp: không xác định được danh tính không gian làm việc.'
+          : 'Cannot save draft: workspace identity is not available.',
+        'error'
+      )
       return
     }
 
@@ -242,10 +301,19 @@ export default function BudgetOptimizationPage({
         minute: '2-digit',
         second: '2-digit',
       })
-      notify?.(`Draft allocation saved locally at ${formattedTime} (Browser Storage).`)
+      notify?.(
+        isVi
+          ? `Đã lưu bản nháp phân bổ cục bộ lúc ${formattedTime} (Bộ nhớ trình duyệt).`
+          : `Draft allocation saved locally at ${formattedTime} (Browser Storage).`
+      )
     } catch (err) {
       console.error('Failed to save draft to localStorage:', err)
-      notify?.('Failed to save draft allocation to browser storage.', 'error')
+      notify?.(
+        isVi
+          ? 'Không thể lưu bản nháp phân bổ vào bộ nhớ trình duyệt.'
+          : 'Failed to save draft allocation to browser storage.',
+        'error'
+      )
     }
   }
 
@@ -260,7 +328,11 @@ export default function BudgetOptimizationPage({
     setChannels(BASELINE_CHANNELS)
     setTimeframe('30 Days')
     setDraftSavedAt(null)
-    notify?.('Budget allocation reset to baseline. Local draft cleared.')
+    notify?.(
+      isVi
+        ? 'Đã đặt lại phân bổ ngân sách về mức cơ sở. Đã xóa bản nháp cục bộ.'
+        : 'Budget allocation reset to baseline. Local draft cleared.'
+    )
   }
 
   // Dynamic portfolio totals
@@ -281,25 +353,29 @@ export default function BudgetOptimizationPage({
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#1c1f2a] border border-[#464554] text-[#4cd7f6] text-[11px] font-semibold tracking-wider uppercase font-mono">
               <span className="w-1.5 h-1.5 rounded-full bg-[#4cd7f6] animate-pulse" />
-              Algorithm Confidence: 94.2%
+              {isVi ? 'Độ tin cậy thuật toán: 94.2%' : 'Algorithm Confidence: 94.2%'}
             </span>
             {draftSavedAt ? (
               <span className="text-[12px] text-[#4cd7f6] flex items-center gap-1 font-mono">
                 <Check className="w-3.5 h-3.5" />
-                Local Draft Active ({new Date(draftSavedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})
+                {isVi
+                  ? `Bản nháp cục bộ đang hoạt động (${new Date(draftSavedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`
+                  : `Local Draft Active (${new Date(draftSavedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`}
               </span>
             ) : (
               <span className="text-[12px] text-[#c7c4d7] flex items-center gap-1">
                 <Sparkles className="w-3.5 h-3.5 text-[#8083ff]" />
-                Automated Rebalance Ready
+                {isVi ? 'Tự động cân bằng sẵn sàng' : 'Automated Rebalance Ready'}
               </span>
             )}
           </div>
           <h1 className="text-2xl lg:text-3xl font-bold text-[#dfe2f1] tracking-tight">
-            Performance-Based Budget Allocation
+            {isVi ? 'Phân bổ ngân sách theo hiệu suất' : 'Performance-Based Budget Allocation'}
           </h1>
           <p className="text-sm text-[#c7c4d7] max-w-3xl">
-            Optimize marketing channel distribution based on verified conversion return elasticity and marginal ROAS.
+            {isVi
+              ? 'Tối ưu hóa phân phối kênh tiếp thị dựa trên độ co giãn lợi nhuận chuyển đổi đã được xác thực và ROAS cận biên.'
+              : 'Optimize marketing channel distribution based on verified conversion return elasticity and marginal ROAS.'}
           </p>
         </div>
 
@@ -311,14 +387,14 @@ export default function BudgetOptimizationPage({
             className="h-9 px-3 bg-[#1c1f2a] border border-[#464554] text-[#dfe2f1] hover:bg-[#262a35] rounded-lg text-xs font-medium flex items-center gap-2 transition-colors cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 text-[#8083ff] ${isRefreshing ? 'animate-spin' : ''}`} />
-            <span>Refresh Analysis</span>
+            <span>{isVi ? 'Làm mới phân tích' : 'Refresh Analysis'}</span>
           </button>
           <button
             type="button"
             onClick={() => setPage?.('budget-review')}
             className="h-9 px-3.5 bg-[#8083ff] hover:bg-[#6f72f0] text-[#0a0e18] text-xs font-semibold rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer"
           >
-            <span>Review Recommendation</span>
+            <span>{isVi ? 'Đánh giá đề xuất' : 'Review Recommendation'}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -332,10 +408,12 @@ export default function BudgetOptimizationPage({
           </div>
           <div>
             <span className="text-xs font-mono font-bold text-[#8083ff] uppercase tracking-wider">
-              Budget Optimization Recommendation
+              {isVi ? 'Khuyến nghị tối ưu hóa ngân sách' : 'Budget Optimization Recommendation'}
             </span>
             <p className="text-xs text-[#c7c4d7] mt-0.5">
-              Reallocate underperforming TikTok budget to Meta Ads and Google Search to maximize portfolio ROAS.
+              {isVi
+                ? 'Tái phân bổ ngân sách TikTok đang kém hiệu quả sang Meta Ads và Google Search để tối đa hóa ROAS danh mục.'
+                : 'Reallocate underperforming TikTok budget to Meta Ads and Google Search to maximize portfolio ROAS.'}
             </p>
           </div>
         </div>
@@ -344,7 +422,7 @@ export default function BudgetOptimizationPage({
           onClick={() => setPage?.('budget-review')}
           className="text-xs font-medium text-[#4cd7f6] hover:text-[#78e3fa] flex items-center gap-1 shrink-0 font-mono cursor-pointer"
         >
-          <span>View Detailed Model Rationale</span>
+          <span>{isVi ? 'Xem lý giải mô hình chi tiết' : 'View Detailed Model Rationale'}</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </button>
       </div>
@@ -355,7 +433,7 @@ export default function BudgetOptimizationPage({
         <div className="bg-[#1c1f2a] border border-[#464554] rounded-lg p-5 flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono uppercase tracking-wider text-[#908fa0] font-semibold">
-              Total Marketing Budget
+              {isVi ? 'Tổng ngân sách tiếp thị' : 'Total Marketing Budget'}
             </span>
             <div className="w-7 h-7 rounded bg-[#262a35] border border-[#464554] flex items-center justify-center text-[#4cd7f6]">
               <Wallet className="w-3.5 h-3.5" />
@@ -366,14 +444,22 @@ export default function BudgetOptimizationPage({
               <span className="text-2xl lg:text-3xl font-mono font-bold text-[#dfe2f1]">
                 ${totalProposedSpend.toLocaleString()}
               </span>
-              <span className="text-xs font-mono text-success font-semibold">+8.5% scale</span>
+              <span className="text-xs font-mono text-success font-semibold">
+                {isVi ? '+8.5% mở rộng' : '+8.5% scale'}
+              </span>
             </div>
-            <p className="text-xs text-[#c7c4d7] mt-1 font-mono">Baseline: ${totalCurrentSpend.toLocaleString()} trailing period</p>
+            <p className="text-xs text-[#c7c4d7] mt-1 font-mono">
+              {isVi
+                ? `Mức cơ sở: $${totalCurrentSpend.toLocaleString()} chu kỳ trước`
+                : `Baseline: $${totalCurrentSpend.toLocaleString()} trailing period`}
+            </p>
           </div>
           <div className="mt-4 pt-3 border-t border-[#464554]/60 flex items-center justify-between text-[11px]">
-            <span className="text-[#908fa0]">Rebalance Envelope</span>
+            <span className="text-[#908fa0]">{isVi ? 'Khung cân bằng' : 'Rebalance Envelope'}</span>
             <span className="font-mono text-[#dfe2f1] font-semibold">
-              {totalNetDelta === 0 ? 'Zero-Sum (100% Balanced)' : `${totalNetDelta > 0 ? '+' : ''}$${totalNetDelta.toLocaleString()} Net`}
+              {totalNetDelta === 0
+                ? (isVi ? 'Cân bằng (100% Zero-Sum)' : 'Zero-Sum (100% Balanced)')
+                : `${totalNetDelta > 0 ? '+' : ''}$${totalNetDelta.toLocaleString()} Net`}
             </span>
           </div>
         </div>
@@ -382,7 +468,7 @@ export default function BudgetOptimizationPage({
         <div className="bg-[#1c1f2a] border border-[#464554] rounded-lg p-5 flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono uppercase tracking-wider text-[#908fa0] font-semibold">
-              Current ROAS
+              {isVi ? 'ROAS Hiện tại' : 'Current ROAS'}
             </span>
             <div className="w-7 h-7 rounded bg-[#262a35] border border-[#464554] flex items-center justify-center text-[#8083ff]">
               <TrendingUp className="w-3.5 h-3.5" />
@@ -391,13 +477,19 @@ export default function BudgetOptimizationPage({
           <div className="mt-3">
             <div className="flex items-baseline gap-2">
               <span className="text-2xl lg:text-3xl font-mono font-bold text-[#dfe2f1]">3.42x</span>
-              <span className="text-xs font-mono text-success font-semibold">+0.28x vs prev</span>
+              <span className="text-xs font-mono text-success font-semibold">
+                {isVi ? '+0.28x so với trước' : '+0.28x vs prev'}
+              </span>
             </div>
-            <p className="text-xs text-[#c7c4d7] mt-1 font-mono">Trailing 30-day verified ad returns</p>
+            <p className="text-xs text-[#c7c4d7] mt-1 font-mono">
+              {isVi ? 'Lợi nhuận quảng cáo đã xác thực 30 ngày qua' : 'Trailing 30-day verified ad returns'}
+            </p>
           </div>
           <div className="mt-4 pt-3 border-t border-[#464554]/60 flex items-center justify-between text-[11px]">
-            <span className="text-[#908fa0]">Current Return Margin</span>
-            <span className="font-mono text-[#dfe2f1] font-semibold">$427,500 Gross Rev</span>
+            <span className="text-[#908fa0]">{isVi ? 'Biên lợi nhuận hiện tại' : 'Current Return Margin'}</span>
+            <span className="font-mono text-[#dfe2f1] font-semibold">
+              {isVi ? '$427,500 Doanh thu gộp' : '$427,500 Gross Rev'}
+            </span>
           </div>
         </div>
 
@@ -405,7 +497,7 @@ export default function BudgetOptimizationPage({
         <div className="bg-[#1c1f2a] border border-[#464554] rounded-lg p-5 flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono uppercase tracking-wider text-[#908fa0] font-semibold">
-              Projected ROAS
+              {isVi ? 'ROAS Dự kiến' : 'Projected ROAS'}
             </span>
             <div className="w-7 h-7 rounded bg-[#262a35] border border-[#464554] flex items-center justify-center text-[#4cd7f6]">
               <Sparkles className="w-3.5 h-3.5" />
@@ -414,13 +506,19 @@ export default function BudgetOptimizationPage({
           <div className="mt-3">
             <div className="flex items-baseline gap-2">
               <span className="text-2xl lg:text-3xl font-mono font-bold text-[#4cd7f6]">4.65x</span>
-              <span className="text-xs font-mono text-success font-bold">+1.23x Projected</span>
+              <span className="text-xs font-mono text-success font-bold">
+                {isVi ? '+1.23x Dự kiến' : '+1.23x Projected'}
+              </span>
             </div>
-            <p className="text-xs text-[#c7c4d7] mt-1 font-mono">Estimated 30-day optimized return</p>
+            <p className="text-xs text-[#c7c4d7] mt-1 font-mono">
+              {isVi ? 'Lợi nhuận ước tính sau tối ưu 30 ngày' : 'Estimated 30-day optimized return'}
+            </p>
           </div>
           <div className="mt-4 pt-3 border-t border-[#464554]/60 flex items-center justify-between text-[11px]">
-            <span className="text-[#908fa0]">Projected Net Uplift</span>
-            <span className="font-mono text-[#4cd7f6] font-semibold">+$153,750 Value</span>
+            <span className="text-[#908fa0]">{isVi ? 'Gia tăng giá trị dự kiến' : 'Projected Net Uplift'}</span>
+            <span className="font-mono text-[#4cd7f6] font-semibold">
+              {isVi ? '+$153,750 Giá trị' : '+$153,750 Value'}
+            </span>
           </div>
         </div>
       </div>
@@ -433,27 +531,29 @@ export default function BudgetOptimizationPage({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#464554]/60">
               <div>
                 <h2 className="text-base font-bold text-[#dfe2f1]">
-                  Channel Budget Distribution &amp; Recommendation
+                  {isVi ? 'Phân bổ & Khuyến nghị ngân sách theo kênh' : 'Channel Budget Distribution & Recommendation'}
                 </h2>
                 <p className="text-xs text-[#c7c4d7] mt-0.5">
-                  Comparison between current active spend and AI-recommended reallocation share.
+                  {isVi
+                    ? 'So sánh giữa chi tiêu hoạt động hiện tại và tỷ trọng tái phân bổ do AI khuyến nghị.'
+                    : 'Comparison between current active spend and AI-recommended reallocation share.'}
                 </p>
               </div>
 
               {/* Timeframe Tabs */}
               <div className="flex items-center bg-[#0a0e18] border border-[#464554] rounded-lg p-1 text-xs font-mono">
-                {['7 Days', '14 Days', '30 Days', 'This Quarter'].map((tab) => (
+                {timeframeOptions.map((tab) => (
                   <button
-                    key={tab}
+                    key={tab.key}
                     type="button"
-                    onClick={() => setTimeframe(tab)}
+                    onClick={() => setTimeframe(tab.key)}
                     className={`px-2.5 py-1 rounded transition-colors cursor-pointer ${
-                      timeframe === tab
+                      timeframe === tab.key
                         ? 'bg-[#262a35] text-[#4cd7f6] font-semibold'
                         : 'text-[#c7c4d7] hover:text-[#dfe2f1]'
                     }`}
                   >
-                    {tab}
+                    {tab.label}
                   </button>
                 ))}
               </div>
@@ -461,66 +561,73 @@ export default function BudgetOptimizationPage({
 
             {/* Channels Comparative Rows */}
             <div className="mt-4 space-y-4">
-              {channels.map((channel) => (
-                <div
-                  key={channel.id}
-                  className="p-3.5 rounded-lg bg-[#0a0e18] border border-[#464554]/60 space-y-2.5"
-                >
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-sm font-semibold text-[#dfe2f1]">{channel.name}</span>
-                        <span className={`text-[10px] font-mono px-2 py-0.5 rounded border uppercase font-bold ${channel.actionTone}`}>
-                          {channel.action}
+              {channels.map((channel) => {
+                const meta = channelMeta[channel.id] || {
+                  name: channel.name,
+                  category: channel.category,
+                  action: channel.action,
+                }
+                return (
+                  <div
+                    key={channel.id}
+                    className="p-3.5 rounded-lg bg-[#0a0e18] border border-[#464554]/60 space-y-2.5"
+                  >
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <span className="text-sm font-semibold text-[#dfe2f1]">{meta.name}</span>
+                          <span className={`text-[10px] font-mono px-2 py-0.5 rounded border uppercase font-bold ${channel.actionTone}`}>
+                            {meta.action}
+                          </span>
+                        </div>
+                        <span className="text-[11px] text-[#908fa0]">{meta.category}</span>
+                      </div>
+
+                      <div className="text-right font-mono text-xs">
+                        <div className="flex items-center gap-2 sm:justify-end">
+                          <span className="text-[#c7c4d7]">${channel.currentSpend.toLocaleString()} ({channel.currentShare}%)</span>
+                          <ArrowRight className="w-3 h-3 text-[#908fa0]" />
+                          <span className="text-[#4cd7f6] font-bold">${channel.recommendedSpend.toLocaleString()} ({channel.recommendedShare}%)</span>
+                        </div>
+                        <span className={`text-[11px] ${channel.delta > 0 ? 'text-[#4cd7f6]' : channel.delta < 0 ? 'text-[#ffb4ab]' : 'text-[#c7c4d7]'}`}>
+                          {channel.delta > 0 ? `+$${channel.delta.toLocaleString()} (+${channel.deltaPercent}%)` : channel.delta < 0 ? `-$${Math.abs(channel.delta).toLocaleString()} (${channel.deltaPercent}%)` : '$0 (0.0%)'}
                         </span>
                       </div>
-                      <span className="text-[11px] text-[#908fa0]">{channel.category}</span>
                     </div>
 
-                    <div className="text-right font-mono text-xs">
-                      <div className="flex items-center gap-2 sm:justify-end">
-                        <span className="text-[#c7c4d7]">${channel.currentSpend.toLocaleString()} ({channel.currentShare}%)</span>
-                        <ArrowRight className="w-3 h-3 text-[#908fa0]" />
-                        <span className="text-[#4cd7f6] font-bold">${channel.recommendedSpend.toLocaleString()} ({channel.recommendedShare}%)</span>
+                    {/* Dual Segment Bar */}
+                    <div className="space-y-1">
+                      <div className="flex justify-between text-[10px] font-mono text-[#908fa0]">
+                        <span>{isVi ? `Phân bổ hiện tại (${channel.currentShare}%)` : `Current Allocation (${channel.currentShare}%)`}</span>
+                        <span>{isVi ? `Mục tiêu khuyến nghị (${channel.recommendedShare}%)` : `Target Recommended (${channel.recommendedShare}%)`}</span>
                       </div>
-                      <span className={`text-[11px] ${channel.delta > 0 ? 'text-[#4cd7f6]' : channel.delta < 0 ? 'text-[#ffb4ab]' : 'text-[#c7c4d7]'}`}>
-                        {channel.delta > 0 ? `+$${channel.delta.toLocaleString()} (+${channel.deltaPercent}%)` : channel.delta < 0 ? `-$${Math.abs(channel.delta).toLocaleString()} (${channel.deltaPercent}%)` : '$0 (0.0%)'}
-                      </span>
+                      <div className="w-full bg-[#171b26] h-2 rounded-full overflow-hidden flex">
+                        <div
+                          className="bg-[#908fa0] h-full"
+                          style={{ width: `${channel.currentShare}%` }}
+                          title={`Current: ${channel.currentShare}%`}
+                        />
+                      </div>
+                      <div className="w-full bg-[#171b26] h-2 rounded-full overflow-hidden flex">
+                        <div
+                          className="bg-[#4cd7f6] h-full"
+                          style={{ width: `${Math.min(100, channel.recommendedShare)}%` }}
+                          title={`Recommended: ${channel.recommendedShare}%`}
+                        />
+                      </div>
                     </div>
                   </div>
-
-                  {/* Dual Segment Bar */}
-                  <div className="space-y-1">
-                    <div className="flex justify-between text-[10px] font-mono text-[#908fa0]">
-                      <span>Current Allocation ({channel.currentShare}%)</span>
-                      <span>Target Recommended ({channel.recommendedShare}%)</span>
-                    </div>
-                    <div className="w-full bg-[#171b26] h-2 rounded-full overflow-hidden flex">
-                      <div
-                        className="bg-[#908fa0] h-full"
-                        style={{ width: `${channel.currentShare}%` }}
-                        title={`Current: ${channel.currentShare}%`}
-                      />
-                    </div>
-                    <div className="w-full bg-[#171b26] h-2 rounded-full overflow-hidden flex">
-                      <div
-                        className="bg-[#4cd7f6] h-full"
-                        style={{ width: `${Math.min(100, channel.recommendedShare)}%` }}
-                        title={`Recommended: ${channel.recommendedShare}%`}
-                      />
-                    </div>
-                  </div>
-                </div>
-              ))}
+                )
+              })}
             </div>
           </div>
 
           {/* Bottom Allocation Bar & Legend */}
           <div className="pt-3 border-t border-[#464554]/60">
             <div className="flex items-center justify-between text-xs font-mono mb-2">
-              <span className="text-[#908fa0]">Portfolio Reallocation Summary</span>
+              <span className="text-[#908fa0]">{isVi ? 'Tóm tắt tái phân bổ danh mục' : 'Portfolio Reallocation Summary'}</span>
               <span className="text-[#dfe2f1] font-semibold">
-                Total: ${totalProposedSpend.toLocaleString()} Normalized
+                {isVi ? `Tổng: $${totalProposedSpend.toLocaleString()} Đã chuẩn hóa` : `Total: $${totalProposedSpend.toLocaleString()} Normalized`}
               </span>
             </div>
             <div className="w-full h-3 rounded-full bg-[#0a0e18] overflow-hidden flex border border-[#464554]">
@@ -555,7 +662,9 @@ export default function BudgetOptimizationPage({
           <div className="space-y-4">
             <div className="flex items-center justify-between pb-2 border-b border-[#464554]/60">
               <div className="flex items-center gap-2">
-                <h2 className="text-base font-bold text-[#dfe2f1]">AI Reallocation Directives</h2>
+                <h2 className="text-base font-bold text-[#dfe2f1]">
+                  {isVi ? 'Chỉ thị tái phân bổ từ AI' : 'AI Reallocation Directives'}
+                </h2>
               </div>
               <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#8083ff]/15 border border-[#8083ff]/30 text-[#8083ff] font-bold uppercase">
                 MARKETING AI
@@ -566,10 +675,12 @@ export default function BudgetOptimizationPage({
             <div className="p-3 rounded-lg bg-[#0a0e18] border border-[#464554]/60 space-y-1.5">
               <div className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#4cd7f6]" />
-                <span className="text-xs font-semibold text-[#dfe2f1]">Scale Meta Advantage+</span>
+                <span className="text-xs font-semibold text-[#dfe2f1]">
+                  {channelMeta.meta.directiveTitle}
+                </span>
               </div>
               <p className="text-xs text-[#c7c4d7] leading-relaxed">
-                Shift capital into Meta Ads. Advantage+ campaigns show highest marginal efficiency with 4.80x projected ROAS.
+                {channelMeta.meta.directiveText}
               </p>
             </div>
 
@@ -577,10 +688,12 @@ export default function BudgetOptimizationPage({
             <div className="p-3 rounded-lg bg-[#0a0e18] border border-[#464554]/60 space-y-1.5">
               <div className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#8083ff]" />
-                <span className="text-xs font-semibold text-[#dfe2f1]">Capture High-Intent Search</span>
+                <span className="text-xs font-semibold text-[#dfe2f1]">
+                  {channelMeta.google.directiveTitle}
+                </span>
               </div>
               <p className="text-xs text-[#c7c4d7] leading-relaxed">
-                Reallocate capital into Google Search to capture high commercial intent non-branded queries. Unfilled impression share exceeds 34%.
+                {channelMeta.google.directiveText}
               </p>
             </div>
 
@@ -588,10 +701,12 @@ export default function BudgetOptimizationPage({
             <div className="p-3 rounded-lg bg-[#0a0e18] border border-[#464554]/60 space-y-1.5">
               <div className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#ffb4ab]" />
-                <span className="text-xs font-semibold text-[#dfe2f1]">Mitigate TikTok Saturation</span>
+                <span className="text-xs font-semibold text-[#dfe2f1]">
+                  {channelMeta.tiktok.directiveTitle}
+                </span>
               </div>
               <p className="text-xs text-[#c7c4d7] leading-relaxed">
-                De-escalate TikTok spend. Creative fatigue index surpassed 68%, pushing blended CPA to $34.20.
+                {channelMeta.tiktok.directiveText}
               </p>
             </div>
 
@@ -599,10 +714,12 @@ export default function BudgetOptimizationPage({
             <div className="p-3 rounded-lg bg-[#0a0e18] border border-[#464554]/60 space-y-1.5">
               <div className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#908fa0]" />
-                <span className="text-xs font-semibold text-[#dfe2f1]">Protect Lifecycle Automations</span>
+                <span className="text-xs font-semibold text-[#dfe2f1]">
+                  {channelMeta.email.directiveTitle}
+                </span>
               </div>
               <p className="text-xs text-[#c7c4d7] leading-relaxed">
-                Maintain Email Marketing spend ceiling at $10,000 as high-yield baseline retention channel (5.20x ROAS).
+                {channelMeta.email.directiveText}
               </p>
             </div>
           </div>
@@ -613,11 +730,13 @@ export default function BudgetOptimizationPage({
               onClick={() => setPage?.('budget-review')}
               className="w-full h-9 bg-[#8083ff] hover:bg-[#6f72f0] text-[#0a0e18] text-xs font-semibold rounded-lg flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
             >
-              <span>Review Recommendation</span>
+              <span>{isVi ? 'Đánh giá đề xuất' : 'Review Recommendation'}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
             <span className="text-[11px] text-[#908fa0] text-center block">
-              Advances allocation proposal to recommendation review
+              {isVi
+                ? 'Chuyển đề xuất phân bổ sang màn hình đánh giá khuyến nghị'
+                : 'Advances allocation proposal to recommendation review'}
             </span>
           </div>
         </div>
@@ -628,10 +747,12 @@ export default function BudgetOptimizationPage({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 className="text-base font-bold text-[#dfe2f1]">
-              Channel Reallocation Details &amp; Variance Matrix
+              {isVi ? 'Chi tiết tái phân bổ kênh & Ma trận sai lệch' : 'Channel Reallocation Details & Variance Matrix'}
             </h2>
             <p className="text-xs text-[#c7c4d7] mt-0.5">
-              Detailed breakdown of channel baseline metrics, optimized projections, and editable proposal figures.
+              {isVi
+                ? 'Phân tích chi tiết các chỉ số cơ sở của kênh, dự báo tối ưu và số liệu đề xuất có thể chỉnh sửa.'
+                : 'Detailed breakdown of channel baseline metrics, optimized projections, and editable proposal figures.'}
             </p>
           </div>
 
@@ -642,7 +763,7 @@ export default function BudgetOptimizationPage({
               className="px-3 py-1.5 rounded bg-[#0a0e18] border border-[#464554] hover:bg-[#262a35] text-[#dfe2f1] text-xs font-mono flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <RotateCcw className="w-3 h-3 text-[#908fa0]" />
-              <span>Reset Allocation</span>
+              <span>{isVi ? 'Đặt lại phân bổ' : 'Reset Allocation'}</span>
             </button>
             <button
               type="button"
@@ -650,14 +771,14 @@ export default function BudgetOptimizationPage({
               className="px-3 py-1.5 rounded bg-[#0a0e18] border border-[#464554] hover:border-[#8083ff] text-[#c0c1ff] text-xs font-mono flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <Save className="w-3 h-3" />
-              <span>Save Draft Allocation</span>
+              <span>{isVi ? 'Lưu bản nháp phân bổ' : 'Save Draft Allocation'}</span>
             </button>
             <button
               type="button"
               onClick={() => setPage?.('budget-review')}
               className="px-3 py-1.5 rounded bg-[#8083ff] hover:bg-[#6f72f0] text-[#0a0e18] text-xs font-bold font-mono flex items-center gap-1.5 transition-colors cursor-pointer"
             >
-              <span>Review Recommendation</span>
+              <span>{isVi ? 'Đánh giá đề xuất' : 'Review Recommendation'}</span>
               <ArrowRight className="w-3 h-3" />
             </button>
           </div>
@@ -668,71 +789,80 @@ export default function BudgetOptimizationPage({
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-[#464554] bg-[#0a0e18]/50 text-[11px] text-[#c7c4d7] font-mono uppercase tracking-wider">
-                <th className="py-3 px-4">Channel &amp; Campaign Type</th>
-                <th className="py-3 px-4">Current Budget</th>
-                <th className="py-3 px-4">Current ROAS</th>
-                <th className="py-3 px-4">Proposed Budget</th>
-                <th className="py-3 px-4">Projected ROAS</th>
-                <th className="py-3 px-4">Net Variance</th>
-                <th className="py-3 px-4 text-right">Recommended Action</th>
+                <th className="py-3 px-4">{isVi ? 'Kênh & Loại chiến dịch' : 'Channel & Campaign Type'}</th>
+                <th className="py-3 px-4">{isVi ? 'Ngân sách hiện tại' : 'Current Budget'}</th>
+                <th className="py-3 px-4">{isVi ? 'ROAS Hiện tại' : 'Current ROAS'}</th>
+                <th className="py-3 px-4">{isVi ? 'Ngân sách đề xuất' : 'Proposed Budget'}</th>
+                <th className="py-3 px-4">{isVi ? 'ROAS Dự kiến' : 'Projected ROAS'}</th>
+                <th className="py-3 px-4">{isVi ? 'Sai lệch thuần' : 'Net Variance'}</th>
+                <th className="py-3 px-4 text-right">{isVi ? 'Hành động khuyến nghị' : 'Recommended Action'}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#464554]/50 text-xs font-mono">
-              {channels.map((row) => (
-                <tr key={row.id} className="hover:bg-[#262a35]/40 transition-colors">
-                  <td className="py-3.5 px-4 font-sans font-medium text-[#dfe2f1]">
-                    <div className="font-semibold">{row.name}</div>
-                    <div className="text-[11px] text-[#908fa0] font-sans">{row.category}</div>
-                  </td>
-                  <td className="py-3.5 px-4 text-[#c7c4d7]">
-                    ${row.currentSpend.toLocaleString()} <span className="text-[#908fa0]">({row.currentShare}%)</span>
-                  </td>
-                  <td className="py-3.5 px-4 text-[#dfe2f1] font-semibold">{row.currentRoas.toFixed(2)}x</td>
-                  <td className="py-3.5 px-4 text-[#4cd7f6] font-bold">
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-[#908fa0] text-xs">$</span>
-                      <label htmlFor={`${budgetInputPrefix}-${row.id}`} className="sr-only">
-                        Proposed budget for {row.name}
-                      </label>
-                      <input
-                        id={`${budgetInputPrefix}-${row.id}`}
-                        type="number"
-                        min="0"
-                        step="500"
-                        value={row.recommendedSpend}
-                        onChange={(e) => handleSpendChange(row.id, e.target.value)}
-                        className="w-24 bg-[#0a0e18] border border-[#464554] hover:border-[#8083ff] focus:border-[#4cd7f6] focus:outline-none rounded px-2 py-1 text-xs font-mono font-bold text-[#4cd7f6]"
-                      />
-                      <span className="text-[#4cd7f6]/70 text-[11px]">({row.recommendedShare}%)</span>
-                    </div>
-                  </td>
-                  <td className="py-3.5 px-4 text-[#4cd7f6] font-bold">{row.projectedRoas.toFixed(2)}x</td>
-                  <td className="py-3.5 px-4 font-semibold">
-                    <span className={row.delta > 0 ? 'text-[#4cd7f6]' : row.delta < 0 ? 'text-[#ffb4ab]' : 'text-[#c7c4d7]'}>
-                      {row.delta > 0 ? `+$${row.delta.toLocaleString()} (+${row.deltaPercent}%)` : row.delta < 0 ? `-$${Math.abs(row.delta).toLocaleString()} (${row.deltaPercent}%)` : '$0 (0.0%)'}
-                    </span>
-                  </td>
-                  <td className="py-3.5 px-4 text-right">
-                    <span className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase border ${row.actionTone}`}>
-                      {row.action}
-                    </span>
-                  </td>
-                </tr>
-              ))}
+              {channels.map((row) => {
+                const meta = channelMeta[row.id] || {
+                  name: row.name,
+                  category: row.category,
+                  action: row.action,
+                }
+                return (
+                  <tr key={row.id} className="hover:bg-[#262a35]/40 transition-colors">
+                    <td className="py-3.5 px-4 font-sans font-medium text-[#dfe2f1]">
+                      <div className="font-semibold">{meta.name}</div>
+                      <div className="text-[11px] text-[#908fa0] font-sans">{meta.category}</div>
+                    </td>
+                    <td className="py-3.5 px-4 text-[#c7c4d7]">
+                      ${row.currentSpend.toLocaleString()} <span className="text-[#908fa0]">({row.currentShare}%)</span>
+                    </td>
+                    <td className="py-3.5 px-4 text-[#dfe2f1] font-semibold">{row.currentRoas.toFixed(2)}x</td>
+                    <td className="py-3.5 px-4 text-[#4cd7f6] font-bold">
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-[#908fa0] text-xs">$</span>
+                        <label htmlFor={`${budgetInputPrefix}-${row.id}`} className="sr-only">
+                          {isVi ? `Ngân sách đề xuất cho ${meta.name}` : `Proposed budget for ${meta.name}`}
+                        </label>
+                        <input
+                          id={`${budgetInputPrefix}-${row.id}`}
+                          type="number"
+                          min="0"
+                          step="500"
+                          value={row.recommendedSpend}
+                          onChange={(e) => handleSpendChange(row.id, e.target.value)}
+                          className="w-24 bg-[#0a0e18] border border-[#464554] hover:border-[#8083ff] focus:border-[#4cd7f6] focus:outline-none rounded px-2 py-1 text-xs font-mono font-bold text-[#4cd7f6]"
+                        />
+                        <span className="text-[#4cd7f6]/70 text-[11px]">({row.recommendedShare}%)</span>
+                      </div>
+                    </td>
+                    <td className="py-3.5 px-4 text-[#4cd7f6] font-bold">{row.projectedRoas.toFixed(2)}x</td>
+                    <td className="py-3.5 px-4 font-semibold">
+                      <span className={row.delta > 0 ? 'text-[#4cd7f6]' : row.delta < 0 ? 'text-[#ffb4ab]' : 'text-[#c7c4d7]'}>
+                        {row.delta > 0 ? `+$${row.delta.toLocaleString()} (+${row.deltaPercent}%)` : row.delta < 0 ? `-$${Math.abs(row.delta).toLocaleString()} (${row.deltaPercent}%)` : '$0 (0.0%)'}
+                      </span>
+                    </td>
+                    <td className="py-3.5 px-4 text-right">
+                      <span className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase border ${row.actionTone}`}>
+                        {meta.action}
+                      </span>
+                    </td>
+                  </tr>
+                )
+              })}
             </tbody>
             <tfoot>
               <tr className="border-t-2 border-[#464554] bg-[#0a0e18]/80 text-xs font-mono font-bold text-[#dfe2f1]">
-                <td className="py-3.5 px-4 font-sans">Total Portfolio Aggregate</td>
+                <td className="py-3.5 px-4 font-sans">{isVi ? 'Tổng hợp toàn bộ danh mục' : 'Total Portfolio Aggregate'}</td>
                 <td className="py-3.5 px-4 text-[#dfe2f1]">${totalCurrentSpend.toLocaleString()} (100%)</td>
                 <td className="py-3.5 px-4 text-[#dfe2f1]">3.42x</td>
                 <td className="py-3.5 px-4 text-[#4cd7f6]">${totalProposedSpend.toLocaleString()}</td>
                 <td className="py-3.5 px-4 text-[#4cd7f6]">4.65x</td>
                 <td className="py-3.5 px-4 text-[#4cd7f6]">
-                  {totalNetDelta === 0 ? '$0 Net Rebalance' : `${totalNetDelta > 0 ? '+' : ''}$${totalNetDelta.toLocaleString()} Net`}
+                  {totalNetDelta === 0
+                    ? (isVi ? '$0 Cân bằng thuần' : '$0 Net Rebalance')
+                    : `${totalNetDelta > 0 ? '+' : ''}$${totalNetDelta.toLocaleString()} Net`}
                 </td>
                 <td className="py-3.5 px-4 text-right">
                   <span className="px-2 py-0.5 rounded bg-[#03b5d3]/15 text-[#4cd7f6] border border-[#03b5d3]/30 text-[10px] uppercase font-bold">
-                    {totalNetDelta === 0 ? '100% Normalized' : 'Custom Delta'}
+                    {totalNetDelta === 0 ? (isVi ? '100% Chuẩn hóa' : '100% Normalized') : (isVi ? 'Sai lệch tùy chỉnh' : 'Custom Delta')}
                   </span>
                 </td>
               </tr>
@@ -745,12 +875,25 @@ export default function BudgetOptimizationPage({
             <span className="flex items-center gap-2">
               <Check className="w-4 h-4 shrink-0" />
               <span>
-                Draft allocation saved locally in Browser Storage at{' '}
-                <strong className="text-[#dfe2f1]">
-                  {new Date(draftSavedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}{' '}
-                  {new Date(draftSavedAt).toLocaleDateString()}
-                </strong>
-                . Changes persist across navigation and page refresh.
+                {isVi ? (
+                  <>
+                    Bản nháp phân bổ đã được lưu cục bộ trong Bộ nhớ trình duyệt lúc{' '}
+                    <strong className="text-[#dfe2f1]">
+                      {new Date(draftSavedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}{' '}
+                      {new Date(draftSavedAt).toLocaleDateString('vi-VN')}
+                    </strong>
+                    . Dữ liệu được bảo lưu qua các lần điều hướng và tải lại trang.
+                  </>
+                ) : (
+                  <>
+                    Draft allocation saved locally in Browser Storage at{' '}
+                    <strong className="text-[#dfe2f1]">
+                      {new Date(draftSavedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}{' '}
+                      {new Date(draftSavedAt).toLocaleDateString()}
+                    </strong>
+                    . Changes persist across navigation and page refresh.
+                  </>
+                )}
               </span>
             </span>
             <button
@@ -758,7 +901,7 @@ export default function BudgetOptimizationPage({
               onClick={() => setPage?.('budget-review')}
               className="text-[#dfe2f1] hover:underline font-bold shrink-0 self-start sm:self-auto cursor-pointer"
             >
-              Review Recommendation &rarr;
+              {isVi ? 'Đánh giá đề xuất →' : 'Review Recommendation →'}
             </button>
           </div>
         )}
@@ -766,6 +909,7 @@ export default function BudgetOptimizationPage({
     </div>
   )
 }
+
 
 BudgetOptimizationPage.propTypes = {
   user: PropTypes.shape({
