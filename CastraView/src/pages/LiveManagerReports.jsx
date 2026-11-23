@@ -3,7 +3,6 @@ import PropTypes from 'prop-types'
 import {
   FileText,
   Download,
-  Calendar,
   CheckCircle2,
   Clock,
   AlertCircle,
@@ -262,9 +261,8 @@ export default function LiveManagerReports({ workspaceId }) {
                         setFrom(e.target.value)
                         setTimeframeMode('custom')
                       }}
-                      className="bg-transparent text-xs text-on-surface font-mono font-medium focus:outline-none w-full"
+                      className="bg-transparent text-xs text-on-surface font-mono font-medium focus:outline-none w-full cursor-pointer [color-scheme:dark]"
                     />
-                    <Calendar className="w-3.5 h-3.5 text-outline pointer-events-none" />
                   </div>
                 </div>
 
@@ -281,9 +279,8 @@ export default function LiveManagerReports({ workspaceId }) {
                         setTo(e.target.value)
                         setTimeframeMode('custom')
                       }}
-                      className="bg-transparent text-xs text-on-surface font-mono font-medium focus:outline-none w-full"
+                      className="bg-transparent text-xs text-on-surface font-mono font-medium focus:outline-none w-full cursor-pointer [color-scheme:dark]"
                     />
-                    <Calendar className="w-3.5 h-3.5 text-outline pointer-events-none" />
                   </div>
                 </div>
               </div>
