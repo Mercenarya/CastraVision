@@ -55,8 +55,8 @@ export default function LiveManagerBudget() {
         projectedRoas: 4.8,
         status: isVi ? 'Đang mở rộng quy mô' : 'Scaling Budget',
         statusType: 'success',
-        color: 'text-secondary',
-        barColor: 'bg-secondary',
+        color: 'text-success',
+        barColor: 'bg-success',
         directive: isVi
           ? 'Hiệu quả chuyển đổi cao. +$7,500 (+16.7%) để đón đầu nhu cầu khách hàng đang gia tăng.'
           : 'High conversion efficiency. +$7,500 (+16.7%) to capture growing customer demand.',
@@ -359,7 +359,7 @@ export default function LiveManagerBudget() {
           </div>
           <div className="mt-4 flex items-baseline gap-2.5">
             <span className="text-3xl font-bold text-on-surface font-sans">$125,000</span>
-            <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-surface-container-lowest text-secondary border border-outline-variant">
+            <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-surface-container-lowest text-success border border-outline-variant">
               +8.5%
             </span>
           </div>
@@ -380,7 +380,7 @@ export default function LiveManagerBudget() {
           </div>
           <div className="mt-4 flex items-baseline gap-2.5">
             <span className="text-3xl font-bold text-on-surface font-sans">3.42x</span>
-            <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-surface-container-lowest text-secondary border border-outline-variant">
+            <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-surface-container-lowest text-success border border-outline-variant">
               +0.28x
             </span>
           </div>
@@ -401,7 +401,7 @@ export default function LiveManagerBudget() {
           </div>
           <div className="mt-4 flex items-baseline gap-2.5">
             <span className="text-3xl font-bold text-primary font-sans">4.65x</span>
-            <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-surface-container-lowest text-primary border border-outline-variant">
+            <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-surface-container-lowest text-success border border-outline-variant">
               {isVi ? '+1.23x Dự kiến' : '+1.23x Projected'}
             </span>
           </div>
@@ -468,7 +468,7 @@ export default function LiveManagerBudget() {
                     </span>
                     <span
                       className={`text-xs font-mono font-semibold px-2 py-0.5 rounded bg-surface-container-lowest border border-outline-variant ${
-                        ch.changeAmount >= 0 ? 'text-secondary' : 'text-error'
+                        ch.changeAmount >= 0 ? 'text-success' : 'text-error'
                       }`}
                     >
                       {ch.changeAmount >= 0 ? '+' : ''}${Math.abs(ch.changeAmount).toLocaleString()} ({ch.changePercent > 0 ? '+' : ''}{ch.changePercent}%)
@@ -639,7 +639,7 @@ export default function LiveManagerBudget() {
                   <td className="py-3.5 px-4">
                     <span
                       className={`font-mono text-xs px-2 py-0.5 rounded bg-surface-container-lowest border border-outline-variant font-semibold ${
-                        ch.changeAmount >= 0 ? 'text-secondary' : 'text-error'
+                        ch.changeAmount >= 0 ? 'text-success' : 'text-error'
                       }`}
                     >
                       {ch.changeAmount >= 0 ? '+' : ''}${Math.abs(ch.changeAmount).toLocaleString()} ({ch.changePercent > 0 ? '+' : ''}{ch.changePercent}%)
@@ -651,7 +651,7 @@ export default function LiveManagerBudget() {
                     <span
                       className={`text-xs px-2 py-0.5 rounded bg-surface-container-lowest border border-outline-variant font-medium ${
                         ch.statusType === 'success'
-                          ? 'text-secondary'
+                          ? 'text-success'
                           : ch.statusType === 'danger'
                             ? 'text-error'
                             : 'text-on-surface-variant'
@@ -675,7 +675,7 @@ export default function LiveManagerBudget() {
                 </td>
                 <td className="py-3 px-4 text-on-surface-variant">3.42x</td>
                 <td className="py-3 px-4 text-primary">4.65x</td>
-                <td className="py-3 px-4 text-secondary font-medium">
+                <td className="py-3 px-4 text-success font-medium">
                   {isVi ? '+1.23x Dự kiến' : '+1.23x Projected'}
                 </td>
               </tr>

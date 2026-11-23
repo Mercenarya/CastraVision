@@ -7,10 +7,8 @@ import { useState, useEffect, useCallback } from 'react'
 import { useLanguage } from '@/hooks/useLanguage'
 import LiveManagerDashboard from './screens/LiveManagerDashboard'
 import LiveAuditLog from './screens/LiveAuditLog'
-import ManagerSearch from './ManagerSearch'
 import { managerSummary } from '../services/marketingManager'
 import { useManagerQuery } from '../hooks/useManagerQuery'
-import WorkflowPerformance from '../leader/screens/WorkflowPerformance'
 import './company-admin.css'
 import MarketingManagerSidebar from './MarketingManagerSidebar'
 import MarketingManagerHeader from './MarketingManagerHeader'
@@ -37,9 +35,7 @@ export default function MarketingManagerLayout({
 }) {
   const [inviteModalOpen, setInviteModalOpen] = useState(false)
   const [notificationTarget, setNotificationTarget] = useState(null)
-  const [headerSearch, setHeaderSearch] = useState('')
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [searchSelection, setSearchSelection] = useState(null)
   const [summaryRevision, setSummaryRevision] = useState(0)
   useEffect(() => {
     const update = () => setSummaryRevision(value => value + 1)
@@ -80,7 +76,6 @@ export default function MarketingManagerLayout({
         : page
 
   function handleNavigate(targetPage) {
-    setSearchSelection(null)
     if (setPage) {
       setPage(targetPage)
     }
@@ -161,8 +156,6 @@ export default function MarketingManagerLayout({
           workspaceName={liveName}
           onNavigate={handleNavigate}
           currentPageTitle={currentTitle}
-          searchValue={headerSearch}
-          onSearchChange={setHeaderSearch}
           user={user}
           onSignOut={onSignOut}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
@@ -177,11 +170,8 @@ export default function MarketingManagerLayout({
         {/* ── PAGE CONTENT CANVAS ── */}
         <main className="flex-1 bg-[#0f131d] overflow-y-auto custom-scrollbar p-6 lg:p-8 space-y-6">
           <div className="max-w-7xl mx-auto space-y-6 w-full">
-            {isLive && <ManagerSearch key={membership.workspaceId} query={headerSearch} workspaceId={membership.workspaceId} onSelect={item => { setSearchSelection(item); setHeaderSearch('') }} />}
-            {searchSelection && (searchSelection.type === 'proposal' ? <WorkflowInbox key={searchSelection.id} initialId={searchSelection.id} /> : <WorkflowPerformance key={searchSelection.id} initialCampaign={searchSelection.id} onCreated={id => setSearchSelection({ type: 'proposal', id })} />)}
-            {!searchSelection && <>
             {/* Screen 1: Marketing Manager Console Dashboard / Overview */}
-            {!searchSelection && (page === 'overview' || page === 'admin') && (isLive ? <LiveManagerDashboard query={summary} membership={membership} user={user} onNavigate={handleNavigate} onInvite={handleOpenInvite} /> : (
+            {(page === 'overview' || page === 'admin') && (isLive ? <LiveManagerDashboard query={summary} membership={membership} user={user} onNavigate={handleNavigate} onInvite={handleOpenInvite} /> : (
               (children && (!Array.isArray(children) || children.some(Boolean)))
                 ? children
                 : (
@@ -288,7 +278,6 @@ export default function MarketingManagerLayout({
             {!['overview', 'admin', 'members', 'roles', 'approvals', 'audit'].includes(page) && (
               children
             )}
-            </>}
           </div>
         </main>
       </div>

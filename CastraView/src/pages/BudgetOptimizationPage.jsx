@@ -366,7 +366,7 @@ export default function BudgetOptimizationPage({
               <span className="text-2xl lg:text-3xl font-mono font-bold text-[#dfe2f1]">
                 ${totalProposedSpend.toLocaleString()}
               </span>
-              <span className="text-xs font-mono text-[#4cd7f6]">+8.5% scale</span>
+              <span className="text-xs font-mono text-success font-semibold">+8.5% scale</span>
             </div>
             <p className="text-xs text-[#c7c4d7] mt-1 font-mono">Baseline: ${totalCurrentSpend.toLocaleString()} trailing period</p>
           </div>
@@ -391,7 +391,7 @@ export default function BudgetOptimizationPage({
           <div className="mt-3">
             <div className="flex items-baseline gap-2">
               <span className="text-2xl lg:text-3xl font-mono font-bold text-[#dfe2f1]">3.42x</span>
-              <span className="text-xs font-mono text-[#8083ff]">+0.28x vs prev</span>
+              <span className="text-xs font-mono text-success font-semibold">+0.28x vs prev</span>
             </div>
             <p className="text-xs text-[#c7c4d7] mt-1 font-mono">Trailing 30-day verified ad returns</p>
           </div>
@@ -414,7 +414,7 @@ export default function BudgetOptimizationPage({
           <div className="mt-3">
             <div className="flex items-baseline gap-2">
               <span className="text-2xl lg:text-3xl font-mono font-bold text-[#4cd7f6]">4.65x</span>
-              <span className="text-xs font-mono text-[#4cd7f6] font-bold">+1.23x Projected</span>
+              <span className="text-xs font-mono text-success font-bold">+1.23x Projected</span>
             </div>
             <p className="text-xs text-[#c7c4d7] mt-1 font-mono">Estimated 30-day optimized return</p>
           </div>

@@ -1,13 +1,12 @@
 /**
  * MarketingManagerHeader.jsx — Shared top header across all Marketing Manager screens
- * Matches the approved Figma layout, typography, breadcrumbs, search, and system indicators.
+ * Matches the approved Figma layout, typography, breadcrumbs, and system indicators.
  */
 
 import { useState, useRef, useEffect } from 'react'
 import { useLanguage } from '@/hooks/useLanguage'
 import { LanguageDropdownSubmenu } from '@/components/LanguageDropdownSubmenu'
 import {
-  IconSearch,
   IconSignOut,
   IconUser,
 } from './ui/Icons'
@@ -15,8 +14,6 @@ import {
 export default function MarketingManagerHeader({
   workspaceName = 'Workspace',
   currentPageTitle = 'Marketing Manager Console',
-  searchValue = '',
-  onSearchChange,
   user,
   onSignOut,
   onOpenMobileMenu,
@@ -121,22 +118,6 @@ export default function MarketingManagerHeader({
 
       {/* Header Actions & Utilities */}
       <div className="flex items-center gap-4 sm:gap-5">
-        {/* Global Search Field (optional) */}
-        {onSearchChange && (
-          <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0a0e18] border border-[#464554]/60 text-xs text-[#c7c4d7] w-64">
-            <IconSearch size={14} className="text-[#908fa0]" />
-            <input
-              type="search"
-              className="bg-transparent border-0 outline-none text-[#dfe2f1] placeholder-[#908fa0] w-full text-xs"
-              placeholder={isVietnamese ? 'Tìm chiến dịch, đề xuất…' : 'Search campaigns, proposals…'}
-              maxLength={120}
-              value={searchValue}
-              onChange={(e) => onSearchChange(e.target.value)}
-              aria-label="Global search"
-            />
-          </div>
-        )}
-
         {/* System Status Indicator */}
         <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0a0e18] border border-[#464554]/60">
           <span className="relative flex h-2 w-2">
