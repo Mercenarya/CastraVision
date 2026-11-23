@@ -204,8 +204,8 @@ export default function MarketingManagerLayout({
         />
 
         {/* ── PAGE CONTENT CANVAS ── */}
-        <main className="flex-1 bg-[#0f131d] overflow-y-auto custom-scrollbar p-6 lg:p-8 space-y-6">
-          <div className="max-w-7xl mx-auto space-y-6 w-full">
+        <main className="min-w-0 flex-1 bg-background overflow-y-auto custom-scrollbar p-4 sm:p-6 lg:p-8 space-y-6">
+          <div className="min-w-0 max-w-7xl mx-auto space-y-6 w-full">
             {isLive && <ManagerSearch key={membership.workspaceId} query={headerSearch} workspaceId={membership.workspaceId} onSelect={item => { setSearchSelection(item); setHeaderSearch('') }} />}
             {searchSelection && (searchSelection.type === 'proposal' ? <WorkflowInbox key={searchSelection.id} initialId={searchSelection.id} /> : <WorkflowPerformance key={searchSelection.id} initialCampaign={searchSelection.id} onCreated={id => setSearchSelection({ type: 'proposal', id })} />)}
             {!searchSelection && <>

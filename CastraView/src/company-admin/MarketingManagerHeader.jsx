@@ -67,14 +67,14 @@ export default function MarketingManagerHeader({
 
   return (
     <header
-      className="h-16 bg-[#171b26] border-b border-[#464554] px-6 flex items-center justify-between flex-shrink-0 z-20"
+      className="h-16 min-w-0 bg-card border-b border-border px-3 sm:px-6 flex items-center justify-between flex-shrink-0 z-20"
       aria-label="Marketing Manager Header"
     >
       {/* Left side: Mobile hamburger & Breadcrumbs */}
-      <div className="flex items-center gap-3">
+      <div className="flex min-w-0 flex-1 items-center gap-3 overflow-hidden">
         <button
           type="button"
-          className="lg:hidden p-1.5 text-[#c7c4d7] hover:text-[#dfe2f1] hover:bg-[#262a35] rounded-md transition-colors cursor-pointer"
+          className="lg:hidden p-1.5 text-[#c7c4d7] hover:text-[#dfe2f1] hover:bg-[#262a35] rounded-md transition-colors cursor-pointer shrink-0"
           onClick={onOpenMobileMenu}
           aria-label="Mở menu điều hướng"
         >
@@ -95,15 +95,15 @@ export default function MarketingManagerHeader({
         </button>
 
         {/* Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] font-medium text-[#c7c4d7]">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] font-medium text-[#c7c4d7] min-w-0">
           <span
-            className="hover:text-[#dfe2f1] cursor-pointer transition-colors"
+            className="hover:text-[#dfe2f1] cursor-pointer transition-colors truncate max-w-[140px] sm:max-w-[200px]"
             onClick={() => onNavigate?.('overview')}
           >
             {workspaceName}
           </span>
           <svg
-            className="w-3.5 h-3.5 text-[#464554]"
+            className="w-3.5 h-3.5 text-[#464554] shrink-0"
             fill="none"
             stroke="currentColor"
             strokeLinecap="round"
@@ -113,15 +113,15 @@ export default function MarketingManagerHeader({
           >
             <polyline points="9 18 15 12 9 6" />
           </svg>
-          <span className="text-[#dfe2f1] font-semibold">{currentPageTitle}</span>
+          <span className="text-[#dfe2f1] font-semibold truncate max-w-[160px] sm:max-w-[240px]">{currentPageTitle}</span>
         </nav>
       </div>
 
       {/* Header Actions & Utilities */}
-      <div className="flex items-center gap-4 sm:gap-5">
+      <div className="flex items-center gap-3 sm:gap-5 shrink-0">
         {/* Global Search Field (optional) */}
         {onSearchChange && (
-          <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0a0e18] border border-[#464554]/60 text-xs text-[#c7c4d7] w-64">
+          <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant/60 text-xs text-on-surface-variant w-44 2xl:w-64 shrink-0">
             <IconSearch size={14} className="text-[#908fa0]" />
             <input
               type="search"
@@ -136,15 +136,15 @@ export default function MarketingManagerHeader({
         )}
 
         {/* System Status Indicator */}
-        <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0a0e18] border border-[#464554]/60">
-          <span className="relative flex h-2 w-2">
+        <div className="hidden 2xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant/60 shrink-0 whitespace-nowrap">
+          <span className="relative flex h-2 w-2 shrink-0">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#03b5d3] opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-[#03b5d3]" />
           </span>
-          <span className="text-[12px] font-medium text-[#c7c4d7]">{t('header.allSystemsNominal')}</span>
+          <span className="text-[12px] font-medium text-[#c7c4d7] whitespace-nowrap">Không gian làm việc</span>
         </div>
 
-        <div className="hidden sm:block h-5 w-px bg-[#464554]" />
+        <div className="hidden md:block h-5 w-px bg-[#464554] shrink-0" />
 
         {/* Notifications Icon Button */}
         {notifications}
@@ -169,7 +169,7 @@ export default function MarketingManagerHeader({
             </div>
             <div className="hidden md:flex flex-col text-left">
               <div className="flex items-center gap-1.5 leading-none">
-                <span className="text-[13px] font-semibold text-[#dfe2f1]">{displayName}</span>
+                <span className="max-w-44 truncate text-[13px] font-semibold text-foreground">{displayName}</span>
                 <span className="px-1.5 py-0.5 rounded bg-[#8083ff]/15 border border-[#8083ff]/30 text-[9px] font-mono font-bold text-[#8083ff] uppercase leading-none">
                   {t('roles.managerBadge')}
                 </span>
