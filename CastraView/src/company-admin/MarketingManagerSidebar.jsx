@@ -48,8 +48,8 @@ export default function MarketingManagerSidebar({
   ]
   return (
     <aside
-      className={`w-[260px] flex-shrink-0 bg-[#171b26] border-r border-[#464554] flex flex-col h-full z-30 select-none ${
-        isDrawer ? 'shadow-2xl' : ''
+      className={`w-[260px] flex-shrink-0 bg-card border-r border-border flex-col h-full z-30 select-none ${
+        isDrawer ? 'flex shadow-2xl' : 'hidden lg:flex'
       }`}
       aria-label="Marketing Manager Navigation"
     >

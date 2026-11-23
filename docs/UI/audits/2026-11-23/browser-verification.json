@@ -1,0 +1,45 @@
+{
+  "browser": "Chrome isolated context",
+  "mobileWidth": 390,
+  "screens": [
+    {
+      "name": "Overview",
+      "documentWidth": 390,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "Audit Log",
+      "documentWidth": 390,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "Budget & ROAS",
+      "documentWidth": 390,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "Reports",
+      "documentWidth": 390,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "Competitor",
+      "documentWidth": 390,
+      "horizontalOverflow": false
+    }
+  ],
+  "reportBrowserExports": [
+    {
+      "format": "csv"
+    },
+    {
+      "format": "pdf",
+      "id": "8c9bbf43-82cb-4f9b-91af-7dcb1d8ed051"
+    }
+  ],
+  "finalConsoleErrorsWarnings": 0,
+  "checkboxComputedStyle": {
+    "display": "flex",
+    "width": "16px"
+  }
+}

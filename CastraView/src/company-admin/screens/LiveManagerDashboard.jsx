@@ -2,15 +2,17 @@ import { useState } from 'react'
 import { Layers } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { MetaAdsHierarchyModal } from '@/components/campaigns/MetaAdsHierarchyModal'
+import ManagerPerformanceOverview from './ManagerPerformanceOverview'
 
 export default function LiveManagerDashboard({ query, membership, user, onNavigate, onInvite }) {
   const [showMetaModal, setShowMetaModal] = useState(false)
   const { data, loading, error, reload } = query
   return <section className="space-y-6">
+    <ManagerPerformanceOverview workspaceName={membership.workspaceName} onNavigate={onNavigate} />
     <div className="flex flex-wrap justify-between gap-4">
       <div>
         <p className="text-info text-sm">QUẢN TRỊ DOANH NGHIỆP</p>
-        <h1 className="text-3xl font-semibold">Marketing Manager Dashboard</h1>
+        <h2 className="text-xl font-semibold">Nhân sự & quản trị doanh nghiệp</h2>
         <p>{membership.workspaceName}</p>
       </div>
       <div className="flex flex-wrap gap-2">

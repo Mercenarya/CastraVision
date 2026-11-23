@@ -67,11 +67,11 @@ export default function MarketingManagerHeader({
 
   return (
     <header
-      className="h-16 bg-[#171b26] border-b border-[#464554] px-6 flex items-center justify-between flex-shrink-0 z-20"
+      className="h-16 min-w-0 bg-card border-b border-border px-3 sm:px-6 flex items-center justify-between flex-shrink-0 z-20"
       aria-label="Marketing Manager Header"
     >
       {/* Left side: Mobile hamburger & Breadcrumbs */}
-      <div className="flex items-center gap-3 min-w-0">
+      <div className="flex min-w-0 flex-1 items-center gap-3 overflow-hidden">
         <button
           type="button"
           className="lg:hidden p-1.5 text-[#c7c4d7] hover:text-[#dfe2f1] hover:bg-[#262a35] rounded-md transition-colors cursor-pointer shrink-0"
@@ -121,7 +121,7 @@ export default function MarketingManagerHeader({
       <div className="flex items-center gap-3 sm:gap-5 shrink-0">
         {/* Global Search Field (optional) */}
         {onSearchChange && (
-          <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0a0e18] border border-[#464554]/60 text-xs text-[#c7c4d7] w-48 xl:w-64 shrink-0">
+          <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant/60 text-xs text-on-surface-variant w-44 2xl:w-64 shrink-0">
             <IconSearch size={14} className="text-[#908fa0] shrink-0" />
             <input
               type="search"
@@ -137,7 +137,7 @@ export default function MarketingManagerHeader({
 
         {/* System Status Indicator */}
         <div
-          className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0a0e18] border border-[#464554]/60 shrink-0 whitespace-nowrap min-w-fit select-none"
+          className="hidden 2xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant/60 shrink-0 whitespace-nowrap min-w-fit select-none"
           style={{ whiteSpace: 'nowrap', minWidth: 'max-content', flexShrink: 0 }}
         >
           <span className="relative flex h-2 w-2 shrink-0">
@@ -152,7 +152,7 @@ export default function MarketingManagerHeader({
           </span>
         </div>
 
-        <div className="hidden lg:block h-5 w-px bg-[#464554] shrink-0" />
+        <div className="hidden 2xl:block h-5 w-px bg-[#464554] shrink-0" />
 
         {/* Notifications Icon Button */}
         {notifications}
@@ -177,7 +177,7 @@ export default function MarketingManagerHeader({
             </div>
             <div className="hidden md:flex flex-col text-left shrink-0">
               <div className="flex items-center gap-1.5 leading-none">
-                <span className="text-[13px] font-semibold text-[#dfe2f1] truncate max-w-[130px]">{displayName}</span>
+                <span className="max-w-44 truncate text-[13px] font-semibold text-foreground">{displayName}</span>
                 <span className="px-1.5 py-0.5 rounded bg-[#8083ff]/15 border border-[#8083ff]/30 text-[9px] font-mono font-bold text-[#8083ff] uppercase leading-none shrink-0">
                   {t('roles.managerBadge')}
                 </span>
