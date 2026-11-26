@@ -137,8 +137,16 @@ export default function MarketingManagerHeader({
 
         {/* System Status Indicator */}
         <div
-          className="hidden 2xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant/60 shrink-0 whitespace-nowrap min-w-fit select-none"
-          style={{ whiteSpace: 'nowrap', minWidth: 'max-content', flexShrink: 0 }}
+          className="hidden 2xl:flex flex-row flex-nowrap items-center gap-2 px-3 py-1.5 rounded-full bg-[#0a0e18] border border-[#464554]/60 shrink-0 whitespace-nowrap select-none"
+          style={{
+            whiteSpace: 'nowrap',
+            width: 'max-content',
+            minWidth: 'max-content',
+            flexShrink: 0,
+            flexDirection: 'row',
+            wordBreak: 'keep-all',
+            overflowWrap: 'normal',
+          }}
         >
           <span className="relative flex h-2 w-2 shrink-0">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#03b5d3] opacity-75" />
@@ -146,7 +154,12 @@ export default function MarketingManagerHeader({
           </span>
           <span
             className="text-[12px] font-medium text-[#c7c4d7] whitespace-nowrap inline-block shrink-0"
-            style={{ whiteSpace: 'nowrap' }}
+            style={{
+              whiteSpace: 'nowrap',
+              width: 'max-content',
+              wordBreak: 'keep-all',
+              overflowWrap: 'normal',
+            }}
           >
             {t('header.allSystemsNominal')}
           </span>

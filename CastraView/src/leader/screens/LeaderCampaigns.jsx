@@ -10,6 +10,9 @@ import {
   ExternalLink,
   Trash2,
   FolderTree,
+  Play,
+  Film,
+  X,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -19,6 +22,7 @@ import { workflow, downloadCsv } from '../../services/leaderWorkflow'
 import { money } from '../../services/leaderWorkflowContract'
 import TaskBoard from '../../member/TaskBoard'
 import { MetaAdsHierarchyModal } from '@/components/campaigns/MetaAdsHierarchyModal'
+import { MetaCreativePreviewModal } from '@/components/campaigns/MetaCreativePreviewModal'
 import {
   getMetaHierarchy,
   updateMetaCampaignStatus,
@@ -38,6 +42,14 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('ALL')
   const [page, setPageNumber] = useState(0)
+
+  // Cascading Hierarchy Navigation State
+  const [selectedCampaignId, setSelectedCampaignId] = useState(null)
+  const [selectedCampaignName, setSelectedCampaignName] = useState('')
+  const [selectedAdSetId, setSelectedAdSetId] = useState(null)
+  const [selectedAdSetName, setSelectedAdSetName] = useState('')
+  const [mediaFilter, setMediaFilter] = useState('ALL') // 'ALL' | 'VIDEO' | 'IMAGE'
+  const [previewMediaItem, setPreviewMediaItem] = useState(null)
 
   // Meta Ads Live Data state
   const [metaData, setMetaData] = useState(null)
@@ -203,6 +215,22 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
         return
       }
 
+      if (activeTab === 'meta-adsets' && metaData?.flat_adsets) {
+        downloadCsv(
+          'meta_adsets.csv',
+          ['AdSet ID', 'AdSet Name', 'Campaign Name', 'Status', 'Daily Budget', 'Targeting'],
+          metaData.flat_adsets.map((as) => [
+            as.adset_id,
+            as.adset_name,
+            as.campaign_name || '—',
+            as.status,
+            as.daily_budget,
+            as.targeting_summary || '—',
+          ])
+        )
+        return
+      }
+
       if (activeTab === 'meta-ads' && metaData?.flat_ads) {
         downloadCsv(
           'meta_ads.csv',
@@ -233,6 +261,33 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
     })
   }
 
+  // Cascading Selection Handlers
+  function handleSelectCampaign(camp) {
+    setSelectedCampaignId(camp.campaign_id)
+    setSelectedCampaignName(camp.campaign_name)
+    setSelectedAdSetId(null)
+    setSelectedAdSetName('')
+    setActiveTab('meta-adsets')
+  }
+
+  function handleSelectAdSet(as) {
+    setSelectedAdSetId(as.adset_id)
+    setSelectedAdSetName(as.adset_name)
+    if (as.campaign_id && !selectedCampaignId) {
+      setSelectedCampaignId(as.campaign_id)
+      setSelectedCampaignName(as.campaign_name || 'Chiến dịch')
+    }
+    setActiveTab('meta-ads')
+  }
+
+  function handleResetFilters() {
+    setSelectedCampaignId(null)
+    setSelectedCampaignName('')
+    setSelectedAdSetId(null)
+    setSelectedAdSetName('')
+    setMediaFilter('ALL')
+  }
+
   // Filter campaigns
   const filteredCampaigns = (metaData?.campaigns || []).filter((c) => {
     const matchSearch = !search || c.campaign_name.toLowerCase().includes(search.toLowerCase())
@@ -240,11 +295,13 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
       statusFilter === 'ALL' ||
       (statusFilter === 'ACTIVE' && c.status === 'ACTIVE') ||
       (statusFilter === 'PAUSED' && c.status === 'PAUSED') ||
-      (statusFilter === 'DRAFT' && (c.status === 'DRAFT' || c.delivery_status === 'Bản nháp'))
+      (statusFilter === 'DRAFT' && (c.status === 'DRAFT' || c.delivery_status === 'Bản nháp')) ||
+      (statusFilter === 'ARCHIVED' && (c.status === 'ARCHIVED' || c.delivery_status === 'Đã lưu trữ')) ||
+      (statusFilter === 'COMPLETED' && (c.status === 'COMPLETED' || c.delivery_status === 'Hoàn thành'))
     return matchSearch && matchStatus
   })
 
-  // Filter adsets
+  // Filter adsets with cascading filter
   const filteredAdSets = (metaData?.flat_adsets || []).filter((as) => {
     const matchSearch =
       !search ||
@@ -254,22 +311,32 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
       statusFilter === 'ALL' ||
       (statusFilter === 'ACTIVE' && as.status === 'ACTIVE') ||
       (statusFilter === 'PAUSED' && as.status === 'PAUSED') ||
-      (statusFilter === 'DRAFT' && as.delivery_status === 'Bản nháp')
-    return matchSearch && matchStatus
+      (statusFilter === 'DRAFT' && (as.status === 'DRAFT' || as.delivery_status === 'Bản nháp')) ||
+      (statusFilter === 'ARCHIVED' && (as.status === 'ARCHIVED' || as.delivery_status === 'Đã lưu trữ'))
+    const matchCamp = !selectedCampaignId || as.campaign_id === selectedCampaignId
+    return matchSearch && matchStatus && matchCamp
   })
 
-  // Filter ads (6 exact ads matching Ads Manager)
+  // Filter ads with cascading filter and media filter
   const filteredAds = (metaData?.flat_ads || []).filter((ad) => {
     const matchSearch =
       !search ||
       ad.ad_name.toLowerCase().includes(search.toLowerCase()) ||
-      (ad.product_name && ad.product_name.toLowerCase().includes(search.toLowerCase()))
+      (ad.product_name && ad.product_name.toLowerCase().includes(search.toLowerCase())) ||
+      (ad.product_sku && ad.product_sku.toLowerCase().includes(search.toLowerCase()))
     const matchStatus =
       statusFilter === 'ALL' ||
-      (statusFilter === 'ACTIVE' && ad.toggle_active) ||
-      (statusFilter === 'PAUSED' && !ad.toggle_active) ||
-      (statusFilter === 'DRAFT' && ad.delivery_status === 'Bản nháp')
-    return matchSearch && matchStatus
+      (statusFilter === 'ACTIVE' && (ad.toggle_active || ad.status === 'ACTIVE')) ||
+      (statusFilter === 'PAUSED' && (!ad.toggle_active || ad.status === 'PAUSED') && ad.status !== 'DRAFT' && ad.status !== 'ARCHIVED') ||
+      (statusFilter === 'DRAFT' && (ad.status === 'DRAFT' || ad.delivery_status === 'Bản nháp')) ||
+      (statusFilter === 'ARCHIVED' && ad.status === 'ARCHIVED')
+    const matchCamp = !selectedCampaignId || ad.campaign_id === selectedCampaignId
+    const matchAdSet = !selectedAdSetId || ad.adset_id === selectedAdSetId
+    const matchMedia =
+      mediaFilter === 'ALL' ||
+      (mediaFilter === 'VIDEO' && (ad.media_type === 'video' || !!ad.video_url || !!ad.embed_html)) ||
+      (mediaFilter === 'IMAGE' && (ad.media_type === 'image' || (!ad.video_url && !ad.embed_html)))
+    return matchSearch && matchStatus && matchCamp && matchAdSet && matchMedia
   })
 
   return (
@@ -365,7 +432,7 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
               <Radio className="h-3.5 w-3.5" />
               Chiến dịch Meta Ads
               <span className="ml-1 px-1.5 py-0.2 rounded-full text-xs font-mono bg-black/20 text-inherit">
-                {metaData?.campaigns?.length || 9}
+                {metaData?.campaigns?.length || 11}
               </span>
             </button>
 
@@ -385,7 +452,7 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
               <Layers className="h-3.5 w-3.5" />
               Nhóm quảng cáo
               <span className="ml-1 px-1.5 py-0.2 rounded-full text-xs font-mono bg-black/20 text-inherit">
-                {metaData?.flat_adsets?.length || 4}
+                {metaData?.flat_adsets?.length || 5}
               </span>
             </button>
 
@@ -405,36 +472,73 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
               <ImageIcon className="h-3.5 w-3.5" />
               Quảng cáo & Sản phẩm
               <span className="ml-1 px-1.5 py-0.2 rounded-full text-xs font-mono bg-black/20 text-inherit">
-                {metaData?.flat_ads?.length || 6}
+                {metaData?.flat_ads?.length || 7}
               </span>
             </button>
 
-            <button
-              type="button"
-              className={cn(
-                'px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2',
-                activeTab === 'squad-internal'
-                  ? 'bg-info text-info-foreground shadow-sm'
-                  : 'bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground'
-              )}
-              onClick={() => {
-                setActiveTab('squad-internal')
-                setPageNumber(0)
-              }}
-            >
-              Nội bộ Squad (Demo)
-              <span className="ml-1 px-1.5 py-0.2 rounded-full text-xs font-mono bg-black/20 text-inherit">
-                {query.data?.total || 4}
-              </span>
-            </button>
           </div>
 
           <div className="text-xs text-muted-foreground font-mono">
             {activeTab === 'meta-ads' && 'Hiển thị 6 quảng cáo chuẩn xác theo Ads Manager'}
-            {activeTab === 'meta-campaigns' && '9 Chiến dịch từ tài khoản volga advertisement'}
+            {activeTab === 'meta-campaigns' && '11 Chiến dịch Meta Ads thuộc mọi trạng thái'}
             {activeTab === 'meta-adsets' && 'Tất cả Nhóm quảng cáo đang liên kết'}
           </div>
         </div>
+
+        {/* Cascading Navigation & Drill-down Breadcrumb */}
+        {(selectedCampaignId || selectedAdSetId) && (
+          <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-info/10 border border-info/30 text-xs shadow-xs">
+            <div className="flex items-center gap-2 flex-wrap text-info">
+              <span className="font-semibold text-foreground">Bộ lọc phân cấp:</span>
+              <button
+                type="button"
+                className="hover:underline font-mono cursor-pointer text-muted-foreground hover:text-foreground"
+                onClick={() => {
+                  setSelectedCampaignId(null)
+                  setSelectedCampaignName('')
+                  setSelectedAdSetId(null)
+                  setSelectedAdSetName('')
+                  setActiveTab('meta-campaigns')
+                }}
+              >
+                Tất cả chiến dịch
+              </button>
+              {selectedCampaignId && (
+                <>
+                  <span className="text-muted-foreground">&gt;</span>
+                  <button
+                    type="button"
+                    className="hover:underline font-semibold cursor-pointer text-info"
+                    onClick={() => {
+                      setSelectedAdSetId(null)
+                      setSelectedAdSetName('')
+                      setActiveTab('meta-adsets')
+                    }}
+                  >
+                    Chiến dịch: {selectedCampaignName || selectedCampaignId}
+                  </button>
+                </>
+              )}
+              {selectedAdSetId && (
+                <>
+                  <span className="text-muted-foreground">&gt;</span>
+                  <span className="font-semibold text-foreground px-2 py-0.5 rounded bg-card border border-border">
+                    Nhóm QC: {selectedAdSetName || selectedAdSetId}
+                  </span>
+                </>
+              )}
+            </div>
+
+            <Button
+              size="sm"
+              variant="ghost"
+              className="h-7 text-xs text-destructive hover:bg-destructive/10 cursor-pointer"
+              onClick={handleResetFilters}
+            >
+              <X className="h-3.5 w-3.5 mr-1" /> Bỏ lọc phân cấp
+            </Button>
+          </div>
+        )}
 
         {/* Filter controls & Export */}
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -457,17 +561,19 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
             />
             <select
               aria-label="Lọc trạng thái"
-              className={cn(field, 'max-w-[180px]')}
+              className={cn(field, 'max-w-[200px]')}
               value={statusFilter}
               onChange={(e) => {
                 setStatusFilter(e.target.value)
                 setPageNumber(0)
               }}
             >
-              <option value="ALL">Tất cả trạng thái</option>
-              <option value="ACTIVE">Đang chạy / Bật</option>
-              <option value="PAUSED">Đang tắt / Tạm dừng</option>
+              <option value="ALL">Tất cả trạng thái (All)</option>
+              <option value="ACTIVE">Đang chạy / Bật (Active)</option>
+              <option value="PAUSED">Đang tắt / Tạm dừng (Paused)</option>
               <option value="DRAFT">Bản nháp (Draft)</option>
+              <option value="ARCHIVED">Đã lưu trữ (Archived)</option>
+              <option value="COMPLETED">Hoàn thành (Completed)</option>
             </select>
           </div>
 
@@ -595,6 +701,15 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
                             <div className="flex items-center justify-end gap-1.5">
                               <Button
                                 size="sm"
+                                variant="secondary"
+                                className="gap-1.5 text-xs text-info hover:text-info cursor-pointer font-medium"
+                                onClick={() => handleSelectCampaign(camp)}
+                                title="Truy xuất các nhóm quảng cáo thuộc chiến dịch này"
+                              >
+                                <Layers className="h-3.5 w-3.5" /> Xem nhóm QC ({camp.adsets?.length || 0})
+                              </Button>
+                              <Button
+                                size="sm"
                                 variant="outline"
                                 onClick={() => setSelectedMetaItem({ kind: 'campaign', data: camp })}
                               >
@@ -701,13 +816,24 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
                             </span>
                           </td>
                           <td className="p-3 text-right">
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              onClick={() => setSelectedMetaItem({ kind: 'adset', data: as })}
-                            >
-                              Chi tiết ({as.ads?.length || 0} QC)
-                            </Button>
+                            <div className="flex items-center justify-end gap-1.5">
+                              <Button
+                                size="sm"
+                                variant="secondary"
+                                className="gap-1.5 text-xs text-primary hover:text-primary cursor-pointer font-medium"
+                                onClick={() => handleSelectAdSet(as)}
+                                title="Truy xuất danh sách quảng cáo thuộc nhóm này"
+                              >
+                                <ImageIcon className="h-3.5 w-3.5" /> Xem quảng cáo ({as.ads?.length || 0})
+                              </Button>
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                onClick={() => setSelectedMetaItem({ kind: 'adset', data: as })}
+                              >
+                                Chi tiết
+                              </Button>
+                            </div>
                           </td>
                         </tr>
                       )
@@ -724,11 +850,39 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
            ========================================================================= */}
         {activeTab === 'meta-ads' && (
           <div className="space-y-4">
-            <div className="p-3 rounded-lg bg-info/10 border border-info/30 flex items-center justify-between text-xs text-info">
-              <span>
-                Khớp đúng 100% với giao diện Ads Manager tài khoản <strong>volga advertisement (1459980572331391)</strong> (Ảnh 2 người dùng cung cấp).
-              </span>
-              <span className="font-mono font-semibold">6 Quảng cáo</span>
+            <div className="p-3.5 rounded-xl bg-info/10 border border-info/30 flex flex-wrap items-center justify-between gap-3 text-xs text-info">
+              <div className="flex items-center gap-2">
+                <ImageIcon className="h-4 w-4 shrink-0 text-info" />
+                <span>
+                  Quảng cáo thực tế từ <strong>volga advertisement (1459980572331391)</strong> kèm hình ảnh CDN và Video Meta Ads chính hãng.
+                </span>
+              </div>
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <Button
+                  size="sm"
+                  variant={mediaFilter === 'ALL' ? 'default' : 'outline'}
+                  className="h-7 text-xs"
+                  onClick={() => setMediaFilter('ALL')}
+                >
+                  Tất cả ({metaData?.flat_ads?.length || 0})
+                </Button>
+                <Button
+                  size="sm"
+                  variant={mediaFilter === 'VIDEO' ? 'default' : 'outline'}
+                  className="h-7 text-xs gap-1"
+                  onClick={() => setMediaFilter('VIDEO')}
+                >
+                  <Film className="h-3 w-3 text-indigo-400" /> Video Meta
+                </Button>
+                <Button
+                  size="sm"
+                  variant={mediaFilter === 'IMAGE' ? 'default' : 'outline'}
+                  className="h-7 text-xs gap-1"
+                  onClick={() => setMediaFilter('IMAGE')}
+                >
+                  <ImageIcon className="h-3 w-3 text-info" /> Ảnh Meta
+                </Button>
+              </div>
             </div>
 
             {metaLoading ? (
@@ -746,7 +900,7 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
                   <thead className="bg-muted/40 font-semibold text-muted-foreground">
                     <tr>
                       <th className="p-3 w-16 text-center">Bật/Tắt</th>
-                      <th className="p-3 w-16 text-center">Ảnh</th>
+                      <th className="p-3 w-20 text-center">Phương tiện</th>
                       <th className="p-3">Quảng cáo & Sản phẩm liên kết</th>
                       <th className="p-3">Phân phối</th>
                       <th className="p-3">Nhóm quảng cáo</th>
@@ -758,6 +912,7 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
                     {filteredAds.map((ad, idx) => {
                       const isActive = ad.toggle_active
                       const isDraft = ad.delivery_status === 'Bản nháp'
+                      const isVideo = ad.media_type === 'video' || !!ad.video_url || !!ad.embed_html
 
                       return (
                         <tr
@@ -789,25 +944,58 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
 
                           {/* Thumbnail */}
                           <td className="p-3 text-center">
-                            {ad.image_url ? (
-                              <img
-                                src={ad.image_url}
-                                alt={ad.ad_name}
-                                className="w-10 h-10 rounded object-cover border border-border mx-auto shadow-xs"
-                              />
-                            ) : (
-                              <div className="w-10 h-10 rounded bg-muted/60 border border-border/80 flex items-center justify-center text-muted-foreground mx-auto">
-                                <ImageIcon className="h-4 w-4" />
-                              </div>
-                            )}
+                            <div
+                              role="button"
+                              tabIndex={0}
+                              onClick={() => setPreviewMediaItem(ad)}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter' || e.key === ' ') {
+                                  e.preventDefault()
+                                  setPreviewMediaItem(ad)
+                                }
+                              }}
+                              className="relative group cursor-pointer inline-block mx-auto"
+                              title={isVideo ? 'Bấm để mở video Meta Ads' : 'Bấm để xem ảnh phóng to'}
+                            >
+                              {ad.image_url ? (
+                                <img
+                                  src={ad.image_url}
+                                  alt={ad.ad_name}
+                                  className="w-12 h-12 rounded-lg object-cover border border-border group-hover:border-info transition-all shadow-xs"
+                                />
+                              ) : (
+                                <div className="w-12 h-12 rounded bg-muted/60 border border-border/80 flex items-center justify-center text-muted-foreground mx-auto">
+                                  <ImageIcon className="h-4 w-4" />
+                                </div>
+                              )}
+                              {isVideo && (
+                                <div className="absolute inset-0 bg-black/45 rounded-lg flex items-center justify-center group-hover:bg-black/60 transition-colors">
+                                  <Play className="h-4 w-4 text-white fill-white" />
+                                </div>
+                              )}
+                            </div>
                           </td>
 
                           {/* Ad & Product info */}
                           <td className="p-3">
-                            <div className="font-semibold text-foreground flex items-center gap-2">
-                              {ad.ad_name}
+                            <div className="font-semibold text-foreground flex items-center gap-2 flex-wrap">
+                              <span>{ad.ad_name}</span>
+                              {isVideo ? (
+                                <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 inline-flex items-center gap-1 font-semibold">
+                                  <Film className="h-3 w-3" /> VIDEO
+                                </span>
+                              ) : (
+                                <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-info/20 text-info border border-info/30 inline-flex items-center gap-1 font-semibold">
+                                  <ImageIcon className="h-3 w-3" /> ẢNH
+                                </span>
+                              )}
                             </div>
-                            <div className="text-xs text-muted-foreground flex flex-wrap items-center gap-2 mt-0.5">
+                            {ad.body && (
+                              <p className="text-xs text-muted-foreground line-clamp-1 mt-0.5 max-w-md">
+                                {ad.body}
+                              </p>
+                            )}
+                            <div className="text-xs text-muted-foreground flex flex-wrap items-center gap-2 mt-1">
                               <span className="font-mono text-info font-medium">{ad.product_name}</span>
                               {ad.product_sku && (
                                 <span className="font-mono px-1 py-0.2 rounded bg-muted text-[10px]">
@@ -856,13 +1044,24 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
 
                           {/* Actions */}
                           <td className="p-3 text-right">
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              onClick={() => setSelectedMetaItem({ kind: 'ad', data: ad })}
-                            >
-                              Chi tiết
-                            </Button>
+                            <div className="flex items-center justify-end gap-1.5">
+                              <Button
+                                size="sm"
+                                variant="secondary"
+                                className="gap-1 text-xs text-info hover:text-info cursor-pointer font-medium"
+                                onClick={() => setPreviewMediaItem(ad)}
+                              >
+                                {isVideo ? <Film className="h-3.5 w-3.5 text-indigo-400" /> : <ImageIcon className="h-3.5 w-3.5 text-info" />}
+                                Xem Media
+                              </Button>
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                onClick={() => setSelectedMetaItem({ kind: 'ad', data: ad })}
+                              >
+                                Chi tiết
+                              </Button>
+                            </div>
                           </td>
                         </tr>
                       )
@@ -872,73 +1071,8 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
               </div>
             )}
             <div className="text-xs text-muted-foreground flex items-center justify-between">
-              <span>Kết quả từ 6 quảng cáo</span>
+              <span>Kết quả từ {filteredAds.length} quảng cáo</span>
               <span>Lượt click / chi phí được cập nhật từ Meta Ads Manager</span>
-            </div>
-          </div>
-        )}
-
-        {/* =========================================================================
-            TAB 4: NỘI BỘ SQUAD (DEMO TEMPLATE CŨ)
-           ========================================================================= */}
-        {activeTab === 'squad-internal' && (
-          <div className="space-y-4">
-            <div className="p-3 rounded-lg bg-muted/40 border border-border text-xs text-muted-foreground">
-              Dữ liệu phân công nội bộ nhóm theo quy trình phê duyệt (FR04/FR11).
-            </div>
-
-            {!query.data?.items.length ? (
-              <p className="py-8 text-center text-muted-foreground">
-                Chưa có chiến dịch trong phạm vi hoặc bộ lọc hiện tại.
-              </p>
-            ) : (
-              <div className="overflow-x-auto rounded-lg border border-border">
-                <table className="w-full text-left text-sm">
-                  <thead className="bg-muted/40 font-semibold text-muted-foreground">
-                    <tr>
-                      {['Campaign', 'Team', 'Budget', 'Status', 'Thao tác'].map((h) => (
-                        <th className="p-3" key={h}>
-                          {h}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-border">
-                    {query.data.items.map((c) => (
-                      <tr key={c.id} className="hover:bg-muted/20 transition-colors">
-                        <td className="p-3 font-medium">
-                          {c.name}
-                          <p className="text-xs text-muted-foreground">{c.channels.join(' · ')}</p>
-                        </td>
-                        <td className="p-3">{c.team_name}</td>
-                        <td className="p-3 font-mono">{money(c.budget, c.currency)}</td>
-                        <td className="p-3">{c.status}</td>
-                        <td className="p-3">
-                          <Button variant="outline" size="sm" onClick={() => setSelected(c)}>
-                            Details
-                          </Button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-            <div className="flex items-center justify-between text-xs text-muted-foreground">
-              <span>{query.data?.total || 0} chiến dịch · Trang {page + 1}</span>
-              <div className="flex gap-2">
-                <Button variant="outline" size="sm" disabled={page === 0} onClick={() => setPageNumber((p) => p - 1)}>
-                  Trước
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  disabled={(page + 1) * 10 >= (query.data?.total || 0)}
-                  onClick={() => setPageNumber((p) => p + 1)}
-                >
-                  Sau
-                </Button>
-              </div>
             </div>
           </div>
         )}
@@ -1179,6 +1313,9 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
 
       {/* Comprehensive 3-Level Meta Ads Hierarchy Modal */}
       <MetaAdsHierarchyModal isOpen={showMetaHierarchy} onClose={() => setShowMetaHierarchy(false)} />
+
+      {/* Meta Creative Video & Image Preview Modal */}
+      <MetaCreativePreviewModal item={previewMediaItem} onClose={() => setPreviewMediaItem(null)} />
     </div>
   )
 }

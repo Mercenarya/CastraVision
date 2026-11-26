@@ -3,9 +3,12 @@ import { api } from './api'
 /**
  * Lấy danh sách phân cấp Meta Ads kèm bộ lọc trạng thái (Active, Paused, Draft, Archived, All)
  */
-export async function getMetaHierarchy({ status = 'ALL', mock = false, signal } = {}) {
+export async function getMetaHierarchy({ status = 'ALL', campaign_id, adset_id, media_type, mock = false, signal } = {}) {
   const query = new URLSearchParams()
   if (status && status !== 'ALL') query.set('status', status)
+  if (campaign_id) query.set('campaign_id', campaign_id)
+  if (adset_id) query.set('adset_id', adset_id)
+  if (media_type && media_type !== 'ALL') query.set('media_type', media_type)
   if (mock) query.set('mock', '1')
 
   const url = `marketing/meta-hierarchy/${query.toString() ? `?${query.toString()}` : ''}`
