@@ -1,0 +1,180 @@
+{
+  "run": "DEMO-EMPLOYEE-GREENSTEP-20261128",
+  "workspaceId": "42f901f0-39d5-443b-a951-a10f55e9cddc",
+  "createdIds": {
+    "campaign": "bd5faf16-7d3e-48bc-80b9-4a538cb9b137",
+    "strategy": "7fa65c65-baa0-4a4a-b0f2-c86c34ee74d8",
+    "content-0": "0375b36f-63aa-4669-a9e6-eaf74474ce4c",
+    "content-1": "485c3190-34d3-4121-999f-e14badfc2608",
+    "content-2": "b28b761f-1599-4ad0-943d-4e647f2e879c",
+    "content-3": "0d1d66a3-dcd2-440e-b639-120c470a5659",
+    "content-4": "eb3e7535-75ba-4c20-b4a7-5a52109f9243",
+    "content-5": "72068bb6-c01e-43de-8faa-2599abd2cb3a",
+    "content-6": "4cae6bea-4c7f-4241-acab-e86b0b15c8c0",
+    "content-7": "8fe55305-d285-4def-87fd-c7e0be95748d",
+    "task-0": "258c99a7-7c7b-4c1e-9c95-d8820cc0afca",
+    "task-1": "bdd80a97-0a26-46f8-85ed-e7ac5728ea95",
+    "task-2": "0e9ee18d-2f07-4943-ac70-9aa3e5cdb7fe",
+    "task-3": "724f0235-ce8b-4591-b9c1-c152803432c6",
+    "task-4": "34f5c27d-980e-42c3-b933-9d7a562f93bb",
+    "task-5": "835913ca-f04f-4ca6-bb30-27e490558ff7"
+  },
+  "newCampaign": {
+    "id": "bd5faf16-7d3e-48bc-80b9-4a538cb9b137",
+    "name": "GreenStep Eco — Employee QA DEMO 20261128",
+    "budget": 45000000,
+    "status": "draft",
+    "team_id": "6bfd2764-f0e9-4195-8fcd-6f8b63959308",
+    "channels": [
+      "Meta",
+      "Google Ads",
+      "TikTok"
+    ],
+    "currency": "VND",
+    "created_at": "2026-11-27T18:40:35.770428+00:00",
+    "created_by": "97cf2f6d-dd60-4b1b-bf10-bd8a2cf3e32d",
+    "request_id": "312093d4-b8d9-57f0-a67a-b7f3d90781c8",
+    "allocations": {
+      "Meta": 15000000.0,
+      "TikTok": 15000000.0,
+      "Google Ads": 15000000.0
+    },
+    "workspace_id": "42f901f0-39d5-443b-a951-a10f55e9cddc"
+  },
+  "ownProposalTotal": 20,
+  "ownTasksTotal": 13,
+  "readNotificationId": "6b813ea1-3d75-40ac-a6ea-f1678f822523",
+  "resubmitted": true,
+  "after": {
+    "project": "oviqgptccjjdaaqxabwv",
+    "workspaceId": "42f901f0-39d5-443b-a951-a10f55e9cddc",
+    "workspaceName": "GreenStep Việt Nam — Demo",
+    "verifiedRoles": {
+      "manager": "admin",
+      "leader": "manager",
+      "employee": "member"
+    },
+    "teams": [
+      {
+        "id": "098c7141-f2c6-4381-a07f-7fc50587172e",
+        "name": "Nghiên cứu thị trường — DEMO"
+      },
+      {
+        "id": "6bfd2764-f0e9-4195-8fcd-6f8b63959308",
+        "name": "Nội dung & Sáng tạo"
+      },
+      {
+        "id": "57aab5bd-7a44-4edf-bf88-e098590102e2",
+        "name": "Quảng cáo & Hiệu suất — DEMO"
+      }
+    ],
+    "memberCount": 9,
+    "roleCounts": {
+      "member": 6,
+      "manager": 2,
+      "admin": 1
+    },
+    "campaignCount": 6,
+    "campaigns": [
+      {
+        "id": "bd5faf16-7d3e-48bc-80b9-4a538cb9b137",
+        "name": "GreenStep Eco — Employee QA DEMO 20261128",
+        "teamId": "6bfd2764-f0e9-4195-8fcd-6f8b63959308",
+        "currency": "VND",
+        "channels": [
+          "Meta",
+          "Google Ads",
+          "TikTok"
+        ]
+      },
+      {
+        "id": "be891232-7e7d-4446-801f-e1e73a39325a",
+        "name": "DEMO-LEADER-GREENSTEP-20261127 — Eco đa kênh",
+        "teamId": "6bfd2764-f0e9-4195-8fcd-6f8b63959308",
+        "currency": "VND",
+        "channels": [
+          "Meta",
+          "Google Ads",
+          "TikTok"
+        ]
+      },
+      {
+        "id": "04eeaaeb-4ca8-4db1-aa46-91f69453558f",
+        "name": "Super Vision of H.derma : The Joy of the beauty mixture",
+        "teamId": "098c7141-f2c6-4381-a07f-7fc50587172e",
+        "currency": "VND",
+        "channels": [
+          "Meta"
+        ]
+      },
+      {
+        "id": "b38a972e-804a-459f-91b5-bbae07887958",
+        "name": "GreenStep Eco — Nghiên cứu thông điệp DEMO",
+        "teamId": "098c7141-f2c6-4381-a07f-7fc50587172e",
+        "currency": "VND",
+        "channels": [
+          "Meta",
+          "Google Ads"
+        ]
+      },
+      {
+        "id": "76b35b1d-aba7-49f3-bacf-7c4ce3ab9b97",
+        "name": "GreenStep Eco — Tiếp cận khách hàng DEMO",
+        "teamId": "57aab5bd-7a44-4edf-bf88-e098590102e2",
+        "currency": "VND",
+        "channels": [
+          "Meta",
+          "Google Ads"
+        ]
+      },
+      {
+        "id": "27d8154d-3271-4abb-b508-68e8b689fa41",
+        "name": "Ra mắt giày GreenStep Eco — Demo",
+        "teamId": "6bfd2764-f0e9-4195-8fcd-6f8b63959308",
+        "currency": "VND",
+        "channels": [
+          "Meta",
+          "Google Ads"
+        ]
+      }
+    ],
+    "taskSummary": {
+      "total": 27,
+      "active": 21,
+      "overdue": 3,
+      "completed": 6
+    },
+    "proposalCount": 30,
+    "proposalStatesInLoadedPage": {
+      "pending": 16,
+      "rejected": 3,
+      "approved": 8,
+      "revision_requested": 3
+    },
+    "currentAnalytics": {
+      "from": "2026-10-29",
+      "to": "2026-11-27",
+      "currency": "VND",
+      "rowCount": 270,
+      "spend": 53834123.0,
+      "revenue": 251310000.0,
+      "conversions": 3762,
+      "roas": 4.66822873663234,
+      "cpa": 14309.974215842636
+    },
+    "note": "Read-only hosted preflight. No roles, accounts, memberships or business rows changed."
+  },
+  "profileRoundTrip": "PASS: UI saved a temporary demo display name; Supabase Auth and public.profiles matched; original name restored and read back",
+  "cleanup": "Manifest IDs only. No automatic deletion performed.",
+  "additionalUiQa": {
+    "count": 1,
+    "id": "2830f48d-8dae-4516-ae39-0cfe0aa2c4ad",
+    "title": "DEMO-EMPLOYEE-GREENSTEP-20261128 — UI QA bản nháp",
+    "status": "draft",
+    "version": 1,
+    "campaignId": "bd5faf16-7d3e-48bc-80b9-4a538cb9b137",
+    "bodyStored": true,
+    "createdViaBrowser": true
+  },
+  "ownProposalTotalAfterUiQa": 21
+}

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="499.27559055118115" height="385" preserveAspectRatio="xMinYMin meet" viewBox="0 0 499 385" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="499.27559055118115" height="385"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-385)" style="clip-path: url(#clip)">
+		<g transform="">
+			<polyline points="72 230, 72 300" style="stroke: rgb(32%,39%,47%); stroke-linecap: butt; stroke-width: 0.8; fill: None; fill-rule: evenodd;"/>
+			<polygon points="72 300, 69.7 295, 74.3 295" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,39%,47%); fill-rule: evenodd;"/>
+			<rect x="56.536376953125" y="267.0" width="30.92724609375" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="59.536376953125" y="270.0" style="font-family: Body; font-size: 6.5px;fill: rgb(32%,39%,47%); stroke:none;" transform="translate(0,540) scale(1,-1)">1 : many</text>
+			<polyline points="145 200, 240 200, 240 335, 354.2756 335" style="stroke: rgb(32%,39%,47%); stroke-linecap: butt; stroke-width: 0.8; fill: None; fill-rule: evenodd;"/>
+			<polygon points="354.2756 335, 349.2756 337.3, 349.2756 332.7" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,39%,47%); fill-rule: evenodd;"/>
+			<rect x="224.536376953125" y="269.5" width="30.92724609375" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="227.536376953125" y="272.5" style="font-family: Body; font-size: 6.5px;fill: rgb(32%,39%,47%); stroke:none;" transform="translate(0,545) scale(1,-1)">1 : many</text>
+			<polyline points="414 230, 414 300" style="stroke: rgb(32%,39%,47%); stroke-linecap: butt; stroke-width: 0.8; fill: None; fill-rule: evenodd;"/>
+			<polygon points="414 300, 411.7 295, 416.3 295" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,39%,47%); fill-rule: evenodd;"/>
+			<rect x="398.536376953125" y="267.0" width="30.92724609375" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="401.536376953125" y="270.0" style="font-family: Body; font-size: 6.5px;fill: rgb(32%,39%,47%); stroke:none;" transform="translate(0,540) scale(1,-1)">1 : many</text>
+			<polyline points="72 70, 72 150" style="stroke: rgb(32%,39%,47%); stroke-linecap: butt; stroke-width: 0.8; fill: None; fill-rule: evenodd;"/>
+			<polygon points="72 150, 69.7 145, 74.3 145" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,39%,47%); fill-rule: evenodd;"/>
+			<rect x="56.536376953125" y="112.0" width="30.92724609375" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="59.536376953125" y="115.0" style="font-family: Body; font-size: 6.5px;fill: rgb(32%,39%,47%); stroke:none;" transform="translate(0,230) scale(1,-1)">1 : many</text>
+			<polyline points="145 40, 165 40, 165 120, 414 120, 414 150" style="stroke: rgb(32%,39%,47%); stroke-linecap: butt; stroke-width: 0.8; fill: None; fill-rule: evenodd;"/>
+			<polygon points="414 150, 411.7 145, 416.3 145" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,39%,47%); fill-rule: evenodd;"/>
+			<rect x="149.536376953125" y="82.0" width="30.92724609375" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="152.536376953125" y="85.0" style="font-family: Body; font-size: 6.5px;fill: rgb(32%,39%,47%); stroke:none;" transform="translate(0,170) scale(1,-1)">1 : many</text>
+			<polyline points="246 70, 246 275, 107 275, 107 300" style="stroke: rgb(32%,39%,47%); stroke-linecap: butt; stroke-width: 0.8; fill: None; fill-rule: evenodd;"/>
+			<polygon points="107 300, 104.7 295, 109.3 295" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,39%,47%); fill-rule: evenodd;"/>
+			<rect x="163.562744140625" y="277.0" width="25.87451171875" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="166.562744140625" y="280.0" style="font-family: Body; font-size: 6.5px;fill: rgb(32%,39%,47%); stroke:none;" transform="translate(0,560) scale(1,-1)">1 : 0..1</text>
+			<polyline points="480 70, 480 300" style="stroke: rgb(32%,39%,47%); stroke-linecap: butt; stroke-width: 0.8; fill: None; fill-rule: evenodd;"/>
+			<polygon points="480 300, 477.7 295, 482.3 295" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,39%,47%); fill-rule: evenodd;"/>
+			<rect x="467.062744140625" y="187.0" width="25.87451171875" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="470.062744140625" y="190.0" style="font-family: Body; font-size: 6.5px;fill: rgb(32%,39%,47%); stroke:none;" transform="translate(0,380) scale(1,-1)">1 : 0..1</text>
+			<rect x="0" y="300" width="145" height="70" rx="4" ry="4" style="stroke: rgb(55%,61%,64%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="0" y="350" width="145" height="20" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(62%,77%,84%); fill-rule: evenodd;"/>
+			<rect x="0" y="300" width="145" height="7" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(85%,85%,85%); fill-rule: evenodd;"/>
+			<text x="6" y="357" style="font-family: BodyBold; font-size: 7.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,714) scale(1,-1)">auth.users</text>
+			<text x="6" y="338" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,676) scale(1,-1)">PK id</text>
+			<text x="6" y="327" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,654) scale(1,-1)">verified email</text>
+			<rect x="354.27559055118115" y="300" width="145.0" height="70" rx="4" ry="4" style="stroke: rgb(55%,61%,64%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="354.27559055118115" y="350" width="145.0" height="20" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(62%,77%,84%); fill-rule: evenodd;"/>
+			<rect x="354.27559055118115" y="300" width="145.0" height="7" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(85%,85%,85%); fill-rule: evenodd;"/>
+			<text x="360.27559055118115" y="357" style="font-family: BodyBold; font-size: 7.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,714) scale(1,-1)">workspaces</text>
+			<text x="360.27559055118115" y="338" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,676) scale(1,-1)">PK id</text>
+			<rect x="0" y="150" width="145" height="80" rx="4" ry="4" style="stroke: rgb(55%,61%,64%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="0" y="210" width="145" height="20" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(62%,77%,84%); fill-rule: evenodd;"/>
+			<rect x="0" y="150" width="145" height="7" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(85%,85%,85%); fill-rule: evenodd;"/>
+			<text x="6" y="217" style="font-family: BodyBold; font-size: 7.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,434) scale(1,-1)">workspace_join_requests</text>
+			<text x="6" y="198" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,396) scale(1,-1)">PK id</text>
+			<text x="6" y="187" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,374) scale(1,-1)">FK applicant_id -&gt; Auth</text>
+			<text x="6" y="176" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,352) scale(1,-1)">FK workspace / Team</text>
+			<text x="6" y="165" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,330) scale(1,-1)">status + reviewer</text>
+			<rect x="354.27559055118115" y="150" width="145.0" height="80" rx="4" ry="4" style="stroke: rgb(55%,61%,64%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="354.27559055118115" y="210" width="145.0" height="20" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(62%,77%,84%); fill-rule: evenodd;"/>
+			<rect x="354.27559055118115" y="150" width="145.0" height="7" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(85%,85%,85%); fill-rule: evenodd;"/>
+			<text x="360.27559055118115" y="217" style="font-family: BodyBold; font-size: 7.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,434) scale(1,-1)">workspace_invitations</text>
+			<text x="360.27559055118115" y="198" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,396) scale(1,-1)">PK id</text>
+			<text x="360.27559055118115" y="187" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,374) scale(1,-1)">FK inviter / accepter</text>
+			<text x="360.27559055118115" y="176" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,352) scale(1,-1)">FK workspace / Team</text>
+			<text x="360.27559055118115" y="165" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,330) scale(1,-1)">role, delivery state</text>
+			<rect x="0" y="0" width="145" height="70" rx="4" ry="4" style="stroke: rgb(55%,61%,64%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="0" y="50" width="145" height="20" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(62%,77%,84%); fill-rule: evenodd;"/>
+			<rect x="0" y="0" width="145" height="7" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(85%,85%,85%); fill-rule: evenodd;"/>
+			<text x="6" y="57" style="font-family: BodyBold; font-size: 7.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,114) scale(1,-1)">membership_notifications</text>
+			<text x="6" y="38" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,76) scale(1,-1)">PK id</text>
+			<text x="6" y="27" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,54) scale(1,-1)">FK request / invitation</text>
+			<text x="6" y="16" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,32) scale(1,-1)">FK recipient -&gt; Auth</text>
+			<rect x="177.13779527559058" y="0" width="145.0" height="70" rx="4" ry="4" style="stroke: rgb(55%,61%,64%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="177.13779527559058" y="50" width="145.0" height="20" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(62%,77%,84%); fill-rule: evenodd;"/>
+			<rect x="177.13779527559058" y="0" width="145.0" height="7" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(85%,85%,85%); fill-rule: evenodd;"/>
+			<text x="183.13779527559058" y="57" style="font-family: BodyBold; font-size: 7.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,114) scale(1,-1)">password_setup</text>
+			<text x="183.13779527559058" y="38" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,76) scale(1,-1)">PK/FK user_id -&gt; Auth</text>
+			<text x="183.13779527559058" y="27" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,54) scale(1,-1)">completed: boolean</text>
+			<rect x="354.27559055118115" y="0" width="145.0" height="70" rx="4" ry="4" style="stroke: rgb(55%,61%,64%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="354.27559055118115" y="50" width="145.0" height="20" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(62%,77%,84%); fill-rule: evenodd;"/>
+			<rect x="354.27559055118115" y="0" width="145.0" height="7" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(85%,85%,85%); fill-rule: evenodd;"/>
+			<text x="360.27559055118115" y="57" style="font-family: BodyBold; font-size: 7.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,114) scale(1,-1)">recruitment_settings*</text>
+			<text x="360.27559055118115" y="38" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,76) scale(1,-1)">PK/FK workspace_id</text>
+			<text x="360.27559055118115" y="27" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,54) scale(1,-1)">directory opt-in</text>
+		</g>
+	</g>
+</svg>

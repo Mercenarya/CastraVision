@@ -1,14 +1,15 @@
 import { useState } from 'react'
 import MemberLayout from './MemberLayout'
-import { MemberDashboardView } from './ui/MemberDashboardView'
+import EmployeeOverviewLive from './ui/EmployeeOverviewLive'
 import EmployeeCampaigns from './screens/EmployeeCampaigns'
 import EmployeeReferences from './screens/EmployeeReferences'
-import WorkflowStudio from '../leader/WorkflowStudio'
-import WorkflowInbox from '../leader/WorkflowInbox'
-import SettingsPage from '../pages/SettingsPage'
+import EmployeeStudio from './screens/EmployeeStudio'
+import EmployeeSubmissions from './screens/EmployeeSubmissions'
+import EmployeeNotifications from './screens/EmployeeNotifications'
+import EmployeeSettings from './screens/EmployeeSettings'
 import { useEmployeeOverview } from '../hooks/useEmployeeOverview'
 import { useAuth } from '../auth/AuthContext'
-import TaskBoard from './TaskBoard'
+import EmployeeTasks from './screens/EmployeeTasks'
 
 export default function EmployeeWorkspace({ user, profile, page, setPage, logout }) {
   const auth = useAuth()
@@ -19,15 +20,15 @@ export default function EmployeeWorkspace({ user, profile, page, setPage, logout
   function openProposal(id) { setSelectedProposal(id); setPage('submissions') }
   function openTask(id) { setSelectedTask(id); setPage('tasks') }
   return <MemberLayout user={user} profile={profile} workspaceId={auth.workspaceId} page={page} setPage={navigate} logout={logout} unreadCount={query.data?.notifications?.unreadCount} taskCount={query.data?.tasks?.summary.active}>
-    <main className="space-y-5 p-4 text-foreground md:p-6">
-      {page === 'overview' && <MemberDashboardView {...query} onRefresh={query.refresh} onOpenPage={navigate} onOpenProposal={openProposal} onOpenTask={openTask} />}
-      {(page === 'tasks' || page === 'emp-tasks') && <TaskBoard key={selectedTask || 'tasks'} initialId={selectedTask} onOpenProposal={openProposal} />}
-      {(page === 'assigned-campaigns' || page === 'campaigns') && <EmployeeCampaigns />}
-      {(page === 'submissions' || page === 'reports') && <WorkflowInbox key={selectedProposal || 'list'} initialId={selectedProposal} mine />}
-      {page === 'content' && <WorkflowStudio kind="content" />}
-      {page === 'strategy' && <EmployeeReferences />}
-      {page === 'notifications' && <WorkflowInbox key="notifications" mine mode="notifications" onSelectTask={openTask} />}
-      {page === 'profile' && <SettingsPage user={user} actorRole="member" membership={auth.membership} profile={profile} />}
+    <main className="min-w-0 space-y-5 text-foreground [--muted:var(--leader-overview-border)] [--card:var(--leader-overview-card)] [--border:var(--leader-overview-border)] [--background:var(--employee-inset)] [--muted-foreground:var(--leader-overview-muted)] [&_input]:max-w-full [&_select]:max-w-full [&_textarea]:max-w-full [&_input]:bg-background! [&_select]:bg-background! [&_textarea]:bg-background!">
+      {page === 'overview' && <EmployeeOverviewLive {...query} onRefresh={query.refresh} onOpenPage={navigate} onOpenProposal={openProposal} onOpenTask={openTask} />}
+      {(page === 'tasks' || page === 'emp-tasks') && <EmployeeTasks key={selectedTask || 'tasks'} initialId={selectedTask} onOpenProposal={openProposal} onChanged={query.refresh} onBack={()=>navigate('overview')} />}
+      {(page === 'assigned-campaigns' || page === 'campaigns') && <EmployeeCampaigns onBack={()=>navigate('overview')} />}
+      {(page === 'submissions' || page === 'reports') && <EmployeeSubmissions key={selectedProposal || 'list'} initialId={selectedProposal} onChanged={query.refresh} onBack={()=>navigate('overview')} />}
+      {page === 'content' && <EmployeeStudio onChanged={query.refresh} onSubmissions={()=>navigate('submissions')} onBack={()=>navigate('overview')} />}
+      {page === 'strategy' && <EmployeeReferences onBack={()=>navigate('overview')} />}
+      {page === 'notifications' && <EmployeeNotifications onOpenProposal={openProposal} onOpenTask={openTask} onChanged={query.refresh} onBack={()=>navigate('overview')} />}
+      {page === 'profile' && <EmployeeSettings user={user} membership={auth.membership} profile={profile} context={query.data?.context} onBack={()=>navigate('overview')} />}
     </main>
   </MemberLayout>
 }
