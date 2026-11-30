@@ -16,6 +16,7 @@ import {
 } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
 import { changeAccountPassword } from '@/services/accountSecurityService'
+import { cn } from '@/lib/utils'
 
 /**
  * AccountSecurityTab
@@ -27,6 +28,7 @@ export function AccountSecurityTab({
   membership,
   notify,
   onUserUpdate,
+  passwordOnly = false,
 }) {
   const { t } = useLanguage()
   const formatError = useWorkflowError()
@@ -276,7 +278,7 @@ export function AccountSecurityTab({
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       {/* ─── CARD 1: Personal Information (7 Columns) ─────────────────────────── */}
-      <section className="lg:col-span-7 bg-[#1c1f2a] rounded-xl border border-[#464554] overflow-hidden flex flex-col shadow-sm">
+      {!passwordOnly && <section className="lg:col-span-7 bg-[#1c1f2a] rounded-xl border border-[#464554] overflow-hidden flex flex-col shadow-sm">
         {/* Card Header */}
         <div className="px-6 py-4 flex items-center justify-between bg-[#171b26]/60 border-b border-[#464554]">
           <div className="flex items-center gap-3">
@@ -450,10 +452,10 @@ export function AccountSecurityTab({
             </div>
           </form>
         </div>
-      </section>
+      </section>}
 
       {/* ─── CARD 2: Authentication & Password (5 Columns) ────────────────────── */}
-      <section className="lg:col-span-5 bg-[#1c1f2a] rounded-xl border border-[#464554] overflow-hidden flex flex-col shadow-sm">
+      <section className={cn('rounded-xl border border-border bg-card overflow-hidden flex flex-col shadow-sm', passwordOnly ? 'lg:col-span-12' : 'lg:col-span-5')}>
         {/* Card Header */}
         <div className="px-6 py-4 flex items-center justify-between bg-[#171b26]/60 border-b border-[#464554]">
           <div className="flex items-center gap-3">
@@ -654,6 +656,7 @@ AccountSecurityTab.propTypes = {
   membership: PropTypes.object,
   notify: PropTypes.func,
   onUserUpdate: PropTypes.func,
+  passwordOnly: PropTypes.bool,
 }
 
 export default AccountSecurityTab

@@ -1,0 +1,50 @@
+[
+  {
+    "keyword": "Biti's Hunter",
+    "research": {
+      "schemaVersion": 1,
+      "observedOn": "2026-11-30",
+      "website": "https://bitis.com.vn/",
+      "market": "Việt Nam · giày thể thao và thời trang",
+      "positioning": "Hunter được giới thiệu theo hướng thời trang trẻ; đây là định vị do doanh nghiệp công bố.",
+      "products": [{"name": "Hunter Nam EZ Fit Đen HSM014700DEN", "price": 930000, "currency": "VND", "sourceUrl": "https://bitis.com.vn/products/giay-the-thao-biti-s-hunter-nam-ez-fit-mau-den-hsm014700den", "priceNote": "Giá hiển thị gồm VAT tại ngày thu thập; không đại diện toàn thương hiệu."}],
+      "findings": [
+        {"topic": "Định vị thương hiệu", "detail": "Trang doanh nghiệp mô tả việc tái định vị Hunter sang thời trang trẻ từ tháng 10/2024.", "sourceUrl": "https://bitis.com.vn/pages/corporate/", "basis": "company_statement"},
+        {"topic": "Thông tin sản phẩm", "detail": "Trang EZ Fit giới thiệu vải mesh, công nghệ Nosew và đế IP. Chưa kiểm chứng độc lập trải nghiệm sử dụng.", "sourceUrl": "https://bitis.com.vn/products/giay-the-thao-biti-s-hunter-nam-ez-fit-mau-den-hsm014700den", "basis": "company_statement"}
+      ],
+      "opportunities": [{"detail": "GreenStep nên mô tả tình huống sử dụng và vật liệu cụ thể, rồi thử nghiệm thông điệp; chưa đủ dữ liệu kết luận lợi thế cạnh tranh.", "sourceUrls": ["https://bitis.com.vn/pages/corporate/"]}]
+    }
+  },
+  {
+    "keyword": "Ananas",
+    "research": {
+      "schemaVersion": 1,
+      "observedOn": "2026-11-30",
+      "website": "https://ananas.vn/",
+      "market": "Việt Nam · giày casual / sneaker",
+      "positioning": "Danh mục công khai tổ chức theo dòng giày, kiểu dáng và phụ kiện.",
+      "products": [{"name": "Basas Evergreen - Low Top / Evergreen", "price": 580000, "currency": "VND", "sourceUrl": "https://ananas.vn/product-list/?attribute=basas&category=&gender=", "priceNote": "Giá của một sản phẩm trên danh mục tại ngày thu thập; không phải giá trung bình."}],
+      "findings": [
+        {"topic": "Danh mục và giá mẫu", "detail": "Danh mục Basas hiển thị Evergreen Low Top giá 580.000 VND; có các kiểu Low Top, High Top và Slip-on.", "sourceUrl": "https://ananas.vn/product-list/?attribute=basas&category=&gender=", "basis": "observed_listing"},
+        {"topic": "Phạm vi tuyên bố vật liệu", "detail": "Lót giày ADI001 được giới thiệu là Ortholite Recycled Foam. Không suy rộng thành toàn bộ giày Ananas dùng vật liệu tái chế.", "sourceUrl": "https://ananas.vn/product-detail/adi001/", "basis": "company_statement"}
+      ],
+      "opportunities": [{"detail": "GreenStep có thể thử trang nội dung theo nhu cầu phối đồ và công bố vật liệu cho từng SKU, thay vì tuyên bố chung cho cả thương hiệu.", "sourceUrls": ["https://ananas.vn/product-list/?attribute=basas&category=&gender=", "https://ananas.vn/product-detail/adi001/"]}]
+    }
+  },
+  {
+    "keyword": "Allbirds",
+    "research": {
+      "schemaVersion": 1,
+      "observedOn": "2026-11-30",
+      "website": "https://www.allbirds.com/",
+      "market": "Website Hoa Kỳ · giày thường ngày",
+      "positioning": "Trang Cruiser nhấn mạnh tiện nghi hằng ngày, đồng thời mô tả vật liệu sản phẩm.",
+      "products": [{"name": "Men's Cruiser · Medium Grey", "price": 105, "currency": "USD", "sourceUrl": "https://www.allbirds.com/products/mens-cruiser-medium-grey", "priceNote": "Website Hoa Kỳ; giá hiển thị USD, final sale. Không quy đổi sang VND hoặc khẳng định mọi size còn hàng."}],
+      "findings": [
+        {"topic": "Vật liệu được công bố", "detail": "Cruiser mô tả thân giày pha TENCEL lyocell, lớp lót pha merino và đế EVA SweetFoam có nguồn gốc mía. Đây là thông tin từ thương hiệu.", "sourceUrl": "https://www.allbirds.com/products/mens-cruiser-medium-grey", "basis": "company_statement"},
+        {"topic": "Giá và điều kiện bán", "detail": "Trang sản phẩm hiển thị 105 USD và điều kiện final sale; tình trạng mua phụ thuộc lựa chọn sản phẩm.", "sourceUrl": "https://www.allbirds.com/products/mens-cruiser-medium-grey", "basis": "observed_listing"}
+      ],
+      "opportunities": [{"detail": "Với thông điệp Eco, GreenStep cần bằng chứng vật liệu cho sản phẩm của mình trước khi truyền thông; không dùng dữ liệu Allbirds làm chứng nhận cho GreenStep.", "sourceUrls": ["https://www.allbirds.com/products/mens-cruiser-medium-grey"]}]
+    }
+  }
+]

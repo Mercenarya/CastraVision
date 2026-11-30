@@ -15,6 +15,22 @@ const campaign = { id: 'campaign-a', name: 'GreenStep Demo Campaign', team_name:
 const analytics = { rowCount: 2, currency: 'VND', spend: 500, revenue: 0, conversions: 0, cpa: null, roas: 0, campaignCount: 1, pendingCount: 3, channels: [{ channel: 'facebook', spend: 500, revenue: 0, conversions: 0, roas: 0, cpa: null }] }
 const props = { context: { workspace: { name: 'GreenStep' }, teams: [{ name: 'Demo Team' }] }, overview: true, setPage: vi.fn(), onSelect: vi.fn() }
 
+it('exposes campaign/date controls before the budget cards without a collapsed disclosure', async () => {
+  render(<LeaderLivePerformance {...props} overview={false} />)
+  const filters = await screen.findByRole('region', { name: 'Bộ lọc hiệu suất' })
+  expect(filters.querySelector('select')).toBeInTheDocument()
+  expect(filters.closest('details')).toBeNull()
+  await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Chiến dịch' }), 'campaign-a')
+  await waitFor(() => expect(workflow).toHaveBeenCalledWith('analytics', expect.objectContaining({ campaignId: 'campaign-a' }), expect.any(Object)))
+  expect(await screen.findByText('GreenStep Demo Campaign')).toBeInTheDocument()
+})
+
+it('explains an empty date range instead of leaving a blank performance dashboard', async () => {
+  workflow.mockImplementation(async command => command === 'analytics' ? { ...analytics, rowCount: 0, channels: [] } : { items: [campaign], total: 1 })
+  render(<LeaderLivePerformance {...props} overview={false} />)
+  expect(await screen.findByText(/Không có dữ liệu hiệu suất trong khoảng ngày đang chọn/)).toBeInTheDocument()
+})
+
 beforeEach(() => {
   vi.clearAllMocks()
   localStorage.setItem('castravision_language', 'vi')
@@ -67,6 +83,8 @@ it('opens the exact pending proposal and preserves search focus during server re
   await userEvent.type(search, 'Green')
   expect(search).toHaveFocus()
   expect(search).toHaveValue('Green')
+  expect(workflow.mock.calls.filter(([command,params])=>command==='proposals' && params.search==='Green')).toHaveLength(0)
+  await userEvent.keyboard('{Enter}')
   await waitFor(() => expect(workflow).toHaveBeenCalledWith('proposals', expect.objectContaining({ search: 'Green', offset: 0 }), expect.any(Object)))
 })
 

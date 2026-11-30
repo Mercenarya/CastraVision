@@ -39,6 +39,8 @@ test('Employee submission filters always retain mine and reset pagination instea
   fireEvent.click(screen.getByRole('button',{name:'Next'}))
   await waitFor(()=>expect(workflow).toHaveBeenCalledWith('proposals',expect.objectContaining({mine:true,offset:10}),expect.anything()))
   fireEvent.change(screen.getByRole('textbox'),{target:{value:'needle'}})
+  expect(workflow.mock.calls.some(([command,params])=>command==='proposals'&&params.search==='needle')).toBe(false)
+  fireEvent.keyDown(screen.getByRole('textbox'),{key:'Enter'})
   await waitFor(()=>expect(workflow).toHaveBeenCalledWith('proposals',expect.objectContaining({mine:true,offset:0,search:'needle'}),expect.anything()))
 })
 

@@ -20,6 +20,16 @@ beforeEach(() => {
 })
 
 describe('approval queue explicit search', () => {
+  it.each([false, true])('uses keyboard Enter without a Search button (mine=%s)', async mine => {
+    const user = userEvent.setup()
+    mount({ mine })
+    const input = await screen.findByRole('textbox')
+    await user.type(input, 'Eco')
+    expect(workflow).toHaveBeenCalledTimes(1)
+    expect(screen.queryByRole('button', { name: /^Search$/ })).not.toBeInTheDocument()
+    await user.keyboard('{Enter}')
+    await waitFor(() => expect(workflow.mock.calls.at(-1)[1]).toMatchObject({ search: 'Eco', mine }))
+  })
   it('repeats the same search to discover a newly submitted proposal without broadening scope', async () => {
     const user = userEvent.setup()
     mount()
@@ -53,12 +63,12 @@ describe('approval queue explicit search', () => {
     expect(onSelect).toHaveBeenCalledWith(row.id)
   })
 
-  it('search button applies the input; export uses the displayed query; reset clears draft and applied search', async () => {
+  it('Enter applies the input; export uses the displayed query; reset clears draft and applied search', async () => {
     const user = userEvent.setup()
     mount()
     const input = await screen.findByRole('textbox')
     await user.type(input, 'DEMO29')
-    await user.click(screen.getByRole('button', { name: /^Search$/ }))
+    await user.keyboard('{Enter}')
     await waitFor(() => expect(workflow.mock.calls.at(-1)[1]).toMatchObject({ search: 'DEMO29' }))
     const calls = workflow.mock.calls.length
     await user.clear(input)

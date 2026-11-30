@@ -6,12 +6,13 @@ import WorkflowStudio from '../../leader/WorkflowStudio'
 import { useWorkflowQuery } from '../../hooks/useLeaderWorkflow'
 import EmployeePage from '../components/EmployeePage'
 import EmployeeStatusBadge from '../components/EmployeeStatusBadge'
+import EmployeeStrategyBrief from '../components/EmployeeStrategyBrief'
 
 function ReferenceDetail({ id, onBack }) {
   const { t } = useLanguage()
   const query = useWorkflowQuery('proposal', { id })
   const approved = query.data?.status === 'approved' && query.data?.target_type === 'strategy'
-  return <WorkflowPanel title={t('employeeFlow.referenceTitle')} query={query}><Button variant="outline" onClick={onBack}>{t('employeeFlow.back')}</Button>{query.data && (approved ? <><h2 className="text-xl font-bold">{query.data.title}</h2><p>{query.data.payload?.strategy?.message}</p><p>{query.data.payload?.strategy?.rationale}</p><p>{t('employeeFlow.source')}: {query.data.payload?.provider}</p>{query.data.payload?.warning && <p className="text-warning">{query.data.payload.warning}</p>}</> : <p role="alert">{t('employeeFlow.referenceUnavailable')}</p>)}</WorkflowPanel>
+  return <WorkflowPanel title={t('employeeFlow.referenceTitle')} query={query}><Button variant="outline" onClick={onBack}>{t('employeeFlow.back')}</Button>{query.data && (approved ? <EmployeeStrategyBrief proposal={query.data} /> : <p role="alert">{t('employeeFlow.referenceUnavailable')}</p>)}</WorkflowPanel>
 }
 
 export default function EmployeeReferences({ onBack }) {

@@ -38,7 +38,6 @@ export default function LeaderApprovalQueue({ mine = false, canExport = true, re
     <WorkflowPanel title={mine ? t('employeeFlow.yourProposals') : t('employeeFlow.scopedQueue')} action={exporter}>
       <form role="search" className="flex flex-wrap gap-3" onSubmit={searchRows}>
         <input aria-label={t('employeeFlow.searchProposal')} placeholder={t('employeeFlow.searchTitle')} className={field} value={searchInput} onChange={e => setSearchInput(e.target.value)} />
-        <Button type="submit">{t('common.search')}</Button>
         <select aria-label={t('employeeFlow.proposalKind')} className={field} value={kind} onChange={e => { setKind(e.target.value); setPage(0) }}><option value="">{t('employeeFlow.allKinds')}</option>{Object.keys(KIND_LABELS).map(key => <option key={key} value={key}>{t('employeeFlow.kind.' + key)}</option>)}</select>
         <select aria-label={t('employeeFlow.proposalStatus')} className={field} value={status} onChange={e => { setStatus(e.target.value); setPage(0) }}><option value="">{t('employeeFlow.allStatuses')}</option>{Object.keys(STATUS_LABELS).map(key => <option key={key} value={key}>{t('employeeFlow.status.' + key)}</option>)}</select>
         <Button type="button" variant="outline" onClick={() => { setSearchInput(''); setSearch(''); setKind(''); setStatus(''); setPage(0) }}>{t('employeeFlow.reset')}</Button>

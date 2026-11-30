@@ -4,6 +4,7 @@ Reuse private demo identities; never print keys/passwords/tokens or read .env.
 Business writes, when requested, must use the existing user-scoped runtime API.
 """
 import argparse
+import os
 import collections
 import json
 import re
@@ -56,13 +57,11 @@ class GreenStepSession:
         state = json.loads((Path.home()/'Documents/CastraVision-demo-GreenStep-20261121.json').read_text(encoding='utf-8'))
         if state.get('project') != REF or state.get('workspaceId') != WS:
             raise RuntimeError('Private manifest project/workspace mismatch')
-        # Reuse the application's committed public Auth configuration, without
-        # requesting management/service credentials or reading any environment file.
-        source = (ROOT/'CastraView/src/lib/supabase.js').read_text(encoding='utf-8')
-        match = re.search(r"const DEFAULT_SUPABASE_KEY\s*=\s*'([^']+)'",source)
-        if not match:
-            raise RuntimeError('Application public Auth configuration unavailable')
-        self.public = match.group(1)
+        # Operator-provided process configuration only; never read an environment
+        # file or depend on credentials embedded in committed frontend code.
+        self.public = (os.environ.get('SUPABASE_PUBLISHABLE_KEY') or os.environ.get('VITE_SUPABASE_PUBLISHABLE_KEY') or os.environ.get('SUPABASE_ANON_KEY') or '').strip()
+        if not self.public:
+            raise RuntimeError('Set SUPABASE_PUBLISHABLE_KEY in the process environment before running demo scripts')
         self.http = httpx.Client(timeout=45)
         self.tokens = {}
         self.identities = {}

@@ -1,4 +1,21 @@
 const en = {
+  leaderSettings: {
+    profileScope: 'Only your personal profile is editable here. Roles, Teams and company configuration are managed by authorized users.',
+    fullName: 'Full name', avatarUrl: 'Avatar URL (HTTPS)', avatarPreview: 'Avatar preview',
+    avatarHint: 'Use a public HTTPS URL pointing directly to an image. This is a preview; save your profile to apply it. If the image cannot load, your initials are shown.',
+    saveProfile: 'Save profile', profileSaved: 'Profile saved.',
+  },
+  employeeStrategy: {
+    title: 'Campaign strategy brief', audience: 'Target audience', objective: 'Marketing objective',
+    needs: 'Customer needs and pain points', requirements: 'Content requirements', solution: 'Proposed approach',
+    deliverables: 'Required deliverables', message: 'Key message', rationale: 'Strategy rationale',
+    tone: 'Brand tone of voice', cta: 'Desired action', kpis: 'Metrics and evaluation criteria',
+    constraints: 'Constraints and facts to confirm', channels: 'Strategy channels and allocation', sources: 'Information sources',
+    missing: 'Not yet provided in the approved strategy.',
+    demoNotice: 'Illustrative project data. The audience, needs and approach are demo assumptions, not verified customer research.',
+    demoSource: 'Manually authored demonstration brief',
+    allocationNotice: 'Planned allocation in the approved strategy, not actual ad spend or an instruction to change budgets.',
+  },
   employeeLive: {
     activeTasks: 'Active tasks', completedTasks: 'Completed tasks', priorityTasks: 'Priority tasks',
     noTasks: 'No active assigned tasks.', tasksUnavailable: 'Task data is unavailable.', openTask: 'Open task', assignedBy: 'Assigned by', noDeadline: 'No deadline',
@@ -421,7 +438,7 @@ const en = {
     "workspaceAnnouncementsDescription": "Company announcements and administrator policy updates.",
     "productUpdates": "Product and feature updates",
     "productUpdatesDescription": "Notifications about product improvements, features and release fixes.",
-    "prefsScope": "Preferences are stored on this device and browser, separately for each account.",
+    "prefsScope": "Preferences currently stay in this browser per account; they do not sync to Supabase or change server notification/email delivery.",
     "savePrefs": "Save preferences",
     "personalReset": "Unsaved changes reverted.",
     "nameRequired": "Full name is required.",
@@ -632,6 +649,7 @@ const en = {
     "campaignReadOnly": "Read only. Employees cannot create or modify campaigns.",
     "assignedCampaigns": "Campaigns in assigned teams",
     "searchCampaign": "Search campaigns",
+    "searchOnEnter": "Type a name, then press Enter on your keyboard to search.",
     "noCampaigns": "No campaigns match your scope or filters.",
     "viewDetail": "View details",
     "referenceTitle": "Strategy reference",
