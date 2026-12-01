@@ -62,3 +62,4 @@ gunicorn==23.0.0
 PyJWT[crypto]==2.15.1
 TikTok-Business-API==1.9
 google-auth-oauthlib==1.4.1
+langchain-nvidia-ai-endpoints

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import PropTypes from 'prop-types'
 import MiniLabel from '@/components/MiniLabel'
 import PageHeading from '@/components/PageHeading'
+import { AgentContentAssistant } from '@/components/campaigns/AgentContentAssistant'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { NativeSelect } from '@/components/ui/native-select'
@@ -67,6 +68,20 @@ export default function ContentPage({ result, profile, setPage, notify }) {
         <p className="mt-0.5 leading-normal">
           Đây là bản nháp nội dung theo mẫu, chưa phải hệ thống sinh nội dung AI chuyên biệt. Hãy biên tập và kiểm tra trước khi đăng.
         </p>
+      </div>
+
+      <div className="mb-6">
+        <AgentContentAssistant
+          channel={channels[0] || 'Meta'}
+          tone={tone}
+          campaignName={profile?.business_name || ''}
+          applyLabel={`Áp dụng vào kênh ${channels[0] || 'Meta'}`}
+          onApplyContent={(text) => {
+            const targetChannel = channels[0] || 'Meta'
+            setEdits((prev) => ({ ...prev, [targetChannel]: text }))
+            notify(`Đã áp dụng nội dung AI vào kênh ${targetChannel}.`)
+          }}
+        />
       </div>
 
       {!result ? (

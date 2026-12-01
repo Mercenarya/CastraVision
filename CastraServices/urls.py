@@ -1,6 +1,7 @@
 from django.urls import path
 
 from . import (
+    agent_api,
     auth_api,
     campaign_api,
     employee_api,
@@ -58,6 +59,7 @@ urlpatterns = [
     ),
     path("health/", views.health, name="health"),
     path("strategies/generate/", views.strategy_generate, name="strategy-generate"),
+    path("agent/content-gen/", agent_api.content_gen_agent, name="agent-content-gen"),
     path("supabase/test/", views.supabase_test, name="supabase-test"),
     path("auth/csrf/", auth_api.retired_password_endpoint, name="csrf"),
     path("auth/session/", auth_api.session, name="session"),
