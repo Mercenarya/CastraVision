@@ -1,0 +1,21 @@
+{
+  "container": "supabase_db_CastraVision-brand-clean-test",
+  "file": "supabase\\tests\\16_brand_safety_rules.test.sql",
+  "rollbackOnly": true,
+  "pass": true,
+  "passedAssertions": 11,
+  "tap": [
+    "ok 1 - Rules are saved per workspace profile",
+    "ok 2 - MM saves real rules",
+    "ok 3 - Invalid direct REST config rejected by constraint",
+    "ok 4 - String boolean rejected",
+    "ok 5 - Duplicate literal rules rejected",
+    "ok 6 - Employee reads saved own-workspace rules",
+    "ok 7 - Employee direct writes affect no row",
+    "ok 8 - Foreign rules remain private",
+    "ok 9 - Leader cannot overwrite MM rules",
+    "ok 10 - Rule changes audited with MM actor",
+    "ok 11 - Inactive hides rules from previously issued JWT",
+    "1..11"
+  ]
+}

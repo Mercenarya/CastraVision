@@ -246,7 +246,10 @@ export default function MarketingManagerLayout({
             {page === 'roles' && (
               <RoleManagementScreen
                 members={members}
-                workspace={workspace}
+                  roleCounts={isLive ? summary.data : undefined}
+                  countsPending={isLive && !summary.data}
+                  countsError={isLive ? summary.error : null}
+                  workspace={isLive ? { id: liveWorkspaceId, name: liveName } : workspace}
                 onNavigate={handleNavigate}
                 notify={notify}
               />

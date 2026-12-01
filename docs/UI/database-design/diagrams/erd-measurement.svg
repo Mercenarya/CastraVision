@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="499.27559055118115" height="390" preserveAspectRatio="xMinYMin meet" viewBox="0 0 499 390" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="499.27559055118115" height="390"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-390)" style="clip-path: url(#clip)">
+		<g transform="">
+			<polyline points="72 230, 72 300" style="stroke: rgb(32%,39%,47%); stroke-linecap: butt; stroke-width: 0.8; fill: None; fill-rule: evenodd;"/>
+			<polygon points="72 300, 69.7 295, 74.3 295" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,39%,47%); fill-rule: evenodd;"/>
+			<rect x="56.536376953125" y="267.0" width="30.92724609375" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="59.536376953125" y="270.0" style="font-family: Body; font-size: 6.5px;fill: rgb(32%,39%,47%); stroke:none;" transform="translate(0,540) scale(1,-1)">1 : many</text>
+			<polyline points="414 230, 414 300" style="stroke: rgb(32%,39%,47%); stroke-linecap: butt; stroke-width: 0.8; fill: None; fill-rule: evenodd;"/>
+			<polygon points="414 300, 411.7 295, 416.3 295" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,39%,47%); fill-rule: evenodd;"/>
+			<rect x="398.536376953125" y="267.0" width="30.92724609375" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="401.536376953125" y="270.0" style="font-family: Body; font-size: 6.5px;fill: rgb(32%,39%,47%); stroke:none;" transform="translate(0,540) scale(1,-1)">1 : many</text>
+			<polyline points="354.2756 200, 250 200, 250 335, 145 335" style="stroke: rgb(32%,39%,47%); stroke-linecap: butt; stroke-width: 0.8; fill: None; fill-rule: evenodd;"/>
+			<polygon points="145 335, 150 332.7, 150 337.3" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,39%,47%); fill-rule: evenodd;"/>
+			<rect x="234.536376953125" y="269.5" width="30.92724609375" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="237.536376953125" y="272.5" style="font-family: Body; font-size: 6.5px;fill: rgb(32%,39%,47%); stroke:none;" transform="translate(0,545) scale(1,-1)">1 : many</text>
+			<polyline points="10 70, 10 300" style="stroke: rgb(32%,39%,47%); stroke-linecap: butt; stroke-width: 0.8; fill: None; fill-rule: evenodd;"/>
+			<polygon points="10 300, 7.7 295, 12.3 295" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,39%,47%); fill-rule: evenodd;"/>
+			<rect x="-2.937255859375" y="187.0" width="25.87451171875" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="0.062744140625" y="190.0" style="font-family: Body; font-size: 6.5px;fill: rgb(32%,39%,47%); stroke:none;" transform="translate(0,380) scale(1,-1)">1 : 0..1</text>
+			<polyline points="246 70, 246 275, 107 275, 107 300" style="stroke: rgb(32%,39%,47%); stroke-linecap: butt; stroke-width: 0.8; fill: None; fill-rule: evenodd;"/>
+			<polygon points="107 300, 104.7 295, 109.3 295" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,39%,47%); fill-rule: evenodd;"/>
+			<rect x="161.036376953125" y="277.0" width="30.92724609375" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="164.036376953125" y="280.0" style="font-family: Body; font-size: 6.5px;fill: rgb(32%,39%,47%); stroke:none;" transform="translate(0,560) scale(1,-1)">1 : many</text>
+			<polyline points="480 70, 480 95, 335 95, 335 260, 125 260, 125 300" style="stroke: rgb(32%,39%,47%); stroke-linecap: butt; stroke-width: 0.8; fill: None; fill-rule: evenodd;"/>
+			<polygon points="125 300, 122.7 295, 127.3 295" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,39%,47%); fill-rule: evenodd;"/>
+			<rect x="319.536376953125" y="179.5" width="30.92724609375" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="322.536376953125" y="182.5" style="font-family: Body; font-size: 6.5px;fill: rgb(32%,39%,47%); stroke:none;" transform="translate(0,365) scale(1,-1)">1 : many</text>
+			<polyline points="145 190, 175 190, 175 120, 72 120, 72 70" style="stroke: rgb(32%,39%,47%); stroke-linecap: butt; stroke-width: 0.8; fill: None; fill-rule: evenodd; stroke-dasharray: 3, 3;"/>
+			<polygon points="72 70, 74.3 75, 69.7 75" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,39%,47%); fill-rule: evenodd;"/>
+			<rect x="147.6123046875" y="157.0" width="54.775390625" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="150.6123046875" y="160.0" style="font-family: Body; font-size: 6.5px;fill: rgb(32%,39%,47%); stroke:none;" transform="translate(0,320) scale(1,-1)">source reference</text>
+			<rect x="0" y="300" width="145" height="70" rx="4" ry="4" style="stroke: rgb(55%,61%,64%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="0" y="350" width="145" height="20" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(62%,77%,84%); fill-rule: evenodd;"/>
+			<rect x="0" y="300" width="145" height="7" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(85%,85%,85%); fill-rule: evenodd;"/>
+			<text x="6" y="357" style="font-family: BodyBold; font-size: 7.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,714) scale(1,-1)">workspaces</text>
+			<text x="6" y="338" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,676) scale(1,-1)">PK id</text>
+			<rect x="354.27559055118115" y="300" width="145.0" height="70" rx="4" ry="4" style="stroke: rgb(55%,61%,64%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="354.27559055118115" y="350" width="145.0" height="20" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(62%,77%,84%); fill-rule: evenodd;"/>
+			<rect x="354.27559055118115" y="300" width="145.0" height="7" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(85%,85%,85%); fill-rule: evenodd;"/>
+			<text x="360.27559055118115" y="357" style="font-family: BodyBold; font-size: 7.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,714) scale(1,-1)">campaigns</text>
+			<text x="360.27559055118115" y="338" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,676) scale(1,-1)">PK id</text>
+			<text x="360.27559055118115" y="327" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,654) scale(1,-1)">currency</text>
+			<rect x="354.27559055118115" y="150" width="145.0" height="80" rx="4" ry="4" style="stroke: rgb(55%,61%,64%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="354.27559055118115" y="210" width="145.0" height="20" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(62%,77%,84%); fill-rule: evenodd;"/>
+			<rect x="354.27559055118115" y="150" width="145.0" height="7" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(85%,85%,85%); fill-rule: evenodd;"/>
+			<text x="360.27559055118115" y="217" style="font-family: BodyBold; font-size: 7.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,434) scale(1,-1)">campaign_performance</text>
+			<text x="360.27559055118115" y="198" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,396) scale(1,-1)">PK id</text>
+			<text x="360.27559055118115" y="187" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,374) scale(1,-1)">FK campaign + Team</text>
+			<text x="360.27559055118115" y="176" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,352) scale(1,-1)">raw counts, provenance</text>
+			<text x="360.27559055118115" y="165" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,330) scale(1,-1)">import_batch_id: no FK</text>
+			<rect x="0" y="150" width="145" height="80" rx="4" ry="4" style="stroke: rgb(55%,61%,64%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="0" y="210" width="145" height="20" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(62%,77%,84%); fill-rule: evenodd;"/>
+			<rect x="0" y="150" width="145" height="7" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(85%,85%,85%); fill-rule: evenodd;"/>
+			<text x="6" y="217" style="font-family: BodyBold; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,434) scale(1,-1)">strategy_context_embeddings</text>
+			<text x="6" y="198" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,396) scale(1,-1)">PK id</text>
+			<text x="6" y="187" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,374) scale(1,-1)">FK workspace_id</text>
+			<text x="6" y="176" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,352) scale(1,-1)">source_id: logical only</text>
+			<text x="6" y="165" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,330) scale(1,-1)">embedding vector(1536)</text>
+			<rect x="0" y="0" width="145" height="70" rx="4" ry="4" style="stroke: rgb(55%,61%,64%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="0" y="50" width="145" height="20" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(62%,77%,84%); fill-rule: evenodd;"/>
+			<rect x="0" y="0" width="145" height="7" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(85%,85%,85%); fill-rule: evenodd;"/>
+			<text x="6" y="57" style="font-family: BodyBold; font-size: 7.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,114) scale(1,-1)">business_profiles</text>
+			<text x="6" y="38" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,76) scale(1,-1)">PK id</text>
+			<text x="6" y="27" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,54) scale(1,-1)">FK/UQ workspace_id</text>
+			<text x="6" y="16" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,32) scale(1,-1)">currency, business context</text>
+			<rect x="177.13779527559058" y="0" width="145.0" height="70" rx="4" ry="4" style="stroke: rgb(55%,61%,64%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="177.13779527559058" y="50" width="145.0" height="20" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(62%,77%,84%); fill-rule: evenodd;"/>
+			<rect x="177.13779527559058" y="0" width="145.0" height="7" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(85%,85%,85%); fill-rule: evenodd;"/>
+			<text x="183.13779527559058" y="57" style="font-family: BodyBold; font-size: 7.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,114) scale(1,-1)">competitor_insights</text>
+			<text x="183.13779527559058" y="38" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,76) scale(1,-1)">PK id</text>
+			<text x="183.13779527559058" y="27" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,54) scale(1,-1)">FK workspace_id</text>
+			<text x="183.13779527559058" y="16" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,32) scale(1,-1)">keyword + summary</text>
+			<rect x="354.27559055118115" y="0" width="145.0" height="70" rx="4" ry="4" style="stroke: rgb(55%,61%,64%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="354.27559055118115" y="50" width="145.0" height="20" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(62%,77%,84%); fill-rule: evenodd;"/>
+			<rect x="354.27559055118115" y="0" width="145.0" height="7" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(85%,85%,85%); fill-rule: evenodd;"/>
+			<text x="360.27559055118115" y="57" style="font-family: BodyBold; font-size: 7.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,114) scale(1,-1)">reports</text>
+			<text x="360.27559055118115" y="38" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,76) scale(1,-1)">PK id</text>
+			<text x="360.27559055118115" y="27" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,54) scale(1,-1)">FK workspace + requester</text>
+			<text x="360.27559055118115" y="16" style="font-family: Code; font-size: 6.7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,32) scale(1,-1)">params.artifact: Base64</text>
+		</g>
+	</g>
+</svg>

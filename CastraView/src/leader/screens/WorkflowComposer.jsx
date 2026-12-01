@@ -10,7 +10,7 @@ import { workflow } from '../../services/leaderWorkflow'
 
 const field = 'w-full rounded-lg border border-border bg-background p-3'
 
-export default function WorkflowComposer({ kind, onCreated, revision, context }) {
+export default function WorkflowComposer({ kind, onCreated, revision, context, compact = false }) {
   const { t } = useLanguage()
   const [campaignId, setCampaignId] = useState('')
   const [title, setTitle] = useState('')
@@ -37,7 +37,7 @@ export default function WorkflowComposer({ kind, onCreated, revision, context })
       : workflow('submit', { campaignId, kind: 'ad_content', title, payload, requestId, submit: false }))
     if (result) onCreated(result.id)
   }
-  return <div className="p-6"><WorkflowPanel title={kind === 'strategy' ? t('employeeFlow.strategyStudio') : t('employeeFlow.contentStudio')} action={action}>
+  return <div className={compact ? 'min-w-0' : 'p-6'}><WorkflowPanel bare={compact} title={compact ? undefined : kind === 'strategy' ? t('employeeFlow.strategyStudio') : t('employeeFlow.contentStudio')} action={action}>
     <p className="text-muted-foreground">{kind === 'strategy' ? t('employeeFlow.strategyDescription') : t('employeeFlow.contentDescription')}</p>
     {kind === 'content' && (
       <div className="mb-4">

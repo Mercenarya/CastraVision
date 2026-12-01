@@ -99,6 +99,7 @@ export function MetaAdsHierarchyModal({ isOpen, onClose }) {
         }
       }
     } catch (err) {
+      setData(null)
       setError(err.message || 'Không thể tải dữ liệu Meta Ads.')
     } finally {
       setLoading(false)
@@ -327,14 +328,14 @@ export function MetaAdsHierarchyModal({ isOpen, onClose }) {
                   </span>
                 ) : (
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-warning/15 text-warning border border-warning/30">
-                    <AlertTriangle className="h-3.5 w-3.5" /> Đồng bộ Cục bộ (Sandbox)
+                    <AlertTriangle className="h-3.5 w-3.5" /> Chưa xác minh kết nối
                   </span>
                 )}
               </div>
               <p className="text-xs text-muted-foreground mt-0.5">
                 CRUD phân cấp: Chiến dịch → Nhóm quảng cáo → Quảng cáo & Sản phẩm · Tài khoản:{' '}
                 <span className="font-mono text-foreground font-medium">
-                  {data?.account_id || 'act_1459980572331391'}
+                  {data?.account_id || 'Chưa kết nối doanh nghiệp'}
                 </span>
               </p>
             </div>
@@ -345,6 +346,7 @@ export function MetaAdsHierarchyModal({ isOpen, onClose }) {
               size="sm"
               className="gap-1.5 text-xs bg-primary text-primary-foreground font-semibold"
               onClick={() => setCampaignModal({ open: true, mode: 'create', data: null })}
+              disabled={!data?.is_live || data?.writes_enabled === false || loading || actionLoading}
             >
               <Plus className="h-4 w-4" /> Tạo Chiến dịch mới
             </Button>
@@ -392,10 +394,10 @@ export function MetaAdsHierarchyModal({ isOpen, onClose }) {
                   )}
                 >
                   {tab.label}
-                  {tab.key === 'ALL' && ` (${summary.total_campaigns || 0})`}
-                  {tab.key === 'ACTIVE' && ` (${summary.active_campaigns || 0})`}
-                  {tab.key === 'PAUSED' && ` (${summary.paused_campaigns || 0})`}
-                  {tab.key === 'DRAFT' && ` (${summary.draft_campaigns || 0})`}
+                  {data?.is_live && tab.key === 'ALL' && ` (${summary.total_campaigns || 0})`}
+                  {data?.is_live && tab.key === 'ACTIVE' && ` (${summary.active_campaigns || 0})`}
+                  {data?.is_live && tab.key === 'PAUSED' && ` (${summary.paused_campaigns || 0})`}
+                  {data?.is_live && tab.key === 'DRAFT' && ` (${summary.draft_campaigns || 0})`}
                 </button>
               )
             })}
@@ -463,7 +465,7 @@ export function MetaAdsHierarchyModal({ isOpen, onClose }) {
         )}
 
         {/* KPI Summary Cards */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 p-5 border-b border-border/60 bg-muted/10">
+        {data?.is_live && <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 p-5 border-b border-border/60 bg-muted/10">
           <div className="rounded-xl border border-border/60 bg-card p-3 shadow-sm">
             <span className="text-[11px] font-medium text-muted-foreground">Tổng chi tiêu</span>
             <p className="text-base font-bold text-foreground mt-0.5">
@@ -500,12 +502,12 @@ export function MetaAdsHierarchyModal({ isOpen, onClose }) {
               {formatNumber(summary.total_clicks)}
             </p>
           </div>
-        </div>
+        </div>}
 
         {/* Hierarchy Tree Area */}
         <div className="flex-1 overflow-y-auto p-5 space-y-4">
           {error && (
-            <div className="rounded-xl border border-destructive/50 bg-destructive/10 p-4 text-destructive flex items-center gap-3">
+            <div role="alert" className="rounded-xl border border-destructive/50 bg-destructive/10 p-4 text-destructive flex items-center gap-3">
               <AlertTriangle className="h-5 w-5 shrink-0" />
               <p className="text-sm font-medium">{error}</p>
             </div>
@@ -518,7 +520,7 @@ export function MetaAdsHierarchyModal({ isOpen, onClose }) {
             </div>
           )}
 
-          {!loading && (!data?.campaigns || data.campaigns.length === 0) && (
+          {!loading && !error && data?.is_live && (!data?.campaigns || data.campaigns.length === 0) && (
             <div className="py-16 text-center text-muted-foreground space-y-3 rounded-xl border border-dashed border-border p-8">
               <FolderKanban className="h-10 w-10 mx-auto text-muted-foreground/60" />
               <h3 className="text-base font-semibold text-foreground">Không có chiến dịch nào theo bộ lọc</h3>
@@ -962,7 +964,6 @@ export function MetaAdsHierarchyModal({ isOpen, onClose }) {
                                           </div>
                                         </div>
                                       )}
-
                                       {/* Product Details Tag */}
                                       <div className="flex items-center justify-between text-xs py-1.5 px-2.5 rounded bg-muted/40 border border-border/50">
                                         <span className="font-mono text-muted-foreground">

@@ -1,0 +1,97 @@
+{
+  "project": "oviqgptccjjdaaqxabwv",
+  "workspaceId": "42f901f0-39d5-443b-a951-a10f55e9cddc",
+  "workspaceName": "GreenStep Việt Nam — Demo",
+  "verifiedRoles": {
+    "manager": "admin",
+    "leader": "manager",
+    "employee": "member"
+  },
+  "teams": [
+    {
+      "id": "098c7141-f2c6-4381-a07f-7fc50587172e",
+      "name": "Nghiên cứu thị trường — DEMO"
+    },
+    {
+      "id": "6bfd2764-f0e9-4195-8fcd-6f8b63959308",
+      "name": "Nội dung & Sáng tạo"
+    },
+    {
+      "id": "57aab5bd-7a44-4edf-bf88-e098590102e2",
+      "name": "Quảng cáo & Hiệu suất — DEMO"
+    }
+  ],
+  "memberCount": 4,
+  "roleCounts": {
+    "member": 2,
+    "manager": 1,
+    "admin": 1
+  },
+  "campaignCount": 4,
+  "campaigns": [
+    {
+      "id": "04eeaaeb-4ca8-4db1-aa46-91f69453558f",
+      "name": "Super Vision of H.derma : The Joy of the beauty mixture",
+      "teamId": "098c7141-f2c6-4381-a07f-7fc50587172e",
+      "currency": "VND",
+      "channels": [
+        "Meta"
+      ]
+    },
+    {
+      "id": "b38a972e-804a-459f-91b5-bbae07887958",
+      "name": "GreenStep Eco — Nghiên cứu thông điệp DEMO",
+      "teamId": "098c7141-f2c6-4381-a07f-7fc50587172e",
+      "currency": "VND",
+      "channels": [
+        "Meta",
+        "Google Ads"
+      ]
+    },
+    {
+      "id": "76b35b1d-aba7-49f3-bacf-7c4ce3ab9b97",
+      "name": "GreenStep Eco — Tiếp cận khách hàng DEMO",
+      "teamId": "57aab5bd-7a44-4edf-bf88-e098590102e2",
+      "currency": "VND",
+      "channels": [
+        "Meta",
+        "Google Ads"
+      ]
+    },
+    {
+      "id": "27d8154d-3271-4abb-b508-68e8b689fa41",
+      "name": "Ra mắt giày GreenStep Eco — Demo",
+      "teamId": "6bfd2764-f0e9-4195-8fcd-6f8b63959308",
+      "currency": "VND",
+      "channels": [
+        "Meta",
+        "Google Ads"
+      ]
+    }
+  ],
+  "taskSummary": {
+    "total": 13,
+    "active": 9,
+    "overdue": 1,
+    "completed": 4
+  },
+  "proposalCount": 14,
+  "proposalStatesInLoadedPage": {
+    "approved": 4,
+    "pending": 7,
+    "revision_requested": 2,
+    "rejected": 1
+  },
+  "currentAnalytics": {
+    "from": "2026-10-29",
+    "to": "2026-11-27",
+    "currency": "VND",
+    "rowCount": 60,
+    "spend": 7500000.0,
+    "revenue": 31500000.0,
+    "conversions": 900,
+    "roas": 4.2,
+    "cpa": 8333.333333333334
+  },
+  "note": "Read-only hosted preflight. No roles, accounts, memberships or business rows changed."
+}

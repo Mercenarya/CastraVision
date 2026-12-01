@@ -1,0 +1,33 @@
+{
+  "otherEmployeeCannotReadPrivateDraft": {
+    "status": 403,
+    "pass": true
+  },
+  "otherEmployeeCannotReadAssignedTask": {
+    "status": 404,
+    "pass": true
+  },
+  "researchEmployeeCannotReadContentCampaign": {
+    "status": 403,
+    "pass": true
+  },
+  "directRlsPrivateDraftHidden": true,
+  "directRlsOtherTeamCampaignHidden": true,
+  "employeeCannotApproveOwnSubmission": {
+    "status": 403,
+    "pass": true
+  },
+  "deniedDecisionPreservedStatus": true,
+  "brandSafetyClean": {
+    "status": "no_findings",
+    "findings": 0,
+    "provider": "internal_rules"
+  },
+  "brandSafetyBannedTerm": {
+    "status": "needs_review",
+    "codes": [
+      "BANNED_TERM",
+      "ABSOLUTE_CLAIM"
+    ]
+  }
+}

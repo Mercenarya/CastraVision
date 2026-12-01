@@ -115,7 +115,7 @@ export function SettingsPage({
             error={error}
             notify={notify}
             onProfileUpdated={onProfileUpdated}
-          /><BrandSafetyRules key={String(user?.id) + ':' + membership?.workspaceId} scopeKey={/^[0-9a-f-]{36}$/i.test(user?.id || '') && /^[0-9a-f-]{36}$/i.test(membership?.workspaceId || '') ? user.id + ':' + membership.workspaceId : ''} allowEdit={normalizedRole === 'manager'} /></>
+          />{normalizedRole !== 'leader' && <BrandSafetyRules key={String(user?.id) + ':' + membership?.workspaceId} scopeKey={/^[0-9a-f-]{36}$/i.test(user?.id || '') && /^[0-9a-f-]{36}$/i.test(membership?.workspaceId || '') ? user.id + ':' + membership.workspaceId : ''} allowEdit={normalizedRole === 'manager'} />}</>
         )}
 
         {/* TAB 2: Account & Security (All 4 roles) */}

@@ -1,0 +1,38 @@
+{
+  "members": {
+    "total": 9
+  },
+  "teams": 7,
+  "joinRequests": 0,
+  "invitations": 8,
+  "analyticsRawReadback": {
+    "rowCount": 90,
+    "spend": 10470000,
+    "revenue": 44100000,
+    "conversions": 630,
+    "roas": 4.212034383954155
+  },
+  "demoMetricsNotice": "Persisted synthetic campaign observations; not external ad results.",
+  "approvalQueue": 45,
+  "auditRead": 5,
+  "businessProfileRead": true,
+  "brandSafetyRulesRead": true,
+  "sourcedCompetitors": 3,
+  "leaderCannotReadCompanyReports": 403,
+  "employeeCannotReadCompanyReports": 403,
+  "metaConnection": "Blocked: tenant-scoped verified connection required; no fallback/live claim.",
+  "importPreviewNoWrite": true,
+  "csvPersistDownload": {
+    "id": "6b41806e-959f-579b-bca6-6b50a0d6d06e",
+    "bytes": 408
+  },
+  "pdfPersistDownload": {
+    "id": "5d25baac-9263-550f-b311-b09d0165893c",
+    "bytes": 18420
+  },
+  "revisionResubmitApprove": {
+    "id": "d34bb480-31cb-4802-add9-0f631662f55d",
+    "status": "approved",
+    "historyEntries": 5
+  }
+}

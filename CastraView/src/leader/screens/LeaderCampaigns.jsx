@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
+import { useSubmittedSearch } from '@/hooks/useSubmittedSearch'
 import {
   Layers,
   RefreshCw,
@@ -39,9 +40,9 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
   const [activeTab, setActiveTab] = useState('meta-campaigns')
 
   // Search and status filter
-  const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('ALL')
   const [page, setPageNumber] = useState(0)
+  const { search, searchInput, setSearchInput, onSearchKeyDown } = useSubmittedSearch('', () => setPageNumber(0))
 
   // Cascading Hierarchy Navigation State
   const [selectedCampaignId, setSelectedCampaignId] = useState(null)
@@ -230,7 +231,6 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
         )
         return
       }
-
       if (activeTab === 'meta-ads' && metaData?.flat_ads) {
         downloadCsv(
           'meta_ads.csv',
@@ -475,7 +475,6 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
                 {metaData?.flat_ads?.length || 7}
               </span>
             </button>
-
           </div>
 
           <div className="text-xs text-muted-foreground font-mono">
@@ -553,11 +552,9 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
                   : 'Tìm theo tên chiến dịch…'
               }
               className={cn(field, 'max-w-xs')}
-              value={search}
-              onChange={(e) => {
-                setSearch(e.target.value)
-                setPageNumber(0)
-              }}
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
+              onKeyDown={onSearchKeyDown}
             />
             <select
               aria-label="Lọc trạng thái"
@@ -1313,7 +1310,6 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
 
       {/* Comprehensive 3-Level Meta Ads Hierarchy Modal */}
       <MetaAdsHierarchyModal isOpen={showMetaHierarchy} onClose={() => setShowMetaHierarchy(false)} />
-
       {/* Meta Creative Video & Image Preview Modal */}
       <MetaCreativePreviewModal item={previewMediaItem} onClose={() => setPreviewMediaItem(null)} />
     </div>

@@ -78,6 +78,14 @@
   --inverse-surface: #dfe2f1;
   --inverse-on-surface: #2c303b;
   --inverse-primary: #494bd6;
+  /* Leader reference screens: locally scoped through utility declarations. */
+  --leader-overview-card: #151e32;
+  --employee-inset: #070b14;
+  --leader-overview-border: #1a2640;
+  --leader-overview-muted: #7a89a8;
+  --leader-chart: #0d1628;
+  --leader-google: #9ca8c4;
+  --leader-tiktok: #f87171;
 }
 
 @theme inline {

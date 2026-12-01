@@ -8,10 +8,15 @@ import WorkflowBudgetForm from '../components/WorkflowBudgetForm'
 import { useWorkflowAction, useWorkflowQuery } from '../../hooks/useLeaderWorkflow'
 import { downloadCsv } from '../../services/leaderWorkflow'
 import { money } from '../../services/leaderWorkflowContract'
+import LeaderLivePerformance from './LeaderLivePerformance'
 
 const field = 'rounded-lg border border-border bg-background p-3'
 
-export default function WorkflowPerformance({ initialCampaign = '', revision, onCreated, overview = false, setPage, manager = false }) {
+export default function WorkflowPerformance(props) {
+  return props.manager ? <ManagerPerformance {...props} /> : <LeaderLivePerformance {...props} />
+}
+
+function ManagerPerformance({ initialCampaign = '', revision, onCreated, overview = false, setPage, manager = false }) {
   const [campaignId, setCampaignId] = useState(initialCampaign)
   const [from, setFrom] = useState(() => new Date(Date.now() - 29 * 86400000).toISOString().slice(0, 10))
   const [to, setTo] = useState(() => new Date().toISOString().slice(0, 10))

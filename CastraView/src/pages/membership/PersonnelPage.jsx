@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { MailPlus, RefreshCw, Search, Users, UserCheck, Clock3 } from 'lucide-react'
+import { MailPlus, RefreshCw, Users, UserCheck, Clock3 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { NativeSelect } from '@/components/ui/native-select'
@@ -13,6 +13,7 @@ import MemberAssignmentDialog from './MemberAssignmentDialog'
 import RecruitmentSettingsPanel from './RecruitmentSettingsPanel'
 import MutationDialog from './MutationDialog'
 import TaskBoard from '../../member/TaskBoard'
+import { useSubmittedSearch } from '@/hooks/useSubmittedSearch'
 
 const tabs = [{ id: 'members', label: 'Thành viên', icon: Users }, { id: 'requests', label: 'Chờ duyệt', icon: UserCheck }, { id: 'invitations', label: 'Lời mời', icon: MailPlus }]
 const date = value => value ? new Date(value).toLocaleString('vi-VN') : '—'
@@ -20,11 +21,11 @@ const date = value => value ? new Date(value).toLocaleString('vi-VN') : '—'
 export default function PersonnelPage({ workspaceId, userId, service = membershipService, notify, openInvite = false, onInviteClose = () => {}, initialTab = 'members', initialSearch = '' }) {
   const [showTasks, setShowTasks] = useState(false)
   const [tab, setTab] = useState(initialTab)
-  const [search, setSearch] = useState(initialSearch)
   const [role, setRole] = useState('')
   const [status, setStatus] = useState('')
   const [teamId, setTeamId] = useState('')
   const [offset, setOffset] = useState(0)
+  const { search, searchInput, setSearchInput, onSearchKeyDown } = useSubmittedSearch(initialSearch, () => setOffset(0))
   const [action, setAction] = useState(null)
   const [teamName, setTeamName] = useState('')
   const [error, setError] = useState('')
@@ -52,13 +53,15 @@ export default function PersonnelPage({ workspaceId, userId, service = membershi
       {tabs.map(({ id, label, icon: Icon }) => <Button key={id} role="tab" aria-selected={tab === id} variant={tab === id ? 'default' : 'outline'} onClick={() => { setTab(id); setStatus(''); setOffset(0) }}><Icon className="size-4" />{label}</Button>)}
     </div>
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-      <label className="relative"><span className="sr-only">Tìm theo tên hoặc email</span><Search className="absolute left-3 top-3 size-4 text-muted-foreground" /><Input value={search} onChange={e => filter(setSearch, e.target.value)} className="pl-9" placeholder="Tìm tên hoặc email…" /></label>
+      <label><span className="sr-only">Tìm theo tên hoặc email</span><Input value={searchInput} onChange={e => setSearchInput(e.target.value)} onKeyDown={onSearchKeyDown} placeholder="Tìm tên hoặc email rồi nhấn Enter…" /></label>
       <label><span className="sr-only">Lọc vai trò</span><NativeSelect value={role} onChange={e => filter(setRole, e.target.value)}><option value="">Mọi vai trò</option><option value="admin">Marketing Manager</option><option value="manager">Leader</option><option value="member">Employee</option></NativeSelect></label>
       <label><span className="sr-only">Lọc nhóm</span><NativeSelect value={teamId} onChange={e => filter(setTeamId, e.target.value)}><option value="">Mọi nhóm</option>{data?.teams.map(x => <option key={x.id} value={x.id}>{x.name}</option>)}</NativeSelect></label>
       <label><span className="sr-only">Lọc trạng thái</span><NativeSelect value={status} disabled={tab === 'members'} onChange={e => filter(setStatus, e.target.value)}><option value="">Mọi trạng thái</option>{(tab === 'requests' ? ['pending', 'approved', 'rejected', 'cancelled'] : ['pending', 'accepted', 'revoked', 'expired']).map(x => <option key={x} value={x}>{STATUS_NAMES[x]}</option>)}</NativeSelect></label>
     </div>
     {(error || loadError) && <div role="alert" className="rounded-xl border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive">{error || loadError}<Button variant="outline" className="ml-3" onClick={() => refresh()}>Thử lại</Button></div>}
-    {loading ? <p role="status" className="p-8 text-center text-muted-foreground">Đang tải dữ liệu nhân sự…</p> : data && <>
+    {loading && <p role="status" className="p-8 text-center text-muted-foreground">Đang tải dữ liệu nhân sự…</p>}
+    {data && <>
+      {!loading && !loadError &&
       <div className="overflow-x-auto rounded-xl border border-border bg-card" role="tabpanel">
         <table className="w-full min-w-[720px] text-left text-sm"><thead className="border-b border-border bg-muted/30 text-xs uppercase text-muted-foreground"><tr><th className="p-4">Nhân sự / email</th><th className="p-4">Vai trò / trạng thái</th><th className="p-4">Thời điểm</th><th className="p-4 text-right">Thao tác</th></tr></thead><tbody>
           {data.personnel.items.length === 0 && <tr><td colSpan={4} className="p-12 text-center text-muted-foreground"><Clock3 className="mx-auto mb-3 size-7" />Không có dữ liệu phù hợp. Thử xóa bộ lọc hoặc mời nhân sự mới.</td></tr>}
@@ -74,14 +77,21 @@ export default function PersonnelPage({ workspaceId, userId, service = membershi
           </tr>)}
         </tbody></table>
         <footer className="flex items-center justify-between gap-3 p-4 text-sm"><span className="text-muted-foreground">{data.personnel.total} bản ghi · Trang {Math.floor(offset / 20) + 1}</span><div className="flex gap-2"><Button variant="outline" disabled={!offset} onClick={() => setOffset(x => Math.max(0, x - 20))}>Trước</Button><Button variant="outline" disabled={offset + 20 >= data.personnel.total} onClick={() => setOffset(x => x + 20)}>Sau</Button></div></footer>
-      </div>
-      <div className="grid items-start gap-5 lg:grid-cols-2"><RecruitmentSettingsPanel key={JSON.stringify(data.recruitment)} settings={data.recruitment} service={service} onSaved={saved} /><div className="rounded-xl border border-border bg-card p-5"><h2 className="font-semibold">Nhóm làm việc</h2><p className="my-3 text-sm text-muted-foreground">{data.teams.length ? data.teams.map(x => x.name).join(' · ') : 'Chưa có nhóm. Bạn vẫn có thể duyệt ở cấp Workspace.'}</p><Button variant="outline" onClick={() => { setTeamName(''); setAction({ kind: 'team' }) }}>Tạo nhóm</Button></div></div>
-      <div className="space-y-4"><Button variant="outline" onClick={() => setShowTasks(value => !value)}>{showTasks ? 'Đóng giao việc' : 'Giao nhiệm vụ theo chiến dịch'}</Button>{showTasks && <TaskBoard operator />}</div>
+      </div>}
+      <div className="grid items-start gap-5 lg:grid-cols-2"><RecruitmentSettingsPanel key={JSON.stringify(data.recruitment)} settings={data.recruitment} service={service} onSaved={saved} /><section className="min-w-0 space-y-4 rounded-xl border border-border bg-card p-5" aria-label="Nhóm làm việc"><header className="flex flex-wrap items-center justify-between gap-3"><h2 className="font-semibold">Nhóm làm việc</h2><Button variant="outline" onClick={() => { setTeamName(''); setAction({ kind: 'team' }) }}>Tạo nhóm</Button></header><p className="text-sm text-muted-foreground">Tạo nhóm trước khi phân công nhân sự và chiến dịch. {data.teams.length} nhóm trong Workspace.</p><ul className="space-y-2">{data.teams.map(team => <li key={team.id} className="break-words rounded-lg border border-border bg-background px-3 py-3 text-sm">{team.name}</li>)}</ul>{!data.teams.length && <p className="text-sm text-muted-foreground">Chưa có nhóm làm việc.</p>}</section></div>
+      <section className="space-y-5 rounded-xl border border-border bg-card p-5" aria-label="Giao nhiệm vụ theo chiến dịch"><header className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-semibold">Giao nhiệm vụ theo chiến dịch</h2><p className="mt-1 text-sm text-muted-foreground">Chọn chiến dịch, giao việc cho nhân viên trong Team và theo dõi tiến độ.</p></div><Button variant="outline" onClick={() => setShowTasks(value => !value)} aria-expanded={showTasks}>{showTasks ? 'Đóng giao việc' : 'Mở giao việc'}</Button></header>{showTasks && <TaskBoard operator embedded />}</section>
       {(openInvite || action?.kind === 'invite') && <MembershipInviteDialog teams={data.teams} service={service} onClose={close} onSaved={saved} />}
       {action?.kind === 'review' && <JoinRequestReviewDialog request={action.item} decision={action.decision} teams={data.teams} service={service} onClose={close} onSaved={saved} />}
       {['assign', 'remove'].includes(action?.kind) && <MemberAssignmentDialog member={action.item} remove={action.kind === 'remove'} teams={data.teams} service={service} onClose={close} onSaved={saved} />}
       {action?.kind === 'revoke' && <MutationDialog title="Thu hồi lời mời" description={action.item.email} destructive onClose={close} submitLabel="Thu hồi" onSubmit={async () => { await service.revokeInvitation(action.item.id); await saved('Đã thu hồi lời mời.') }}><p className="text-sm">Liên kết này sẽ không còn cấp membership.</p></MutationDialog>}
-      {action?.kind === 'team' && <MutationDialog title="Tạo nhóm làm việc" description="Nhóm chỉ thuộc Workspace hiện tại." onClose={close} onSubmit={async () => { await service.createTeam({ name: teamName }); await saved('Đã tạo nhóm.') }}><label className="grid gap-2 text-sm">Tên nhóm<Input required maxLength={80} value={teamName} onChange={e => setTeamName(e.target.value)} /></label></MutationDialog>}
+      {action?.kind === 'team' && <MutationDialog title="Tạo nhóm làm việc" description="Nhóm chỉ thuộc Workspace hiện tại." submitLabel="Tạo nhóm" onClose={close} onSubmit={async () => {
+        const name = teamName.trim()
+        if (!name) throw new Error('Vui lòng nhập tên nhóm.')
+        if (data.teams.some(team => team.name.trim().toLocaleLowerCase('vi') === name.toLocaleLowerCase('vi'))) throw new Error('Tên nhóm đã tồn tại trong Workspace. Vui lòng chọn tên khác.')
+        try { await service.createTeam({ name }) }
+        catch (cause) { if (cause.code === 'INVITATION_CONFLICT') throw new Error('Tên nhóm đã tồn tại trong Workspace. Vui lòng chọn tên khác.'); throw cause }
+        await saved('Đã tạo nhóm.')
+      }}><label className="grid gap-2 text-sm">Tên nhóm<Input autoFocus required maxLength={80} value={teamName} onChange={e => setTeamName(e.target.value)} /></label></MutationDialog>}
     </>}
   </section>
 }

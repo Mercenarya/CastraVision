@@ -8,9 +8,9 @@ import { membershipService } from '@/services/membership'
 import { STATUS_NAMES, ROLE_NAMES } from '@/services/membershipContract'
 import MembershipNotifications from '@/pages/membership/MembershipNotifications'
 import ManagerInvitationPanel from './ManagerInvitationPanel'
+import { useSubmittedSearch } from '@/hooks/useSubmittedSearch'
 
 export default function CompanyJoinPage({ auth, service = membershipService, onBack }) {
-  const [search, setSearch] = useState('')
   const [companyId, setCompanyId] = useState('')
   const [message, setMessage] = useState('')
   const [data, setData] = useState(null)
@@ -18,6 +18,7 @@ export default function CompanyJoinPage({ auth, service = membershipService, onB
   const [busy, setBusy] = useState(false)
   const [notice, setNotice] = useState('')
   const [offset, setOffset] = useState(0)
+  const { search, searchInput, setSearchInput, onSearchKeyDown } = useSubmittedSearch('', () => { setCompanyId(''); setOffset(0) })
   const invitationId = new URLSearchParams(window.location.search).get('invitationId')
   const authRef = useRef(auth)
   useEffect(() => { authRef.current = auth }, [auth])
@@ -53,7 +54,7 @@ export default function CompanyJoinPage({ auth, service = membershipService, onB
     {error && <p role="alert" className="rounded-xl border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive">{error}</p>}
     {notice && <p role="status" className="rounded-xl border border-success/30 bg-success/10 p-4 text-sm">{notice}</p>}
     {!data ? <p role="status" className="py-8 text-center text-muted-foreground">Đang tải công ty và yêu cầu của bạn…</p> : <>
-      <section className="space-y-4 rounded-xl border border-border bg-card p-5"><h2 className="flex items-center gap-2 font-semibold"><Building2 className="size-5 text-info" />Công ty đang nhận yêu cầu</h2><Input aria-label="Tìm công ty" placeholder="Tìm công ty theo tên…" value={search} onChange={e => { setSearch(e.target.value); setOffset(0) }} />
+      <section className="space-y-4 rounded-xl border border-border bg-card p-5"><h2 className="flex items-center gap-2 font-semibold"><Building2 className="size-5 text-info" />Công ty đang nhận yêu cầu</h2><Input aria-label="Tìm công ty" placeholder="Tìm công ty theo tên…" value={searchInput} onChange={e => setSearchInput(e.target.value)} onKeyDown={onSearchKeyDown} />
         {data.companies.items.length === 0 ? <p className="text-sm text-muted-foreground">Chưa có công ty phù hợp đang mở nhận đơn. Bạn có thể liên hệ quản lý để nhận lời mời.</p> : <form className="grid gap-4" onSubmit={event => { event.preventDefault(); void perform(() => service.submitJoinRequest({ workspaceId: companyId, message }), 'Đã gửi yêu cầu. Marketing Manager của công ty sẽ nhận thông báo.') }}>
           <label className="grid gap-2 text-sm">Công ty<NativeSelect required value={companyId} onChange={e => setCompanyId(e.target.value)}><option value="">Chọn một công ty…</option>{data.companies.items.map(company => <option value={company.id} key={company.id}>{company.name}</option>)}</NativeSelect></label>
           {data.companies.items.find(x => x.id === companyId)?.publicDescription && <p className="text-sm text-muted-foreground">{data.companies.items.find(x => x.id === companyId).publicDescription}</p>}

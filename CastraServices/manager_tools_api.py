@@ -10,6 +10,7 @@ from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_http_methods
 
+from .competitor_research import decode_research, validate_research
 from .manager_reporting import METRICS, render_report
 from .permissions import request_auth, require_workspace_admin
 from .supabase_client import SupabaseAPIError, user_client
@@ -218,16 +219,17 @@ def reports(request, report_id=None):
 
 
 @csrf_exempt
-@require_http_methods(["GET", "POST"])
+@require_http_methods(["GET", "POST", "PATCH"])
 @require_workspace_admin
 def competitors(request):
     context = request_auth(request)
     client = user_client(context.access_token)
     try:
-        if request.method == "POST":
+        if request.method in ("POST", "PATCH"):
             require_tools_ready(client, str(context.workspace_id))
         if request.method == "POST":
-            data = body(request, ("keyword",))
+            data = body(request, ("keyword", "research"))
+            research = validate_research(data["research"]) if "research" in data else None
             keyword = data.get("keyword", "")
             if not isinstance(keyword, str) or not 2 <= len(keyword.strip()) <= 160:
                 raise ValueError("Invalid competitor")
@@ -253,9 +255,25 @@ def competitors(request):
                     "workspace_id": str(context.workspace_id),
                     "created_by": str(context.user_id),
                     "keyword": keyword,
+                    **({"summary": json.dumps(research, ensure_ascii=False)} if research else {}),
                 },
                 prefer="return=minimal",
             )
+        if request.method == "PATCH":
+            data = body(request, ("id", "research"))
+            competitor_id = str(UUID(str(data.get("id", ""))))
+            research = validate_research(data.get("research"))
+            updated = client.request(
+                "PATCH",
+                "competitor_insights",
+                params={"workspace_id": f"eq.{context.workspace_id}", "id": f"eq.{competitor_id}"},
+                json={"summary": json.dumps(research, ensure_ascii=False)},
+                prefer="return=representation",
+            )
+            if not updated:
+                return error_response(
+                    "NOT_FOUND", "Không tìm thấy đối thủ trong doanh nghiệp hiện tại.", 404
+                )
         offset = max(0, int(request.GET.get("offset", 0)))
         items = client.request(
             "GET",
@@ -270,16 +288,33 @@ def competitors(request):
         )
         return JsonResponse(
             {
-                "items": items[:20],
+                "items": [
+                    {
+                        "id": row["id"],
+                        "keyword": row["keyword"],
+                        "created_at": row["created_at"],
+                        "research": decode_research(row.get("summary")),
+                        "hasLegacySummary": bool(row.get("summary"))
+                        and decode_research(row.get("summary")) is None,
+                    }
+                    for row in items[:20]
+                ],
                 "hasMore": len(items) > 20,
                 "analysisAvailable": False,
+                "researchAvailable": any(decode_research(row.get("summary")) for row in items[:20]),
                 "analysisMessage": (
-                    "Chưa cấu hình nguồn phân tích đối thủ. Dữ liệu đã lưu chỉ là danh sách "
-                    "theo dõi; không có số liệu quảng cáo suy đoán."
+                    "Hồ sơ có nguồn được tổng hợp thủ công, không tự cập nhật. "
+                    "Chưa kết nối dữ liệu quảng cáo, thị phần "
+                    "hay hiệu quả kinh doanh riêng của đối thủ."
                 ),
             }
         )
     except (ValueError, TypeError):
-        return error_response("VALIDATION_ERROR", "Tên đối thủ phải từ 2 đến 160 ký tự.", 400)
+        return error_response(
+            "VALIDATION_ERROR",
+            "Tên đối thủ hoặc hồ sơ nghiên cứu chưa hợp lệ. "
+            "Cần nguồn HTTPS công khai và ngày thu thập.",
+            400,
+        )
     except SupabaseAPIError as exc:
         return error_response(exc.code, str(exc), exc.status)
