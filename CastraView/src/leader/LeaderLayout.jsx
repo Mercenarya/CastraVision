@@ -3,6 +3,7 @@ import PropTypes from 'prop-types'
 import { useLanguage } from '@/hooks/useLanguage'
 import { LanguageDropdownSubmenu } from '@/components/LanguageDropdownSubmenu'
 import LeaderSidebar from './LeaderSidebar'
+import UserAvatar from '@/components/UserAvatar'
 
 const PAGE_TITLES = {
   overview: 'Overview',
@@ -55,16 +56,6 @@ export default function LeaderLayout({
   const userEmail = user?.email || ''
   const companyName = profile?.business_name || 'Workspace'
   const companyCode = profile?.workspace_id || ''
-
-  const userInitials = userName
-    ? userName
-        .split(' ')
-        .filter(Boolean)
-        .slice(0, 2)
-        .map((n) => n[0])
-        .join('')
-        .toUpperCase()
-    : 'DK'
 
   // Manage drawer keyboard accessibility (Escape) and prevent background scrolling
   useEffect(() => {
@@ -176,12 +167,12 @@ export default function LeaderLayout({
           {/* Right Side: Utility Widgets */}
           <div className="flex items-center gap-3 sm:gap-5 flex-shrink-0">
             {/* System Status Widget */}
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0a0e18] border border-[#464554]/60">
-              <span className="relative flex h-2 w-2">
+            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0a0e18] border border-[#464554]/60 shrink-0 whitespace-nowrap">
+              <span className="relative flex h-2 w-2 shrink-0">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#28A745] opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#28A745]" />
               </span>
-              <span className="text-[12px] font-medium text-[#c7c4d7]">
+              <span className="text-[12px] font-medium text-[#c7c4d7] whitespace-nowrap">
                 Leader Workspace
               </span>
             </div>
@@ -224,9 +215,7 @@ export default function LeaderLayout({
                 aria-label="Leader Account Menu"
               >
                 <div className="relative flex-shrink-0">
-                  <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#3b82f6] to-[#8083ff] text-white flex items-center justify-center font-bold text-xs shadow-md shadow-[#8083ff]/10">
-                    {userInitials}
-                  </div>
+                  <UserAvatar src={user?.avatar_url} name={userName} />
                   <div className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-[#28A745] rounded-full ring-2 ring-[#171b26]" />
                 </div>
                 <div className="hidden md:flex flex-col text-left min-w-0">

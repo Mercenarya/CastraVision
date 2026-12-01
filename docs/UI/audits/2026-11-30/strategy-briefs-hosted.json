@@ -1,0 +1,240 @@
+{
+  "project": "oviqgptccjjdaaqxabwv",
+  "workspaceId": "42f901f0-39d5-443b-a951-a10f55e9cddc",
+  "count": 4,
+  "oldRecords": "Preserved",
+  "items": [
+    {
+      "campaignId": "2b1a23e8-1e20-46b1-862e-aacc1f5f0ee7",
+      "campaignName": "DEMO — GreenStep Eco",
+      "approvalId": "da1a3019-1a40-49f9-adfc-d19f7c1c7aa2",
+      "strategyId": "c953aa06-a28a-4616-9f19-167440a853af",
+      "status": "approved",
+      "version": 2,
+      "brief": {
+        "cta": "Tìm hiểu thêm về GreenStep Eco hoặc xem thông tin sản phẩm trước khi lựa chọn. Chưa có URL đích được xác nhận; không tạo đường dẫn giả.",
+        "kpis": [
+          "Chất lượng nội dung: đủ trường, đúng thông điệp, không thiếu điều kiện áp dụng; hoàn tất phản hồi của Leader.",
+          "Hiệu quả truyền thông: theo dõi impressions, clicks và CTR khi có dữ liệu; CTR = clicks / impressions khi impressions > 0.",
+          "Nếu có chuyển đổi và doanh thu được đo đúng: CPA = tổng spend / tổng conversions; ROAS = tổng revenue / tổng spend. Khi mẫu số bằng 0, không tự suy ra tỷ lệ.",
+          "Chưa đặt mục tiêu tăng trưởng hoặc cam kết doanh thu vì chưa có baseline thực tế. Số liệu mô phỏng hiện có chỉ dùng minh họa phép tính và biểu đồ."
+        ],
+        "sources": [
+          "Nguồn đã lưu: tên chiến dịch, Team và kênh từ bản ghi chiến dịch của GreenStep trong Supabase.",
+          "Nguồn nội dung: brief minh họa do người dùng chấp thuận ngày 30/11/2026; không phải nghiên cứu thị trường hay thông tin sản phẩm đã được xác minh."
+        ],
+        "solution": [
+          "Liên kết thông điệp chiến dịch với nhiệm vụ của Employee và quy trình phản hồi của Leader.",
+          "Mở đầu bằng bối cảnh một ngày đi làm; giới thiệu tên GreenStep Eco và mời người xem tìm hiểu sản phẩm, không dùng đặc tính chưa xác nhận.",
+          "Meta: thử thông điệp ngắn, trực quan và CTA tìm hiểu. Google Ads: khớp thông điệp với ý định tìm kiếm. TikTok: mở đầu bằng tình huống đời thường nếu kênh đó nằm trong chiến dịch.",
+          "Đưa nội dung qua kiểm tra Brand Safety nội bộ, gửi Leader duyệt và lưu lịch sử. Phản hồi được dùng để sửa thông điệp ở vòng tiếp theo."
+        ],
+        "objective": "Tăng mức độ quan tâm và lượt tìm hiểu GreenStep Eco qua nội dung nhất quán.",
+        "sourceType": "demo",
+        "constraints": [
+          "Chưa xác nhận giá bán, vật liệu, kích cỡ, chứng nhận, đường dẫn sản phẩm và chính sách bán hàng.",
+          "Chưa có phỏng vấn, khảo sát hoặc bằng chứng nhu cầu khách hàng thật. Toàn bộ chân dung/nhu cầu trong brief là giả định demo.",
+          "Phê duyệt nội dung nội bộ không tự phát hành lên nền tảng quảng cáo hoặc thay đổi chi tiêu bên ngoài."
+        ],
+        "toneOfVoice": "Gần gũi, rõ ràng và có trách nhiệm. Tránh giọng điệu gây áp lực mua hàng, so sánh không có căn cứ hoặc khẳng định tuyệt đối.",
+        "authoredDate": "2026-11-30",
+        "deliverables": [
+          "Một đề xuất nội dung cho mỗi kênh được giao, ghi rõ chiến dịch và kênh; không tự tạo dữ liệu cho kênh ngoài phạm vi.",
+          "Bộ Hook, Headline, Body và CTA; liên kết đề xuất với nhiệm vụ cùng chiến dịch.",
+          "Ghi chú những thông tin cần doanh nghiệp xác nhận và lưu lại phiên bản sau khi chỉnh sửa."
+        ],
+        "requirements": [
+          "Viết đúng thông điệp GreenStep Eco và phạm vi chiến dịch; mỗi bản có Hook, Headline, Body và CTA.",
+          "Giữ câu điều kiện áp dụng; không bịa giá, ưu đãi, chứng nhận môi trường, chất liệu, lợi ích sức khỏe hay mức độ thoải mái.",
+          "Dùng một CTA rõ ràng như “Tìm hiểu thêm”; bổ sung câu “Xem thông tin sản phẩm trước khi lựa chọn”.",
+          "Đọc phản hồi của Leader và lưu phiên bản trước khi gửi duyệt lại. Không tự đăng quảng cáo khi nội dung chưa được chấp thuận.",
+          "Các kênh được chọn cho chiến dịch này: Meta, Google Ads, TikTok. Kiểm tra độ dài và định dạng theo vị trí quảng cáo thực tế trước khi phát hành."
+        ],
+        "customerNeeds": [
+          "Giả định: cần thông tin dễ hiểu về kiểu dáng, kích cỡ và mục đích sử dụng trước khi lựa chọn.",
+          "Giả định: muốn biết giá, chính sách đổi trả và điều kiện áp dụng; các thông tin này chưa được doanh nghiệp cung cấp để xác nhận.",
+          "Vấn đề cần kiểm chứng: nội dung quảng cáo chung chung, thiếu thông tin cụ thể hoặc đưa ra lời hứa tuyệt đối có thể làm khách khó đánh giá sản phẩm."
+        ]
+      },
+      "historyOperations": [
+        "approve",
+        "create"
+      ],
+      "employeeReadBack": "PASS"
+    },
+    {
+      "campaignId": "bd5faf16-7d3e-48bc-80b9-4a538cb9b137",
+      "campaignName": "GreenStep Eco — Employee QA DEMO 20261128",
+      "approvalId": "62b16542-9ebb-4880-8cfa-f8d17205a40e",
+      "strategyId": "93b5fe87-8488-4d5c-bbc9-b73d8e3215db",
+      "status": "approved",
+      "version": 2,
+      "brief": {
+        "cta": "Tìm hiểu thêm về GreenStep Eco hoặc xem thông tin sản phẩm trước khi lựa chọn. Chưa có URL đích được xác nhận; không tạo đường dẫn giả.",
+        "kpis": [
+          "Chất lượng nội dung: đủ trường, đúng thông điệp, không thiếu điều kiện áp dụng; hoàn tất phản hồi của Leader.",
+          "Hiệu quả truyền thông: theo dõi impressions, clicks và CTR khi có dữ liệu; CTR = clicks / impressions khi impressions > 0.",
+          "Nếu có chuyển đổi và doanh thu được đo đúng: CPA = tổng spend / tổng conversions; ROAS = tổng revenue / tổng spend. Khi mẫu số bằng 0, không tự suy ra tỷ lệ.",
+          "Chưa đặt mục tiêu tăng trưởng hoặc cam kết doanh thu vì chưa có baseline thực tế. Số liệu mô phỏng hiện có chỉ dùng minh họa phép tính và biểu đồ."
+        ],
+        "sources": [
+          "Nguồn đã lưu: tên chiến dịch, Team và kênh từ bản ghi chiến dịch của GreenStep trong Supabase.",
+          "Nguồn nội dung: brief minh họa do người dùng chấp thuận ngày 30/11/2026; không phải nghiên cứu thị trường hay thông tin sản phẩm đã được xác minh."
+        ],
+        "solution": [
+          "Kiểm tra nội dung, điều kiện áp dụng và vòng chỉnh sửa trước khi sử dụng chính thức.",
+          "Mở đầu bằng bối cảnh một ngày đi làm; giới thiệu tên GreenStep Eco và mời người xem tìm hiểu sản phẩm, không dùng đặc tính chưa xác nhận.",
+          "Meta: thử thông điệp ngắn, trực quan và CTA tìm hiểu. Google Ads: khớp thông điệp với ý định tìm kiếm. TikTok: mở đầu bằng tình huống đời thường nếu kênh đó nằm trong chiến dịch.",
+          "Đưa nội dung qua kiểm tra Brand Safety nội bộ, gửi Leader duyệt và lưu lịch sử. Phản hồi được dùng để sửa thông điệp ở vòng tiếp theo."
+        ],
+        "objective": "Chuẩn bị nội dung giới thiệu GreenStep Eco rõ ràng cho người đi làm tại đô thị.",
+        "sourceType": "demo",
+        "constraints": [
+          "Chưa xác nhận giá bán, vật liệu, kích cỡ, chứng nhận, đường dẫn sản phẩm và chính sách bán hàng.",
+          "Chưa có phỏng vấn, khảo sát hoặc bằng chứng nhu cầu khách hàng thật. Toàn bộ chân dung/nhu cầu trong brief là giả định demo.",
+          "Phê duyệt nội dung nội bộ không tự phát hành lên nền tảng quảng cáo hoặc thay đổi chi tiêu bên ngoài."
+        ],
+        "toneOfVoice": "Gần gũi, rõ ràng và có trách nhiệm. Tránh giọng điệu gây áp lực mua hàng, so sánh không có căn cứ hoặc khẳng định tuyệt đối.",
+        "authoredDate": "2026-11-30",
+        "deliverables": [
+          "Một đề xuất nội dung cho mỗi kênh được giao, ghi rõ chiến dịch và kênh; không tự tạo dữ liệu cho kênh ngoài phạm vi.",
+          "Bộ Hook, Headline, Body và CTA; liên kết đề xuất với nhiệm vụ cùng chiến dịch.",
+          "Ghi chú những thông tin cần doanh nghiệp xác nhận và lưu lại phiên bản sau khi chỉnh sửa."
+        ],
+        "requirements": [
+          "Viết đúng thông điệp GreenStep Eco và phạm vi chiến dịch; mỗi bản có Hook, Headline, Body và CTA.",
+          "Giữ câu điều kiện áp dụng; không bịa giá, ưu đãi, chứng nhận môi trường, chất liệu, lợi ích sức khỏe hay mức độ thoải mái.",
+          "Dùng một CTA rõ ràng như “Tìm hiểu thêm”; bổ sung câu “Xem thông tin sản phẩm trước khi lựa chọn”.",
+          "Đọc phản hồi của Leader và lưu phiên bản trước khi gửi duyệt lại. Không tự đăng quảng cáo khi nội dung chưa được chấp thuận.",
+          "Các kênh được chọn cho chiến dịch này: Meta, Google Ads, TikTok. Kiểm tra độ dài và định dạng theo vị trí quảng cáo thực tế trước khi phát hành."
+        ],
+        "customerNeeds": [
+          "Giả định: cần thông tin dễ hiểu về kiểu dáng, kích cỡ và mục đích sử dụng trước khi lựa chọn.",
+          "Giả định: muốn biết giá, chính sách đổi trả và điều kiện áp dụng; các thông tin này chưa được doanh nghiệp cung cấp để xác nhận.",
+          "Vấn đề cần kiểm chứng: nội dung quảng cáo chung chung, thiếu thông tin cụ thể hoặc đưa ra lời hứa tuyệt đối có thể làm khách khó đánh giá sản phẩm."
+        ]
+      },
+      "historyOperations": [
+        "approve",
+        "create"
+      ],
+      "employeeReadBack": "PASS"
+    },
+    {
+      "campaignId": "be891232-7e7d-4446-801f-e1e73a39325a",
+      "campaignName": "DEMO-LEADER-GREENSTEP-20261127 — Eco đa kênh",
+      "approvalId": "3383b148-3bb1-4b02-985f-5d00dab2af9b",
+      "strategyId": "3d6b105f-dcf3-40d6-9c75-83a8f6165b01",
+      "status": "approved",
+      "version": 2,
+      "brief": {
+        "cta": "Tìm hiểu thêm về GreenStep Eco hoặc xem thông tin sản phẩm trước khi lựa chọn. Chưa có URL đích được xác nhận; không tạo đường dẫn giả.",
+        "kpis": [
+          "Chất lượng nội dung: đủ trường, đúng thông điệp, không thiếu điều kiện áp dụng; hoàn tất phản hồi của Leader.",
+          "Hiệu quả truyền thông: theo dõi impressions, clicks và CTR khi có dữ liệu; CTR = clicks / impressions khi impressions > 0.",
+          "Nếu có chuyển đổi và doanh thu được đo đúng: CPA = tổng spend / tổng conversions; ROAS = tổng revenue / tổng spend. Khi mẫu số bằng 0, không tự suy ra tỷ lệ.",
+          "Chưa đặt mục tiêu tăng trưởng hoặc cam kết doanh thu vì chưa có baseline thực tế. Số liệu mô phỏng hiện có chỉ dùng minh họa phép tính và biểu đồ."
+        ],
+        "sources": [
+          "Nguồn đã lưu: tên chiến dịch, Team và kênh từ bản ghi chiến dịch của GreenStep trong Supabase.",
+          "Nguồn nội dung: brief minh họa do người dùng chấp thuận ngày 30/11/2026; không phải nghiên cứu thị trường hay thông tin sản phẩm đã được xác minh."
+        ],
+        "solution": [
+          "Đọc dữ liệu CPA và ROAS theo cùng khoảng thời gian trước khi đề xuất điều chỉnh nội dung hoặc phân bổ.",
+          "Mở đầu bằng bối cảnh một ngày đi làm; giới thiệu tên GreenStep Eco và mời người xem tìm hiểu sản phẩm, không dùng đặc tính chưa xác nhận.",
+          "Meta: thử thông điệp ngắn, trực quan và CTA tìm hiểu. Google Ads: khớp thông điệp với ý định tìm kiếm. TikTok: mở đầu bằng tình huống đời thường nếu kênh đó nằm trong chiến dịch.",
+          "Đưa nội dung qua kiểm tra Brand Safety nội bộ, gửi Leader duyệt và lưu lịch sử. Phản hồi được dùng để sửa thông điệp ở vòng tiếp theo."
+        ],
+        "objective": "So sánh hiệu suất thông điệp giữa các kênh và chuẩn bị giả thuyết thử nghiệm nội dung.",
+        "sourceType": "demo",
+        "constraints": [
+          "Chưa xác nhận giá bán, vật liệu, kích cỡ, chứng nhận, đường dẫn sản phẩm và chính sách bán hàng.",
+          "Chưa có phỏng vấn, khảo sát hoặc bằng chứng nhu cầu khách hàng thật. Toàn bộ chân dung/nhu cầu trong brief là giả định demo.",
+          "Phê duyệt nội dung nội bộ không tự phát hành lên nền tảng quảng cáo hoặc thay đổi chi tiêu bên ngoài."
+        ],
+        "toneOfVoice": "Gần gũi, rõ ràng và có trách nhiệm. Tránh giọng điệu gây áp lực mua hàng, so sánh không có căn cứ hoặc khẳng định tuyệt đối.",
+        "authoredDate": "2026-11-30",
+        "deliverables": [
+          "Một đề xuất nội dung cho mỗi kênh được giao, ghi rõ chiến dịch và kênh; không tự tạo dữ liệu cho kênh ngoài phạm vi.",
+          "Bộ Hook, Headline, Body và CTA; liên kết đề xuất với nhiệm vụ cùng chiến dịch.",
+          "Ghi chú những thông tin cần doanh nghiệp xác nhận và lưu lại phiên bản sau khi chỉnh sửa."
+        ],
+        "requirements": [
+          "Viết đúng thông điệp GreenStep Eco và phạm vi chiến dịch; mỗi bản có Hook, Headline, Body và CTA.",
+          "Giữ câu điều kiện áp dụng; không bịa giá, ưu đãi, chứng nhận môi trường, chất liệu, lợi ích sức khỏe hay mức độ thoải mái.",
+          "Dùng một CTA rõ ràng như “Tìm hiểu thêm”; bổ sung câu “Xem thông tin sản phẩm trước khi lựa chọn”.",
+          "Đọc phản hồi của Leader và lưu phiên bản trước khi gửi duyệt lại. Không tự đăng quảng cáo khi nội dung chưa được chấp thuận.",
+          "Các kênh được chọn cho chiến dịch này: Meta, Google Ads, TikTok. Kiểm tra độ dài và định dạng theo vị trí quảng cáo thực tế trước khi phát hành."
+        ],
+        "customerNeeds": [
+          "Giả định: cần thông tin dễ hiểu về kiểu dáng, kích cỡ và mục đích sử dụng trước khi lựa chọn.",
+          "Giả định: muốn biết giá, chính sách đổi trả và điều kiện áp dụng; các thông tin này chưa được doanh nghiệp cung cấp để xác nhận.",
+          "Vấn đề cần kiểm chứng: nội dung quảng cáo chung chung, thiếu thông tin cụ thể hoặc đưa ra lời hứa tuyệt đối có thể làm khách khó đánh giá sản phẩm."
+        ]
+      },
+      "historyOperations": [
+        "approve",
+        "create"
+      ],
+      "employeeReadBack": "PASS"
+    },
+    {
+      "campaignId": "27d8154d-3271-4abb-b508-68e8b689fa41",
+      "campaignName": "Ra mắt giày GreenStep Eco — Demo",
+      "approvalId": "257ac136-018f-4a15-afbe-8c0e28f3cc26",
+      "strategyId": "080466ed-04f9-438b-a95f-57b3759732ff",
+      "status": "approved",
+      "version": 2,
+      "brief": {
+        "cta": "Tìm hiểu thêm về GreenStep Eco hoặc xem thông tin sản phẩm trước khi lựa chọn. Chưa có URL đích được xác nhận; không tạo đường dẫn giả.",
+        "kpis": [
+          "Chất lượng nội dung: đủ trường, đúng thông điệp, không thiếu điều kiện áp dụng; hoàn tất phản hồi của Leader.",
+          "Hiệu quả truyền thông: theo dõi impressions, clicks và CTR khi có dữ liệu; CTR = clicks / impressions khi impressions > 0.",
+          "Nếu có chuyển đổi và doanh thu được đo đúng: CPA = tổng spend / tổng conversions; ROAS = tổng revenue / tổng spend. Khi mẫu số bằng 0, không tự suy ra tỷ lệ.",
+          "Chưa đặt mục tiêu tăng trưởng hoặc cam kết doanh thu vì chưa có baseline thực tế. Số liệu mô phỏng hiện có chỉ dùng minh họa phép tính và biểu đồ."
+        ],
+        "sources": [
+          "Nguồn đã lưu: tên chiến dịch, Team và kênh từ bản ghi chiến dịch của GreenStep trong Supabase.",
+          "Nguồn nội dung: brief minh họa do người dùng chấp thuận ngày 30/11/2026; không phải nghiên cứu thị trường hay thông tin sản phẩm đã được xác minh."
+        ],
+        "solution": [
+          "Ưu tiên thông điệp dễ hiểu, nội dung có căn cứ và CTA dẫn đến bước tìm hiểu tiếp theo.",
+          "Mở đầu bằng bối cảnh một ngày đi làm; giới thiệu tên GreenStep Eco và mời người xem tìm hiểu sản phẩm, không dùng đặc tính chưa xác nhận.",
+          "Meta: thử thông điệp ngắn, trực quan và CTA tìm hiểu. Google Ads: khớp thông điệp với ý định tìm kiếm. TikTok: mở đầu bằng tình huống đời thường nếu kênh đó nằm trong chiến dịch.",
+          "Đưa nội dung qua kiểm tra Brand Safety nội bộ, gửi Leader duyệt và lưu lịch sử. Phản hồi được dùng để sửa thông điệp ở vòng tiếp theo."
+        ],
+        "objective": "Giới thiệu GreenStep Eco và hướng khách hàng tìm hiểu thông tin sản phẩm.",
+        "sourceType": "demo",
+        "constraints": [
+          "Chưa xác nhận giá bán, vật liệu, kích cỡ, chứng nhận, đường dẫn sản phẩm và chính sách bán hàng.",
+          "Chưa có phỏng vấn, khảo sát hoặc bằng chứng nhu cầu khách hàng thật. Toàn bộ chân dung/nhu cầu trong brief là giả định demo.",
+          "Phê duyệt nội dung nội bộ không tự phát hành lên nền tảng quảng cáo hoặc thay đổi chi tiêu bên ngoài."
+        ],
+        "toneOfVoice": "Gần gũi, rõ ràng và có trách nhiệm. Tránh giọng điệu gây áp lực mua hàng, so sánh không có căn cứ hoặc khẳng định tuyệt đối.",
+        "authoredDate": "2026-11-30",
+        "deliverables": [
+          "Một đề xuất nội dung cho mỗi kênh được giao, ghi rõ chiến dịch và kênh; không tự tạo dữ liệu cho kênh ngoài phạm vi.",
+          "Bộ Hook, Headline, Body và CTA; liên kết đề xuất với nhiệm vụ cùng chiến dịch.",
+          "Ghi chú những thông tin cần doanh nghiệp xác nhận và lưu lại phiên bản sau khi chỉnh sửa."
+        ],
+        "requirements": [
+          "Viết đúng thông điệp GreenStep Eco và phạm vi chiến dịch; mỗi bản có Hook, Headline, Body và CTA.",
+          "Giữ câu điều kiện áp dụng; không bịa giá, ưu đãi, chứng nhận môi trường, chất liệu, lợi ích sức khỏe hay mức độ thoải mái.",
+          "Dùng một CTA rõ ràng như “Tìm hiểu thêm”; bổ sung câu “Xem thông tin sản phẩm trước khi lựa chọn”.",
+          "Đọc phản hồi của Leader và lưu phiên bản trước khi gửi duyệt lại. Không tự đăng quảng cáo khi nội dung chưa được chấp thuận.",
+          "Các kênh được chọn cho chiến dịch này: Meta, Google Ads. Kiểm tra độ dài và định dạng theo vị trí quảng cáo thực tế trước khi phát hành."
+        ],
+        "customerNeeds": [
+          "Giả định: cần thông tin dễ hiểu về kiểu dáng, kích cỡ và mục đích sử dụng trước khi lựa chọn.",
+          "Giả định: muốn biết giá, chính sách đổi trả và điều kiện áp dụng; các thông tin này chưa được doanh nghiệp cung cấp để xác nhận.",
+          "Vấn đề cần kiểm chứng: nội dung quảng cáo chung chung, thiếu thông tin cụ thể hoặc đưa ra lời hứa tuyệt đối có thể làm khách khó đánh giá sản phẩm."
+        ]
+      },
+      "historyOperations": [
+        "approve",
+        "create"
+      ],
+      "employeeReadBack": "PASS"
+    }
+  ]
+}

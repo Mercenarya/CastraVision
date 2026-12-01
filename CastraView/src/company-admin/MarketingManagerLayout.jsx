@@ -18,6 +18,7 @@ import PersonnelPage from '../pages/membership/PersonnelPage'
 import { membershipService } from '../services/membership'
 import MembershipNotifications from '../pages/membership/MembershipNotifications'
 import RoleManagementScreen from './screens/RoleManagementScreen'
+import MetaAdsHierarchyModal from '@/components/campaigns/MetaAdsHierarchyModal'
 import WorkflowInbox from '../leader/WorkflowInbox'
 import AuditLogScreen from './screens/AuditLogScreen'
 import AuditLogDetailsScreen from './screens/AuditLogDetailsScreen'
@@ -120,6 +121,7 @@ export default function MarketingManagerLayout({
     audit: 'System Audit Log',
     'audit-details': 'Audit Log Record Details',
     approvals: 'Proposal Approval Queue',
+    'meta-ads': 'Kết nối chiến dịch Meta Ads',
     budget: 'Budget Optimization & ROAS',
     'budget-review': 'Budget Recommendation Review',
     reports: 'Omnichannel Performance Reports',
@@ -244,7 +246,10 @@ export default function MarketingManagerLayout({
             {page === 'roles' && (
               <RoleManagementScreen
                 members={members}
-                workspace={workspace}
+                  roleCounts={isLive ? summary.data : undefined}
+                  countsPending={isLive && !summary.data}
+                  countsError={isLive ? summary.error : null}
+                  workspace={isLive ? { id: liveWorkspaceId, name: liveName } : workspace}
                 onNavigate={handleNavigate}
                 notify={notify}
               />
@@ -279,8 +284,12 @@ export default function MarketingManagerLayout({
               />
             )}
 
+            {page === 'meta-ads' && (
+              <MetaAdsHierarchyModal isOpen={true} onClose={() => handleNavigate('overview')} />
+            )}
+
             {/* Pass-through for existing workspace screens (Import, Content, Settings/Profile, Budget, Reports, Insights) */}
-            {!['overview', 'admin', 'members', 'roles', 'approvals', 'audit'].includes(page) && (
+            {!['overview', 'admin', 'members', 'roles', 'approvals', 'audit', 'meta-ads'].includes(page) && (
               children
             )}
             </>}

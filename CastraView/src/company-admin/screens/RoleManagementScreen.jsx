@@ -20,8 +20,8 @@ const PERMISSION_ROWS = [
     category: 'Workspace Membership',
     group: 'membership',
     admin: 'allowed',
-    manager: 'allowed',
-    member: 'tbc',
+    manager: 'team',
+    member: 'denied',
   },
   {
     id: 'invite_members',
@@ -34,7 +34,7 @@ const PERMISSION_ROWS = [
   },
   {
     id: 'change_roles',
-    action: 'Change Member Roles',
+    action: 'Assign Leader / Employee roles and Teams',
     category: 'Role Configuration',
     group: 'membership',
     admin: 'allowed',
@@ -61,12 +61,12 @@ const PERMISSION_ROWS = [
   },
   {
     id: 'edit_proposals',
-    action: 'Edit Proposals',
+    action: 'Edit own draft / changes-requested proposal',
     category: 'Proposals (FR04)',
     group: 'proposals',
     admin: 'allowed',
     manager: 'allowed',
-    member: 'denied',
+    member: 'allowed',
   },
   {
     id: 'approve_proposals',
@@ -101,7 +101,7 @@ const PERMISSION_ROWS = [
     category: 'Compliance & FR11',
     group: 'operations',
     admin: 'allowed',
-    manager: 'tbc',
+    manager: 'denied',
     member: 'denied',
   },
   {
@@ -119,8 +119,8 @@ const PERMISSION_ROWS = [
     category: 'Campaign Data (FR08)',
     group: 'operations',
     admin: 'allowed',
-    manager: 'tbc',
-    member: 'tbc',
+    manager: 'team',
+    member: 'denied',
   },
   {
     id: 'content_generation',
@@ -156,6 +156,9 @@ const PERMISSION_ROWS = [
  */
 export default function RoleManagementScreen({
   members = [],
+  roleCounts,
+  countsPending = false,
+  countsError,
   workspace = { name: 'Acme Corp', id: 'acme-corp-prod-01' },
   onNavigate,
   notify,
@@ -174,11 +177,11 @@ export default function RoleManagementScreen({
       else if (m.role === 'Member') regularMembers++
     }
     return {
-      adminCount: admins || 3,
-      managerCount: managers || 4,
-      memberCount: regularMembers || 7,
+      adminCount: countsPending ? '—' : roleCounts?.admins ?? admins,
+      managerCount: countsPending ? '—' : roleCounts?.leaders ?? managers,
+      memberCount: countsPending ? '—' : roleCounts?.employees ?? regularMembers,
     }
-  }, [members])
+  }, [members, roleCounts, countsPending])
 
   // Filter rows based on active category tab
   const filteredRows = useMemo(() => {
@@ -188,6 +191,7 @@ export default function RoleManagementScreen({
 
   // Helper function to render status badges
   function renderStatus(val) {
+    if (val === 'team') return <span className="text-xs text-info">Assigned Team only</span>
     if (val === 'allowed') {
       return (
         <span className="ca-status-pill-allowed">
@@ -244,12 +248,14 @@ export default function RoleManagementScreen({
       URL.revokeObjectURL(url)
       notify?.('Permissions specification exported as JSON.')
     } catch {
-      notify?.('Permissions specification exported.')
+      notify?.('Không xuất được tệp phân quyền. Hãy thử lại.')
     }
   }
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
+      {countsError && <p role="alert" className="mb-4 text-destructive">Không tải được số thành viên. Hãy làm mới trang.</p>}
+      <p className="mb-4 rounded-lg border border-info/30 bg-info/10 p-3 text-sm text-info">Quyền được kiểm tra tại API và Supabase RLS theo Workspace/Team, tác giả và trạng thái đề xuất. Leader chỉ xử lý trong Team được giao; Employee sửa bản nháp hoặc nội dung của mình đang được yêu cầu sửa. Không được tự duyệt, ngoại trừ Marketing Manager tự duyệt chiến lược và ghi audit. Cấp Marketing Manager qua người vận hành.</p>
       {/* ── 1. PAGE HEADER ROW ── */}
       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 20 }}>
         <div>
@@ -330,7 +336,7 @@ export default function RoleManagementScreen({
           </div>
         </div>
         <span className="ca-guardrail-tag">
-          Enforced by Router
+          Enforced by API / RLS
         </span>
       </div>
 
@@ -444,7 +450,7 @@ export default function RoleManagementScreen({
                 <span style={{ color: '#38bdf8', flexShrink: 0, marginTop: 1 }}>
                   <IconCheckCircle size={15} />
                 </span>
-                <span>View Workspace member list</span>
+                <span>View members in assigned Teams</span>
               </li>
             </ul>
           </div>
@@ -621,7 +627,7 @@ export default function RoleManagementScreen({
           <div>
             <div className="ca-policy-title">Role-Based Access Control Enforcement</div>
             <p className="ca-policy-desc">
-              Permissions are enforced strictly by the CastraVision platform router. Modifications to role assignments require Marketing Manager credentials and are logged to the Workspace Audit Log.
+              Permissions are enforced by the API and Supabase RLS. Workspace and Team scope, authorship and workflow state are checked on each operation. Membership changes require Marketing Manager permission and are audited.
             </p>
           </div>
         </div>

@@ -1,0 +1,23 @@
+{
+  "workspaceId": "42f901f0-39d5-443b-a951-a10f55e9cddc",
+  "campaignId": "2b1a23e8-1e20-46b1-862e-aacc1f5f0ee7",
+  "avatarSaveAndContextReadBack": "PASS",
+  "originalProfileRestored": true,
+  "imageHTTP": 200,
+  "imageContentType": "image/svg+xml",
+  "passwordChanged": false,
+  "performanceRowsReadableWithLeaderJWT": 90,
+  "totalsMatchRawRows": true,
+  "analytics": {
+    "from": "2026-11-01",
+    "to": "2026-11-30",
+    "rowCount": 90,
+    "currency": "VND",
+    "spend": 10470000,
+    "revenue": 44100000,
+    "conversions": 630,
+    "cpa": 16619.04761904762,
+    "roas": 4.212034383954155
+  },
+  "limits": "Avatar persistence verified through real scoped API; header binding tested by component tests. Password integration tested with mocked transport; real account password was preserved."
+}

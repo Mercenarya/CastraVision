@@ -1,0 +1,281 @@
+[
+  {
+    "model": "KnowledgeChunk",
+    "table": "CastraServices_knowledgechunk",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BigAutoField",
+        "nullable": false,
+        "primary": true,
+        "unique": true,
+        "max_length": null,
+        "references": null
+      },
+      {
+        "name": "source",
+        "type": "CharField",
+        "nullable": false,
+        "primary": false,
+        "unique": false,
+        "max_length": 32,
+        "references": null
+      },
+      {
+        "name": "external_id",
+        "type": "CharField",
+        "nullable": false,
+        "primary": false,
+        "unique": false,
+        "max_length": 160,
+        "references": null
+      },
+      {
+        "name": "title",
+        "type": "CharField",
+        "nullable": false,
+        "primary": false,
+        "unique": false,
+        "max_length": 255,
+        "references": null
+      },
+      {
+        "name": "content",
+        "type": "TextField",
+        "nullable": false,
+        "primary": false,
+        "unique": false,
+        "max_length": null,
+        "references": null
+      },
+      {
+        "name": "content_hash",
+        "type": "CharField",
+        "nullable": false,
+        "primary": false,
+        "unique": false,
+        "max_length": 64,
+        "references": null
+      },
+      {
+        "name": "metadata",
+        "type": "JSONField",
+        "nullable": false,
+        "primary": false,
+        "unique": false,
+        "max_length": null,
+        "references": null
+      },
+      {
+        "name": "embedding",
+        "type": "VectorField",
+        "nullable": true,
+        "primary": false,
+        "unique": false,
+        "max_length": null,
+        "references": null
+      },
+      {
+        "name": "embedded_at",
+        "type": "DateTimeField",
+        "nullable": true,
+        "primary": false,
+        "unique": false,
+        "max_length": null,
+        "references": null
+      },
+      {
+        "name": "created_at",
+        "type": "DateTimeField",
+        "nullable": false,
+        "primary": false,
+        "unique": false,
+        "max_length": null,
+        "references": null
+      },
+      {
+        "name": "updated_at",
+        "type": "DateTimeField",
+        "nullable": false,
+        "primary": false,
+        "unique": false,
+        "max_length": null,
+        "references": null
+      }
+    ]
+  },
+  {
+    "model": "BusinessAccount",
+    "table": "CastraServices_businessaccount",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BigAutoField",
+        "nullable": false,
+        "primary": true,
+        "unique": true,
+        "max_length": null,
+        "references": null
+      },
+      {
+        "name": "user_id",
+        "type": "OneToOneField",
+        "nullable": false,
+        "primary": false,
+        "unique": true,
+        "max_length": null,
+        "references": "auth_user"
+      },
+      {
+        "name": "business_name",
+        "type": "CharField",
+        "nullable": false,
+        "primary": false,
+        "unique": false,
+        "max_length": 120,
+        "references": null
+      },
+      {
+        "name": "industry",
+        "type": "CharField",
+        "nullable": false,
+        "primary": false,
+        "unique": false,
+        "max_length": 120,
+        "references": null
+      },
+      {
+        "name": "business_size",
+        "type": "CharField",
+        "nullable": false,
+        "primary": false,
+        "unique": false,
+        "max_length": 20,
+        "references": null
+      },
+      {
+        "name": "target_customers",
+        "type": "TextField",
+        "nullable": false,
+        "primary": false,
+        "unique": false,
+        "max_length": 500,
+        "references": null
+      },
+      {
+        "name": "primary_goal",
+        "type": "CharField",
+        "nullable": false,
+        "primary": false,
+        "unique": false,
+        "max_length": 300,
+        "references": null
+      },
+      {
+        "name": "product_service",
+        "type": "CharField",
+        "nullable": false,
+        "primary": false,
+        "unique": false,
+        "max_length": 500,
+        "references": null
+      },
+      {
+        "name": "preferred_channels",
+        "type": "JSONField",
+        "nullable": false,
+        "primary": false,
+        "unique": false,
+        "max_length": null,
+        "references": null
+      },
+      {
+        "name": "monthly_budget",
+        "type": "PositiveBigIntegerField",
+        "nullable": false,
+        "primary": false,
+        "unique": false,
+        "max_length": null,
+        "references": null
+      },
+      {
+        "name": "currency",
+        "type": "CharField",
+        "nullable": false,
+        "primary": false,
+        "unique": false,
+        "max_length": 3,
+        "references": null
+      },
+      {
+        "name": "updated_at",
+        "type": "DateTimeField",
+        "nullable": false,
+        "primary": false,
+        "unique": false,
+        "max_length": null,
+        "references": null
+      }
+    ]
+  },
+  {
+    "model": "CampaignImport",
+    "table": "CastraServices_campaignimport",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BigAutoField",
+        "nullable": false,
+        "primary": true,
+        "unique": true,
+        "max_length": null,
+        "references": null
+      },
+      {
+        "name": "user_id",
+        "type": "ForeignKey",
+        "nullable": false,
+        "primary": false,
+        "unique": false,
+        "max_length": null,
+        "references": "auth_user"
+      },
+      {
+        "name": "filename",
+        "type": "CharField",
+        "nullable": false,
+        "primary": false,
+        "unique": false,
+        "max_length": 255,
+        "references": null
+      },
+      {
+        "name": "row_count",
+        "type": "PositiveIntegerField",
+        "nullable": false,
+        "primary": false,
+        "unique": false,
+        "max_length": null,
+        "references": null
+      },
+      {
+        "name": "normalized_rows",
+        "type": "JSONField",
+        "nullable": false,
+        "primary": false,
+        "unique": false,
+        "max_length": null,
+        "references": null
+      },
+      {
+        "name": "created_at",
+        "type": "DateTimeField",
+        "nullable": false,
+        "primary": false,
+        "unique": false,
+        "max_length": null,
+        "references": null
+      }
+    ]
+  }
+]

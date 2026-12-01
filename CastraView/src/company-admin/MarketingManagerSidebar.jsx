@@ -37,6 +37,7 @@ export default function MarketingManagerSidebar({
     { key: 'members', label: t('navigation.workspaceMembers'), Icon: IconMembers },
     { key: 'roles', label: t('navigation.roleManagement'), Icon: IconRoles },
     { key: 'approvals', label: t('navigation.approvals'), Icon: IconApprovals, hasBadge: true },
+    { key: 'meta-ads', label: 'Meta Ads Manager', Icon: IconBarChart, hasAiBadge: true },
     { key: 'audit', label: t('navigation.auditLog'), Icon: IconAudit },
     { key: 'budget', label: t('navigation.budgetRoas'), Icon: IconTrendingUp, hasAiBadge: true },
     { key: 'reports', label: t('navigation.reports'), Icon: IconBarChart, hasAiBadge: true },

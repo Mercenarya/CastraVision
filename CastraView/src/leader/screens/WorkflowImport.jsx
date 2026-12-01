@@ -17,7 +17,7 @@ export default function WorkflowImport({ revision, onChanged }) {
     const result = await action.run(() => importCampaignFile(file, campaignId, mode))
     if (result) { setPreview(result); setSaved(mode === 'commit'); if (mode === 'commit') { history.reload(); onChanged?.() } }
   }
-  return <div className="p-6"><WorkflowPanel title="Campaign Import" action={action}>
+  return <div className="space-y-6 p-6"><WorkflowPanel title="Campaign Import" action={action}>
     <p>Nhập CSV/XLSX tối đa 5 MB, 2.000 dòng. Chọn chiến dịch để xác định Team và đơn vị tiền tệ. Chỉ lưu khi toàn bộ dòng hợp lệ.</p>
     <WorkflowCampaignSelect revision={revision} value={campaignId} onChange={v => { setCampaignId(v); setSaved(false) }} />
     <label className="block">Tệp dữ liệu<input type="file" accept=".csv,.xlsx" className="block w-full rounded-lg border border-border p-3" onChange={e => { setFile(e.target.files[0] || null); setPreview(null); setSaved(false) }} /></label>

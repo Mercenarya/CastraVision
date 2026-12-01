@@ -1,17 +1,19 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 
 export default function MutationDialog({ title, description, onClose, onSubmit, submitLabel = 'Lưu thay đổi', children, destructive = false }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const submitting = useRef(false)
   async function submit(event) {
     event.preventDefault()
-    if (busy) return
+    if (submitting.current) return
+    submitting.current = true
     setBusy(true); setError('')
     try { await onSubmit(); onClose() }
     catch (cause) { setError(cause.message) }
-    finally { setBusy(false) }
+    finally { submitting.current = false; setBusy(false) }
   }
   return <Dialog open onOpenChange={open => { if (!open && !busy) onClose() }}>
     <DialogContent showCloseButton={!busy} className="max-h-[90dvh] overflow-y-auto bg-card text-card-foreground" onEscapeKeyDown={event => { if (busy) event.preventDefault() }}>

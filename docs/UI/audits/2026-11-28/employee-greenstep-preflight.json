@@ -1,0 +1,210 @@
+{
+  "workspace": "42f901f0-39d5-443b-a951-a10f55e9cddc",
+  "project": "oviqgptccjjdaaqxabwv",
+  "inventory": {
+    "project": "oviqgptccjjdaaqxabwv",
+    "workspaceId": "42f901f0-39d5-443b-a951-a10f55e9cddc",
+    "workspaceName": "GreenStep Việt Nam — Demo",
+    "verifiedRoles": {
+      "manager": "admin",
+      "leader": "manager",
+      "employee": "member"
+    },
+    "teams": [
+      {
+        "id": "098c7141-f2c6-4381-a07f-7fc50587172e",
+        "name": "Nghiên cứu thị trường — DEMO"
+      },
+      {
+        "id": "6bfd2764-f0e9-4195-8fcd-6f8b63959308",
+        "name": "Nội dung & Sáng tạo"
+      },
+      {
+        "id": "57aab5bd-7a44-4edf-bf88-e098590102e2",
+        "name": "Quảng cáo & Hiệu suất — DEMO"
+      }
+    ],
+    "memberCount": 9,
+    "roleCounts": {
+      "member": 6,
+      "manager": 2,
+      "admin": 1
+    },
+    "campaignCount": 5,
+    "campaigns": [
+      {
+        "id": "be891232-7e7d-4446-801f-e1e73a39325a",
+        "name": "DEMO-LEADER-GREENSTEP-20261127 — Eco đa kênh",
+        "teamId": "6bfd2764-f0e9-4195-8fcd-6f8b63959308",
+        "currency": "VND",
+        "channels": [
+          "Meta",
+          "Google Ads",
+          "TikTok"
+        ]
+      },
+      {
+        "id": "04eeaaeb-4ca8-4db1-aa46-91f69453558f",
+        "name": "Super Vision of H.derma : The Joy of the beauty mixture",
+        "teamId": "098c7141-f2c6-4381-a07f-7fc50587172e",
+        "currency": "VND",
+        "channels": [
+          "Meta"
+        ]
+      },
+      {
+        "id": "b38a972e-804a-459f-91b5-bbae07887958",
+        "name": "GreenStep Eco — Nghiên cứu thông điệp DEMO",
+        "teamId": "098c7141-f2c6-4381-a07f-7fc50587172e",
+        "currency": "VND",
+        "channels": [
+          "Meta",
+          "Google Ads"
+        ]
+      },
+      {
+        "id": "76b35b1d-aba7-49f3-bacf-7c4ce3ab9b97",
+        "name": "GreenStep Eco — Tiếp cận khách hàng DEMO",
+        "teamId": "57aab5bd-7a44-4edf-bf88-e098590102e2",
+        "currency": "VND",
+        "channels": [
+          "Meta",
+          "Google Ads"
+        ]
+      },
+      {
+        "id": "27d8154d-3271-4abb-b508-68e8b689fa41",
+        "name": "Ra mắt giày GreenStep Eco — Demo",
+        "teamId": "6bfd2764-f0e9-4195-8fcd-6f8b63959308",
+        "currency": "VND",
+        "channels": [
+          "Meta",
+          "Google Ads"
+        ]
+      }
+    ],
+    "taskSummary": {
+      "total": 21,
+      "active": 16,
+      "overdue": 2,
+      "completed": 5
+    },
+    "proposalCount": 23,
+    "proposalStatesInLoadedPage": {
+      "pending": 13,
+      "rejected": 2,
+      "approved": 6,
+      "revision_requested": 2
+    },
+    "currentAnalytics": {
+      "from": "2026-10-29",
+      "to": "2026-11-27",
+      "currency": "VND",
+      "rowCount": 270,
+      "spend": 53834123.0,
+      "revenue": 251310000.0,
+      "conversions": 3762,
+      "roas": 4.66822873663234,
+      "cpa": 14309.974215842636
+    },
+    "note": "Read-only hosted preflight. No roles, accounts, memberships or business rows changed."
+  },
+  "employeeOwnProposals": {
+    "total": 12,
+    "statuses": {
+      "rejected": 1,
+      "approved": 4,
+      "pending": 4,
+      "draft": 3
+    },
+    "items": [
+      {
+        "id": "e34da46f-62d7-4cac-af5a-107f32f8564e",
+        "status": "rejected",
+        "campaign_id": "be891232-7e7d-4446-801f-e1e73a39325a",
+        "kind": "ad_content"
+      },
+      {
+        "id": "3111df85-7862-4c8f-a761-2fafa5aa5a7f",
+        "status": "approved",
+        "campaign_id": "be891232-7e7d-4446-801f-e1e73a39325a",
+        "kind": "ad_content"
+      },
+      {
+        "id": "1e2683b8-ca44-42ce-956b-9b904790d4ae",
+        "status": "pending",
+        "campaign_id": "be891232-7e7d-4446-801f-e1e73a39325a",
+        "kind": "ad_content"
+      },
+      {
+        "id": "8a4b3951-8998-4daa-bea3-df0d5f5a3025",
+        "status": "draft",
+        "campaign_id": "be891232-7e7d-4446-801f-e1e73a39325a",
+        "kind": "ad_content"
+      },
+      {
+        "id": "28d993c7-19fe-4567-a096-e879d6fd9f10",
+        "status": "approved",
+        "campaign_id": "27d8154d-3271-4abb-b508-68e8b689fa41",
+        "kind": "ad_content"
+      },
+      {
+        "id": "9a3a7245-1546-4d5c-8507-7fabb5a6569f",
+        "status": "approved",
+        "campaign_id": "27d8154d-3271-4abb-b508-68e8b689fa41",
+        "kind": "strategy"
+      },
+      {
+        "id": "4873629d-1183-4487-ab02-8ea7d0e38d1c",
+        "status": "pending",
+        "campaign_id": "27d8154d-3271-4abb-b508-68e8b689fa41",
+        "kind": "ad_content"
+      },
+      {
+        "id": "7383b3ad-0c78-4de3-b620-47601f830f1a",
+        "status": "pending",
+        "campaign_id": "27d8154d-3271-4abb-b508-68e8b689fa41",
+        "kind": "ad_content"
+      },
+      {
+        "id": "a9e8b5ba-43ef-4b02-8201-b41c55b906e3",
+        "status": "approved",
+        "campaign_id": "27d8154d-3271-4abb-b508-68e8b689fa41",
+        "kind": "ad_content"
+      },
+      {
+        "id": "7a1a853a-9ecf-4639-93ec-8ab9adfe5925",
+        "status": "draft",
+        "campaign_id": "27d8154d-3271-4abb-b508-68e8b689fa41",
+        "kind": "ad_content"
+      },
+      {
+        "id": "cf0a35d9-d658-429c-a868-2dbcccc93e92",
+        "status": "pending",
+        "campaign_id": "27d8154d-3271-4abb-b508-68e8b689fa41",
+        "kind": "ad_content"
+      },
+      {
+        "id": "c679583a-db20-4b57-ae01-e95e2d4a0df6",
+        "status": "draft",
+        "campaign_id": "27d8154d-3271-4abb-b508-68e8b689fa41",
+        "kind": "ad_content"
+      }
+    ]
+  },
+  "employeeTasks": {
+    "total": 10,
+    "statuses": {
+      "blocked": 1,
+      "completed": 4,
+      "in_progress": 3,
+      "todo": 2
+    },
+    "missingDeadline": 0,
+    "unlinked": 0
+  },
+  "notifications": {
+    "loaded": 19,
+    "unread": 18
+  }
+}
