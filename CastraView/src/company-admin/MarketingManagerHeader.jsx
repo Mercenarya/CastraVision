@@ -1,13 +1,12 @@
 /**
  * MarketingManagerHeader.jsx — Shared top header across all Marketing Manager screens
- * Matches the approved Figma layout, typography, breadcrumbs, search, and system indicators.
+ * Matches the approved Figma layout, typography, breadcrumbs, and system indicators.
  */
 
 import { useState, useRef, useEffect } from 'react'
 import { useLanguage } from '@/hooks/useLanguage'
 import { LanguageDropdownSubmenu } from '@/components/LanguageDropdownSubmenu'
 import {
-  IconSearch,
   IconSignOut,
   IconUser,
 } from './ui/Icons'
@@ -15,15 +14,13 @@ import {
 export default function MarketingManagerHeader({
   workspaceName = 'Workspace',
   currentPageTitle = 'Marketing Manager Console',
-  searchValue = '',
-  onSearchChange,
   user,
   onSignOut,
   onOpenMobileMenu,
   notifications,
   onNavigate,
 }) {
-  const { t } = useLanguage()
+  const { t, isVietnamese } = useLanguage()
   const [menuOpen, setMenuOpen] = useState(false)
   const menuRef = useRef(null)
 
@@ -100,7 +97,9 @@ export default function MarketingManagerHeader({
             className="hover:text-[#dfe2f1] cursor-pointer transition-colors truncate max-w-[140px] sm:max-w-[200px]"
             onClick={() => onNavigate?.('overview')}
           >
-            {workspaceName}
+            {workspaceName === 'Workspace'
+              ? (isVietnamese ? 'Không gian làm việc' : 'Workspace')
+              : workspaceName}
           </span>
           <svg
             className="w-3.5 h-3.5 text-[#464554] shrink-0"
@@ -134,7 +133,6 @@ export default function MarketingManagerHeader({
             />
           </div>
         )}
-
         {/* System Status Indicator */}
         <div
           className="hidden 2xl:flex flex-row flex-nowrap items-center gap-2 px-3 py-1.5 rounded-full bg-[#0a0e18] border border-[#464554]/60 shrink-0 whitespace-nowrap select-none"

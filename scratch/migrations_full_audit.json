@@ -1,0 +1,740 @@
+[
+  {
+    "step": 1,
+    "file": "20261004083830_init_schema.sql",
+    "tables_created": [
+      "public.audit_logs",
+      "public.strategy_context_embeddings",
+      "public.strategies",
+      "public.budget_proposals",
+      "public.ad_contents",
+      "public.competitor_insights",
+      "public.workspaces",
+      "public.reports",
+      "public.approvals",
+      "public.profiles",
+      "public.campaign_performance",
+      "public.workspace_members",
+      "public.business_profiles",
+      "public.notifications"
+    ],
+    "tables_altered": [
+      "public.audit_logs",
+      "public.strategies",
+      "public.budget_proposals",
+      "public.ad_contents",
+      "public.competitor_insights",
+      "public.workspaces",
+      "public.reports",
+      "public.approvals",
+      "public.profiles",
+      "public.campaign_performance",
+      "public.workspace_members",
+      "public.business_profiles",
+      "public.notifications"
+    ],
+    "enums_created": [
+      "workspace_role"
+    ],
+    "enums_altered": [],
+    "functions": [
+      "public.is_workspace_member"
+    ],
+    "triggers": [],
+    "policies": [
+      "profiles_self ON public.profiles",
+      "workspaces_member_select ON public.workspaces",
+      "workspaces_owner_modify ON public.workspaces",
+      "workspace_members_select ON public.workspace_members",
+      "business_profiles_scoped ON public.business_profiles",
+      "campaign_performance_scoped ON public.campaign_performance",
+      "strategies_scoped ON public.strategies",
+      "ad_contents_scoped ON public.ad_contents",
+      "budget_proposals_scoped ON public.budget_proposals",
+      "approvals_scoped ON public.approvals",
+      "notifications_scoped ON public.notifications",
+      "audit_logs_scoped ON public.audit_logs",
+      "competitor_insights_scoped ON public.competitor_insights",
+      "reports_scoped ON public.reports"
+    ],
+    "extensions": [
+      "vector",
+      "uuid-ossp"
+    ],
+    "backfills": [],
+    "idempotency_guards": true
+  },
+  {
+    "step": 2,
+    "file": "20261005020000_harden_rls_policies.sql",
+    "tables_created": [],
+    "tables_altered": [
+      "public.strategy_context_embeddings"
+    ],
+    "enums_created": [],
+    "enums_altered": [],
+    "functions": [
+      "public.is_workspace_member"
+    ],
+    "triggers": [],
+    "policies": [
+      "profiles_self ON public.profiles",
+      "workspaces_member_select ON public.workspaces",
+      "workspaces_owner_modify ON public.workspaces",
+      "workspaces_owner_insert ON public.workspaces",
+      "workspaces_owner_delete ON public.workspaces",
+      "workspace_members_select ON public.workspace_members",
+      "workspace_members_owner_insert ON public.workspace_members",
+      "workspace_members_owner_update ON public.workspace_members",
+      "workspace_members_owner_delete ON public.workspace_members",
+      "strategy_context_embeddings_scoped ON public.strategy_context_embeddings",
+      "notifications_scoped ON public.notifications"
+    ],
+    "extensions": [],
+    "backfills": [],
+    "idempotency_guards": true
+  },
+  {
+    "step": 3,
+    "file": "20261006010000_supabase_auth_role_policies.sql",
+    "tables_created": [],
+    "tables_altered": [
+      "public.audit_logs",
+      "public.strategy_context_embeddings",
+      "public.strategies",
+      "public.budget_proposals",
+      "public.ad_contents",
+      "public.competitor_insights",
+      "public.workspaces",
+      "public.reports",
+      "public.approvals",
+      "public.profiles",
+      "public.campaign_performance",
+      "public.workspace_members",
+      "public.business_profiles",
+      "public.notifications"
+    ],
+    "enums_created": [],
+    "enums_altered": [],
+    "functions": [
+      "public.protect_workspace_admin",
+      "public.workspace_role",
+      "public.has_workspace_role",
+      "public.match_strategy_context",
+      "public.create_workspace_with_admin",
+      "public.validate_workspace_reference"
+    ],
+    "triggers": [
+      "protect_workspace_admin_trigger ON public.workspace_members",
+      "validate_strategy_workspace ON public.strategies",
+      "validate_ad_content_workspace ON public.ad_contents",
+      "validate_approval_workspace ON public.approvals"
+    ],
+    "policies": [
+      "profiles_self_select ON public.profiles",
+      "profiles_self_insert ON public.profiles",
+      "profiles_self_update ON public.profiles",
+      "workspaces_member_select ON public.workspaces",
+      "workspaces_admin_update ON public.workspaces",
+      "workspace_members_member_select ON public.workspace_members",
+      "workspace_members_admin_insert ON public.workspace_members",
+      "workspace_members_admin_update ON public.workspace_members",
+      "workspace_members_admin_delete ON public.workspace_members",
+      "business_profiles_member_select ON public.business_profiles",
+      "business_profiles_admin_insert ON public.business_profiles",
+      "business_profiles_admin_update ON public.business_profiles",
+      "business_profiles_admin_delete ON public.business_profiles",
+      "campaign_performance_operator_select ON public.campaign_performance",
+      "campaign_performance_operator_insert ON public.campaign_performance",
+      "campaign_performance_operator_update ON public.campaign_performance",
+      "campaign_performance_operator_delete ON public.campaign_performance",
+      "strategies_member_select ON public.strategies",
+      "strategies_operator_insert ON public.strategies",
+      "strategies_operator_update ON public.strategies",
+      "strategies_operator_delete ON public.strategies",
+      "strategy_context_embeddings_rpc_only ON public.strategy_context_embeddings",
+      "ad_contents_member_select ON public.ad_contents",
+      "ad_contents_member_insert ON public.ad_contents",
+      "ad_contents_author_or_operator_update ON public.ad_contents",
+      "ad_contents_author_or_operator_delete ON public.ad_contents",
+      "budget_proposals_member_select ON public.budget_proposals",
+      "budget_proposals_operator_insert ON public.budget_proposals",
+      "budget_proposals_operator_update ON public.budget_proposals",
+      "budget_proposals_operator_delete ON public.budget_proposals",
+      "approvals_member_select ON public.approvals",
+      "approvals_admin_insert ON public.approvals",
+      "approvals_admin_update ON public.approvals",
+      "approvals_admin_delete ON public.approvals",
+      "notifications_recipient_select ON public.notifications",
+      "notifications_recipient_insert ON public.notifications",
+      "notifications_recipient_update ON public.notifications",
+      "notifications_recipient_delete ON public.notifications",
+      "audit_logs_admin_select ON public.audit_logs",
+      "competitor_insights_member_select ON public.competitor_insights",
+      "competitor_insights_operator_insert ON public.competitor_insights",
+      "competitor_insights_operator_update ON public.competitor_insights",
+      "competitor_insights_operator_delete ON public.competitor_insights",
+      "reports_member_select ON public.reports",
+      "reports_operator_insert ON public.reports",
+      "reports_operator_update ON public.reports"
+    ],
+    "extensions": [],
+    "backfills": [],
+    "idempotency_guards": true
+  },
+  {
+    "step": 4,
+    "file": "20261006011000_expand_business_profile.sql",
+    "tables_created": [],
+    "tables_altered": [
+      "public.business_profiles"
+    ],
+    "enums_created": [],
+    "enums_altered": [],
+    "functions": [],
+    "triggers": [],
+    "policies": [],
+    "extensions": [],
+    "backfills": [],
+    "idempotency_guards": true
+  },
+  {
+    "step": 5,
+    "file": "20261013041250_rls_helpers_and_onboarding_rpc.sql",
+    "tables_created": [],
+    "tables_altered": [],
+    "enums_created": [],
+    "enums_altered": [],
+    "functions": [
+      "public.workspace_role",
+      "public.is_workspace_member",
+      "public.has_workspace_role",
+      "public.create_workspace_with_admin"
+    ],
+    "triggers": [],
+    "policies": [],
+    "extensions": [],
+    "backfills": [],
+    "idempotency_guards": false
+  },
+  {
+    "step": 6,
+    "file": "20261013041254_last_admin_protection.sql",
+    "tables_created": [],
+    "tables_altered": [],
+    "enums_created": [],
+    "enums_altered": [],
+    "functions": [
+      "public.protect_workspace_admin"
+    ],
+    "triggers": [],
+    "policies": [],
+    "extensions": [],
+    "backfills": [],
+    "idempotency_guards": true
+  },
+  {
+    "step": 7,
+    "file": "20261015090000_auth_profile_and_input_integrity.sql",
+    "tables_created": [],
+    "tables_altered": [
+      "public.campaign_performance",
+      "public.workspaces"
+    ],
+    "enums_created": [],
+    "enums_altered": [],
+    "functions": [
+      "public.match_strategy_context",
+      "public.set_updated_at",
+      "public.handle_new_auth_user"
+    ],
+    "triggers": [
+      "on_auth_user_created ON auth.users",
+      "profiles_set_updated_at ON public.profiles",
+      "business_profiles_set_updated_at ON public.business_profiles"
+    ],
+    "policies": [
+      "campaign_performance_member_select ON public.campaign_performance",
+      "campaign_performance_member_insert ON public.campaign_performance"
+    ],
+    "extensions": [],
+    "backfills": [],
+    "idempotency_guards": true
+  },
+  {
+    "step": 8,
+    "file": "20261015090100_backfill_campaign_raw_metrics.sql",
+    "tables_created": [],
+    "tables_altered": [
+      "public.campaign_performance"
+    ],
+    "enums_created": [],
+    "enums_altered": [],
+    "functions": [],
+    "triggers": [],
+    "policies": [],
+    "extensions": [],
+    "backfills": [
+      "public.campaign_performance"
+    ],
+    "idempotency_guards": false
+  },
+  {
+    "step": 9,
+    "file": "20261016090000_admin_multi_workspace_privacy.sql",
+    "tables_created": [],
+    "tables_altered": [],
+    "enums_created": [],
+    "enums_altered": [],
+    "functions": [
+      "public.admin_workspace_overview"
+    ],
+    "triggers": [],
+    "policies": [
+      "workspace_members_self_select ON public.workspace_members"
+    ],
+    "extensions": [],
+    "backfills": [],
+    "idempotency_guards": false
+  },
+  {
+    "step": 10,
+    "file": "20261017090000_fix_workspace_reference_trigger.sql",
+    "tables_created": [],
+    "tables_altered": [],
+    "enums_created": [],
+    "enums_altered": [],
+    "functions": [
+      "public.validate_workspace_reference"
+    ],
+    "triggers": [],
+    "policies": [],
+    "extensions": [],
+    "backfills": [],
+    "idempotency_guards": false
+  },
+  {
+    "step": 11,
+    "file": "20261021042614_audit_log_triggers.sql",
+    "tables_created": [],
+    "tables_altered": [],
+    "enums_created": [],
+    "enums_altered": [],
+    "functions": [
+      "public.audit_row_change",
+      "public.prevent_audit_log_mutation",
+      "public.attach_audit_trigger"
+    ],
+    "triggers": [
+      "audit_logs_immutable ON public.audit_logs"
+    ],
+    "policies": [],
+    "extensions": [],
+    "backfills": [],
+    "idempotency_guards": true
+  },
+  {
+    "step": 12,
+    "file": "20261022072840_performance_indexes.sql",
+    "tables_created": [],
+    "tables_altered": [],
+    "enums_created": [],
+    "enums_altered": [],
+    "functions": [],
+    "triggers": [],
+    "policies": [],
+    "extensions": [],
+    "backfills": [],
+    "idempotency_guards": true
+  },
+  {
+    "step": 13,
+    "file": "20261117063244_membership_join_schema.sql",
+    "tables_created": [
+      "public.workspace_join_requests",
+      "public.workspace_recruitment_settings",
+      "public.workspace_team_members",
+      "public.workspace_teams",
+      "membership_private.password_setup",
+      "public.membership_notifications",
+      "public.workspace_invitations"
+    ],
+    "tables_altered": [
+      "public.workspace_join_requests",
+      "public.workspace_recruitment_settings",
+      "public.workspace_team_members",
+      "public.workspace_teams",
+      "membership_private.password_setup",
+      "public.membership_notifications",
+      "public.workspace_invitations"
+    ],
+    "enums_created": [],
+    "enums_altered": [],
+    "functions": [
+      "membership_private.track_auth_password",
+      "membership_private.actor",
+      "membership_private.require_manager",
+      "membership_private.is_manager",
+      "public.membership_onboarding_state",
+      "public.membership_company_directory",
+      "membership_private.own_email",
+      "membership_private.require_password",
+      "membership_private.valid_actor"
+    ],
+    "triggers": [],
+    "policies": [
+      "recruitment_manager_read ON public.workspace_recruitment_settings",
+      "teams_manager_read ON public.workspace_teams",
+      "team_members_manager_read ON public.workspace_team_members",
+      "requests_scoped_read ON public.workspace_join_requests",
+      "invitations_scoped_read ON public.workspace_invitations",
+      "membership_notifications_recipient_read ON public.membership_notifications"
+    ],
+    "extensions": [],
+    "backfills": [],
+    "idempotency_guards": true
+  },
+  {
+    "step": 14,
+    "file": "20261117063248_membership_join_workflows.sql",
+    "tables_created": [],
+    "tables_altered": [],
+    "enums_created": [],
+    "enums_altered": [],
+    "functions": [
+      "public.membership_get_recruitment",
+      "public.membership_record_delivery",
+      "membership_private.check_team",
+      "public.membership_invite",
+      "public.membership_my_requests",
+      "public.membership_read_notification",
+      "public.membership_update_member",
+      "membership_private.invitation_json",
+      "public.membership_claim_delivery",
+      "membership_private.check_page",
+      "public.membership_my_invitations",
+      "membership_private.audit",
+      "public.membership_create_team",
+      "membership_private.notify",
+      "public.membership_set_recruitment",
+      "membership_private.lock_member",
+      "public.membership_list_notifications",
+      "public.membership_revoke_invitation",
+      "public.membership_request_join",
+      "public.membership_personnel",
+      "public.membership_teams",
+      "public.membership_remove_member",
+      "public.membership_review_request",
+      "membership_private.member_json",
+      "public.membership_accept_invitation",
+      "membership_private.request_json",
+      "public.membership_cancel_request"
+    ],
+    "triggers": [],
+    "policies": [],
+    "extensions": [],
+    "backfills": [
+      "public.workspace_join_requests",
+      "public.workspace_team_members",
+      "public.workspace_invitations",
+      "public.membership_notifications",
+      "public.workspace_members"
+    ],
+    "idempotency_guards": true
+  },
+  {
+    "step": 15,
+    "file": "20261118090000_reconcile_import_columns.sql",
+    "tables_created": [],
+    "tables_altered": [
+      "public.campaign_performance"
+    ],
+    "enums_created": [],
+    "enums_altered": [],
+    "functions": [],
+    "triggers": [],
+    "policies": [],
+    "extensions": [],
+    "backfills": [],
+    "idempotency_guards": true
+  },
+  {
+    "step": 16,
+    "file": "20261118091000_leader_workflow_schema.sql",
+    "tables_created": [
+      "public.proposal_revisions",
+      "public.campaigns"
+    ],
+    "tables_altered": [
+      "public.strategies",
+      "public.budget_proposals",
+      "public.ad_contents",
+      "public.campaigns",
+      "public.proposal_revisions",
+      "public.approvals",
+      "public.campaign_performance",
+      "public.notifications"
+    ],
+    "enums_created": [],
+    "enums_altered": [],
+    "functions": [
+      "workflow_private.check_baseline",
+      "workflow_private.actor_role",
+      "workflow_private.validate_payload",
+      "workflow_private.require_team",
+      "workflow_private.can_team",
+      "workflow_private.can_read_target",
+      "workflow_private.notify"
+    ],
+    "triggers": [],
+    "policies": [
+      "workflow_team_scope ON public.",
+      "workflow_rpc_update ON public.",
+      "workflow_rpc_delete ON public.",
+      "workflow_draft_scope ON public.approvals",
+      "workflow_draft_scope ON public.",
+      "campaigns_scoped_select ON public.campaigns",
+      "proposal_revisions_scoped_select ON public.proposal_revisions"
+    ],
+    "extensions": [],
+    "backfills": [],
+    "idempotency_guards": true
+  },
+  {
+    "step": 17,
+    "file": "20261118092000_leader_workflow_rpc.sql",
+    "tables_created": [],
+    "tables_altered": [],
+    "enums_created": [],
+    "enums_altered": [],
+    "functions": [
+      "public.leader_workflow"
+    ],
+    "triggers": [],
+    "policies": [],
+    "extensions": [],
+    "backfills": [
+      "public.strategies",
+      "public.budget_proposals",
+      "public.ad_contents",
+      "public.campaigns",
+      "public.approvals",
+      "public.notifications"
+    ],
+    "idempotency_guards": true
+  },
+  {
+    "step": 18,
+    "file": "20261118103827_leader_hosted_baseline_compatibility.sql",
+    "tables_created": [],
+    "tables_altered": [],
+    "enums_created": [],
+    "enums_altered": [],
+    "functions": [
+      "public.validate_workspace_reference",
+      "public.audit_row_change",
+      "public.prevent_audit_log_mutation",
+      "public.attach_audit_trigger"
+    ],
+    "triggers": [
+      "audit_logs_immutable ON public.audit_logs"
+    ],
+    "policies": [
+      "leader_audit_actor_scope ON public.audit_logs"
+    ],
+    "extensions": [],
+    "backfills": [],
+    "idempotency_guards": true
+  },
+  {
+    "step": 19,
+    "file": "20261118195135_marketing_manager_report_files.sql",
+    "tables_created": [],
+    "tables_altered": [],
+    "enums_created": [],
+    "enums_altered": [],
+    "functions": [
+      "public.membership_manager_tools_ready"
+    ],
+    "triggers": [],
+    "policies": [
+      "manager_artifact_select_guard ON public.reports"
+    ],
+    "extensions": [],
+    "backfills": [],
+    "idempotency_guards": false
+  },
+  {
+    "step": 20,
+    "file": "20261119204654_platform_registry_and_manager_invitations.sql",
+    "tables_created": [
+      "platform_private.audit_events",
+      "platform_private.companies",
+      "platform_private.event_receipts",
+      "platform_private.manager_invitations"
+    ],
+    "tables_altered": [
+      "platform_private.audit_events",
+      "platform_private.companies",
+      "platform_private.event_receipts",
+      "platform_private.manager_invitations"
+    ],
+    "enums_created": [],
+    "enums_altered": [],
+    "functions": [
+      "public.platform_create",
+      "public.platform_notifications",
+      "platform_private.company_json",
+      "public.platform_directory",
+      "platform_private.immutable_event",
+      "public.platform_update",
+      "platform_private.actor",
+      "platform_private.validate",
+      "public.platform_company"
+    ],
+    "triggers": [
+      "platform_audit_immutable ON platform_private.immutable_event"
+    ],
+    "policies": [],
+    "extensions": [],
+    "backfills": [
+      "public.workspaces",
+      "platform_private.companies"
+    ],
+    "idempotency_guards": true
+  },
+  {
+    "step": 21,
+    "file": "20261119205026_platform_tenant_suspension_and_delivery.sql",
+    "tables_created": [],
+    "tables_altered": [
+      "public."
+    ],
+    "enums_created": [],
+    "enums_altered": [],
+    "functions": [
+      "public.platform_accept_manager_invitation",
+      "public.platform_workspace_access",
+      "platform_private.workspace_active",
+      "public.platform_record_delivery",
+      "public.platform_my_manager_invitations",
+      "platform_private.require_active",
+      "platform_private.guard_business_write",
+      "public.platform_invitation_action"
+    ],
+    "triggers": [
+      "platform_active_write ON platform_private.guard_business_write"
+    ],
+    "policies": [
+      "platform_active_tenant ON public.",
+      "platform_active_tenant ON public.workspaces"
+    ],
+    "extensions": [],
+    "backfills": [
+      "platform_private.manager_invitations"
+    ],
+    "idempotency_guards": true
+  },
+  {
+    "step": 22,
+    "file": "20261119210050_platform_hardening_and_registry_sync.sql",
+    "tables_created": [],
+    "tables_altered": [],
+    "enums_created": [],
+    "enums_altered": [],
+    "functions": [
+      "platform_private.business_actor",
+      "platform_private.register_workspace"
+    ],
+    "triggers": [
+      "platform_register_workspace ON platform_private.register_workspace"
+    ],
+    "policies": [],
+    "extensions": [],
+    "backfills": [],
+    "idempotency_guards": false
+  },
+  {
+    "step": 23,
+    "file": "20261119212558_platform_access_and_invitation_hardening.sql",
+    "tables_created": [],
+    "tables_altered": [],
+    "enums_created": [],
+    "enums_altered": [],
+    "functions": [
+      "public.platform_issue_manager_invitation",
+      "public.platform_my_workspace_states"
+    ],
+    "triggers": [],
+    "policies": [],
+    "extensions": [],
+    "backfills": [
+      "public.workspaces",
+      "platform_private.manager_invitations"
+    ],
+    "idempotency_guards": true
+  },
+  {
+    "step": 24,
+    "file": "20261120104659_employee_assigned_tasks.sql",
+    "tables_created": [
+      "public.workspace_tasks"
+    ],
+    "tables_altered": [
+      "public.workspace_tasks"
+    ],
+    "enums_created": [],
+    "enums_altered": [],
+    "functions": [
+      "employee_private.can_read",
+      "employee_private.task_json",
+      "public.employee_tasks",
+      "employee_private.validate_task"
+    ],
+    "triggers": [
+      "workspace_task_scope ON public.workspace_tasks",
+      "platform_active_write ON public.workspace_tasks"
+    ],
+    "policies": [
+      "workspace_tasks_scoped_select ON public.workspace_tasks",
+      "platform_active_tenant ON public.workspace_tasks"
+    ],
+    "extensions": [],
+    "backfills": [
+      "public.workspace_tasks"
+    ],
+    "idempotency_guards": true
+  },
+  {
+    "step": 25,
+    "file": "20261120141452_employee_brand_safety_rules.sql",
+    "tables_created": [],
+    "tables_altered": [
+      "public.business_profiles"
+    ],
+    "enums_created": [],
+    "enums_altered": [],
+    "functions": [
+      "employee_private.valid_brand_rules"
+    ],
+    "triggers": [],
+    "policies": [],
+    "extensions": [],
+    "backfills": [],
+    "idempotency_guards": false
+  },
+  {
+    "step": 26,
+    "file": "20261121013422_hosted_platform_compatibility.sql",
+    "tables_created": [],
+    "tables_altered": [],
+    "enums_created": [],
+    "enums_altered": [],
+    "functions": [],
+    "triggers": [],
+    "policies": [],
+    "extensions": [],
+    "backfills": [],
+    "idempotency_guards": false
+  }
+]

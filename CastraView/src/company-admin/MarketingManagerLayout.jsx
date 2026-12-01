@@ -4,34 +4,23 @@
  */
 
 import { useState, useEffect, useCallback } from 'react'
+import { useLanguage } from '@/hooks/useLanguage'
 import LiveManagerDashboard from './screens/LiveManagerDashboard'
 import LiveAuditLog from './screens/LiveAuditLog'
-import ManagerSearch from './ManagerSearch'
 import { managerSummary } from '../services/marketingManager'
 import { useManagerQuery } from '../hooks/useManagerQuery'
-import WorkflowPerformance from '../leader/screens/WorkflowPerformance'
 import './company-admin.css'
 import MarketingManagerSidebar from './MarketingManagerSidebar'
 import MarketingManagerHeader from './MarketingManagerHeader'
-import MarketingManagerDashboardScreen from './screens/MarketingManagerDashboardScreen'
 import PersonnelPage from '../pages/membership/PersonnelPage'
 import { membershipService } from '../services/membership'
 import MembershipNotifications from '../pages/membership/MembershipNotifications'
 import RoleManagementScreen from './screens/RoleManagementScreen'
 import ManagerCampaigns from './screens/ManagerCampaigns'
 import WorkflowInbox from '../leader/WorkflowInbox'
-import AuditLogScreen from './screens/AuditLogScreen'
-import AuditLogDetailsScreen from './screens/AuditLogDetailsScreen'
-import {
-  INITIAL_WORKSPACE,
-  INITIAL_MEMBERS,
-  INITIAL_PROPOSALS,
-  INITIAL_AUDIT_LOGS,
-} from './mockData'
 import {
   canAccessFR04ApprovalQueue,
   canAccessFR11AuditLog,
-  resolveWorkspaceRole,
 } from '../auth/permissions'
 
 export default function MarketingManagerLayout({
@@ -46,35 +35,22 @@ export default function MarketingManagerLayout({
   onSelectWorkspace,
   children,
 }) {
-  const [workspace] = useState(() => ({
-    ...INITIAL_WORKSPACE,
-    name: profile?.business_name || INITIAL_WORKSPACE.name,
-    fullName: profile?.business_name
-      ? `${profile.business_name} Holdings Inc.`
-      : INITIAL_WORKSPACE.fullName,
-  }))
-
-  const [members] = useState(INITIAL_MEMBERS)
-  const [proposals] = useState(INITIAL_PROPOSALS)
-  const [auditLogs] = useState(INITIAL_AUDIT_LOGS)
-  const [selectedAuditRecord, setSelectedAuditRecord] = useState(null)
   const [inviteModalOpen, setInviteModalOpen] = useState(false)
   const [notificationTarget, setNotificationTarget] = useState(null)
-  const [headerSearch, setHeaderSearch] = useState('')
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [searchSelection, setSearchSelection] = useState(null)
   const [summaryRevision, setSummaryRevision] = useState(0)
   useEffect(() => {
     const update = () => setSummaryRevision(value => value + 1)
     window.addEventListener('castra:workflow-changed', update)
     return () => window.removeEventListener('castra:workflow-changed', update)
   }, [])
+  const { isVietnamese } = useLanguage()
   const liveWorkspaceId = membership?.workspaceId
   const isLive = /^[0-9a-f-]{36}$/i.test(liveWorkspaceId || '')
   const summaryLoad = useCallback(signal => isLive ? managerSummary(liveWorkspaceId, signal) : Promise.resolve(null), [isLive, liveWorkspaceId])
   const summary = useManagerQuery(`${membership?.workspaceId}:${page}:${summaryRevision}`, summaryLoad)
-  const liveName = isLive ? membership.workspaceName : workspace.name
-  const pendingCount = isLive ? (summary.data?.pending ?? '—') : proposals.filter(p => p.status === 'pending' || p.status === 'edited').length
+  const liveName = isLive ? membership.workspaceName : (profile?.business_name || (isVietnamese ? 'Chưa chọn Không gian làm việc' : 'No Workspace Selected'))
+  const pendingCount = isLive ? (summary.data?.pending ?? '—') : '—'
 
   // Manage drawer keyboard accessibility (Escape) and prevent background scrolling
   useEffect(() => {
@@ -102,7 +78,6 @@ export default function MarketingManagerLayout({
         : page
 
   function handleNavigate(targetPage) {
-    setSearchSelection(null)
     if (setPage) {
       setPage(targetPage)
     }
@@ -114,29 +89,25 @@ export default function MarketingManagerLayout({
   }
 
   const pageTitleMap = {
-    overview: 'Cross-Channel Campaign Overview',
-    admin: 'Marketing Manager Console',
-    members: 'Workspace Members & Access Control',
-    roles: 'Role Management & RBAC Permissions',
-    audit: 'System Audit Log',
-    'audit-details': 'Audit Log Record Details',
-    approvals: 'Proposal Approval Queue',
-    'meta-ads': 'Meta Ads Campaign Manager (2-Way Sync)',
-    budget: 'Budget Optimization & ROAS',
-    'budget-review': 'Budget Recommendation Review',
-    reports: 'Omnichannel Performance Reports',
-    insights: 'Competitor Intelligence & Insights',
-    import: 'Campaign Data Import',
-    content: 'Content Studio',
-    profile: 'Business Profile & Settings',
+    overview: isVietnamese ? 'Tổng quan Chiến dịch Đa kênh' : 'Cross-Channel Campaign Overview',
+    admin: isVietnamese ? 'Bảng điều khiển Marketing Manager' : 'Marketing Manager Console',
+    members: isVietnamese ? 'Thành viên & Phân quyền Workspace' : 'Workspace Members & Access Control',
+    roles: isVietnamese ? 'Quản lý Vai trò & Quyền RBAC' : 'Role Management & RBAC Permissions',
+    audit: isVietnamese ? 'Nhật ký Hoạt động Hệ thống' : 'System Audit Log',
+    'audit-details': isVietnamese ? 'Chi tiết Bản ghi Kiểm toán' : 'Audit Log Record Details',
+    approvals: isVietnamese ? 'Hàng đợi Phê duyệt Đề xuất' : 'Proposal Approval Queue',
+    'meta-ads': isVietnamese ? 'Quản lý Chiến dịch Meta Ads (Đồng bộ 2 chiều)' : 'Meta Ads Campaign Manager (2-Way Sync)',
+    budget: isVietnamese ? 'Tối ưu Ngân sách & ROAS' : 'Budget Optimization & ROAS',
+    'budget-review': isVietnamese ? 'Đánh giá Đề xuất Ngân sách' : 'Budget Recommendation Review',
+    reports: isVietnamese ? 'Báo cáo Hiệu suất Đa kênh' : 'Omnichannel Performance Reports',
+    insights: isVietnamese ? 'Phân tích Đối thủ & Xu hướng Thị trường' : 'Competitor Intelligence & Insights',
+    import: isVietnamese ? 'Nhập Dữ liệu Chiến dịch' : 'Campaign Data Import',
+    content: isVietnamese ? 'Xưởng Sáng tạo Nội dung' : 'Content Studio',
+    profile: isVietnamese ? 'Hồ sơ Doanh nghiệp & Cài đặt' : 'Business Profile & Settings',
   }
 
-  const currentTitle =
-    page === 'audit' && selectedAuditRecord
-      ? 'Audit Log Record Details'
-      : pageTitleMap[page] || 'Marketing Manager Console'
+  const currentTitle = pageTitleMap[page] || (isVietnamese ? 'Bảng điều khiển Marketing Manager' : 'Marketing Manager Console')
 
-  const activeWorkspaceRole = resolveWorkspaceRole(user, membership)
   const canApprove = canAccessFR04ApprovalQueue(user, membership)
   const canViewAudit = canAccessFR11AuditLog(user, membership)
 
@@ -144,14 +115,11 @@ export default function MarketingManagerLayout({
     <div className="flex h-screen overflow-hidden bg-[#0f131d] text-[#dfe2f1] font-sans antialiased">
       {/* ── UNIFIED SIDEBAR (Shared across all Marketing Manager screens) ── */}
       <MarketingManagerSidebar
-        activeKey={selectedAuditRecord && page === 'audit' ? 'audit' : activeKey}
-        onNavigate={(target) => {
-          setSelectedAuditRecord(null)
-          handleNavigate(target)
-        }}
+        activeKey={activeKey}
+        onNavigate={handleNavigate}
         pendingApprovalsCount={pendingCount}
         workspaceName={liveName}
-        planName={isLive ? membership.workspaceId : workspace.tierShort}
+        planName={isLive ? (membership?.workspaceName || 'Workspace') : 'Enterprise'}
         canApprove={canApprove}
         canViewAudit={canViewAudit}
       />
@@ -167,15 +135,14 @@ export default function MarketingManagerLayout({
         >
           <div onClick={(e) => e.stopPropagation()} className="h-full">
             <MarketingManagerSidebar
-              activeKey={selectedAuditRecord && page === 'audit' ? 'audit' : activeKey}
+              activeKey={activeKey}
               onNavigate={(target) => {
-                setSelectedAuditRecord(null)
                 handleNavigate(target)
                 setMobileMenuOpen(false)
               }}
               pendingApprovalsCount={pendingCount}
               workspaceName={liveName}
-              planName={isLive ? membership.workspaceId : workspace.tierShort}
+              planName={isLive ? (membership?.workspaceName || 'Workspace') : 'Enterprise'}
               canApprove={canApprove}
               canViewAudit={canViewAudit}
               isDrawer
@@ -192,8 +159,6 @@ export default function MarketingManagerLayout({
           workspaceName={liveName}
           onNavigate={handleNavigate}
           currentPageTitle={currentTitle}
-          searchValue={headerSearch}
-          onSearchChange={setHeaderSearch}
           user={user}
           onSignOut={onSignOut}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
@@ -212,18 +177,32 @@ export default function MarketingManagerLayout({
             {searchSelection && (searchSelection.type === 'proposal' ? <WorkflowInbox key={searchSelection.id} initialId={searchSelection.id} /> : <WorkflowPerformance key={searchSelection.id} initialCampaign={searchSelection.id} onCreated={id => setSearchSelection({ type: 'proposal', id })} />)}
             {!searchSelection && <>
             {/* Screen 1: Marketing Manager Console Dashboard / Overview */}
-            {!searchSelection && (page === 'overview' || page === 'admin') && (isLive ? <LiveManagerDashboard query={summary} membership={membership} user={user} onNavigate={handleNavigate} onInvite={handleOpenInvite} /> : (
+            {(page === 'overview' || page === 'admin') && (isLive ? <LiveManagerDashboard query={summary} membership={membership} user={user} onNavigate={handleNavigate} onInvite={handleOpenInvite} /> : (
               (children && (!Array.isArray(children) || children.some(Boolean)))
                 ? children
                 : (
-                  <MarketingManagerDashboardScreen
-                    workspace={workspace}
-                    proposals={proposals}
-                    auditLogs={auditLogs}
-                    onNavigate={handleNavigate}
-                    onOpenInvite={handleOpenInvite}
-                    notify={notify}
-                  />
+                  <div className="flex flex-col items-center justify-center p-12 text-center rounded-xl bg-[#131926] border border-[#1e293b] space-y-4 max-w-xl mx-auto my-12" role="status">
+                    <div className="w-16 h-16 rounded-full bg-warning/10 text-warning flex items-center justify-center text-3xl">
+                      🏢
+                    </div>
+                    <h2 className="text-xl font-bold text-[#dfe2f1]">
+                      {isVietnamese ? 'Chưa chọn Không gian làm việc' : 'No Workspace Selected'}
+                    </h2>
+                    <p className="text-sm text-[#94a3b8] max-w-md">
+                      {isVietnamese
+                        ? 'Bạn chưa chọn hoặc chưa có Không gian làm việc hợp lệ để hiển thị dữ liệu chiến dịch. Vui lòng chọn một Không gian làm việc hoặc liên hệ Quản trị viên để được cấp quyền.'
+                        : 'You have not selected or do not have a valid Workspace to display campaign data. Please select a Workspace or contact an Administrator for access.'}
+                    </p>
+                    {onSelectWorkspace && (
+                      <button
+                        type="button"
+                        onClick={() => onSelectWorkspace?.()}
+                        className="px-4 py-2 text-sm font-semibold text-white bg-primary rounded-lg hover:bg-primary/90 transition-colors"
+                      >
+                        {isVietnamese ? 'Chọn Không gian làm việc' : 'Select Workspace'}
+                      </button>
+                    )}
+                  </div>
                 )
             ))}
 
@@ -246,10 +225,10 @@ export default function MarketingManagerLayout({
             {page === 'roles' && (
               <RoleManagementScreen
                 members={members}
-                  roleCounts={isLive ? summary.data : undefined}
-                  countsPending={isLive && !summary.data}
-                  countsError={isLive ? summary.error : null}
-                  workspace={isLive ? { id: liveWorkspaceId, name: liveName } : workspace}
+                roleCounts={isLive ? summary.data : undefined}
+                countsPending={isLive && !summary.data}
+                countsError={isLive ? summary.error : null}
+                workspace={isLive ? { id: liveWorkspaceId, name: liveName } : workspace}
                 onNavigate={handleNavigate}
                 notify={notify}
               />
@@ -262,26 +241,24 @@ export default function MarketingManagerLayout({
 
             {/* Screen 2 & 3: Audit Log and Details */}
             {page === 'audit' && isLive && <LiveAuditLog key={membership.workspaceId} workspaceId={membership.workspaceId} />}
-            {page === 'audit' && !isLive && !selectedAuditRecord && (
-              <AuditLogScreen
-                auditLogs={auditLogs}
-                onSelectRecord={(rec) => setSelectedAuditRecord(rec)}
-                notify={notify}
-                user={user}
-                workspaceRole={activeWorkspaceRole}
-                workspace={workspace}
-              />
-            )}
-
-            {page === 'audit' && selectedAuditRecord && (
-              <AuditLogDetailsScreen
-                record={selectedAuditRecord}
-                onBack={() => setSelectedAuditRecord(null)}
-                notify={notify}
-                user={user}
-                workspaceRole={activeWorkspaceRole}
-                workspace={workspace}
-              />
+            {page === 'audit' && !isLive && (
+              (children && (!Array.isArray(children) || children.some(Boolean)))
+                ? children
+                : (
+                  <div className="flex flex-col items-center justify-center p-12 text-center rounded-xl bg-[#131926] border border-[#1e293b] space-y-4 max-w-xl mx-auto my-12" role="status">
+                    <div className="w-16 h-16 rounded-full bg-warning/10 text-warning flex items-center justify-center text-3xl">
+                      📋
+                    </div>
+                    <h2 className="text-xl font-bold text-[#dfe2f1]">
+                      {isVietnamese ? 'Nhật ký hoạt động chưa sẵn sàng' : 'Activity Log Not Ready'}
+                    </h2>
+                    <p className="text-sm text-[#94a3b8] max-w-md">
+                      {isVietnamese
+                        ? 'Cần có Không gian làm việc hợp lệ để truy vấn lịch sử nhật ký kiểm toán từ hệ thống.'
+                        : 'A valid Workspace is required to query audit log history from the system.'}
+                    </p>
+                  </div>
+                )
             )}
 
             {(page === 'meta-ads' || page === 'campaigns') && (

@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import PropTypes from 'prop-types'
+import { useLanguage } from '@/hooks/useLanguage'
 import {
   RejectProposalModal,
   EscalateToManagerModal,
@@ -16,6 +17,9 @@ import {
  * - leader_budget_proposal_review_allocation_validation_error
  */
 export default function LeaderBudgetReview({ proposal: initialProposal, onBack, onComplete, setPage, notify }) {
+  const { isVietnamese } = useLanguage()
+  const isVi = isVietnamese !== false
+
   const handleBack = () => {
     if (onBack) onBack()
     else setPage?.('approvals')
@@ -25,12 +29,19 @@ export default function LeaderBudgetReview({ proposal: initialProposal, onBack, 
     if (onComplete) onComplete()
     else setPage?.('approvals')
   }
+
   const [proposal] = useState(
     initialProposal || {
       id: 'PRP-8403',
-      title: 'Dynamic Budget Reallocation — Q4 ROAS Optimization',
-      campaign: 'Q3 Activewear Omnichannel Campaign',
-      author: 'Autonomous Engine Agent (Squad Pipeline)',
+      title: isVi
+        ? 'Tái phân bổ Ngân sách Động — Tối ưu hóa ROAS Quý 4'
+        : 'Dynamic Budget Reallocation — Q4 ROAS Optimization',
+      campaign: isVi
+        ? 'Chiến dịch Đa kênh Thời trang Thể thao Q3'
+        : 'Q3 Activewear Omnichannel Campaign',
+      author: isVi
+        ? 'Tác tử Tự động (Quy trình Squad)'
+        : 'Autonomous Engine Agent (Squad Pipeline)',
       date: 'Oct 24, 2026 · 13:15 UTC',
       totalBudget: 45000,
       targetRoas: '3.80x (Floor 3.20x)',
@@ -42,7 +53,7 @@ export default function LeaderBudgetReview({ proposal: initialProposal, onBack, 
   const [allocations, setAllocations] = useState([
     {
       id: 'google',
-      name: 'Google Search & Performance Max',
+      name: isVi ? 'Google Search & Performance Max' : 'Google Search & Performance Max',
       currentSpend: 18000,
       proposedSpend: 25000,
       share: 55.5,
@@ -52,7 +63,7 @@ export default function LeaderBudgetReview({ proposal: initialProposal, onBack, 
     },
     {
       id: 'meta',
-      name: 'Meta Ads (Facebook & Instagram Feed)',
+      name: isVi ? 'Meta Ads (Bảng tin Facebook & Instagram)' : 'Meta Ads (Facebook & Instagram Feed)',
       currentSpend: 18000,
       proposedSpend: 15000,
       share: 33.3,
@@ -62,7 +73,7 @@ export default function LeaderBudgetReview({ proposal: initialProposal, onBack, 
     },
     {
       id: 'tiktok',
-      name: 'TikTok Video UGC Ads',
+      name: isVi ? 'Quảng cáo Video UGC TikTok' : 'TikTok Video UGC Ads',
       currentSpend: 9000,
       proposedSpend: 5000,
       share: 11.2,
@@ -94,7 +105,9 @@ export default function LeaderBudgetReview({ proposal: initialProposal, onBack, 
     const sum = editValues.google + editValues.meta + editValues.tiktok
     if (sum !== proposal.totalBudget) {
       setValidationError(
-        `Total allocation sum ($${sum.toLocaleString()}) must match the fixed campaign budget ($${proposal.totalBudget.toLocaleString()}). Delta: $${(sum - proposal.totalBudget).toLocaleString()}`
+        isVi
+          ? `Tổng phân bổ ($${sum.toLocaleString()}) phải khớp với ngân sách cố định của chiến dịch ($${proposal.totalBudget.toLocaleString()}). Chênh lệch: $${(sum - proposal.totalBudget).toLocaleString()}`
+          : `Total allocation sum ($${sum.toLocaleString()}) must match the fixed campaign budget ($${proposal.totalBudget.toLocaleString()}). Delta: $${(sum - proposal.totalBudget).toLocaleString()}`
       )
       return
     }
@@ -116,7 +129,7 @@ export default function LeaderBudgetReview({ proposal: initialProposal, onBack, 
       })
     )
     setIsEditing(false)
-    notify?.('Budget allocation adjustments saved.')
+    notify?.(isVi ? 'Đã lưu các điều chỉnh phân bổ ngân sách.' : 'Budget allocation adjustments saved.')
   }
 
   const formatMoney = (val) => `$${Number(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
@@ -132,14 +145,14 @@ export default function LeaderBudgetReview({ proposal: initialProposal, onBack, 
               onClick={handleBack}
               className="flex items-center gap-1.5 text-[#c7c4d7] hover:text-[#8083ff] transition-colors font-semibold"
             >
-              ← Back to Approval Queue
+              {isVi ? '← Quay lại Hàng đợi Phê duyệt' : '← Back to Approval Queue'}
             </button>
             <span className="text-[#464554]">•</span>
             <span className="px-2 py-0.5 rounded bg-[#262a35] text-[#8083ff] font-mono font-bold">
               {proposal.id}
             </span>
             <span className="text-[#464554]">•</span>
-            <span className="text-[#908fa0]">Submitted by {proposal.author}</span>
+            <span className="text-[#908fa0]">{isVi ? 'Được gửi bởi' : 'Submitted by'} {proposal.author}</span>
             <span className="text-[#464554]">•</span>
             <span className="text-[#908fa0]">{proposal.date}</span>
           </div>
@@ -147,14 +160,14 @@ export default function LeaderBudgetReview({ proposal: initialProposal, onBack, 
           <div className="flex items-center gap-2">
             <span className="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 font-bold text-[11px] flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
-              PENDING REVIEW
+              {isVi ? 'CHỜ PHÊ DUYỆT' : 'PENDING REVIEW'}
             </span>
             <button
               type="button"
               onClick={() => setShowHistoryDrawer(true)}
               className="px-2.5 py-1 rounded bg-[#1c1f2a] hover:bg-[#262a35] text-[#c7c4d7] text-xs font-semibold border border-[#464554]/40"
             >
-              Audit Trail
+              {isVi ? 'Lịch sử Kiểm toán' : 'Audit Trail'}
             </button>
           </div>
         </div>
@@ -164,12 +177,14 @@ export default function LeaderBudgetReview({ proposal: initialProposal, onBack, 
           <div className="flex flex-col gap-1">
             <div className="flex items-center gap-2 text-xs">
               <span className="px-2 py-0.5 rounded bg-[#03b5d3]/20 text-[#4cd7f6] font-bold text-[10px] uppercase tracking-wider">
-                BUDGET ALLOCATION PROPOSAL
+                {isVi ? 'ĐỀ XUẤT PHÂN BỔ NGÂN SÁCH' : 'BUDGET ALLOCATION PROPOSAL'}
               </span>
-              <span className="text-[#908fa0] text-[11px]">Version 1.0 (Autonomous Pipeline)</span>
+              <span className="text-[#908fa0] text-[11px]">
+                {isVi ? 'Phiên bản 1.0 (Quy trình Tự động)' : 'Version 1.0 (Autonomous Pipeline)'}
+              </span>
             </div>
             <h1 className="text-xl lg:text-2xl font-bold tracking-tight text-[#dfe2f1]">
-              Proposal Review — Dynamic Budget Reallocation
+              {isVi ? 'Đánh giá Đề xuất — Tái phân bổ Ngân sách Động' : 'Proposal Review — Dynamic Budget Reallocation'}
             </h1>
           </div>
 
@@ -178,7 +193,11 @@ export default function LeaderBudgetReview({ proposal: initialProposal, onBack, 
             {exceedsThreshold && (
               <div className="flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#3F1219] border border-rose-500/50 text-rose-300 font-semibold text-xs shadow-sm">
                 <span>⚠️</span>
-                <span>Budget variance exceeds 20% threshold; requires Marketing Manager escalation</span>
+                <span>
+                  {isVi
+                    ? 'Chênh lệch ngân sách vượt ngưỡng 20%; yêu cầu chuyển tiếp lên Trưởng phòng Marketing'
+                    : 'Budget variance exceeds 20% threshold; requires Marketing Manager escalation'}
+                </span>
               </div>
             )}
 
@@ -188,7 +207,7 @@ export default function LeaderBudgetReview({ proposal: initialProposal, onBack, 
                 onClick={() => setIsEditing(!isEditing)}
                 className="px-3.5 py-2 rounded-lg bg-[#262a35] hover:bg-[#313540] text-xs font-semibold text-[#dfe2f1] border border-[#464554]/40 transition-colors"
               >
-                {isEditing ? 'Cancel Edit' : 'Edit Allocation'}
+                {isEditing ? (isVi ? 'Hủy Chỉnh sửa' : 'Cancel Edit') : (isVi ? 'Chỉnh sửa Phân bổ' : 'Edit Allocation')}
               </button>
 
               <button
@@ -196,7 +215,7 @@ export default function LeaderBudgetReview({ proposal: initialProposal, onBack, 
                 onClick={() => setShowRejectModal(true)}
                 className="px-3.5 py-2 rounded-lg bg-[#3F1219] hover:bg-[#5C1B25] text-rose-300 text-xs font-semibold border border-rose-500/40 transition-colors"
               >
-                Reject with Reason
+                {isVi ? 'Từ chối kèm Lý do' : 'Reject with Reason'}
               </button>
 
               {/* Direct Approve: Locked if exceeds 20% */}
@@ -204,14 +223,14 @@ export default function LeaderBudgetReview({ proposal: initialProposal, onBack, 
                 type="button"
                 disabled={exceedsThreshold}
                 onClick={() => setShowSuccessModal(true)}
-                title={exceedsThreshold ? 'Approval locked: Exceeds Leader threshold (±20%)' : 'Approve allocation'}
+                title={exceedsThreshold ? (isVi ? 'Phê duyệt bị khóa: Vượt ngưỡng cho phép của Leader (±20%)' : 'Approval locked: Exceeds Leader threshold (±20%)') : (isVi ? 'Phê duyệt phân bổ' : 'Approve allocation')}
                 className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors ${
                   exceedsThreshold
                     ? 'bg-[#262a35] text-[#908fa0] opacity-40 cursor-not-allowed border border-[#464554]/30'
                     : 'bg-[#8083ff] hover:bg-[#999cff] text-[#0d0096] shadow-lg shadow-[#8083ff]/20'
                 }`}
               >
-                {exceedsThreshold ? '🔒 Approve Locked' : '✓ Approve & Proceed'}
+                {exceedsThreshold ? (isVi ? '🔒 Phê duyệt bị Khóa' : '🔒 Approve Locked') : (isVi ? '✓ Phê duyệt & Kích hoạt' : '✓ Approve & Proceed')}
               </button>
 
               {/* Escalate button: Highlighted when threshold exceeded */}
@@ -224,7 +243,7 @@ export default function LeaderBudgetReview({ proposal: initialProposal, onBack, 
                     : 'bg-[#262a35] hover:bg-[#313540] text-[#c0c1ff] border border-[#8083ff]/40'
                 }`}
               >
-                <span>⇪</span> Escalate to Manager
+                <span>⇪</span> {isVi ? 'Chuyển tiếp lên Trưởng phòng' : 'Escalate to Manager'}
               </button>
             </div>
           </div>
@@ -239,14 +258,16 @@ export default function LeaderBudgetReview({ proposal: initialProposal, onBack, 
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-1">
             <span className="text-xs font-bold uppercase tracking-wider text-[#c0c1ff]">
-              FR04 Human-in-the-Loop Governance Notice
+              {isVi ? 'Thông báo Quản trị Có sự tham gia của Con người (FR04)' : 'FR04 Human-in-the-Loop Governance Notice'}
             </span>
             <span className="px-1.5 py-0.2 rounded text-[10px] bg-[#262a35] text-[#908fa0] uppercase font-mono">
-              Mandatory Signoff Protocol
+              {isVi ? 'Giao thức Ký duyệt Bắt buộc' : 'Mandatory Signoff Protocol'}
             </span>
           </div>
           <p className="text-xs text-[#c7c4d7] leading-relaxed">
-            Automated advertising spend reallocations are held in pre-flight staging. This budget allocation proposal requires explicit human leader/manager signoff on capital shift parameters, channel distribution proportions, and monthly budget pacing limits before downstream network dispatch.
+            {isVi
+              ? 'Các khoản tái phân bổ ngân sách quảng cáo tự động được giữ ở giai đoạn chuẩn bị. Đề xuất phân bổ ngân sách này yêu cầu sự ký duyệt trực tiếp của trưởng nhóm/quản trị viên đối với các tham số dịch chuyển vốn, tỷ trọng phân phối kênh và giới hạn điều độ ngân sách hàng tháng trước khi phân bổ xuống mạng lưới quảng cáo.'
+              : 'Automated advertising spend reallocations are held in pre-flight staging. This budget allocation proposal requires explicit human leader/manager signoff on capital shift parameters, channel distribution proportions, and monthly budget pacing limits before downstream network dispatch.'}
           </p>
         </div>
       </div>
@@ -259,28 +280,28 @@ export default function LeaderBudgetReview({ proposal: initialProposal, onBack, 
           <section className="rounded-xl bg-[#171b26] border border-[#464554]/40 overflow-hidden shadow-sm">
             <div className="px-5 py-3.5 bg-[#1c1f2a] border-b border-[#464554]/40 flex items-center justify-between">
               <h2 className="text-sm font-bold text-[#dfe2f1] flex items-center gap-2">
-                <span className="text-[#4cd7f6]">1.</span> Budget Context &amp; Campaign Objectives
+                <span className="text-[#4cd7f6]">1.</span> {isVi ? 'Ngữ cảnh Ngân sách & Mục tiêu Chiến dịch' : 'Budget Context & Campaign Objectives'}
               </h2>
               <span className="px-2 py-0.5 rounded bg-[#0a0e18] text-[#908fa0] font-mono text-[10px] uppercase">
-                SOURCE: Q4-ROAS-OPT-771
+                {isVi ? 'NGUỒN: Q4-ROAS-OPT-771' : 'SOURCE: Q4-ROAS-OPT-771'}
               </span>
             </div>
 
             <div className="p-5 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
               <div className="flex flex-col gap-1 p-3 rounded-lg bg-[#0a0e18] border border-[#464554]/20">
-                <span className="text-[#908fa0] text-[10px] uppercase font-mono">Target Campaign</span>
+                <span className="text-[#908fa0] text-[10px] uppercase font-mono">{isVi ? 'Chiến dịch Mục tiêu' : 'Target Campaign'}</span>
                 <span className="font-semibold text-[#dfe2f1] truncate">{proposal.campaign}</span>
-                <span className="text-[11px] text-[#908fa0]">Omnichannel Retail</span>
+                <span className="text-[11px] text-[#908fa0]">{isVi ? 'Bán lẻ Đa kênh' : 'Omnichannel Retail'}</span>
               </div>
               <div className="flex flex-col gap-1 p-3 rounded-lg bg-[#0a0e18] border border-[#464554]/20">
-                <span className="text-[#908fa0] text-[10px] uppercase font-mono">Primary Objective</span>
-                <span className="font-semibold text-[#4cd7f6]">CPA Reduction &amp; ROAS</span>
-                <span className="text-[11px] text-[#908fa0]">Target ROAS: {proposal.targetRoas}</span>
+                <span className="text-[#908fa0] text-[10px] uppercase font-mono">{isVi ? 'Mục tiêu Chính' : 'Primary Objective'}</span>
+                <span className="font-semibold text-[#4cd7f6]">{isVi ? 'Giảm CPA & Tăng ROAS' : 'CPA Reduction & ROAS'}</span>
+                <span className="text-[11px] text-[#908fa0]">{isVi ? `ROAS Mục tiêu: ${proposal.targetRoas}` : `Target ROAS: ${proposal.targetRoas}`}</span>
               </div>
               <div className="flex flex-col gap-1 p-3 rounded-lg bg-[#0a0e18] border border-[#464554]/20">
-                <span className="text-[#908fa0] text-[10px] uppercase font-mono">Monthly Spend Envelope</span>
+                <span className="text-[#908fa0] text-[10px] uppercase font-mono">{isVi ? 'Khung Chi tiêu Hàng tháng' : 'Monthly Spend Envelope'}</span>
                 <span className="font-bold text-sm text-[#8083ff]">{formatMoney(proposal.totalBudget)}</span>
-                <span className="text-[11px] text-emerald-400">Fixed Envelope (Zero Tolerance)</span>
+                <span className="text-[11px] text-emerald-400">{isVi ? 'Khung Cố định (Không dung sai)' : 'Fixed Envelope (Zero Tolerance)'}</span>
               </div>
             </div>
           </section>
@@ -289,10 +310,10 @@ export default function LeaderBudgetReview({ proposal: initialProposal, onBack, 
           <section className="rounded-xl bg-[#171b26] border border-[#464554]/40 overflow-hidden shadow-sm">
             <div className="px-5 py-3.5 bg-[#1c1f2a] border-b border-[#464554]/40 flex items-center justify-between">
               <h2 className="text-sm font-bold text-[#dfe2f1] flex items-center gap-2">
-                <span className="text-[#4cd7f6]">2.</span> Proposed Channel Allocations &amp; Reallocation Breakdown
+                <span className="text-[#4cd7f6]">2.</span> {isVi ? 'Phân bổ Kênh Đề xuất & Chi tiết Tái phân bổ' : 'Proposed Channel Allocations & Reallocation Breakdown'}
               </h2>
               <span className="px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-300 font-bold text-[10px] border border-emerald-500/30">
-                DELTA AUDITED
+                {isVi ? 'ĐÃ KIỂM TOÁN CHÊNH LỆCH' : 'DELTA AUDITED'}
               </span>
             </div>
 
@@ -301,10 +322,10 @@ export default function LeaderBudgetReview({ proposal: initialProposal, onBack, 
               <div className="px-5 py-2.5 bg-[#3F1219]/60 border-b border-rose-500/30 flex items-center justify-between flex-wrap gap-2 text-xs">
                 <div className="flex items-center gap-2 font-bold text-rose-300">
                   <span>🚨</span>
-                  <span>AUTHORIZATION LIMIT EXCEEDED (&gt;20%) — ESCALATION MANDATORY</span>
+                  <span>{isVi ? 'VƯỢT QUÁ HẠN MỨC THẨM QUYỀN (>20%) — BẮT BUỘC CHUYỂN TIẾP' : 'AUTHORIZATION LIMIT EXCEEDED (>20%) — ESCALATION MANDATORY'}</span>
                 </div>
                 <span className="font-mono text-[11px] text-rose-300 font-semibold px-2 py-0.5 rounded bg-[#3F1219] border border-rose-500/40">
-                  PROPOSED VARIANCE: +{maxVariance.toFixed(1)}% (LEADER THRESHOLD: 20.0%)
+                  {isVi ? `CHÊNH LỆCH ĐỀ XUẤT: +${maxVariance.toFixed(1)}% (NGƯỠNG LEADER: 20.0%)` : `PROPOSED VARIANCE: +${maxVariance.toFixed(1)}% (LEADER THRESHOLD: 20.0%)`}
                 </span>
               </div>
             )}
@@ -321,12 +342,12 @@ export default function LeaderBudgetReview({ proposal: initialProposal, onBack, 
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr className="border-b border-[#464554]/40 text-[#908fa0] uppercase tracking-wider text-[10px]">
-                    <th className="py-2.5 pl-3">Channel / Network</th>
-                    <th className="py-2.5 px-3 text-right">Current Spend</th>
-                    <th className="py-2.5 px-3 text-right">Proposed Allocation</th>
-                    <th className="py-2.5 px-2 text-right">Share (%)</th>
-                    <th className="py-2.5 px-3 text-right">Net Change</th>
-                    <th className="py-2.5 pl-4 pr-3 w-36 text-left">Allocation Bar</th>
+                    <th className="py-2.5 pl-3">{isVi ? 'Kênh / Mạng lưới' : 'Channel / Network'}</th>
+                    <th className="py-2.5 px-3 text-right">{isVi ? 'Chi tiêu Hiện tại' : 'Current Spend'}</th>
+                    <th className="py-2.5 px-3 text-right">{isVi ? 'Phân bổ Đề xuất' : 'Proposed Allocation'}</th>
+                    <th className="py-2.5 px-2 text-right">{isVi ? 'Tỷ trọng (%)' : 'Share (%)'}</th>
+                    <th className="py-2.5 px-3 text-right">{isVi ? 'Thay đổi Thuần' : 'Net Change'}</th>
+                    <th className="py-2.5 pl-4 pr-3 w-36 text-left">{isVi ? 'Thanh Phân bổ' : 'Allocation Bar'}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#464554]/20">
@@ -389,7 +410,7 @@ export default function LeaderBudgetReview({ proposal: initialProposal, onBack, 
               {isEditing && (
                 <div className="mt-4 pt-3 border-t border-[#464554]/40 flex items-center justify-between">
                   <span className="text-xs text-[#908fa0]">
-                    Total Budget: <strong className="text-[#dfe2f1]">${(editValues.google + editValues.meta + editValues.tiktok).toLocaleString()}</strong> / $45,000
+                    {isVi ? 'Tổng Ngân sách:' : 'Total Budget:'} <strong className="text-[#dfe2f1]">${(editValues.google + editValues.meta + editValues.tiktok).toLocaleString()}</strong> / $45,000
                   </span>
                   <div className="flex items-center gap-2">
                     <button
@@ -397,14 +418,14 @@ export default function LeaderBudgetReview({ proposal: initialProposal, onBack, 
                       onClick={() => setIsEditing(false)}
                       className="px-3 py-1.5 rounded-lg bg-[#262a35] text-xs font-semibold text-[#dfe2f1]"
                     >
-                      Cancel
+                      {isVi ? 'Hủy' : 'Cancel'}
                     </button>
                     <button
                       type="button"
                       onClick={handleSaveAllocations}
                       className="px-4 py-1.5 rounded-lg bg-[#8083ff] text-xs font-bold text-[#0d0096]"
                     >
-                      Save Recalculated Values
+                      {isVi ? 'Lưu Giá trị Đã tính lại' : 'Save Recalculated Values'}
                     </button>
                   </div>
                 </div>
@@ -417,23 +438,23 @@ export default function LeaderBudgetReview({ proposal: initialProposal, onBack, 
         <div className="lg:col-span-4 flex flex-col gap-4">
           <div className="rounded-xl bg-[#171b26] border border-[#464554]/40 p-4 flex flex-col gap-3">
             <span className="text-[10px] font-mono uppercase tracking-wider text-[#908fa0]">
-              Governance Authority Matrix
+              {isVi ? 'Ma trận Thẩm quyền Quản trị' : 'Governance Authority Matrix'}
             </span>
             <div className="flex flex-col gap-2 text-xs">
               <div className="flex items-center justify-between p-2 rounded bg-[#0a0e18]">
-                <span className="text-[#c7c4d7]">Leader Reallocation Limit</span>
+                <span className="text-[#c7c4d7]">{isVi ? 'Hạn mức Tái phân bổ của Leader' : 'Leader Reallocation Limit'}</span>
                 <span className="font-mono font-bold text-[#4cd7f6]">±20.0% Max</span>
               </div>
               <div className="flex items-center justify-between p-2 rounded bg-[#0a0e18]">
-                <span className="text-[#c7c4d7]">Requested Max Variance</span>
+                <span className="text-[#c7c4d7]">{isVi ? 'Chênh lệch Tối đa Yêu cầu' : 'Requested Max Variance'}</span>
                 <span className={`font-mono font-bold ${exceedsThreshold ? 'text-rose-400' : 'text-emerald-400'}`}>
                   +{maxVariance.toFixed(1)}%
                 </span>
               </div>
               <div className="flex items-center justify-between p-2 rounded bg-[#0a0e18]">
-                <span className="text-[#c7c4d7]">Required Signoff Level</span>
+                <span className="text-[#c7c4d7]">{isVi ? 'Cấp độ Ký duyệt Bắt buộc' : 'Required Signoff Level'}</span>
                 <span className="font-mono font-bold text-amber-300">
-                  {exceedsThreshold ? 'Tier 2: Manager Signoff' : 'Leader Tier Signoff'}
+                  {exceedsThreshold ? (isVi ? 'Cấp 2: Ký duyệt bởi Quản lý' : 'Tier 2: Manager Signoff') : (isVi ? 'Ký duyệt Cấp Trưởng nhóm' : 'Leader Tier Signoff')}
                 </span>
               </div>
             </div>
@@ -442,12 +463,16 @@ export default function LeaderBudgetReview({ proposal: initialProposal, onBack, 
           {/* Action Card */}
           <div className="rounded-xl bg-[#171b26] border border-[#8083ff]/40 p-5 flex flex-col gap-3 shadow-lg shadow-[#8083ff]/5 sticky top-20">
             <h4 className="text-xs font-bold uppercase tracking-wider text-[#dfe2f1]">
-              Leader Authorization Decision
+              {isVi ? 'Quyết định Thẩm quyền của Trưởng nhóm' : 'Leader Authorization Decision'}
             </h4>
             <p className="text-[11px] text-[#908fa0] leading-snug">
               {exceedsThreshold
-                ? 'Because Google allocation exceeds the 20% limit, this proposal must be escalated to the Marketing Manager.'
-                : 'All channel adjustments are within your 20% threshold. You may approve directly.'}
+                ? (isVi
+                    ? 'Vì phân bổ Google vượt quá giới hạn 20%, đề xuất này phải được chuyển tiếp lên Trưởng phòng Marketing.'
+                    : 'Because Google allocation exceeds the 20% limit, this proposal must be escalated to the Marketing Manager.')
+                : (isVi
+                    ? 'Tất cả các điều chỉnh kênh đều nằm trong ngưỡng 20% của bạn. Bạn có thể phê duyệt trực tiếp.'
+                    : 'All channel adjustments are within your 20% threshold. You may approve directly.')}
             </p>
 
             <div className="flex flex-col gap-2 pt-2">
@@ -456,7 +481,7 @@ export default function LeaderBudgetReview({ proposal: initialProposal, onBack, 
                 onClick={() => setShowEscalateModal(true)}
                 className="w-full py-2.5 rounded-lg bg-[#8083ff] hover:bg-[#999cff] text-xs font-bold text-[#0d0096] flex items-center justify-center gap-1.5 shadow-lg shadow-[#8083ff]/20"
               >
-                <span>⇪</span> Escalate to Marketing Manager
+                <span>⇪</span> {isVi ? 'Chuyển tiếp lên Trưởng phòng Marketing' : 'Escalate to Marketing Manager'}
               </button>
 
               <button
@@ -469,7 +494,7 @@ export default function LeaderBudgetReview({ proposal: initialProposal, onBack, 
                     : 'border-[#464554]/40 bg-[#262a35] hover:bg-[#313540] text-[#dfe2f1]'
                 }`}
               >
-                <span>✓</span> Direct Leader Approval
+                <span>✓</span> {isVi ? 'Phê duyệt Trực tiếp của Leader' : 'Direct Leader Approval'}
               </button>
 
               <button
@@ -477,7 +502,7 @@ export default function LeaderBudgetReview({ proposal: initialProposal, onBack, 
                 onClick={() => setShowRejectModal(true)}
                 className="w-full py-2 rounded-lg bg-rose-950/40 hover:bg-rose-900/60 text-rose-300 text-xs font-semibold flex items-center justify-center gap-1.5 border border-rose-500/30"
               >
-                <span>✕</span> Reject Allocation
+                <span>✕</span> {isVi ? 'Từ chối Phân bổ' : 'Reject Allocation'}
               </button>
             </div>
           </div>
@@ -490,7 +515,7 @@ export default function LeaderBudgetReview({ proposal: initialProposal, onBack, 
         onClose={() => setShowRejectModal(false)}
         proposal={proposal}
         onConfirm={({ reason }) => {
-          notify?.(`Budget proposal ${proposal.id} rejected: ${reason}`)
+          notify?.(isVi ? `Đề xuất ngân sách ${proposal.id} đã bị từ chối: ${reason}` : `Budget proposal ${proposal.id} rejected: ${reason}`)
           handleComplete()
         }}
       />
@@ -500,7 +525,7 @@ export default function LeaderBudgetReview({ proposal: initialProposal, onBack, 
         onClose={() => setShowEscalateModal(false)}
         proposal={proposal}
         onConfirm={({ justification: _justification, urgency }) => {
-          notify?.(`Budget proposal ${proposal.id} escalated to Marketing Manager (${urgency})`)
+          notify?.(isVi ? `Đề xuất ngân sách ${proposal.id} đã được chuyển tiếp lên Trưởng phòng (${urgency})` : `Budget proposal ${proposal.id} escalated to Marketing Manager (${urgency})`)
           handleComplete()
         }}
       />
@@ -522,6 +547,7 @@ export default function LeaderBudgetReview({ proposal: initialProposal, onBack, 
     </div>
   )
 }
+
 
 LeaderBudgetReview.propTypes = {
   proposal: PropTypes.object,

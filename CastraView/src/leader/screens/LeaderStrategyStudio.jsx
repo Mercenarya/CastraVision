@@ -184,7 +184,7 @@ export default function LeaderStrategyStudio({ setPage, notify }) {
                 className="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[#464554] text-[#dfe2f1] text-[13px] font-semibold hover:bg-[#262a35] transition-colors"
                 onClick={() => notify?.('New Global Strategy optimization cycle initialized.')}
               >
-                <PlusCircle className="w-4 h-4 text-[#8083ff]" />
+                <PlusCircle className="w-4 h-4" />
                 <span>New Global Strategy</span>
               </button>
               <button
@@ -192,7 +192,7 @@ export default function LeaderStrategyStudio({ setPage, notify }) {
                 className="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[#464554] text-[#dfe2f1] text-[13px] font-semibold hover:bg-[#262a35] transition-colors"
                 onClick={() => notify?.('Supervised Governance parameters: Tier-1 inference policies active.')}
               >
-                <Sliders className="w-4 h-4 text-[#03b5d3]" />
+                <Sliders className="w-4 h-4" />
                 <span>Governance Settings</span>
               </button>
             </div>

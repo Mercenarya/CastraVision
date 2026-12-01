@@ -400,7 +400,7 @@ export default function ReportsPage({ profile, notify }) {
             onClick={handleRefresh}
             className="h-9 px-3 bg-[#1c1f2a] border border-[#464554] text-[#dfe2f1] hover:bg-[#262a35] rounded-lg text-xs font-medium flex items-center gap-2 transition-colors cursor-pointer"
           >
-            <RefreshCw className={`w-3.5 h-3.5 text-[#8083ff] ${isRefreshing ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
             <span>Refresh Data</span>
           </button>
         </div>
@@ -447,7 +447,13 @@ export default function ReportsPage({ profile, notify }) {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 <div>
-                  <span className="text-[11px] text-[#908fa0] block mb-1 font-mono">Start Date</span>
+                  <div
+                    style={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}
+                    className="flex flex-row items-center gap-1.5 text-[11px] text-[#dfe2f1] font-semibold mb-1 font-mono"
+                  >
+                    <Calendar className="w-3.5 h-3.5 text-[#8083ff] shrink-0" />
+                    <span>Start Date</span>
+                  </div>
                   <input
                     type="date"
                     value={startDate}
@@ -456,7 +462,13 @@ export default function ReportsPage({ profile, notify }) {
                   />
                 </div>
                 <div>
-                  <span className="text-[11px] text-[#908fa0] block mb-1 font-mono">End Date</span>
+                  <div
+                    style={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}
+                    className="flex flex-row items-center gap-1.5 text-[11px] text-[#dfe2f1] font-semibold mb-1 font-mono"
+                  >
+                    <Calendar className="w-3.5 h-3.5 text-[#8083ff] shrink-0" />
+                    <span>End Date</span>
+                  </div>
                   <input
                     type="date"
                     value={endDate}

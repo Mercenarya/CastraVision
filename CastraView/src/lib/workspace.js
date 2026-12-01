@@ -132,16 +132,12 @@ export async function loadAdminWorkspaceOverview(fallbackMemberships = []) {
   }))
 }
 
-export async function createWorkspaceAndProfile(draft) {
-  const client = requireSupabase()
-  const { data, error } = await client.rpc('create_workspace_with_admin', {
-    workspace_name: draft.business_name.trim(),
-  })
-  if (error || !data?.[0]?.workspace_id) {
-    throw new Error(explainWorkspaceError('Không thể tạo không gian làm việc.', error))
-  }
-  await saveBusinessProfile(data[0].workspace_id, draft, false)
-  return data[0].workspace_id
+/**
+ * @deprecated RPC 'create_workspace_with_admin' was revoked in migration 14.
+ * Workspace creation is managed by System Admin via platformService.create().
+ */
+export async function createWorkspaceAndProfile() {
+  throw new Error('Chức năng tạo không gian làm việc này đã ngừng hoạt động. Vui lòng liên hệ Quản trị viên hệ thống để khởi tạo doanh nghiệp.')
 }
 
 export async function saveBusinessProfile(workspaceId, draft, updateWorkspace = true) {

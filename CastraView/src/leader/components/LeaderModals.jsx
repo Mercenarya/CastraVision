@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import PropTypes from 'prop-types'
+import { useLanguage } from '@/hooks/useLanguage'
 
 /**
  * LeaderModals
@@ -12,6 +13,9 @@ import PropTypes from 'prop-types'
  */
 
 export function RejectProposalModal({ isOpen, onClose, proposal, onConfirm }) {
+  const { isVietnamese } = useLanguage()
+  const isVi = isVietnamese !== false
+
   const [reason, setReason] = useState('')
   const [feedback, setFeedback] = useState('')
   const [submittedAttempt, setSubmittedAttempt] = useState(false)
@@ -20,12 +24,12 @@ export function RejectProposalModal({ isOpen, onClose, proposal, onConfirm }) {
   if (!isOpen) return null
 
   const REASONS = [
-    'Violates Brand Guidelines (Tone / Visual)',
-    'Budget Allocation Suboptimal / Excessive Shift',
-    'Weak Value Proposition / Low-Retention Hook',
-    'Target Audience / Channel Placement Mismatch',
-    'Exceeds Risk & Performance Floor Threshold',
-    'Other Policy / Regulatory Non-Compliance',
+    isVi ? 'Vi phạm Hướng dẫn Thương hiệu (Giọng điệu / Hình ảnh)' : 'Violates Brand Guidelines (Tone / Visual)',
+    isVi ? 'Phân bổ Ngân sách Dưới mức tối ưu / Dịch chuyển quá mức' : 'Budget Allocation Suboptimal / Excessive Shift',
+    isVi ? 'Đề xuất Giá trị Yếu / Móc câu giữ chân người xem kém' : 'Weak Value Proposition / Low-Retention Hook',
+    isVi ? 'Không khớp Đối tượng Mục tiêu / Vị trí Kênh' : 'Target Audience / Channel Placement Mismatch',
+    isVi ? 'Vượt quá Ngưỡng Rủi ro & Hiệu suất Tối thiểu' : 'Exceeds Risk & Performance Floor Threshold',
+    isVi ? 'Không tuân thủ Chính sách / Quy định khác' : 'Other Policy / Regulatory Non-Compliance',
   ]
 
   const handleSubmit = (e) => {
@@ -56,9 +60,10 @@ export function RejectProposalModal({ isOpen, onClose, proposal, onConfirm }) {
               </svg>
             </div>
             <div>
-              <h3 className="text-base font-bold text-[#dfe2f1]">Reject Proposal</h3>
+              <h3 className="text-base font-bold text-[#dfe2f1]">{isVi ? 'Từ chối Đề xuất' : 'Reject Proposal'}</h3>
               <p className="text-xs text-[#908fa0] mt-0.5">
-                {proposal?.id ? `ID: ${proposal.id} • ` : ''}Provide structured feedback to the creator
+                {proposal?.id ? `${isVi ? 'Mã' : 'ID'}: ${proposal.id} • ` : ''}
+                {isVi ? 'Cung cấp phản hồi có cấu trúc cho người tạo' : 'Provide structured feedback to the creator'}
               </p>
             </div>
           </div>
@@ -75,9 +80,11 @@ export function RejectProposalModal({ isOpen, onClose, proposal, onConfirm }) {
         <form onSubmit={handleSubmit} className="p-6 flex flex-col gap-4">
           {proposal && (
             <div className="p-3 rounded-lg bg-[#0a0e18] border border-[#464554]/40 flex items-center justify-between text-xs">
-              <span className="text-[#908fa0] truncate">Proposal: <strong className="text-[#dfe2f1]">{proposal.title || proposal.name}</strong></span>
+              <span className="text-[#908fa0] truncate">
+                {isVi ? 'Đề xuất:' : 'Proposal:'} <strong className="text-[#dfe2f1]">{proposal.title || proposal.name}</strong>
+              </span>
               <span className="px-2 py-0.5 rounded bg-[#262a35] text-[#8083ff] font-mono font-bold text-[10px] shrink-0">
-                {proposal.type || 'Content'}
+                {proposal.type || (isVi ? 'Nội dung' : 'Content')}
               </span>
             </div>
           )}
@@ -85,8 +92,8 @@ export function RejectProposalModal({ isOpen, onClose, proposal, onConfirm }) {
           {/* Reason Selector */}
           <div className="flex flex-col gap-1.5">
             <label className="text-xs font-semibold uppercase tracking-wider text-[#dfe2f1] flex items-center justify-between">
-              <span>Primary Rejection Reason <span className="text-rose-400">*</span></span>
-              {hasReasonError && <span className="text-rose-400 normal-case font-normal text-[11px]">Please select a reason</span>}
+              <span>{isVi ? 'Lý do Từ chối Chính' : 'Primary Rejection Reason'} <span className="text-rose-400">*</span></span>
+              {hasReasonError && <span className="text-rose-400 normal-case font-normal text-[11px]">{isVi ? 'Vui lòng chọn một lý do' : 'Please select a reason'}</span>}
             </label>
             <select
               value={reason}
@@ -95,7 +102,7 @@ export function RejectProposalModal({ isOpen, onClose, proposal, onConfirm }) {
                 hasReasonError ? 'border-rose-500 ring-1 ring-rose-500' : 'border-[#464554] focus:border-[#8083ff]'
               }`}
             >
-              <option value="">-- Select reason for rejection --</option>
+              <option value="">{isVi ? '-- Chọn lý do từ chối --' : '-- Select reason for rejection --'}</option>
               {REASONS.map((r) => (
                 <option key={r} value={r}>{r}</option>
               ))}
@@ -105,13 +112,13 @@ export function RejectProposalModal({ isOpen, onClose, proposal, onConfirm }) {
           {/* Detailed Feedback Textarea */}
           <div className="flex flex-col gap-1.5">
             <label className="text-xs font-semibold uppercase tracking-wider text-[#dfe2f1] flex items-center justify-between">
-              <span>Specific Feedback &amp; Correction Notes</span>
+              <span>{isVi ? 'Ghi chú Phản hồi & Chỉnh sửa Cụ thể' : 'Specific Feedback & Correction Notes'}</span>
               <span className="text-[11px] text-[#908fa0] font-normal">{feedback.length} / 500</span>
             </label>
             <textarea
               rows={4}
               maxLength={500}
-              placeholder="Explain why this proposal was rejected and provide clear guidance for the next revision..."
+              placeholder={isVi ? 'Giải thích lý do đề xuất bị từ chối và hướng dẫn rõ ràng cho lần chỉnh sửa tiếp theo…' : 'Explain why this proposal was rejected and provide clear guidance for the next revision...'}
               value={feedback}
               onChange={(e) => setFeedback(e.target.value)}
               className="w-full p-3 rounded-lg bg-[#0a0e18] border border-[#464554] text-xs text-[#dfe2f1] placeholder:text-[#908fa0]/60 focus:outline-none focus:border-[#8083ff] transition-colors resize-none"
@@ -120,7 +127,11 @@ export function RejectProposalModal({ isOpen, onClose, proposal, onConfirm }) {
 
           <div className="p-3 rounded-lg bg-amber-950/30 border border-amber-500/30 text-[11px] text-amber-300/90 flex items-start gap-2">
             <span className="text-amber-400 font-bold shrink-0">ℹ</span>
-            <span>Rejecting returns this asset back to the squad pipeline. An audit notification will be dispatched to the creator.</span>
+            <span>
+              {isVi
+                ? 'Việc từ chối sẽ trả tài sản này về luồng xử lý của nhóm. Một thông báo kiểm toán sẽ được gửi đến người tạo.'
+                : 'Rejecting returns this asset back to the squad pipeline. An audit notification will be dispatched to the creator.'}
+            </span>
           </div>
 
           {/* Actions */}
@@ -131,7 +142,7 @@ export function RejectProposalModal({ isOpen, onClose, proposal, onConfirm }) {
               disabled={isSubmitting}
               className="px-4 py-2 rounded-lg bg-[#262a35] hover:bg-[#313540] text-xs font-semibold text-[#dfe2f1] transition-colors"
             >
-              Cancel
+              {isVi ? 'Hủy' : 'Cancel'}
             </button>
             <button
               type="submit"
@@ -141,10 +152,10 @@ export function RejectProposalModal({ isOpen, onClose, proposal, onConfirm }) {
               {isSubmitting ? (
                 <>
                   <span className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  Submitting Rejection...
+                  {isVi ? 'Đang gửi từ chối…' : 'Submitting Rejection...'}
                 </>
               ) : (
-                'Confirm Rejection'
+                isVi ? 'Xác nhận Từ chối' : 'Confirm Rejection'
               )}
             </button>
           </div>
@@ -162,6 +173,9 @@ RejectProposalModal.propTypes = {
 }
 
 export function RequestRevisionModal({ isOpen, onClose, proposal, onConfirm }) {
+  const { isVietnamese } = useLanguage()
+  const isVi = isVietnamese !== false
+
   const [notes, setNotes] = useState('')
   const [checklist, setChecklist] = useState({
     hook: false,
@@ -191,8 +205,10 @@ export function RequestRevisionModal({ isOpen, onClose, proposal, onConfirm }) {
               </svg>
             </div>
             <div>
-              <h3 className="text-base font-bold text-[#dfe2f1]">Request Revisions</h3>
-              <p className="text-xs text-[#908fa0] mt-0.5">Send targeted rework instructions to creator</p>
+              <h3 className="text-base font-bold text-[#dfe2f1]">{isVi ? 'Yêu cầu Chỉnh sửa' : 'Request Revisions'}</h3>
+              <p className="text-xs text-[#908fa0] mt-0.5">
+                {isVi ? 'Gửi hướng dẫn chỉnh sửa trọng tâm cho người tạo' : 'Send targeted rework instructions to creator'}
+              </p>
             </div>
           </div>
           <button type="button" onClick={onClose} className="p-1 rounded-lg text-[#908fa0] hover:text-[#dfe2f1] hover:bg-[#262a35]">✕</button>
@@ -200,32 +216,44 @@ export function RequestRevisionModal({ isOpen, onClose, proposal, onConfirm }) {
 
         <div className="p-6 flex flex-col gap-4">
           <div className="flex flex-col gap-2">
-            <label className="text-xs font-semibold uppercase tracking-wider text-[#dfe2f1]">Revision Checklist Items</label>
+            <label className="text-xs font-semibold uppercase tracking-wider text-[#dfe2f1]">
+              {isVi ? 'Danh mục Kiểm tra Chỉnh sửa' : 'Revision Checklist Items'}
+            </label>
             <div className="grid grid-cols-1 gap-2 text-xs">
               <label className="flex items-center gap-2.5 p-2 rounded-lg bg-[#0a0e18] border border-[#464554]/40 cursor-pointer hover:bg-[#262a35]/40">
                 <input type="checkbox" checked={checklist.hook} onChange={() => toggleCheck('hook')} className="rounded accent-[#8083ff]" />
-                <span className="text-[#dfe2f1]">Optimize Opening Hook (First 0–3 Seconds for Higher Retention)</span>
+                <span className="text-[#dfe2f1]">
+                  {isVi ? 'Tối ưu Móc câu Mở đầu (0–3 Giây đầu để giữ chân cao hơn)' : 'Optimize Opening Hook (First 0–3 Seconds for Higher Retention)'}
+                </span>
               </label>
               <label className="flex items-center gap-2.5 p-2 rounded-lg bg-[#0a0e18] border border-[#464554]/40 cursor-pointer hover:bg-[#262a35]/40">
                 <input type="checkbox" checked={checklist.copy} onChange={() => toggleCheck('copy')} className="rounded accent-[#8083ff]" />
-                <span className="text-[#dfe2f1]">Shorten Primary Body Text &amp; Refine CTA Clarity</span>
+                <span className="text-[#dfe2f1]">
+                  {isVi ? 'Rút ngắn Nội dung Chính & Làm rõ Lời kêu gọi Hành động (CTA)' : 'Shorten Primary Body Text & Refine CTA Clarity'}
+                </span>
               </label>
               <label className="flex items-center gap-2.5 p-2 rounded-lg bg-[#0a0e18] border border-[#464554]/40 cursor-pointer hover:bg-[#262a35]/40">
                 <input type="checkbox" checked={checklist.compliance} onChange={() => toggleCheck('compliance')} className="rounded accent-[#8083ff]" />
-                <span className="text-[#dfe2f1]">Ensure Pricing Claim &amp; Brand Guideline Compliance</span>
+                <span className="text-[#dfe2f1]">
+                  {isVi ? 'Đảm bảo Tuyên bố Giá & Tuân thủ Hướng dẫn Thương hiệu' : 'Ensure Pricing Claim & Brand Guideline Compliance'}
+                </span>
               </label>
               <label className="flex items-center gap-2.5 p-2 rounded-lg bg-[#0a0e18] border border-[#464554]/40 cursor-pointer hover:bg-[#262a35]/40">
                 <input type="checkbox" checked={checklist.creative} onChange={() => toggleCheck('creative')} className="rounded accent-[#8083ff]" />
-                <span className="text-[#dfe2f1]">Add 2 Alternate Headline Variations for A/B Testing</span>
+                <span className="text-[#dfe2f1]">
+                  {isVi ? 'Thêm 2 Tiêu đề Biến thể để Thử nghiệm A/B' : 'Add 2 Alternate Headline Variations for A/B Testing'}
+                </span>
               </label>
             </div>
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-semibold uppercase tracking-wider text-[#dfe2f1]">Leader Guidance Notes</label>
+            <label className="text-xs font-semibold uppercase tracking-wider text-[#dfe2f1]">
+              {isVi ? 'Ghi chú Chỉ đạo của Trưởng nhóm' : 'Leader Guidance Notes'}
+            </label>
             <textarea
               rows={3}
-              placeholder="Add specific instructions for Alex/Maya regarding what to change..."
+              placeholder={isVi ? 'Thêm hướng dẫn cụ thể về những gì cần thay đổi…' : 'Add specific instructions regarding what to change...'}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               className="w-full p-3 rounded-lg bg-[#0a0e18] border border-[#464554] text-xs text-[#dfe2f1] focus:outline-none focus:border-[#8083ff] resize-none"
@@ -234,14 +262,14 @@ export function RequestRevisionModal({ isOpen, onClose, proposal, onConfirm }) {
 
           <div className="pt-3 border-t border-[#464554]/50 flex items-center justify-end gap-3">
             <button type="button" onClick={onClose} className="px-4 py-2 rounded-lg bg-[#262a35] hover:bg-[#313540] text-xs font-semibold text-[#dfe2f1]">
-              Cancel
+              {isVi ? 'Hủy' : 'Cancel'}
             </button>
             <button
               type="button"
               onClick={handleSend}
               className="px-5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-xs font-bold text-[#0a0e18] transition-colors shadow-lg shadow-amber-900/20"
             >
-              Send Revision Request
+              {isVi ? 'Gửi Yêu cầu Chỉnh sửa' : 'Send Revision Request'}
             </button>
           </div>
         </div>
@@ -258,6 +286,9 @@ RequestRevisionModal.propTypes = {
 }
 
 export function EscalateToManagerModal({ isOpen, onClose, proposal, onConfirm }) {
+  const { isVietnamese } = useLanguage()
+  const isVi = isVietnamese !== false
+
   const [justification, setJustification] = useState('')
   const [urgency, setUrgency] = useState('NORMAL')
 
@@ -266,6 +297,12 @@ export function EscalateToManagerModal({ isOpen, onClose, proposal, onConfirm })
   const handleEscalate = () => {
     onConfirm?.({ proposalId: proposal?.id, justification, urgency })
     onClose()
+  }
+
+  const urgencyLabels = {
+    NORMAL: isVi ? 'Bình thường' : 'NORMAL',
+    HIGH: isVi ? 'Cao' : 'HIGH',
+    CRITICAL: isVi ? 'Khẩn cấp' : 'CRITICAL',
   }
 
   return (
@@ -280,8 +317,12 @@ export function EscalateToManagerModal({ isOpen, onClose, proposal, onConfirm })
               </svg>
             </div>
             <div>
-              <h3 className="text-base font-bold text-[#dfe2f1]">Escalate to Marketing Manager</h3>
-              <p className="text-xs text-[#908fa0] mt-0.5">Route proposal to Company Admin for final signoff</p>
+              <h3 className="text-base font-bold text-[#dfe2f1]">
+                {isVi ? 'Chuyển tiếp lên Trưởng phòng Marketing' : 'Escalate to Marketing Manager'}
+              </h3>
+              <p className="text-xs text-[#908fa0] mt-0.5">
+                {isVi ? 'Chuyển đề xuất lên Quản trị viên để phê duyệt cuối cùng' : 'Route proposal to Company Admin for final signoff'}
+              </p>
             </div>
           </div>
           <button type="button" onClick={onClose} className="p-1 rounded-lg text-[#908fa0] hover:text-[#dfe2f1] hover:bg-[#262a35]">✕</button>
@@ -289,16 +330,18 @@ export function EscalateToManagerModal({ isOpen, onClose, proposal, onConfirm })
 
         <div className="p-6 flex flex-col gap-4">
           <div className="p-3 rounded-lg bg-[#262a35]/60 border border-[#464554]/40 flex flex-col gap-1 text-xs">
-            <span className="text-[#908fa0]">Governance Trigger:</span>
+            <span className="text-[#908fa0]">{isVi ? 'Cơ sở Kích hoạt Quản trị:' : 'Governance Trigger:'}</span>
             <span className="font-semibold text-rose-300">
               {proposal?.type === 'Budget'
-                ? 'Budget Variance Exceeds ±20% Leader Authority Ceiling (FR04 Rule)'
-                : 'Strategic Content Escalation / Multi-Channel Flag'}
+                ? (isVi ? 'Sai lệch Ngân sách vượt quá trần thẩm quyền ±20% của Trưởng nhóm (Quy tắc FR04)' : 'Budget Variance Exceeds ±20% Leader Authority Ceiling (FR04 Rule)')
+                : (isVi ? 'Chuyển tiếp Nội dung Chiến lược / Cảnh báo Đa kênh' : 'Strategic Content Escalation / Multi-Channel Flag')}
             </span>
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-semibold uppercase tracking-wider text-[#dfe2f1]">Urgency Level</label>
+            <label className="text-xs font-semibold uppercase tracking-wider text-[#dfe2f1]">
+              {isVi ? 'Mức độ Khẩn cấp' : 'Urgency Level'}
+            </label>
             <div className="grid grid-cols-3 gap-2">
               {['NORMAL', 'HIGH', 'CRITICAL'].map((lvl) => (
                 <button
@@ -311,17 +354,19 @@ export function EscalateToManagerModal({ isOpen, onClose, proposal, onConfirm })
                       : 'bg-[#0a0e18] text-[#908fa0] border-[#464554]'
                   }`}
                 >
-                  {lvl}
+                  {urgencyLabels[lvl]}
                 </button>
               ))}
             </div>
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-semibold uppercase tracking-wider text-[#dfe2f1]">Escalation Justification</label>
+            <label className="text-xs font-semibold uppercase tracking-wider text-[#dfe2f1]">
+              {isVi ? 'Lý do Chuyển tiếp' : 'Escalation Justification'}
+            </label>
             <textarea
               rows={3}
-              placeholder="Explain why this proposal requires Marketing Manager signoff..."
+              placeholder={isVi ? 'Giải thích lý do đề xuất này cần sự phê duyệt của Trưởng phòng Marketing…' : 'Explain why this proposal requires Marketing Manager signoff...'}
               value={justification}
               onChange={(e) => setJustification(e.target.value)}
               className="w-full p-3 rounded-lg bg-[#0a0e18] border border-[#464554] text-xs text-[#dfe2f1] focus:outline-none focus:border-[#8083ff] resize-none"
@@ -330,14 +375,14 @@ export function EscalateToManagerModal({ isOpen, onClose, proposal, onConfirm })
 
           <div className="pt-3 border-t border-[#464554]/50 flex items-center justify-end gap-3">
             <button type="button" onClick={onClose} className="px-4 py-2 rounded-lg bg-[#262a35] hover:bg-[#313540] text-xs font-semibold text-[#dfe2f1]">
-              Cancel
+              {isVi ? 'Hủy' : 'Cancel'}
             </button>
             <button
               type="button"
               onClick={handleEscalate}
               className="px-5 py-2 rounded-lg bg-[#8083ff] hover:bg-[#999cff] text-xs font-bold text-[#0d0096] transition-colors shadow-lg shadow-[#8083ff]/30"
             >
-              Confirm Escalation →
+              {isVi ? 'Xác nhận Chuyển tiếp →' : 'Confirm Escalation →'}
             </button>
           </div>
         </div>
@@ -354,6 +399,9 @@ EscalateToManagerModal.propTypes = {
 }
 
 export function ApprovalSuccessModal({ isOpen, onClose, proposal }) {
+  const { isVietnamese } = useLanguage()
+  const isVi = isVietnamese !== false
+
   if (!isOpen) return null
 
   return (
@@ -364,9 +412,14 @@ export function ApprovalSuccessModal({ isOpen, onClose, proposal }) {
             <polyline points="20 6 9 17 4 12" />
           </svg>
         </div>
-        <h3 className="text-xl font-bold text-[#dfe2f1]">Proposal Approved &amp; Signed!</h3>
+        <h3 className="text-xl font-bold text-[#dfe2f1]">
+          {isVi ? 'Đề xuất Đã được Phê duyệt & Ký duyệt!' : 'Proposal Approved & Signed!'}
+        </h3>
         <p className="text-xs text-[#908fa0] mt-1.5 leading-relaxed">
-          {proposal?.id ? `ID: ${proposal.id} • ` : ''}Human-in-the-loop stage gate completed successfully. Assets are queued for ad network dispatch.
+          {proposal?.id ? `${isVi ? 'Mã' : 'ID'}: ${proposal.id} • ` : ''}
+          {isVi
+            ? 'Cửa kiểm soát có sự tham gia của con người đã hoàn thành thành công. Tài sản đã được xếp hàng chờ kích hoạt mạng lưới quảng cáo.'
+            : 'Human-in-the-loop stage gate completed successfully. Assets are queued for ad network dispatch.'}
         </p>
         <div className="mt-6 w-full flex flex-col gap-2">
           <button
@@ -374,7 +427,7 @@ export function ApprovalSuccessModal({ isOpen, onClose, proposal }) {
             onClick={onClose}
             className="w-full py-2.5 rounded-lg bg-[#8083ff] hover:bg-[#999cff] text-xs font-bold text-[#0d0096] transition-colors shadow-lg shadow-[#8083ff]/30"
           >
-            Return to Approval Queue
+            {isVi ? 'Quay lại Hàng đợi Phê duyệt' : 'Return to Approval Queue'}
           </button>
         </div>
       </div>
@@ -389,22 +442,29 @@ ApprovalSuccessModal.propTypes = {
 }
 
 export function VersionHistoryDrawer({ isOpen, onClose, proposal }) {
+  const { isVietnamese } = useLanguage()
+  const isVi = isVietnamese !== false
+
   if (!isOpen) return null
 
   const VERSIONS = [
     {
       v: 'v1.1',
-      date: 'Today, 14:22 UTC',
+      date: isVi ? 'Hôm nay, 14:22 UTC' : 'Today, 14:22 UTC',
       author: 'Marcus Vance (Leader)',
-      type: 'LEADER EDIT',
-      changes: ['Shortened hook duration to 2.8s', 'Updated headline for search ad specs', 'Approved discount token'],
+      type: isVi ? 'CHỈNH SỬA BỞI LEADER' : 'LEADER EDIT',
+      changes: isVi
+        ? ['Rút ngắn thời lượng móc câu xuống 2.8 giây', 'Cập nhật tiêu đề theo quy cách quảng cáo tìm kiếm', 'Phê duyệt mã giảm giá']
+        : ['Shortened hook duration to 2.8s', 'Updated headline for search ad specs', 'Approved discount token'],
     },
     {
       v: 'v1.0',
-      date: 'Yesterday, 18:10 UTC',
+      date: isVi ? 'Hôm qua, 18:10 UTC' : 'Yesterday, 18:10 UTC',
       author: 'Maya Lin (Squad Alpha)',
-      type: 'ORIGINAL SUBMISSION',
-      changes: ['Initial draft generated via AI Engine v3.2', 'Selected TikTok & Meta Reels placements'],
+      type: isVi ? 'BẢN GỬI BAN ĐẦU' : 'ORIGINAL SUBMISSION',
+      changes: isVi
+        ? ['Bản nháp ban đầu tạo bởi AI Engine v3.2', 'Đã chọn vị trí hiển thị TikTok & Meta Reels']
+        : ['Initial draft generated via AI Engine v3.2', 'Selected TikTok & Meta Reels placements'],
     },
   ]
 
@@ -413,8 +473,12 @@ export function VersionHistoryDrawer({ isOpen, onClose, proposal }) {
       <div className="w-full max-w-md h-full bg-[#171b26] border-l border-[#464554] shadow-2xl flex flex-col">
         <div className="px-6 py-5 border-b border-[#464554]/60 flex items-center justify-between bg-[#1c1f2a]">
           <div>
-            <h3 className="text-sm font-bold text-[#dfe2f1]">Audit &amp; Version History</h3>
-            <p className="text-xs text-[#908fa0] mt-0.5">{proposal?.id || 'PRP-8402'} • Full Stage Gate Trail</p>
+            <h3 className="text-sm font-bold text-[#dfe2f1]">
+              {isVi ? 'Lịch sử Kiểm toán & Phiên bản' : 'Audit & Version History'}
+            </h3>
+            <p className="text-xs text-[#908fa0] mt-0.5">
+              {proposal?.id || 'PRP-8402'} • {isVi ? 'Toàn bộ Tiến trình Cửa kiểm soát' : 'Full Stage Gate Trail'}
+            </p>
           </div>
           <button type="button" onClick={onClose} className="p-1 rounded-lg text-[#908fa0] hover:text-[#dfe2f1] hover:bg-[#262a35]">✕</button>
         </div>
@@ -437,13 +501,14 @@ export function VersionHistoryDrawer({ isOpen, onClose, proposal }) {
 
         <div className="p-4 border-t border-[#464554]/60 bg-[#1c1f2a]">
           <button type="button" onClick={onClose} className="w-full py-2 rounded-lg bg-[#262a35] text-xs font-semibold text-[#dfe2f1] hover:bg-[#313540]">
-            Close Audit Trail
+            {isVi ? 'Đóng Nhật ký Kiểm toán' : 'Close Audit Trail'}
           </button>
         </div>
       </div>
     </div>
   )
 }
+
 
 VersionHistoryDrawer.propTypes = {
   isOpen: PropTypes.bool,
