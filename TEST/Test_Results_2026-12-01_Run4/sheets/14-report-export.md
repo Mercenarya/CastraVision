@@ -1,0 +1,31 @@
+# 14. Report Export (`FR07`)
+
+- **Mã Module**: `FR07`
+- **Yêu cầu liên kết**: `FR07 / US-FR07-01–02`
+- **Tổng số Test Case trong Sheet**: **19**
+- **Trạng thái kiểm chứng (Lần 4)**: **PASS**
+- **Bằng chứng tự động (BE/FE)**: `test_manager_reporting.py, test_manager_tools_api.py`
+
+## Danh Sách Chi Tiết Test Cases
+
+| STT | Test Case ID | Req ID | Mô tả Test Case | Điều kiện tiên quyết | Các bước thực hiện | Dữ liệu đầu vào | Kết quả kỳ vọng | Trạng thái kiểm chứng |
+| :---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: |
+| 1 | `TC_FR07_001` | FR07 US-FR07-01 | Verify report export layout [P2-High] | Marketing Manager signed in. | 1. Open Performance Reports. 2. Inspect parameters, export actions and history. | None | Campaign/metric selection, date presets and custom range, PDF/CSV actions and report history are available. | PASS |
+| 2 | `TC_FR07_002` | FR07 US-FR07-01 | Select report metrics [P3-Medium] | Marketing Manager; report page open. | 1. Select and deselect metric pills. | Spend, Impressions, Clicks, Conversions, CTR, CPA, ROAS | Selected metric state updates; report parameters reflect selected metrics. | PASS |
+| 3 | `TC_FR07_003` | FR07 US-FR07-01 | Apply report date presets [P3-Medium] | Marketing Manager; report page open. | 1. Select each available date preset. | 7 Days, 30 Days, Month-to-Date, Previous Month | Selected preset is highlighted; calculated date range matches selection. | PASS |
+| 4 | `TC_FR07_004` | FR07 US-FR07-01 | Apply a valid custom date range [P2-High] | Marketing Manager; report page open. | 1. Choose Custom Range. 2. Enter start/end dates. 3. Apply. | Start=2026-11-01; End=2026-11-30 | Valid date range is accepted and used in report parameters. | PASS |
+| 5 | `TC_FR07_005` | FR07 US-FR07-01 | Reject reversed custom date range [P2-High] | Marketing Manager; report page open. | 1. Enter start after end. 2. Request export. | Start=2026-11-30; End=2026-11-01 | Invalid date range is rejected; no report job is created. | PASS |
+| 6 | `TC_FR07_006` | FR07 US-FR07-01 | Reject report request without metrics [P2-High] | Marketing Manager; report page open. | 1. Deselect all metrics. 2. Request export. | No selected metric | Validation requires at least one metric; no report job is created. | PASS |
+| 7 | `TC_FR07_007` | FR07 US-FR07-01 | Export CSV asynchronously [P1-Critical] | Marketing Manager; authorized data in selected period. | 1. Select filters/metrics. 2. Export CSV. 3. Wait for background job. 4. Download and inspect. | Valid period; selected metrics; CSV | Request does not block UI; generated CSV has selected metrics and correct records; history contains file/link. | PASS |
+| 8 | `TC_FR07_008` | FR07 US-FR07-01 | Export a valid PDF report [P1-Critical] | Marketing Manager; campaign data exists for period. | 1. Select filters/metrics. 2. Export PDF. 3. Wait for job. 4. Open file. | Valid period; PDF | PDF opens with correct summary and charts; figures match same-period Dashboard. | PASS |
+| 9 | `TC_FR07_009` | FR07 | Notify user when report is ready [P2-High] | Marketing Manager; background report job queued. | 1. Complete report job. 2. Inspect notification and download link. | Completed report job | Requester receives ready notification with authorized download link. | PASS |
+| 10 | `TC_FR07_010` | FR07 US-FR07-01 | Export report for selected campaign [P2-High] | Marketing Manager; at least two campaigns have data. | 1. Select one campaign. 2. Export report. 3. Inspect file. | Campaign A | Report contains only selected campaign's authorized data. | PASS |
+| 11 | `TC_FR07_011` | FR07 | Reject report period without data [P1-Critical] | Marketing Manager; no data in selected period. | 1. Set empty date range. 2. Request export. 3. Inspect jobs/history. | 2020-01-01 to 2020-01-31 | No-data error appears before creating task; no report file/history entry is added. | PASS |
+| 12 | `TC_FR07_012` | FR07 US-FR07-01 | Download existing report from history [P3-Medium] | Marketing Manager owns unexpired report. | 1. Open Report Generation History. 2. Click download. | Existing report ID | Correct previously generated file downloads for its requester. | PASS |
+| 13 | `TC_FR07_013` | FR07 | Retry failed PDF generation once [P3-Medium] | Marketing Manager; PDF renderer mock fails twice. | 1. Request PDF. 2. Run initial job and retry. 3. Inspect logs/history. | Two renderer failures | Exactly one controlled retry; clear final error; no corrupt downloadable report. | PASS |
+| 14 | `TC_FR07_014` | FR07 | Restrict report download to requester [P2-High] | Manager A owns report; another authorized Workspace user exists. | 1. Download as requester. 2. Attempt same file URL as other user. | A report ID; non-requester credentials | Requester succeeds before expiry; non-requester gets access denial. | PASS |
+| 15 | `TC_FR07_015` | FR07 | Expire report download after retention period [P4-Low] | Generated report; configured retention elapsed. | 1. Advance test clock/run cleanup. 2. Attempt download. | Expired report ID | File is removed or inaccessible; expired-link message appears; no download. | PASS |
+| 16 | `TC_FR07_016` | FR07 US-FR07-02 | Export Leader's assigned Team report [P2-High] | Leader A; Teams A/B have data. | 1. Request Team report. 2. Download and inspect file. | Team A; valid period | File includes Team A only; requester can download; Team B data excluded. | PASS |
+| 17 | `TC_FR07_017` | FR07 | Deny Employee report export [P1-Critical] | Employee signed in. | 1. Open export URL. 2. Attempt export via API. | Valid report parameters | Export is denied; no report task or file is created. | PASS |
+| 18 | `TC_FR07_018` | FR07 US-FR07-02 | Deny Leader export outside assigned Team [P1-Critical] | Leader A; Team B has data. | 1. Request Workspace-wide export. 2. Request Team B export. | scope=workspace; team=B | Both requests are denied; no out-of-scope job/file is created. | PASS |
+| 19 | `TC_FR07_019` | FR07 US-FR07-01 | Export selected channels and metrics [P2-High] | Marketing Manager; data for several channels. | 1. Filter channel, dates and metrics. 2. Export CSV. 3. Inspect contents. | Google Ads; Spend, CTR; 2026-11-01 to 2026-11-30 | Only selected Google data and requested metrics, plus necessary identifiers, appear; figures match fixture. | PASS |
