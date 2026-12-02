@@ -18,8 +18,9 @@ export function AgentContentAssistant({
   channel = 'Meta',
   tone = '',
   campaignName = '',
+  strategyContext = null,
   onApplyContent,
-  applyLabel = 'Áp dụng vào nội dung',
+  applyLabel = 'Áp dụng toàn bộ',
 }) {
   const [prompt, setPrompt] = useState('')
   const [maxChars, setMaxChars] = useState('')
@@ -47,6 +48,10 @@ export function AgentContentAssistant({
         channel,
         tone,
         campaign_name: campaignName,
+        strategy_title: strategyContext?.title || '',
+        strategy_message: strategyContext?.message || '',
+        strategy_rationale: strategyContext?.rationale || '',
+        structured: true,
         target_chars: parsedTargetChars,
       })
       setResult(res)
@@ -58,9 +63,18 @@ export function AgentContentAssistant({
   }
 
   async function handleCopy() {
-    if (!result?.reply) return
+    const textToCopy = result?.sections
+      ? [
+          `Proposal Title: ${result.sections.proposal_title || ''}`,
+          `Hook (0–3s): ${result.sections.hook || ''}`,
+          `Headline: ${result.sections.headline || ''}`,
+          `Body copy:\n${result.sections.body || ''}`,
+          `Call to action: ${result.sections.cta || ''}`,
+        ].join('\n\n')
+      : result?.reply
+    if (!textToCopy) return
     try {
-      await navigator.clipboard.writeText(result.reply)
+      await navigator.clipboard.writeText(textToCopy)
       setCopied(true)
       setTimeout(() => setCopied(false), 2000)
     } catch {
@@ -164,6 +178,8 @@ export function AgentContentAssistant({
         <div className="flex items-center justify-between gap-2">
           <span className="text-xs text-muted-foreground">
             Kênh: <strong>{channel || 'Meta'}</strong>
+            {campaignName ? ` · Chiến dịch: ${campaignName}` : ''}
+            {strategyContext?.title ? ` · Chiến lược: ${strategyContext.title}` : ''}
             {tone ? ` · Giọng điệu: ${tone}` : ''}
           </span>
           <Button
@@ -184,14 +200,38 @@ export function AgentContentAssistant({
         </div>
       )}
 
-      {result?.reply && (
+      {(result?.sections || result?.reply) && (
         <div className="rounded-lg border border-border bg-muted/30 p-4 space-y-3">
-          <div className="text-sm text-foreground whitespace-pre-wrap leading-relaxed">
-            {result.reply}
-          </div>
+          {result?.sections ? (
+            <div className="space-y-2.5 text-sm text-foreground">
+              {[
+                ['Proposal Title', result.sections.proposal_title, 120],
+                ['Hook (0–3s)', result.sections.hook, 500],
+                ['Headline', result.sections.headline, 60],
+                ['Body copy', result.sections.body, 4000],
+                ['Call to action', result.sections.cta, 80],
+              ].map(([label, val, maxLen]) => (
+                <div key={label} className="rounded-md border border-border/60 bg-background/60 p-2.5">
+                  <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wide text-info mb-1">
+                    <span>{label}</span>
+                    <span className="font-mono text-muted-foreground">
+                      {(val || '').length}/{maxLen}
+                    </span>
+                  </div>
+                  <div className="whitespace-pre-wrap leading-relaxed text-xs sm:text-sm">
+                    {val || '—'}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="text-sm text-foreground whitespace-pre-wrap leading-relaxed">
+              {result.reply}
+            </div>
+          )}
           <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-border/60">
             <span className="text-[11px] font-mono text-muted-foreground">
-              Độ dài: <strong className="text-foreground">{result.char_count ?? result.reply.length}</strong> ký tự
+              Độ dài Body: <strong className="text-foreground">{result.char_count ?? result.reply?.length ?? 0}</strong> ký tự
               {(result.target_chars ?? result.max_chars) ? ` / yêu cầu ${result.target_chars ?? result.max_chars}` : ''}
             </span>
             <div className="flex flex-wrap items-center gap-2">
@@ -206,15 +246,27 @@ export function AgentContentAssistant({
                 {copied ? 'Đã sao chép' : 'Sao chép gợi ý AI'}
               </Button>
               {onApplyContent && (
-                <Button
-                  type="button"
-                  size="sm"
-                  onClick={() => onApplyContent(result.reply)}
-                  className="gap-1.5 text-xs"
-                >
-                  <ArrowDownToLine className="h-3.5 w-3.5" />
-                  {applyLabel}
-                </Button>
+                <>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => onApplyContent(result.sections ? { reply: result.reply, sections: result.sections } : result.reply, 'fill-empty')}
+                    className="gap-1.5 text-xs"
+                  >
+                    <ArrowDownToLine className="h-3.5 w-3.5" />
+                    Điền vào ô trống
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    onClick={() => onApplyContent(result.sections ? { reply: result.reply, sections: result.sections } : result.reply, 'replace')}
+                    className="gap-1.5 text-xs"
+                  >
+                    <ArrowDownToLine className="h-3.5 w-3.5" />
+                    {applyLabel}
+                  </Button>
+                </>
               )}
             </div>
           </div>
@@ -228,6 +280,11 @@ AgentContentAssistant.propTypes = {
   channel: PropTypes.string,
   tone: PropTypes.string,
   campaignName: PropTypes.string,
+  strategyContext: PropTypes.shape({
+    title: PropTypes.string,
+    message: PropTypes.string,
+    rationale: PropTypes.string,
+  }),
   onApplyContent: PropTypes.func,
   applyLabel: PropTypes.string,
 }

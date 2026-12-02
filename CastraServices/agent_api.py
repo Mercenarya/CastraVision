@@ -7,6 +7,7 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 
 from Agents.lang_nemotron_super import run_agent
+from Agents.lang_validation import run_validation_agent
 
 from .permissions import request_auth, require_workspace_roles
 from .views import error_response
@@ -38,6 +39,10 @@ def content_gen_agent(request):
     channel = str(body.get("channel") or "").strip()
     tone = str(body.get("tone") or "").strip()
     campaign_name = str(body.get("campaign_name") or "").strip()
+    strategy_title = str(body.get("strategy_title") or "").strip()
+    strategy_message = str(body.get("strategy_message") or "").strip()
+    strategy_rationale = str(body.get("strategy_rationale") or "").strip()
+    structured = bool(body.get("structured", True))
 
     raw_target_chars = body.get("target_chars") if body.get("target_chars") is not None else body.get("max_chars")
     target_chars = None
@@ -71,13 +76,25 @@ def content_gen_agent(request):
         context_hints.append(f"Giọng điệu: {tone}")
     if campaign_name:
         context_hints.append(f"Chiến dịch/Doanh nghiệp: {campaign_name}")
+    if strategy_title:
+        context_hints.append(f"Chiến lược đã duyệt: {strategy_title[:160]}")
+    if strategy_message:
+        context_hints.append(f"Thông điệp chiến lược: {strategy_message[:300]}")
+    if strategy_rationale:
+        context_hints.append(f"Cơ sở chiến lược: {strategy_rationale[:500]}")
 
     full_message = (
         f"{message}\n({'; '.join(context_hints)})" if context_hints else message
     )
 
     try:
-        result = run_agent(full_message, days_back=days_back, target_chars=target_chars)
+        result = run_agent(
+            full_message,
+            days_back=days_back,
+            target_chars=target_chars,
+            structured=structured,
+            campaign_name=campaign_name,
+        )
     except Exception as exc:
         return error_response(
             "AGENT_UNAVAILABLE",
@@ -91,9 +108,161 @@ def content_gen_agent(request):
             "role": auth_ctx.role,
             "workspace_id": str(auth_ctx.workspace_id),
             "reply": result.get("reply", ""),
+            "sections": result.get("sections"),
             "char_count": result.get("char_count", len(result.get("reply", ""))),
             "target_chars": result.get("target_chars"),
             "max_chars": result.get("max_chars"),
+            "model": result.get("model"),
+            "meta_context": {
+                "api_status": result.get("api_status", False),
+                "account_id": result.get("account_id"),
+                "metrics_count": result.get("metrics_count", 0),
+                "ads_count": result.get("ads_count", 0),
+                "media_count": result.get("media_count", 0),
+            },
+        },
+        status=200,
+    )
+
+
+@csrf_exempt
+@require_POST
+@require_workspace_roles("admin", "manager", "member")
+def content_validation_agent(request):
+    """Phân tích, chấm điểm và đề xuất cải thiện nội dung cho Employee, Leader và Manager."""
+    if len(request.body) > 65536:
+        return error_response("PAYLOAD_TOO_LARGE", "Payload must be under 64 KB.", 413)
+
+    try:
+        body = json.loads(request.body or b"{}")
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        return error_response("INVALID_JSON", "Request body must contain valid JSON.", 400)
+
+    if not isinstance(body, dict):
+        return error_response("VALIDATION_ERROR", "JSON object is required.", 400)
+
+    mode = str(body.get("mode") or "content").strip().lower()
+    if mode not in ("content", "strategy"):
+        mode = "content"
+
+    proposal_title = str(body.get("proposal_title") or body.get("title") or "").strip()
+    hook = str(body.get("hook") or "").strip()
+    headline = str(body.get("headline") or "").strip()
+    body_copy = str(body.get("body") or "").strip()
+    cta = str(body.get("cta") or "").strip()
+    strategy_objective = str(body.get("strategy_objective") or proposal_title or "").strip()
+    audience = str(body.get("audience") or "").strip()
+
+    channel = str(body.get("channel") or "Meta").strip()
+    campaign_name = str(body.get("campaign_name") or "").strip()
+    strategy_title = str(body.get("strategy_title") or "").strip()
+    strategy_message = str(body.get("strategy_message") or "").strip()
+    strategy_rationale = str(body.get("strategy_rationale") or "").strip()
+
+    if mode == "strategy":
+        if not any([strategy_objective, audience, strategy_title, strategy_message, strategy_rationale]):
+            return error_response(
+                "VALIDATION_ERROR",
+                "Vui lòng nhập Mục tiêu chiến lược hoặc Đối tượng mục tiêu để AI phân tích.",
+                400,
+            )
+        if len(strategy_objective) > 200 or len(audience) > 2000:
+            return error_response(
+                "VALIDATION_ERROR",
+                "Độ dài mục tiêu hoặc đối tượng vượt quá giới hạn cho phép.",
+                400,
+            )
+    else:
+        if not any([proposal_title, hook, headline, body_copy, cta]):
+            return error_response(
+                "VALIDATION_ERROR",
+                "Vui lòng nhập ít nhất một phần nội dung (Hook, Headline, Body hoặc CTA) để AI phân tích.",
+                400,
+            )
+        if len(body_copy) > 4000 or len(hook) > 500 or len(headline) > 120 or len(cta) > 120 or len(proposal_title) > 200:
+            return error_response(
+                "VALIDATION_ERROR",
+                "Độ dài nội dung vượt quá giới hạn cho phép.",
+                400,
+            )
+
+    try:
+        days_back = int(body.get("days_back") or 7)
+    except (TypeError, ValueError):
+        days_back = 7
+    days_back = max(1, min(days_back, 90))
+
+    auth_ctx = request_auth(request)
+
+    try:
+        result = run_validation_agent(
+            mode=mode,
+            proposal_title=proposal_title[:120],
+            hook=hook[:500],
+            headline=headline[:60],
+            body=body_copy[:4000],
+            cta=cta[:80],
+            channel=channel,
+            campaign_name=campaign_name,
+            strategy_title=strategy_title[:160],
+            strategy_objective=strategy_objective[:120],
+            audience=audience[:2000],
+            strategy_message=strategy_message[:300],
+            strategy_rationale=strategy_rationale[:500],
+            days_back=days_back,
+        )
+    except Exception as exc:
+        return error_response(
+            "AGENT_UNAVAILABLE",
+            f"Không thể kết nối AI Validation Agent lúc này: {exc}",
+            503,
+        )
+
+    verdict = result.get("verdict", "needs_revision")
+    verdict_labels = {
+        "ready": "Đạt chuẩn sẵn sàng gửi duyệt",
+        "approved": "Đạt chuẩn sẵn sàng gửi duyệt",
+        "approved_ready": "Đạt chuẩn sẵn sàng gửi duyệt",
+        "approved_ready": "Đạt chuẩn sẵn sàng gửi duyệt",
+        "needs_minor_edit": "Cần chỉnh sửa nhẹ",
+        "needs_revision": "Cần chỉnh sửa",
+        "needs_rewrite": "Cần viết lại đáng kể",
+    }
+    normalized_verdict = "ready" if verdict in {"ready", "approved", "approved_ready"} else verdict
+    raw_scores = result.get("criteria_scores") or result.get("scores") or {}
+    if mode == "strategy":
+        criteria_scores = {
+            "objective_clarity": raw_scores.get("objective_clarity", 74),
+            "audience_targeting": raw_scores.get("audience_targeting", 75),
+            "message_alignment": raw_scores.get("message_alignment", 72),
+            "market_fit": raw_scores.get("market_fit", 72),
+            "channel_readiness": raw_scores.get("channel_readiness", 74),
+        }
+    else:
+        criteria_scores = {
+            "hook_strength": raw_scores.get("hook_strength", raw_scores.get("hook", 72)),
+            "strategy_alignment": raw_scores.get("strategy_alignment", raw_scores.get("strategy_fit", 75)),
+            "clarity_persuasion": raw_scores.get("clarity_persuasion", raw_scores.get("body", 74)),
+            "cta_effectiveness": raw_scores.get("cta_effectiveness", raw_scores.get("cta", 72)),
+            "channel_fit": raw_scores.get("channel_fit", raw_scores.get("headline", 76)),
+        }
+    normalized_verdict = "ready" if verdict in ("approved", "approved_ready") else verdict
+
+    return JsonResponse(
+        {
+            "status": "success",
+            "mode": mode,
+            "role": auth_ctx.role,
+            "workspace_id": str(auth_ctx.workspace_id),
+            "overall_score": result.get("overall_score", 0),
+            "verdict": normalized_verdict,
+            "verdict_label": result.get("verdict_label") or verdict_labels.get(verdict, "Cần chỉnh sửa"),
+            "criteria_scores": criteria_scores,
+            "summary": result.get("summary", ""),
+            "strengths": result.get("strengths", []),
+            "issues": result.get("issues") or result.get("weaknesses", []),
+            "suggestions": result.get("suggestions") or result.get("recommendations", []),
+            "improved_sections": result.get("improved_sections") or result.get("suggested_sections", {}),
             "model": result.get("model"),
             "meta_context": {
                 "api_status": result.get("api_status", False),

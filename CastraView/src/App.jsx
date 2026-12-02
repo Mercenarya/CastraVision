@@ -22,6 +22,8 @@ import SettingsPage from './pages/SettingsPage'
 import LiveManagerReports from './pages/LiveManagerReports'
 import LiveManagerCompetitors from './pages/LiveManagerCompetitors'
 import LiveManagerBudget from './pages/LiveManagerBudget'
+import { GlobalLoadingDialog } from './components/GlobalLoadingDialog'
+import { RadialSpinner } from './components/RadialSpinner'
 import './App.css'
 
 const CHANNELS = ['Meta', 'Google Ads', 'TikTok']
@@ -733,6 +735,7 @@ function WorkspaceApp() {
     return (
       <div className="loading-screen">
         <Brand />
+        <RadialSpinner size="lg" />
         <span>Connecting to Supabase workspace…</span>
       </div>
     )
@@ -766,7 +769,7 @@ function WorkspaceApp() {
   if (actorRole === 'leader') return <LeaderWorkspace logout={logout} />
 
   if (!auth.platformRole && !dataReady) {
-    return <div className="loading-screen"><Brand /><p role="status">{backendError || 'Đang tải dữ liệu Workspace…'}</p>
+    return <div className="loading-screen"><Brand />{!backendError && <RadialSpinner size="lg" />}<p role="status">{backendError || 'Đang tải dữ liệu Workspace…'}</p>
       {backendError && <button className="button primary" onClick={() => refreshData().catch(cause => setBackendError(cause.message))}>Thử lại</button>}
       <button className="button subtle" onClick={logout}>Đăng xuất</button>
     </div>
@@ -892,5 +895,10 @@ function AppContent() {
 }
 
 export default function App() {
-  return <LanguageProvider><AppContent /></LanguageProvider>
+  return (
+    <LanguageProvider>
+      <AppContent />
+      <GlobalLoadingDialog />
+    </LanguageProvider>
+  )
 }

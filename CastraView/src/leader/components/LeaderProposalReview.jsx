@@ -2,6 +2,7 @@ import { useLanguage } from '@/hooks/useLanguage'
 import { useId, useState } from 'react'
 import { MessageSquareText } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { AgentContentValidation } from '../../components/campaigns/AgentContentValidation'
 import WorkflowPanel from './WorkflowPanel'
 import { useWorkflowAction, useWorkflowQuery } from '../../hooks/useLeaderWorkflow'
 import { workflow } from '../../services/leaderWorkflow'
@@ -61,8 +62,29 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context, c
         {threshold && <p role="status" className="rounded-lg bg-warning/15 p-3 text-warning">{t('employeeFlow.budgetThreshold')}</p>}
         <form onSubmit={save} className="space-y-4">
           {proposal.target_type === 'ad_content' && <>{[['hook', t('employeeFlow.hook'), 500], ['headline', t('employeeFlow.headline'), 60], ['body', t('employeeFlow.body'), 4000], ['cta', t('employeeFlow.cta'), 80]].map(([key, label, max]) => <label className="block" key={key}>{label}{editing ? <textarea required minLength={key === 'hook' ? 10 : 1} maxLength={max} className={field} value={draft[key] || ''} onChange={e => change(key, e.target.value)} /> : <p className="mt-1 whitespace-pre-wrap rounded-lg border border-border p-3">{draft[key]}</p>}</label>)}<p>{t('employeeFlow.channels')}: {draft.channel}</p><p className="text-sm text-muted-foreground">{t('employeeFlow.contentSource')}: {draft.source === 'template' ? t('employeeFlow.templateSource') : t('employeeFlow.manualSource')}</p></>}
+          {proposal.target_type === 'ad_content' && (
+            <AgentContentValidation
+              proposalTitle={proposal.title}
+              hook={draft.hook || ''}
+              headline={draft.headline || ''}
+              body={draft.body || ''}
+              cta={draft.cta || ''}
+              channel={draft.channel || 'Meta'}
+              campaignName={proposal.campaign?.name || context?.workspace?.name || ''}
+              onApplyImproved={canEdit ? (improved) => {
+                setEditing(true)
+                setDraft({
+                  ...draft,
+                  hook: (improved.hook || '').slice(0, 500),
+                  headline: (improved.headline || '').slice(0, 60),
+                  body: (improved.body || '').slice(0, 4000),
+                  cta: (improved.cta || '').slice(0, 80),
+                })
+              } : undefined}
+            />
+          )}
           {proposal.target_type === 'budget_proposal' && <><h2 className="font-bold">{t('employeeFlow.monthlyBudget')}: {money(draft.totalBudget, proposal.campaign?.currency, language === 'vi' ? 'vi-VN' : 'en-US')}</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr><th>{t('employeeFlow.channels')}</th><th>{t('employeeFlow.current')}</th><th>{t('employeeFlow.proposed')}</th></tr></thead><tbody>{draft.allocations?.map((a, i) => <tr key={a.channel} className="border-t border-border"><td className="py-3">{a.channel}</td><td>{money(a.current, proposal.campaign?.currency, language === 'vi' ? 'vi-VN' : 'en-US')}</td><td>{editing ? <input aria-label={t('employeeFlow.allocation') + ' ' + a.channel} required type="number" min="0" max="1000000000" step="0.01" className={field} value={a.proposed} onChange={e => change('allocations', draft.allocations.map((x, n) => n === i ? { ...x, proposed: Number(e.target.value) } : x))} /> : money(a.proposed, proposal.campaign?.currency, language === 'vi' ? 'vi-VN' : 'en-US')}</td></tr>)}</tbody></table></div><p>{t('employeeFlow.proposedTotal')}: {money(draft.allocations?.reduce((n, a) => n + Number(a.proposed), 0), proposal.campaign?.currency, language === 'vi' ? 'vi-VN' : 'en-US')}</p></>}
-          {proposal.target_type === 'strategy' && <><p className="rounded-lg bg-info/10 p-3 text-info">{t('employeeFlow.source')}: {draft.provider === 'openai' ? t('employeeFlow.aiProvider') : t('employeeFlow.fallback')} · {draft.warning || t('employeeFlow.noProviderWarning')}</p><p>{draft.strategy?.message}</p><p>{draft.strategy?.rationale}</p>{draft.strategy?.budget_allocation?.map(a => <p key={a.channel}>{a.channel}: {a.percentage}%</p>)}</>}
+          {proposal.target_type === 'strategy' && <><p className="rounded-lg bg-info/10 p-3 text-info">{t('employeeFlow.source')}: {draft.provider === 'openai' ? t('employeeFlow.aiProvider') : t('employeeFlow.fallback')} · {draft.warning || t('employeeFlow.noProviderWarning')}</p><p>{draft.strategy?.message}</p><p>{draft.strategy?.rationale}</p>{draft.strategy?.budget_allocation?.map(a => <p key={a.channel}>{a.channel}: {a.percentage}%</p>)}<AgentContentValidation mode="strategy" strategyObjective={proposal.title} campaignName={proposal.campaign?.name || context?.workspace?.name || ''} strategyContext={{ title: proposal.title, message: draft.strategy?.message || '', rationale: draft.strategy?.rationale || '' }} /></>}
           {proposal.target_type === 'pause_variant' && <p>{t('employeeFlow.pauseNotice', {id: draft.variantId})}</p>}
           {canEdit && proposal.target_type !== 'strategy' && proposal.target_type !== 'pause_variant' && <div className="flex gap-2">{editing ? <><Button disabled={action.busy}>{t('employeeFlow.saveChanges')}</Button><Button type="button" variant="outline" onClick={() => { setDraft(structuredClone(proposal.payload)); setEditing(false) }}>{t('employeeFlow.cancelEdit')}</Button></> : <Button type="button" variant="outline" onClick={event => { event.preventDefault(); setEditing(true) }}>{proposal.target_type === 'budget_proposal' ? t('employeeFlow.editAllocation') : t('employeeFlow.editCopy')}</Button>}</div>}
         </form>

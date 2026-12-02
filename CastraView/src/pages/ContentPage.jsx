@@ -76,8 +76,11 @@ export default function ContentPage({ result, profile, setPage, notify }) {
           tone={tone}
           campaignName={profile?.business_name || ''}
           applyLabel={`Áp dụng vào kênh ${channels[0] || 'Meta'}`}
-          onApplyContent={(text) => {
+          onApplyContent={(generated) => {
             const targetChannel = channels[0] || 'Meta'
+            const text = typeof generated === 'string'
+              ? generated
+              : (generated?.sections?.body || generated?.reply || '')
             setEdits((prev) => ({ ...prev, [targetChannel]: text }))
             notify(`Đã áp dụng nội dung AI vào kênh ${targetChannel}.`)
           }}
