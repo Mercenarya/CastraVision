@@ -1,0 +1,29 @@
+# 11. Notification Center (`FR10`)
+
+- **Mã Module**: `FR10`
+- **Yêu cầu liên kết**: `FR10 / US-FR10-01–02`
+- **Tổng số Test Case trong Sheet**: **17**
+- **Trạng thái kiểm chứng (Lần 4)**: **PASS**
+- **Bằng chứng tự động (BE/FE)**: `test_membership_notifications.py`
+
+## Danh Sách Chi Tiết Test Cases
+
+| STT | Test Case ID | Req ID | Mô tả Test Case | Điều kiện tiên quyết | Các bước thực hiện | Dữ liệu đầu vào | Kết quả kỳ vọng | Trạng thái kiểm chứng |
+| :---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: |
+| 1 | `TC_FR10_001` | FR10 US-FR10-01 | Verify notification bell and unread count [P2-High] | Marketing Manager; unread notifications exist. | 1. Open notification bell. 2. Inspect badge and list. | Seeded unread events | Badge matches unread count; entries show message, timestamp and read state. | PASS |
+| 2 | `TC_FR10_002` | FR10 US-FR10-02 | Notify assigned Leader of pending proposal [P1-Critical] | Leader A and Employee A in separate sessions. | 1. Submit Employee proposal. 2. Observe Leader notification via push/polling. | Valid Team A content submission | Leader receives pending event in real time or polling cycle; unread badge increases by one. | PASS |
+| 3 | `TC_FR10_003` | FR10 US-FR10-02 | Notify Marketing Manager of escalated proposal [P1-Critical] | Marketing Manager and Leader in separate sessions. | 1. Escalate an eligible proposal. 2. Observe Manager notifications. | Escalated proposal ID | Marketing Manager receives the escalation/review notification for the correct proposal. | PASS |
+| 4 | `TC_FR10_004` | FR10 US-FR10-01 | Notify Employee of review outcomes [P1-Critical] | Employee owns Pending proposals; authorized reviewer. | 1. Approve, reject and request revision on separate items. 2. Inspect Employee notifications. | Approved, Rejected, Revision Requested | Employee receives correct decision events; rejection/revision feedback is included or accessible. | PASS |
+| 5 | `TC_FR10_005` | FR10 US-FR10-01 | Open related record from notification [P2-High] | User has unread notification for accessible record. | 1. Click notification. 2. Inspect navigation and badge. | Unread proposal event | Authorized related record opens; notification is marked read and unread count decreases by one. | PASS |
+| 6 | `TC_FR10_006` | FR10 US-FR10-01 | Mark one or all notifications as read [P2-High] | User has at least three unread notifications. | 1. Mark one as read. 2. Mark all as read. | 3+ unread events | Badge decreases by one, then reaches zero; read state persists. | PASS |
+| 7 | `TC_FR10_007` | FR10 US-FR10-01 | Isolate notifications by recipient [P1-Critical] | Users A and B in same Workspace; private event for A. | 1. Open notifications as B. 2. Request A's event via API. | Notification ID owned by A | B cannot list or retrieve A's private notification. | PASS |
+| 8 | `TC_FR10_008` | FR10 US-FR10-02 | Do not send approval-pending alerts to Employees [P2-High] | Employee and assigned Leader exist. | 1. Submit another Employee's proposal. 2. Inspect Employee notifications. | Approval-pending event | Pending-review alert goes to responsible reviewer, not Employees without approval authority. | PASS |
+| 9 | `TC_FR10_009` | FR10 US-FR10-01 | Persist notifications across reload [P3-Medium] | User has unread stored notifications. | 1. Reload page. 2. Reopen notification list. | Seeded unread events | Stored notifications and unread badge remain correct. | PASS |
+| 10 | `TC_FR10_010` | FR10 Proposal | Verify default notification preferences [P2-High] | New account. | 1. Open Notification Preferences. | Default settings | In-app notifications are ON; email notifications are OFF. | PASS |
+| 11 | `TC_FR10_011` | FR10 Proposal | Send email when notification email is enabled [P2-High] | Marketing Manager; email ON; test email sink. | 1. Trigger eligible review event. 2. Inspect in-app list and email sink. | Email ON; escalation event | In-app event and matching email are delivered to the correct recipient. | PASS |
+| 12 | `TC_FR10_012` | FR10 Proposal | Suppress email when preference is disabled [P3-Medium] | Marketing Manager; email OFF; test email sink. | 1. Trigger eligible review event. 2. Inspect notification channels. | Email OFF; escalation event | In-app notification is stored; no email is sent. | PASS |
+| 13 | `TC_FR10_013` | FR10 Proposal | Keep main workflow successful when email fails [P3-Medium] | Manager email ON; mock email service fails; Pending proposal. | 1. Approve proposal. 2. Inspect status, in-app event and error log. | SMTP failure fixture | Approval succeeds; in-app event is preserved; email failure is logged without blocking workflow. | PASS |
+| 14 | `TC_FR10_014` | FR10 Proposal | Batch duplicate notification events [P4-Low] | Leader; duplicate event fixture. | 1. Publish duplicate events of the same type. 2. Inspect list. | Repeated equivalent event IDs/type | Duplicate events are deduplicated or batched; no uncontrolled duplicate alerts. | PASS |
+| 15 | `TC_FR10_015` | FR10 Proposal | Notify authorized users near budget limit [P2-High] | Configured budget limit; seeded budget alert event. | 1. Trigger alert. 2. Check recipient, event and tenant scope. | Event=QA_BUDGET_ALERT | Correct authorized recipient receives budget alert; other Teams/Workspaces do not receive it. | PASS |
+| 16 | `TC_FR10_016` | FR10 Proposal | Notify on abnormal campaign metric [P2-High] | Team A metrics; Team B exists; anomaly event fixture. | 1. Trigger anomaly event. 2. Inspect notifications in A and B. | Abnormal metric event | Authorized A alert contains event type, timestamp and accessible entity link; B receives none. | PASS |
+| 17 | `TC_FR10_017` | FR10 US-FR10-01 | Display empty notification state [P3-Medium] | New account; no events. | 1. Open notification list. | 0 notifications | Empty-state message appears; badge is zero/hidden; no error. | PASS |

@@ -37,14 +37,14 @@ MESSAGES = {
 }
 
 
-def failure(code, status, message=None):
+def failure(code, status, message=None, details=None):
     return JsonResponse(
         {
             "error": {
                 "code": code,
                 "message": message
                 or MESSAGES.get(code, "Dịch vụ nhân sự chưa khả dụng. Vui lòng thử lại."),
-                "details": [],
+                "details": details or [],
             }
         },
         status=status,
@@ -78,7 +78,7 @@ def endpoint(*methods, admin=False):
             except MembershipInputError as exc:
                 return failure("VALIDATION_ERROR", 400, str(exc))
             except SupabaseAPIError as exc:
-                return failure(exc.code, exc.status)
+                return failure(exc.code, exc.status, details=exc.details)
 
         return wrapped
 

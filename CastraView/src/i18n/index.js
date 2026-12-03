@@ -3,7 +3,7 @@ import vi from './locales/vi.js'
 
 export const STORAGE_KEY = 'castravision_language'
 export const LANGUAGE_STORAGE_KEY = STORAGE_KEY
-export const DEFAULT_LANGUAGE = 'en'
+export const DEFAULT_LANGUAGE = 'vi'
 export const SUPPORTED_LANGUAGES = ['en', 'vi']
 
 export const LANGUAGES = [

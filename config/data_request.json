@@ -2,11 +2,11 @@
   "metadata": {
     "platform_name": "CastraVision Marketing Analytics",
     "version": "1.0",
-    "generated_at": "2026-11-07",
+    "generated_at": "2026-11-23",
     "days_analyzed": 7,
     "period": {
-      "since": "2026-10-31",
-      "until": "2026-11-07"
+      "since": "2026-11-16",
+      "until": "2026-11-23"
     },
     "datasources_status": {
       "meta_ads": {
@@ -125,7 +125,7 @@
   "campaigns": [
     {
       "platform": "facebook",
-      "date": "2026-11-05",
+      "date": "2026-11-21",
       "campaign_id": "meta-camp-101",
       "campaign_name": "Combo Thu Đông - Chuyển đổi",
       "adset_name": "Nhóm 18-35 Lifestyle",
@@ -144,7 +144,7 @@
     },
     {
       "platform": "facebook",
-      "date": "2026-11-06",
+      "date": "2026-11-22",
       "campaign_id": "meta-camp-102",
       "campaign_name": "Retargeting Giỏ hàng chưa thanh toán",
       "adset_name": "Khách truy cập 14 ngày",
@@ -163,7 +163,7 @@
     },
     {
       "platform": "google_ads",
-      "date": "2026-11-05",
+      "date": "2026-11-21",
       "campaign_id": "gg-camp-201",
       "campaign_name": "Google Search - Từ khóa Thương hiệu & Giày dép",
       "adset_name": "Nhóm từ khóa tìm kiếm cao",
@@ -182,7 +182,7 @@
     },
     {
       "platform": "google_ads",
-      "date": "2026-11-06",
+      "date": "2026-11-22",
       "campaign_id": "gg-camp-202",
       "campaign_name": "Google Performance Max - Toàn diện",
       "adset_name": "Tài sản đa kênh PMax",
@@ -201,7 +201,7 @@
     },
     {
       "platform": "tiktok",
-      "date": "2026-11-05",
+      "date": "2026-11-21",
       "campaign_id": "tt-camp-301",
       "campaign_name": "TikTok TopFeed - Viral Giới trẻ",
       "adset_name": "Đối tượng Gen Z 18-24",
@@ -220,7 +220,7 @@
     },
     {
       "platform": "tiktok",
-      "date": "2026-11-06",
+      "date": "2026-11-22",
       "campaign_id": "tt-camp-302",
       "campaign_name": "TikTok Shop Ads - Mua sắm liền mạch",
       "adset_name": "Người xem Live & Video sản phẩm",

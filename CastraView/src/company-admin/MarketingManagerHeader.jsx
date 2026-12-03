@@ -1,13 +1,12 @@
 /**
  * MarketingManagerHeader.jsx — Shared top header across all Marketing Manager screens
- * Matches the approved Figma layout, typography, breadcrumbs, search, and system indicators.
+ * Matches the approved Figma layout, typography, breadcrumbs, and system indicators.
  */
 
 import { useState, useRef, useEffect } from 'react'
 import { useLanguage } from '@/hooks/useLanguage'
 import { LanguageDropdownSubmenu } from '@/components/LanguageDropdownSubmenu'
 import {
-  IconSearch,
   IconSignOut,
   IconUser,
 } from './ui/Icons'
@@ -15,15 +14,13 @@ import {
 export default function MarketingManagerHeader({
   workspaceName = 'Workspace',
   currentPageTitle = 'Marketing Manager Console',
-  searchValue = '',
-  onSearchChange,
   user,
   onSignOut,
   onOpenMobileMenu,
   notifications,
   onNavigate,
 }) {
-  const { t } = useLanguage()
+  const { t, isVietnamese } = useLanguage()
   const [menuOpen, setMenuOpen] = useState(false)
   const menuRef = useRef(null)
 
@@ -100,7 +97,9 @@ export default function MarketingManagerHeader({
             className="hover:text-[#dfe2f1] cursor-pointer transition-colors truncate max-w-[140px] sm:max-w-[200px]"
             onClick={() => onNavigate?.('overview')}
           >
-            {workspaceName}
+            {workspaceName === 'Workspace'
+              ? (isVietnamese ? 'Không gian làm việc' : 'Workspace')
+              : workspaceName}
           </span>
           <svg
             className="w-3.5 h-3.5 text-[#464554] shrink-0"
@@ -119,26 +118,18 @@ export default function MarketingManagerHeader({
 
       {/* Header Actions & Utilities */}
       <div className="flex items-center gap-3 sm:gap-5 shrink-0">
-        {/* Global Search Field (optional) */}
-        {onSearchChange && (
-          <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant/60 text-xs text-on-surface-variant w-44 2xl:w-64 shrink-0">
-            <IconSearch size={14} className="text-[#908fa0] shrink-0" />
-            <input
-              type="search"
-              className="bg-transparent border-0 outline-none text-[#dfe2f1] placeholder-[#908fa0] w-full text-xs"
-              placeholder="Tìm chiến dịch, đề xuất…"
-              maxLength={120}
-              value={searchValue}
-              onChange={(e) => onSearchChange(e.target.value)}
-              aria-label="Global search"
-            />
-          </div>
-        )}
-
         {/* System Status Indicator */}
         <div
-          className="hidden 2xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant/60 shrink-0 whitespace-nowrap min-w-fit select-none"
-          style={{ whiteSpace: 'nowrap', minWidth: 'max-content', flexShrink: 0 }}
+          className="hidden 2xl:flex flex-row flex-nowrap items-center gap-2 px-3 py-1.5 rounded-full bg-[#0a0e18] border border-[#464554]/60 shrink-0 whitespace-nowrap select-none"
+          style={{
+            whiteSpace: 'nowrap',
+            width: 'max-content',
+            minWidth: 'max-content',
+            flexShrink: 0,
+            flexDirection: 'row',
+            wordBreak: 'keep-all',
+            overflowWrap: 'normal',
+          }}
         >
           <span className="relative flex h-2 w-2 shrink-0">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#03b5d3] opacity-75" />
@@ -146,7 +137,12 @@ export default function MarketingManagerHeader({
           </span>
           <span
             className="text-[12px] font-medium text-[#c7c4d7] whitespace-nowrap inline-block shrink-0"
-            style={{ whiteSpace: 'nowrap' }}
+            style={{
+              whiteSpace: 'nowrap',
+              width: 'max-content',
+              wordBreak: 'keep-all',
+              overflowWrap: 'normal',
+            }}
           >
             {t('header.allSystemsNominal')}
           </span>

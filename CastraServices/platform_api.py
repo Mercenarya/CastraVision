@@ -47,6 +47,7 @@ def endpoint(*methods, platform=True):
                     {
                         "error": {
                             "code": exc.code,
+                            "details": exc.details,
                             "message": "Không thể hoàn tất thao tác. Tải lại dữ liệu hoặc thử lại.",
                         }
                     },

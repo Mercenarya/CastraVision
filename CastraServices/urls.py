@@ -1,6 +1,7 @@
 from django.urls import path
 
 from . import (
+    agent_api,
     auth_api,
     campaign_api,
     employee_api,
@@ -18,22 +19,10 @@ app_name = "castra_services"
 
 urlpatterns = [
     path("marketing/meta-hierarchy/", meta_ads_api.meta_hierarchy, name="meta-hierarchy"),
-    path(
-        "marketing/meta-hierarchy/campaign/",
-        meta_ads_api.campaign_crud,
-        name="meta-campaign-create",
-    ),
-    path(
-        "marketing/meta-hierarchy/campaign/<str:campaign_id>/",
-        meta_ads_api.campaign_crud,
-        name="meta-campaign-detail",
-    ),
+    path("marketing/meta-hierarchy/campaign/", meta_ads_api.campaign_crud, name="meta-campaign-create"),
+    path("marketing/meta-hierarchy/campaign/<str:campaign_id>/", meta_ads_api.campaign_crud, name="meta-campaign-detail"),
     path("marketing/meta-hierarchy/adset/", meta_ads_api.adset_crud, name="meta-adset-create"),
-    path(
-        "marketing/meta-hierarchy/adset/<str:adset_id>/",
-        meta_ads_api.adset_crud,
-        name="meta-adset-detail",
-    ),
+    path("marketing/meta-hierarchy/adset/<str:adset_id>/", meta_ads_api.adset_crud, name="meta-adset-detail"),
     path("marketing/meta-hierarchy/ad/", meta_ads_api.ad_crud, name="meta-ad-create"),
     path("marketing/meta-hierarchy/ad/<str:ad_id>/", meta_ads_api.ad_crud, name="meta-ad-detail"),
     path("platform/companies/", platform_api.companies),
@@ -70,6 +59,7 @@ urlpatterns = [
     ),
     path("health/", views.health, name="health"),
     path("strategies/generate/", views.strategy_generate, name="strategy-generate"),
+    path("agent/content-gen/", agent_api.content_gen_agent, name="agent-content-gen"),
     path("supabase/test/", views.supabase_test, name="supabase-test"),
     path("auth/csrf/", auth_api.retired_password_endpoint, name="csrf"),
     path("auth/session/", auth_api.session, name="session"),

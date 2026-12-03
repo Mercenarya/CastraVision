@@ -1,0 +1,7432 @@
+{
+  "database_time": "2026-12-03T15:04:57.387697+00:00",
+  "migrations": [
+    {
+      "name": "init_schema",
+      "version": "20261004083830"
+    },
+    {
+      "name": "harden_rls_policies",
+      "version": "20261005020000"
+    },
+    {
+      "name": "supabase_auth_role_policies",
+      "version": "20261006010000"
+    },
+    {
+      "name": "expand_business_profile",
+      "version": "20261006011000"
+    },
+    {
+      "name": "membership_join_schema",
+      "version": "20261117063244"
+    },
+    {
+      "name": "membership_join_workflows",
+      "version": "20261117063248"
+    },
+    {
+      "name": "reconcile_import_columns",
+      "version": "20261118090000"
+    },
+    {
+      "name": "leader_workflow_schema",
+      "version": "20261118091000"
+    },
+    {
+      "name": "leader_workflow_rpc",
+      "version": "20261118092000"
+    },
+    {
+      "name": "leader_hosted_baseline_compatibility",
+      "version": "20261118103827"
+    },
+    {
+      "name": "marketing_manager_report_files",
+      "version": "20261118195135"
+    },
+    {
+      "name": "platform_registry_and_manager_invitations",
+      "version": "20261119204654"
+    },
+    {
+      "name": "platform_tenant_suspension_and_delivery",
+      "version": "20261119205026"
+    },
+    {
+      "name": "platform_hardening_and_registry_sync",
+      "version": "20261119210050"
+    },
+    {
+      "name": "platform_access_and_invitation_hardening",
+      "version": "20261119212558"
+    },
+    {
+      "name": "employee_assigned_tasks",
+      "version": "20261120104659"
+    },
+    {
+      "name": "employee_brand_safety_rules",
+      "version": "20261120141452"
+    },
+    {
+      "name": "hosted_platform_compatibility",
+      "version": "20261121013422"
+    }
+  ],
+  "tables": [
+    {
+      "columns": [
+        {
+          "name": "user_id",
+          "nullable": false,
+          "position": 1,
+          "type": "uuid"
+        },
+        {
+          "name": "completed",
+          "nullable": false,
+          "position": 2,
+          "type": "boolean"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "user_id"
+          ],
+          "kind": "p",
+          "name": "password_setup_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "user_id"
+          ],
+          "kind": "f",
+          "name": "password_setup_user_id_fkey",
+          "on_delete": "c",
+          "target": "auth.users",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "password_setup_pkey",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "password_setup",
+      "policies": [],
+      "rls": true,
+      "schema": "membership_private"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "uuid"
+        },
+        {
+          "name": "workspace_id",
+          "nullable": true,
+          "position": 2,
+          "type": "uuid"
+        },
+        {
+          "name": "actor_id",
+          "nullable": false,
+          "position": 3,
+          "type": "uuid"
+        },
+        {
+          "name": "action",
+          "nullable": false,
+          "position": 4,
+          "type": "text"
+        },
+        {
+          "name": "changes",
+          "nullable": false,
+          "position": 5,
+          "type": "jsonb"
+        },
+        {
+          "name": "created_at",
+          "nullable": false,
+          "position": 6,
+          "type": "timestamp with time zone"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "actor_id"
+          ],
+          "kind": "f",
+          "name": "audit_events_actor_id_fkey",
+          "on_delete": "a",
+          "target": "auth.users",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "audit_events_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "audit_events_workspace_id_fkey",
+          "on_delete": "n",
+          "target": "workspaces",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "audit_events_pkey",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "platform_events_time",
+          "unique": false,
+          "valid": true
+        }
+      ],
+      "name": "audit_events",
+      "policies": [],
+      "rls": true,
+      "schema": "platform_private"
+    },
+    {
+      "columns": [
+        {
+          "name": "workspace_id",
+          "nullable": false,
+          "position": 1,
+          "type": "uuid"
+        },
+        {
+          "name": "slug",
+          "nullable": false,
+          "position": 2,
+          "type": "text"
+        },
+        {
+          "name": "legal_entity",
+          "nullable": false,
+          "position": 3,
+          "type": "text"
+        },
+        {
+          "name": "domain",
+          "nullable": false,
+          "position": 4,
+          "type": "text"
+        },
+        {
+          "name": "notes",
+          "nullable": false,
+          "position": 5,
+          "type": "text"
+        },
+        {
+          "name": "status",
+          "nullable": false,
+          "position": 6,
+          "type": "text"
+        },
+        {
+          "name": "version",
+          "nullable": false,
+          "position": 7,
+          "type": "integer"
+        },
+        {
+          "name": "created_by",
+          "nullable": true,
+          "position": 8,
+          "type": "uuid"
+        },
+        {
+          "name": "request_id",
+          "nullable": true,
+          "position": 9,
+          "type": "uuid"
+        },
+        {
+          "name": "request_payload",
+          "nullable": true,
+          "position": 10,
+          "type": "jsonb"
+        },
+        {
+          "name": "created_at",
+          "nullable": false,
+          "position": 11,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "updated_at",
+          "nullable": false,
+          "position": 12,
+          "type": "timestamp with time zone"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "created_by"
+          ],
+          "kind": "f",
+          "name": "companies_created_by_fkey",
+          "on_delete": "a",
+          "target": "auth.users",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "created_by",
+            "request_id"
+          ],
+          "kind": "u",
+          "name": "companies_created_by_request_id_key",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id"
+          ],
+          "kind": "p",
+          "name": "companies_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "slug"
+          ],
+          "kind": "c",
+          "name": "companies_slug_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "slug"
+          ],
+          "kind": "u",
+          "name": "companies_slug_key",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "status"
+          ],
+          "kind": "c",
+          "name": "companies_status_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "version"
+          ],
+          "kind": "c",
+          "name": "companies_version_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "companies_workspace_id_fkey",
+          "on_delete": "c",
+          "target": "workspaces",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "companies_created_by_request_id_key",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "companies_pkey",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "companies_slug_key",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "companies",
+      "policies": [],
+      "rls": true,
+      "schema": "platform_private"
+    },
+    {
+      "columns": [
+        {
+          "name": "event_id",
+          "nullable": false,
+          "position": 1,
+          "type": "uuid"
+        },
+        {
+          "name": "user_id",
+          "nullable": false,
+          "position": 2,
+          "type": "uuid"
+        },
+        {
+          "name": "read_at",
+          "nullable": false,
+          "position": 3,
+          "type": "timestamp with time zone"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "event_id"
+          ],
+          "kind": "f",
+          "name": "event_receipts_event_id_fkey",
+          "on_delete": "a",
+          "target": "platform_private.audit_events",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "event_id",
+            "user_id"
+          ],
+          "kind": "p",
+          "name": "event_receipts_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "user_id"
+          ],
+          "kind": "f",
+          "name": "event_receipts_user_id_fkey",
+          "on_delete": "a",
+          "target": "auth.users",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "event_receipts_pkey",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "event_receipts",
+      "policies": [],
+      "rls": true,
+      "schema": "platform_private"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "uuid"
+        },
+        {
+          "name": "workspace_id",
+          "nullable": false,
+          "position": 2,
+          "type": "uuid"
+        },
+        {
+          "name": "normalized_email",
+          "nullable": false,
+          "position": 3,
+          "type": "text"
+        },
+        {
+          "name": "created_by",
+          "nullable": false,
+          "position": 4,
+          "type": "uuid"
+        },
+        {
+          "name": "status",
+          "nullable": false,
+          "position": 5,
+          "type": "text"
+        },
+        {
+          "name": "expires_at",
+          "nullable": false,
+          "position": 6,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "accepted_by",
+          "nullable": true,
+          "position": 7,
+          "type": "uuid"
+        },
+        {
+          "name": "delivery_status",
+          "nullable": false,
+          "position": 8,
+          "type": "text"
+        },
+        {
+          "name": "attempt_id",
+          "nullable": true,
+          "position": 9,
+          "type": "uuid"
+        },
+        {
+          "name": "attempt_at",
+          "nullable": true,
+          "position": 10,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "created_at",
+          "nullable": false,
+          "position": 11,
+          "type": "timestamp with time zone"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "accepted_by"
+          ],
+          "kind": "f",
+          "name": "manager_invitations_accepted_by_fkey",
+          "on_delete": "a",
+          "target": "auth.users",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "created_by"
+          ],
+          "kind": "f",
+          "name": "manager_invitations_created_by_fkey",
+          "on_delete": "a",
+          "target": "auth.users",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "delivery_status"
+          ],
+          "kind": "c",
+          "name": "manager_invitations_delivery_status_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "manager_invitations_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "status"
+          ],
+          "kind": "c",
+          "name": "manager_invitations_status_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "manager_invitations_workspace_id_fkey",
+          "on_delete": "c",
+          "target": "workspaces",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "manager_invitations_pkey",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "platform_manager_pending",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "manager_invitations",
+      "policies": [],
+      "rls": true,
+      "schema": "platform_private"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "bigint"
+        },
+        {
+          "name": "business_name",
+          "nullable": false,
+          "position": 2,
+          "type": "character varying(120)"
+        },
+        {
+          "name": "industry",
+          "nullable": false,
+          "position": 3,
+          "type": "character varying(120)"
+        },
+        {
+          "name": "business_size",
+          "nullable": false,
+          "position": 4,
+          "type": "character varying(20)"
+        },
+        {
+          "name": "target_customers",
+          "nullable": false,
+          "position": 5,
+          "type": "text"
+        },
+        {
+          "name": "primary_goal",
+          "nullable": false,
+          "position": 6,
+          "type": "character varying(300)"
+        },
+        {
+          "name": "product_service",
+          "nullable": false,
+          "position": 7,
+          "type": "character varying(500)"
+        },
+        {
+          "name": "preferred_channels",
+          "nullable": false,
+          "position": 8,
+          "type": "jsonb"
+        },
+        {
+          "name": "monthly_budget",
+          "nullable": false,
+          "position": 9,
+          "type": "bigint"
+        },
+        {
+          "name": "currency",
+          "nullable": false,
+          "position": 10,
+          "type": "character varying(3)"
+        },
+        {
+          "name": "updated_at",
+          "nullable": false,
+          "position": 11,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "user_id",
+          "nullable": false,
+          "position": 12,
+          "type": "integer"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "monthly_budget"
+          ],
+          "kind": "c",
+          "name": "CastraServices_businessaccount_monthly_budget_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "CastraServices_businessaccount_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "user_id"
+          ],
+          "kind": "f",
+          "name": "CastraServices_businessaccount_user_id_f923c303_fk_auth_user_id",
+          "on_delete": "a",
+          "target": "auth_user",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "user_id"
+          ],
+          "kind": "u",
+          "name": "CastraServices_businessaccount_user_id_key",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "CastraServices_businessaccount_pkey",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "CastraServices_businessaccount_user_id_key",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "CastraServices_businessaccount",
+      "policies": [],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "bigint"
+        },
+        {
+          "name": "filename",
+          "nullable": false,
+          "position": 2,
+          "type": "character varying(255)"
+        },
+        {
+          "name": "row_count",
+          "nullable": false,
+          "position": 3,
+          "type": "integer"
+        },
+        {
+          "name": "normalized_rows",
+          "nullable": false,
+          "position": 4,
+          "type": "jsonb"
+        },
+        {
+          "name": "created_at",
+          "nullable": false,
+          "position": 5,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "user_id",
+          "nullable": false,
+          "position": 6,
+          "type": "integer"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "CastraServices_campaignimport_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "row_count"
+          ],
+          "kind": "c",
+          "name": "CastraServices_campaignimport_row_count_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "user_id"
+          ],
+          "kind": "f",
+          "name": "CastraServices_campaignimport_user_id_dcb6fe80_fk_auth_user_id",
+          "on_delete": "a",
+          "target": "auth_user",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "CastraServices_campaignimport_pkey",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "CastraServices_campaignimport_user_id_dcb6fe80",
+          "unique": false,
+          "valid": true
+        }
+      ],
+      "name": "CastraServices_campaignimport",
+      "policies": [],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "bigint"
+        },
+        {
+          "name": "source",
+          "nullable": false,
+          "position": 2,
+          "type": "character varying(32)"
+        },
+        {
+          "name": "external_id",
+          "nullable": false,
+          "position": 3,
+          "type": "character varying(160)"
+        },
+        {
+          "name": "title",
+          "nullable": false,
+          "position": 4,
+          "type": "character varying(255)"
+        },
+        {
+          "name": "content",
+          "nullable": false,
+          "position": 5,
+          "type": "text"
+        },
+        {
+          "name": "content_hash",
+          "nullable": false,
+          "position": 6,
+          "type": "character varying(64)"
+        },
+        {
+          "name": "metadata",
+          "nullable": false,
+          "position": 7,
+          "type": "jsonb"
+        },
+        {
+          "name": "embedding",
+          "nullable": true,
+          "position": 8,
+          "type": "vector(1536)"
+        },
+        {
+          "name": "embedded_at",
+          "nullable": true,
+          "position": 9,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "created_at",
+          "nullable": false,
+          "position": 10,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "updated_at",
+          "nullable": false,
+          "position": 11,
+          "type": "timestamp with time zone"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "CastraServices_knowledgechunk_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "source",
+            "external_id"
+          ],
+          "kind": "u",
+          "name": "unique_knowledge_chunk",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "CastraServices_knowledgechunk_content_hash_f7948634",
+          "unique": false,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "CastraServices_knowledgechunk_content_hash_f7948634_like",
+          "unique": false,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "CastraServices_knowledgechunk_pkey",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "unique_knowledge_chunk",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "CastraServices_knowledgechunk",
+      "policies": [],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "uuid"
+        },
+        {
+          "name": "workspace_id",
+          "nullable": false,
+          "position": 2,
+          "type": "uuid"
+        },
+        {
+          "name": "strategy_id",
+          "nullable": true,
+          "position": 3,
+          "type": "uuid"
+        },
+        {
+          "name": "channel",
+          "nullable": false,
+          "position": 4,
+          "type": "text"
+        },
+        {
+          "name": "headline",
+          "nullable": true,
+          "position": 5,
+          "type": "text"
+        },
+        {
+          "name": "description",
+          "nullable": true,
+          "position": 6,
+          "type": "text"
+        },
+        {
+          "name": "cta",
+          "nullable": true,
+          "position": 7,
+          "type": "text"
+        },
+        {
+          "name": "image_prompt",
+          "nullable": true,
+          "position": 8,
+          "type": "text"
+        },
+        {
+          "name": "tone",
+          "nullable": true,
+          "position": 9,
+          "type": "text"
+        },
+        {
+          "name": "status",
+          "nullable": false,
+          "position": 10,
+          "type": "text"
+        },
+        {
+          "name": "created_by",
+          "nullable": true,
+          "position": 11,
+          "type": "uuid"
+        },
+        {
+          "name": "created_at",
+          "nullable": false,
+          "position": 12,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "team_id",
+          "nullable": true,
+          "position": 13,
+          "type": "uuid"
+        },
+        {
+          "name": "campaign_id",
+          "nullable": true,
+          "position": 14,
+          "type": "uuid"
+        },
+        {
+          "name": "meta_creative_id",
+          "nullable": true,
+          "position": 15,
+          "type": "text"
+        },
+        {
+          "name": "meta_ad_id",
+          "nullable": true,
+          "position": 16,
+          "type": "text"
+        },
+        {
+          "name": "sync_status",
+          "nullable": false,
+          "position": 17,
+          "type": "text"
+        },
+        {
+          "name": "last_synced_at",
+          "nullable": true,
+          "position": 18,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "sync_error_log",
+          "nullable": true,
+          "position": 19,
+          "type": "text"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "campaign_id",
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "ad_contents_campaign_id_workspace_id_fkey",
+          "on_delete": "a",
+          "target": "campaigns",
+          "target_columns": [
+            "id",
+            "workspace_id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "channel"
+          ],
+          "kind": "c",
+          "name": "ad_contents_channel_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "created_by"
+          ],
+          "kind": "f",
+          "name": "ad_contents_created_by_fkey",
+          "on_delete": "a",
+          "target": "auth.users",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "ad_contents_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "status"
+          ],
+          "kind": "c",
+          "name": "ad_contents_status_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "strategy_id"
+          ],
+          "kind": "f",
+          "name": "ad_contents_strategy_id_fkey",
+          "on_delete": "a",
+          "target": "strategies",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "sync_status"
+          ],
+          "kind": "c",
+          "name": "ad_contents_sync_status_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "team_id",
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "ad_contents_team_id_workspace_id_fkey",
+          "on_delete": "a",
+          "target": "workspace_teams",
+          "target_columns": [
+            "id",
+            "workspace_id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "ad_contents_workspace_id_fkey",
+          "on_delete": "c",
+          "target": "workspaces",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "ad_contents_pkey",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "idx_ad_contents_workspace",
+          "unique": false,
+          "valid": true
+        }
+      ],
+      "name": "ad_contents",
+      "policies": [
+        {
+          "command": "DELETE",
+          "name": "ad_contents_author_or_operator_delete",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "UPDATE",
+          "name": "ad_contents_author_or_operator_update",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "INSERT",
+          "name": "ad_contents_member_insert",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "name": "ad_contents_member_select",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "ALL",
+          "name": "platform_active_tenant",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "name": "workflow_draft_scope",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "DELETE",
+          "name": "workflow_rpc_delete",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "UPDATE",
+          "name": "workflow_rpc_update",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "ALL",
+          "name": "workflow_team_scope",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "uuid"
+        },
+        {
+          "name": "workspace_id",
+          "nullable": false,
+          "position": 2,
+          "type": "uuid"
+        },
+        {
+          "name": "target_type",
+          "nullable": false,
+          "position": 3,
+          "type": "text"
+        },
+        {
+          "name": "target_id",
+          "nullable": false,
+          "position": 4,
+          "type": "uuid"
+        },
+        {
+          "name": "status",
+          "nullable": false,
+          "position": 5,
+          "type": "text"
+        },
+        {
+          "name": "reviewer_id",
+          "nullable": true,
+          "position": 6,
+          "type": "uuid"
+        },
+        {
+          "name": "reject_reason",
+          "nullable": true,
+          "position": 7,
+          "type": "text"
+        },
+        {
+          "name": "reviewed_at",
+          "nullable": true,
+          "position": 8,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "created_at",
+          "nullable": false,
+          "position": 9,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "team_id",
+          "nullable": true,
+          "position": 10,
+          "type": "uuid"
+        },
+        {
+          "name": "campaign_id",
+          "nullable": true,
+          "position": 11,
+          "type": "uuid"
+        },
+        {
+          "name": "created_by",
+          "nullable": true,
+          "position": 12,
+          "type": "uuid"
+        },
+        {
+          "name": "title",
+          "nullable": true,
+          "position": 13,
+          "type": "text"
+        },
+        {
+          "name": "payload",
+          "nullable": false,
+          "position": 14,
+          "type": "jsonb"
+        },
+        {
+          "name": "version",
+          "nullable": false,
+          "position": 15,
+          "type": "integer"
+        },
+        {
+          "name": "request_id",
+          "nullable": true,
+          "position": 16,
+          "type": "uuid"
+        },
+        {
+          "name": "last_decision_request",
+          "nullable": true,
+          "position": 17,
+          "type": "uuid"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "campaign_id",
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "approvals_campaign_id_workspace_id_fkey",
+          "on_delete": "a",
+          "target": "campaigns",
+          "target_columns": [
+            "id",
+            "workspace_id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "created_by"
+          ],
+          "kind": "f",
+          "name": "approvals_created_by_fkey",
+          "on_delete": "a",
+          "target": "auth.users",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "approvals_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "reviewer_id"
+          ],
+          "kind": "f",
+          "name": "approvals_reviewer_id_fkey",
+          "on_delete": "a",
+          "target": "auth.users",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "status"
+          ],
+          "kind": "c",
+          "name": "approvals_status_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "target_type"
+          ],
+          "kind": "c",
+          "name": "approvals_target_type_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "team_id",
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "approvals_team_id_workspace_id_fkey",
+          "on_delete": "a",
+          "target": "workspace_teams",
+          "target_columns": [
+            "id",
+            "workspace_id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "version"
+          ],
+          "kind": "c",
+          "name": "approvals_version_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "approvals_workspace_id_fkey",
+          "on_delete": "c",
+          "target": "workspaces",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "approvals_pkey",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "approvals_request_unique",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "approvals_workspace_team_status",
+          "unique": false,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "idx_approvals_workspace",
+          "unique": false,
+          "valid": true
+        }
+      ],
+      "name": "approvals",
+      "policies": [
+        {
+          "command": "DELETE",
+          "name": "approvals_admin_delete",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "INSERT",
+          "name": "approvals_admin_insert",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "UPDATE",
+          "name": "approvals_admin_update",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "name": "approvals_member_select",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "ALL",
+          "name": "platform_active_tenant",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "name": "workflow_draft_scope",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "DELETE",
+          "name": "workflow_rpc_delete",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "UPDATE",
+          "name": "workflow_rpc_update",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "ALL",
+          "name": "workflow_team_scope",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "uuid"
+        },
+        {
+          "name": "workspace_id",
+          "nullable": false,
+          "position": 2,
+          "type": "uuid"
+        },
+        {
+          "name": "actor_id",
+          "nullable": true,
+          "position": 3,
+          "type": "uuid"
+        },
+        {
+          "name": "action",
+          "nullable": false,
+          "position": 4,
+          "type": "text"
+        },
+        {
+          "name": "entity_type",
+          "nullable": false,
+          "position": 5,
+          "type": "text"
+        },
+        {
+          "name": "entity_id",
+          "nullable": true,
+          "position": 6,
+          "type": "uuid"
+        },
+        {
+          "name": "before_value",
+          "nullable": true,
+          "position": 7,
+          "type": "jsonb"
+        },
+        {
+          "name": "after_value",
+          "nullable": true,
+          "position": 8,
+          "type": "jsonb"
+        },
+        {
+          "name": "created_at",
+          "nullable": false,
+          "position": 9,
+          "type": "timestamp with time zone"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "actor_id"
+          ],
+          "kind": "f",
+          "name": "audit_logs_actor_id_fkey",
+          "on_delete": "a",
+          "target": "auth.users",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "audit_logs_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "audit_logs_workspace_id_fkey",
+          "on_delete": "c",
+          "target": "workspaces",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "audit_logs_pkey",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "idx_audit_logs_workspace_time",
+          "unique": false,
+          "valid": true
+        }
+      ],
+      "name": "audit_logs",
+      "policies": [
+        {
+          "command": "SELECT",
+          "name": "audit_logs_admin_select",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "name": "leader_audit_actor_scope",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "ALL",
+          "name": "platform_active_tenant",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "integer"
+        },
+        {
+          "name": "name",
+          "nullable": false,
+          "position": 2,
+          "type": "character varying(150)"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "name"
+          ],
+          "kind": "u",
+          "name": "auth_group_name_key",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "auth_group_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "auth_group_name_a6ea08ec_like",
+          "unique": false,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "auth_group_name_key",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "auth_group_pkey",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "auth_group",
+      "policies": [],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "bigint"
+        },
+        {
+          "name": "group_id",
+          "nullable": false,
+          "position": 2,
+          "type": "integer"
+        },
+        {
+          "name": "permission_id",
+          "nullable": false,
+          "position": 3,
+          "type": "integer"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "permission_id"
+          ],
+          "kind": "f",
+          "name": "auth_group_permissio_permission_id_84c5c92e_fk_auth_perm",
+          "on_delete": "a",
+          "target": "auth_permission",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "group_id"
+          ],
+          "kind": "f",
+          "name": "auth_group_permissions_group_id_b120cbf9_fk_auth_group_id",
+          "on_delete": "a",
+          "target": "auth_group",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "group_id",
+            "permission_id"
+          ],
+          "kind": "u",
+          "name": "auth_group_permissions_group_id_permission_id_0cd325b0_uniq",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "auth_group_permissions_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "auth_group_permissions_group_id_b120cbf9",
+          "unique": false,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "auth_group_permissions_group_id_permission_id_0cd325b0_uniq",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "auth_group_permissions_permission_id_84c5c92e",
+          "unique": false,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "auth_group_permissions_pkey",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "auth_group_permissions",
+      "policies": [],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "integer"
+        },
+        {
+          "name": "name",
+          "nullable": false,
+          "position": 2,
+          "type": "character varying(255)"
+        },
+        {
+          "name": "content_type_id",
+          "nullable": false,
+          "position": 3,
+          "type": "integer"
+        },
+        {
+          "name": "codename",
+          "nullable": false,
+          "position": 4,
+          "type": "character varying(100)"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "content_type_id"
+          ],
+          "kind": "f",
+          "name": "auth_permission_content_type_id_2f476e4b_fk_django_co",
+          "on_delete": "a",
+          "target": "django_content_type",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "content_type_id",
+            "codename"
+          ],
+          "kind": "u",
+          "name": "auth_permission_content_type_id_codename_01ab375a_uniq",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "auth_permission_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "auth_permission_content_type_id_2f476e4b",
+          "unique": false,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "auth_permission_content_type_id_codename_01ab375a_uniq",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "auth_permission_pkey",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "auth_permission",
+      "policies": [],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "integer"
+        },
+        {
+          "name": "password",
+          "nullable": false,
+          "position": 2,
+          "type": "character varying(128)"
+        },
+        {
+          "name": "last_login",
+          "nullable": true,
+          "position": 3,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "is_superuser",
+          "nullable": false,
+          "position": 4,
+          "type": "boolean"
+        },
+        {
+          "name": "username",
+          "nullable": false,
+          "position": 5,
+          "type": "character varying(150)"
+        },
+        {
+          "name": "first_name",
+          "nullable": false,
+          "position": 6,
+          "type": "character varying(150)"
+        },
+        {
+          "name": "last_name",
+          "nullable": false,
+          "position": 7,
+          "type": "character varying(150)"
+        },
+        {
+          "name": "email",
+          "nullable": false,
+          "position": 8,
+          "type": "character varying(254)"
+        },
+        {
+          "name": "is_staff",
+          "nullable": false,
+          "position": 9,
+          "type": "boolean"
+        },
+        {
+          "name": "is_active",
+          "nullable": false,
+          "position": 10,
+          "type": "boolean"
+        },
+        {
+          "name": "date_joined",
+          "nullable": false,
+          "position": 11,
+          "type": "timestamp with time zone"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "auth_user_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "username"
+          ],
+          "kind": "u",
+          "name": "auth_user_username_key",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "auth_user_pkey",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "auth_user_username_6821ab7c_like",
+          "unique": false,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "auth_user_username_key",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "auth_user",
+      "policies": [],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "bigint"
+        },
+        {
+          "name": "user_id",
+          "nullable": false,
+          "position": 2,
+          "type": "integer"
+        },
+        {
+          "name": "group_id",
+          "nullable": false,
+          "position": 3,
+          "type": "integer"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "group_id"
+          ],
+          "kind": "f",
+          "name": "auth_user_groups_group_id_97559544_fk_auth_group_id",
+          "on_delete": "a",
+          "target": "auth_group",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "auth_user_groups_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "user_id"
+          ],
+          "kind": "f",
+          "name": "auth_user_groups_user_id_6a12ed8b_fk_auth_user_id",
+          "on_delete": "a",
+          "target": "auth_user",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "user_id",
+            "group_id"
+          ],
+          "kind": "u",
+          "name": "auth_user_groups_user_id_group_id_94350c0c_uniq",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "auth_user_groups_group_id_97559544",
+          "unique": false,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "auth_user_groups_pkey",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "auth_user_groups_user_id_6a12ed8b",
+          "unique": false,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "auth_user_groups_user_id_group_id_94350c0c_uniq",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "auth_user_groups",
+      "policies": [],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "bigint"
+        },
+        {
+          "name": "user_id",
+          "nullable": false,
+          "position": 2,
+          "type": "integer"
+        },
+        {
+          "name": "permission_id",
+          "nullable": false,
+          "position": 3,
+          "type": "integer"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "permission_id"
+          ],
+          "kind": "f",
+          "name": "auth_user_user_permi_permission_id_1fbb5f2c_fk_auth_perm",
+          "on_delete": "a",
+          "target": "auth_permission",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "auth_user_user_permissions_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "user_id"
+          ],
+          "kind": "f",
+          "name": "auth_user_user_permissions_user_id_a95ead1b_fk_auth_user_id",
+          "on_delete": "a",
+          "target": "auth_user",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "user_id",
+            "permission_id"
+          ],
+          "kind": "u",
+          "name": "auth_user_user_permissions_user_id_permission_id_14a6b632_uniq",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "auth_user_user_permissions_permission_id_1fbb5f2c",
+          "unique": false,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "auth_user_user_permissions_pkey",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "auth_user_user_permissions_user_id_a95ead1b",
+          "unique": false,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "auth_user_user_permissions_user_id_permission_id_14a6b632_uniq",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "auth_user_user_permissions",
+      "policies": [],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "uuid"
+        },
+        {
+          "name": "workspace_id",
+          "nullable": false,
+          "position": 2,
+          "type": "uuid"
+        },
+        {
+          "name": "channel",
+          "nullable": false,
+          "position": 3,
+          "type": "text"
+        },
+        {
+          "name": "current_allocation",
+          "nullable": true,
+          "position": 4,
+          "type": "numeric"
+        },
+        {
+          "name": "proposed_allocation",
+          "nullable": true,
+          "position": 5,
+          "type": "numeric"
+        },
+        {
+          "name": "estimated_cpa",
+          "nullable": true,
+          "position": 6,
+          "type": "numeric"
+        },
+        {
+          "name": "status",
+          "nullable": false,
+          "position": 7,
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "nullable": false,
+          "position": 8,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "team_id",
+          "nullable": true,
+          "position": 9,
+          "type": "uuid"
+        },
+        {
+          "name": "campaign_id",
+          "nullable": true,
+          "position": 10,
+          "type": "uuid"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "campaign_id",
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "budget_proposals_campaign_id_workspace_id_fkey",
+          "on_delete": "a",
+          "target": "campaigns",
+          "target_columns": [
+            "id",
+            "workspace_id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "budget_proposals_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "status"
+          ],
+          "kind": "c",
+          "name": "budget_proposals_status_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "team_id",
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "budget_proposals_team_id_workspace_id_fkey",
+          "on_delete": "a",
+          "target": "workspace_teams",
+          "target_columns": [
+            "id",
+            "workspace_id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "budget_proposals_workspace_id_fkey",
+          "on_delete": "c",
+          "target": "workspaces",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "budget_proposals_pkey",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "idx_budget_proposals_workspace",
+          "unique": false,
+          "valid": true
+        }
+      ],
+      "name": "budget_proposals",
+      "policies": [
+        {
+          "command": "SELECT",
+          "name": "budget_proposals_member_select",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "DELETE",
+          "name": "budget_proposals_operator_delete",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "INSERT",
+          "name": "budget_proposals_operator_insert",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "UPDATE",
+          "name": "budget_proposals_operator_update",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "ALL",
+          "name": "platform_active_tenant",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "name": "workflow_draft_scope",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "DELETE",
+          "name": "workflow_rpc_delete",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "UPDATE",
+          "name": "workflow_rpc_update",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "ALL",
+          "name": "workflow_team_scope",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "uuid"
+        },
+        {
+          "name": "workspace_id",
+          "nullable": false,
+          "position": 2,
+          "type": "uuid"
+        },
+        {
+          "name": "industry",
+          "nullable": true,
+          "position": 3,
+          "type": "text"
+        },
+        {
+          "name": "company_size",
+          "nullable": true,
+          "position": 4,
+          "type": "text"
+        },
+        {
+          "name": "target_customer",
+          "nullable": true,
+          "position": 5,
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "nullable": false,
+          "position": 6,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "updated_at",
+          "nullable": false,
+          "position": 7,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "product_service",
+          "nullable": true,
+          "position": 8,
+          "type": "text"
+        },
+        {
+          "name": "primary_goal",
+          "nullable": true,
+          "position": 9,
+          "type": "text"
+        },
+        {
+          "name": "preferred_channels",
+          "nullable": false,
+          "position": 10,
+          "type": "jsonb"
+        },
+        {
+          "name": "monthly_budget",
+          "nullable": false,
+          "position": 11,
+          "type": "numeric"
+        },
+        {
+          "name": "currency",
+          "nullable": false,
+          "position": 12,
+          "type": "text"
+        },
+        {
+          "name": "brand_safety_rules",
+          "nullable": false,
+          "position": 13,
+          "type": "jsonb"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "brand_safety_rules"
+          ],
+          "kind": "c",
+          "name": "business_profile_brand_rules_valid",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "company_size"
+          ],
+          "kind": "c",
+          "name": "business_profiles_company_size_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "currency"
+          ],
+          "kind": "c",
+          "name": "business_profiles_currency_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "monthly_budget"
+          ],
+          "kind": "c",
+          "name": "business_profiles_monthly_budget_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "business_profiles_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "business_profiles_workspace_id_fkey",
+          "on_delete": "c",
+          "target": "workspaces",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "business_profiles_pkey",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "idx_business_profiles_workspace",
+          "unique": false,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "uq_business_profiles_workspace",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "business_profiles",
+      "policies": [
+        {
+          "command": "DELETE",
+          "name": "business_profiles_admin_delete",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "INSERT",
+          "name": "business_profiles_admin_insert",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "UPDATE",
+          "name": "business_profiles_admin_update",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "name": "business_profiles_member_select",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "ALL",
+          "name": "platform_active_tenant",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "uuid"
+        },
+        {
+          "name": "workspace_id",
+          "nullable": false,
+          "position": 2,
+          "type": "uuid"
+        },
+        {
+          "name": "channel",
+          "nullable": false,
+          "position": 3,
+          "type": "text"
+        },
+        {
+          "name": "campaign_name",
+          "nullable": true,
+          "position": 4,
+          "type": "text"
+        },
+        {
+          "name": "ctr",
+          "nullable": true,
+          "position": 5,
+          "type": "numeric"
+        },
+        {
+          "name": "cpa",
+          "nullable": true,
+          "position": 6,
+          "type": "numeric"
+        },
+        {
+          "name": "roas",
+          "nullable": true,
+          "position": 7,
+          "type": "numeric"
+        },
+        {
+          "name": "impressions",
+          "nullable": true,
+          "position": 8,
+          "type": "bigint"
+        },
+        {
+          "name": "spend",
+          "nullable": true,
+          "position": 9,
+          "type": "numeric"
+        },
+        {
+          "name": "record_date",
+          "nullable": false,
+          "position": 10,
+          "type": "date"
+        },
+        {
+          "name": "source",
+          "nullable": false,
+          "position": 11,
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "nullable": false,
+          "position": 12,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "clicks",
+          "nullable": true,
+          "position": 13,
+          "type": "bigint"
+        },
+        {
+          "name": "conversions",
+          "nullable": true,
+          "position": 14,
+          "type": "bigint"
+        },
+        {
+          "name": "revenue",
+          "nullable": true,
+          "position": 15,
+          "type": "numeric"
+        },
+        {
+          "name": "import_batch_id",
+          "nullable": true,
+          "position": 16,
+          "type": "uuid"
+        },
+        {
+          "name": "source_filename",
+          "nullable": true,
+          "position": 17,
+          "type": "text"
+        },
+        {
+          "name": "source_row",
+          "nullable": true,
+          "position": 18,
+          "type": "integer"
+        },
+        {
+          "name": "created_by",
+          "nullable": true,
+          "position": 19,
+          "type": "uuid"
+        },
+        {
+          "name": "metric_provenance",
+          "nullable": false,
+          "position": 20,
+          "type": "text"
+        },
+        {
+          "name": "team_id",
+          "nullable": true,
+          "position": 21,
+          "type": "uuid"
+        },
+        {
+          "name": "campaign_id",
+          "nullable": true,
+          "position": 22,
+          "type": "uuid"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "campaign_id",
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "campaign_performance_campaign_id_workspace_id_fkey",
+          "on_delete": "a",
+          "target": "campaigns",
+          "target_columns": [
+            "id",
+            "workspace_id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "channel"
+          ],
+          "kind": "c",
+          "name": "campaign_performance_channel_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "created_by"
+          ],
+          "kind": "f",
+          "name": "campaign_performance_created_by_fkey",
+          "on_delete": "n",
+          "target": "auth.users",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "campaign_performance_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "source"
+          ],
+          "kind": "c",
+          "name": "campaign_performance_source_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "team_id",
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "campaign_performance_team_id_workspace_id_fkey",
+          "on_delete": "a",
+          "target": "workspace_teams",
+          "target_columns": [
+            "id",
+            "workspace_id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "campaign_performance_workspace_id_fkey",
+          "on_delete": "c",
+          "target": "workspaces",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "clicks",
+            "conversions",
+            "revenue",
+            "source_row",
+            "impressions"
+          ],
+          "kind": "c",
+          "name": "campaign_raw_input_valid",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": false
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "campaign_perf_batch_row",
+          "unique": false,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "campaign_perf_team_date",
+          "unique": false,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "campaign_performance_pkey",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "idx_campaign_perf_workspace_batch",
+          "unique": false,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "idx_campaign_perf_workspace_date",
+          "unique": false,
+          "valid": true
+        }
+      ],
+      "name": "campaign_performance",
+      "policies": [
+        {
+          "command": "DELETE",
+          "name": "campaign_performance_operator_delete",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "INSERT",
+          "name": "campaign_performance_operator_insert",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "name": "campaign_performance_operator_select",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "UPDATE",
+          "name": "campaign_performance_operator_update",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "ALL",
+          "name": "platform_active_tenant",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "DELETE",
+          "name": "workflow_rpc_delete",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "UPDATE",
+          "name": "workflow_rpc_update",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "ALL",
+          "name": "workflow_team_scope",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "uuid"
+        },
+        {
+          "name": "workspace_id",
+          "nullable": false,
+          "position": 2,
+          "type": "uuid"
+        },
+        {
+          "name": "team_id",
+          "nullable": false,
+          "position": 3,
+          "type": "uuid"
+        },
+        {
+          "name": "name",
+          "nullable": false,
+          "position": 4,
+          "type": "text"
+        },
+        {
+          "name": "budget",
+          "nullable": false,
+          "position": 5,
+          "type": "numeric"
+        },
+        {
+          "name": "currency",
+          "nullable": false,
+          "position": 6,
+          "type": "text"
+        },
+        {
+          "name": "channels",
+          "nullable": false,
+          "position": 7,
+          "type": "text[]"
+        },
+        {
+          "name": "allocations",
+          "nullable": false,
+          "position": 8,
+          "type": "jsonb"
+        },
+        {
+          "name": "status",
+          "nullable": false,
+          "position": 9,
+          "type": "text"
+        },
+        {
+          "name": "created_by",
+          "nullable": false,
+          "position": 10,
+          "type": "uuid"
+        },
+        {
+          "name": "request_id",
+          "nullable": false,
+          "position": 11,
+          "type": "uuid"
+        },
+        {
+          "name": "created_at",
+          "nullable": false,
+          "position": 12,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "ad_account_id",
+          "nullable": true,
+          "position": 13,
+          "type": "text"
+        },
+        {
+          "name": "meta_campaign_id",
+          "nullable": true,
+          "position": 14,
+          "type": "text"
+        },
+        {
+          "name": "objective",
+          "nullable": false,
+          "position": 15,
+          "type": "text"
+        },
+        {
+          "name": "daily_budget",
+          "nullable": true,
+          "position": 16,
+          "type": "numeric"
+        },
+        {
+          "name": "lifetime_budget",
+          "nullable": true,
+          "position": 17,
+          "type": "numeric"
+        },
+        {
+          "name": "sync_status",
+          "nullable": false,
+          "position": 18,
+          "type": "text"
+        },
+        {
+          "name": "last_synced_at",
+          "nullable": true,
+          "position": 19,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "sync_error_log",
+          "nullable": true,
+          "position": 20,
+          "type": "text"
+        },
+        {
+          "name": "deleted_at",
+          "nullable": true,
+          "position": 21,
+          "type": "timestamp with time zone"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "budget"
+          ],
+          "kind": "c",
+          "name": "campaigns_budget_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "channels"
+          ],
+          "kind": "c",
+          "name": "campaigns_channels_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "created_by"
+          ],
+          "kind": "f",
+          "name": "campaigns_created_by_fkey",
+          "on_delete": "a",
+          "target": "auth.users",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "currency"
+          ],
+          "kind": "c",
+          "name": "campaigns_currency_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "id",
+            "workspace_id"
+          ],
+          "kind": "u",
+          "name": "campaigns_id_workspace_id_key",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "name"
+          ],
+          "kind": "c",
+          "name": "campaigns_name_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "campaigns_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "status"
+          ],
+          "kind": "c",
+          "name": "campaigns_status_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "sync_status"
+          ],
+          "kind": "c",
+          "name": "campaigns_sync_status_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "team_id",
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "campaigns_team_id_workspace_id_fkey",
+          "on_delete": "a",
+          "target": "workspace_teams",
+          "target_columns": [
+            "id",
+            "workspace_id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id",
+            "created_by",
+            "request_id"
+          ],
+          "kind": "u",
+          "name": "campaigns_workspace_id_created_by_request_id_key",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "campaigns_workspace_id_fkey",
+          "on_delete": "c",
+          "target": "workspaces",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "campaigns_id_workspace_id_key",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "campaigns_pkey",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "campaigns_workspace_id_created_by_request_id_key",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "campaigns_workspace_team",
+          "unique": false,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "idx_campaigns_workspace_meta_id",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "campaigns",
+      "policies": [
+        {
+          "command": "SELECT",
+          "name": "campaigns_scoped_select",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "ALL",
+          "name": "platform_active_tenant",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "uuid"
+        },
+        {
+          "name": "workspace_id",
+          "nullable": false,
+          "position": 2,
+          "type": "uuid"
+        },
+        {
+          "name": "keyword",
+          "nullable": false,
+          "position": 3,
+          "type": "text"
+        },
+        {
+          "name": "summary",
+          "nullable": true,
+          "position": 4,
+          "type": "text"
+        },
+        {
+          "name": "created_by",
+          "nullable": true,
+          "position": 5,
+          "type": "uuid"
+        },
+        {
+          "name": "created_at",
+          "nullable": false,
+          "position": 6,
+          "type": "timestamp with time zone"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "created_by"
+          ],
+          "kind": "f",
+          "name": "competitor_insights_created_by_fkey",
+          "on_delete": "a",
+          "target": "auth.users",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "competitor_insights_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "competitor_insights_workspace_id_fkey",
+          "on_delete": "c",
+          "target": "workspaces",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "competitor_insights_pkey",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "idx_competitor_insights_workspace",
+          "unique": false,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "idx_competitor_workspace_keyword_unique",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "competitor_insights",
+      "policies": [
+        {
+          "command": "SELECT",
+          "name": "competitor_insights_member_select",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "DELETE",
+          "name": "competitor_insights_operator_delete",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "INSERT",
+          "name": "competitor_insights_operator_insert",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "UPDATE",
+          "name": "competitor_insights_operator_update",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "ALL",
+          "name": "platform_active_tenant",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "integer"
+        },
+        {
+          "name": "action_time",
+          "nullable": false,
+          "position": 2,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "object_id",
+          "nullable": true,
+          "position": 3,
+          "type": "text"
+        },
+        {
+          "name": "object_repr",
+          "nullable": false,
+          "position": 4,
+          "type": "character varying(200)"
+        },
+        {
+          "name": "action_flag",
+          "nullable": false,
+          "position": 5,
+          "type": "smallint"
+        },
+        {
+          "name": "change_message",
+          "nullable": false,
+          "position": 6,
+          "type": "text"
+        },
+        {
+          "name": "content_type_id",
+          "nullable": true,
+          "position": 7,
+          "type": "integer"
+        },
+        {
+          "name": "user_id",
+          "nullable": false,
+          "position": 8,
+          "type": "integer"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "action_flag"
+          ],
+          "kind": "c",
+          "name": "django_admin_log_action_flag_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "content_type_id"
+          ],
+          "kind": "f",
+          "name": "django_admin_log_content_type_id_c4bce8eb_fk_django_co",
+          "on_delete": "a",
+          "target": "django_content_type",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "django_admin_log_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "user_id"
+          ],
+          "kind": "f",
+          "name": "django_admin_log_user_id_c564eba6_fk_auth_user_id",
+          "on_delete": "a",
+          "target": "auth_user",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "django_admin_log_content_type_id_c4bce8eb",
+          "unique": false,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "django_admin_log_pkey",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "django_admin_log_user_id_c564eba6",
+          "unique": false,
+          "valid": true
+        }
+      ],
+      "name": "django_admin_log",
+      "policies": [],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "integer"
+        },
+        {
+          "name": "app_label",
+          "nullable": false,
+          "position": 3,
+          "type": "character varying(100)"
+        },
+        {
+          "name": "model",
+          "nullable": false,
+          "position": 4,
+          "type": "character varying(100)"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "app_label",
+            "model"
+          ],
+          "kind": "u",
+          "name": "django_content_type_app_label_model_76bd3d3b_uniq",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "django_content_type_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "django_content_type_app_label_model_76bd3d3b_uniq",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "django_content_type_pkey",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "django_content_type",
+      "policies": [],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "bigint"
+        },
+        {
+          "name": "app",
+          "nullable": false,
+          "position": 2,
+          "type": "character varying(255)"
+        },
+        {
+          "name": "name",
+          "nullable": false,
+          "position": 3,
+          "type": "character varying(255)"
+        },
+        {
+          "name": "applied",
+          "nullable": false,
+          "position": 4,
+          "type": "timestamp with time zone"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "django_migrations_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "django_migrations_pkey",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "django_migrations",
+      "policies": [],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "session_key",
+          "nullable": false,
+          "position": 1,
+          "type": "character varying(40)"
+        },
+        {
+          "name": "session_data",
+          "nullable": false,
+          "position": 2,
+          "type": "text"
+        },
+        {
+          "name": "expire_date",
+          "nullable": false,
+          "position": 3,
+          "type": "timestamp with time zone"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "session_key"
+          ],
+          "kind": "p",
+          "name": "django_session_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "django_session_expire_date_a5c62663",
+          "unique": false,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "django_session_pkey",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "django_session_session_key_c0390e0f_like",
+          "unique": false,
+          "valid": true
+        }
+      ],
+      "name": "django_session",
+      "policies": [],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "uuid"
+        },
+        {
+          "name": "workspace_id",
+          "nullable": false,
+          "position": 2,
+          "type": "uuid"
+        },
+        {
+          "name": "recipient_id",
+          "nullable": false,
+          "position": 3,
+          "type": "uuid"
+        },
+        {
+          "name": "event_type",
+          "nullable": false,
+          "position": 4,
+          "type": "text"
+        },
+        {
+          "name": "request_id",
+          "nullable": true,
+          "position": 5,
+          "type": "uuid"
+        },
+        {
+          "name": "invitation_id",
+          "nullable": true,
+          "position": 6,
+          "type": "uuid"
+        },
+        {
+          "name": "created_at",
+          "nullable": false,
+          "position": 7,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "read_at",
+          "nullable": true,
+          "position": 8,
+          "type": "timestamp with time zone"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "event_type"
+          ],
+          "kind": "c",
+          "name": "membership_notifications_event_type_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "invitation_id"
+          ],
+          "kind": "f",
+          "name": "membership_notifications_invitation_id_fkey",
+          "on_delete": "n",
+          "target": "workspace_invitations",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "membership_notifications_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "recipient_id"
+          ],
+          "kind": "f",
+          "name": "membership_notifications_recipient_id_fkey",
+          "on_delete": "c",
+          "target": "auth.users",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "request_id"
+          ],
+          "kind": "f",
+          "name": "membership_notifications_request_id_fkey",
+          "on_delete": "n",
+          "target": "workspace_join_requests",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "membership_notifications_workspace_id_fkey",
+          "on_delete": "c",
+          "target": "workspaces",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "membership_notifications_invite_once",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "membership_notifications_pkey",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "membership_notifications_recipient",
+          "unique": false,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "membership_notifications_request_once",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "membership_notifications",
+      "policies": [
+        {
+          "command": "SELECT",
+          "name": "membership_notifications_recipient_read",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "ALL",
+          "name": "platform_active_tenant",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "uuid"
+        },
+        {
+          "name": "workspace_id",
+          "nullable": false,
+          "position": 2,
+          "type": "uuid"
+        },
+        {
+          "name": "ad_account_id",
+          "nullable": false,
+          "position": 3,
+          "type": "text"
+        },
+        {
+          "name": "account_name",
+          "nullable": false,
+          "position": 4,
+          "type": "text"
+        },
+        {
+          "name": "page_id",
+          "nullable": false,
+          "position": 5,
+          "type": "text"
+        },
+        {
+          "name": "pixel_id",
+          "nullable": false,
+          "position": 6,
+          "type": "text"
+        },
+        {
+          "name": "token_status",
+          "nullable": false,
+          "position": 7,
+          "type": "text"
+        },
+        {
+          "name": "last_synced_at",
+          "nullable": true,
+          "position": 8,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "created_at",
+          "nullable": false,
+          "position": 9,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "updated_at",
+          "nullable": false,
+          "position": 10,
+          "type": "timestamp with time zone"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "meta_ad_accounts_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "token_status"
+          ],
+          "kind": "c",
+          "name": "meta_ad_accounts_token_status_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id",
+            "ad_account_id"
+          ],
+          "kind": "u",
+          "name": "meta_ad_accounts_workspace_id_ad_account_id_key",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "meta_ad_accounts_workspace_id_fkey",
+          "on_delete": "c",
+          "target": "workspaces",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "meta_ad_accounts_pkey",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "meta_ad_accounts_workspace_id_ad_account_id_key",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "meta_ad_accounts",
+      "policies": [
+        {
+          "command": "ALL",
+          "name": "meta_ad_accounts_admin_write",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "name": "meta_ad_accounts_member_select",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "uuid"
+        },
+        {
+          "name": "workspace_id",
+          "nullable": false,
+          "position": 2,
+          "type": "uuid"
+        },
+        {
+          "name": "ad_content_id",
+          "nullable": true,
+          "position": 3,
+          "type": "uuid"
+        },
+        {
+          "name": "meta_creative_id",
+          "nullable": true,
+          "position": 4,
+          "type": "text"
+        },
+        {
+          "name": "page_id",
+          "nullable": false,
+          "position": 5,
+          "type": "text"
+        },
+        {
+          "name": "name",
+          "nullable": false,
+          "position": 6,
+          "type": "text"
+        },
+        {
+          "name": "title",
+          "nullable": false,
+          "position": 7,
+          "type": "text"
+        },
+        {
+          "name": "body",
+          "nullable": false,
+          "position": 8,
+          "type": "text"
+        },
+        {
+          "name": "cta_type",
+          "nullable": false,
+          "position": 9,
+          "type": "text"
+        },
+        {
+          "name": "link_url",
+          "nullable": false,
+          "position": 10,
+          "type": "text"
+        },
+        {
+          "name": "media_url",
+          "nullable": false,
+          "position": 11,
+          "type": "text"
+        },
+        {
+          "name": "image_hash",
+          "nullable": false,
+          "position": 12,
+          "type": "text"
+        },
+        {
+          "name": "video_id",
+          "nullable": false,
+          "position": 13,
+          "type": "text"
+        },
+        {
+          "name": "sync_status",
+          "nullable": false,
+          "position": 14,
+          "type": "text"
+        },
+        {
+          "name": "last_synced_at",
+          "nullable": true,
+          "position": 15,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "sync_error_log",
+          "nullable": true,
+          "position": 16,
+          "type": "text"
+        },
+        {
+          "name": "deleted_at",
+          "nullable": true,
+          "position": 17,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "created_at",
+          "nullable": false,
+          "position": 18,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "updated_at",
+          "nullable": false,
+          "position": 19,
+          "type": "timestamp with time zone"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "ad_content_id"
+          ],
+          "kind": "f",
+          "name": "meta_ad_creatives_ad_content_id_fkey",
+          "on_delete": "n",
+          "target": "ad_contents",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "meta_ad_creatives_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "sync_status"
+          ],
+          "kind": "c",
+          "name": "meta_ad_creatives_sync_status_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "meta_ad_creatives_workspace_id_fkey",
+          "on_delete": "c",
+          "target": "workspaces",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id",
+            "meta_creative_id"
+          ],
+          "kind": "u",
+          "name": "meta_ad_creatives_workspace_id_meta_creative_id_key",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "meta_ad_creatives_pkey",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "meta_ad_creatives_workspace_id_meta_creative_id_key",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "meta_ad_creatives",
+      "policies": [
+        {
+          "command": "SELECT",
+          "name": "meta_ad_creatives_member_select",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "ALL",
+          "name": "meta_ad_creatives_operator_write",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "uuid"
+        },
+        {
+          "name": "workspace_id",
+          "nullable": false,
+          "position": 2,
+          "type": "uuid"
+        },
+        {
+          "name": "campaign_id",
+          "nullable": true,
+          "position": 3,
+          "type": "uuid"
+        },
+        {
+          "name": "meta_adset_id",
+          "nullable": true,
+          "position": 4,
+          "type": "text"
+        },
+        {
+          "name": "meta_campaign_id",
+          "nullable": true,
+          "position": 5,
+          "type": "text"
+        },
+        {
+          "name": "name",
+          "nullable": false,
+          "position": 6,
+          "type": "text"
+        },
+        {
+          "name": "status",
+          "nullable": false,
+          "position": 7,
+          "type": "text"
+        },
+        {
+          "name": "effective_status",
+          "nullable": false,
+          "position": 8,
+          "type": "text"
+        },
+        {
+          "name": "daily_budget",
+          "nullable": true,
+          "position": 9,
+          "type": "numeric"
+        },
+        {
+          "name": "lifetime_budget",
+          "nullable": true,
+          "position": 10,
+          "type": "numeric"
+        },
+        {
+          "name": "optimization_goal",
+          "nullable": false,
+          "position": 11,
+          "type": "text"
+        },
+        {
+          "name": "billing_event",
+          "nullable": false,
+          "position": 12,
+          "type": "text"
+        },
+        {
+          "name": "targeting",
+          "nullable": false,
+          "position": 13,
+          "type": "jsonb"
+        },
+        {
+          "name": "start_time",
+          "nullable": true,
+          "position": 14,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "end_time",
+          "nullable": true,
+          "position": 15,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "sync_status",
+          "nullable": false,
+          "position": 16,
+          "type": "text"
+        },
+        {
+          "name": "last_synced_at",
+          "nullable": true,
+          "position": 17,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "sync_error_log",
+          "nullable": true,
+          "position": 18,
+          "type": "text"
+        },
+        {
+          "name": "deleted_at",
+          "nullable": true,
+          "position": 19,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "created_at",
+          "nullable": false,
+          "position": 20,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "updated_at",
+          "nullable": false,
+          "position": 21,
+          "type": "timestamp with time zone"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "campaign_id"
+          ],
+          "kind": "f",
+          "name": "meta_ad_sets_campaign_id_fkey",
+          "on_delete": "n",
+          "target": "campaigns",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "meta_ad_sets_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "status"
+          ],
+          "kind": "c",
+          "name": "meta_ad_sets_status_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "sync_status"
+          ],
+          "kind": "c",
+          "name": "meta_ad_sets_sync_status_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "meta_ad_sets_workspace_id_fkey",
+          "on_delete": "c",
+          "target": "workspaces",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id",
+            "meta_adset_id"
+          ],
+          "kind": "u",
+          "name": "meta_ad_sets_workspace_id_meta_adset_id_key",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "meta_ad_sets_pkey",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "meta_ad_sets_workspace_id_meta_adset_id_key",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "meta_ad_sets",
+      "policies": [
+        {
+          "command": "SELECT",
+          "name": "meta_ad_sets_member_select",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "ALL",
+          "name": "meta_ad_sets_operator_write",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "uuid"
+        },
+        {
+          "name": "workspace_id",
+          "nullable": false,
+          "position": 2,
+          "type": "uuid"
+        },
+        {
+          "name": "adset_id",
+          "nullable": true,
+          "position": 3,
+          "type": "uuid"
+        },
+        {
+          "name": "creative_id",
+          "nullable": true,
+          "position": 4,
+          "type": "uuid"
+        },
+        {
+          "name": "ad_content_id",
+          "nullable": true,
+          "position": 5,
+          "type": "uuid"
+        },
+        {
+          "name": "meta_ad_id",
+          "nullable": true,
+          "position": 6,
+          "type": "text"
+        },
+        {
+          "name": "meta_adset_id",
+          "nullable": true,
+          "position": 7,
+          "type": "text"
+        },
+        {
+          "name": "meta_creative_id",
+          "nullable": true,
+          "position": 8,
+          "type": "text"
+        },
+        {
+          "name": "name",
+          "nullable": false,
+          "position": 9,
+          "type": "text"
+        },
+        {
+          "name": "status",
+          "nullable": false,
+          "position": 10,
+          "type": "text"
+        },
+        {
+          "name": "effective_status",
+          "nullable": false,
+          "position": 11,
+          "type": "text"
+        },
+        {
+          "name": "sync_status",
+          "nullable": false,
+          "position": 12,
+          "type": "text"
+        },
+        {
+          "name": "last_synced_at",
+          "nullable": true,
+          "position": 13,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "sync_error_log",
+          "nullable": true,
+          "position": 14,
+          "type": "text"
+        },
+        {
+          "name": "deleted_at",
+          "nullable": true,
+          "position": 15,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "created_at",
+          "nullable": false,
+          "position": 16,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "updated_at",
+          "nullable": false,
+          "position": 17,
+          "type": "timestamp with time zone"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "ad_content_id"
+          ],
+          "kind": "f",
+          "name": "meta_ads_ad_content_id_fkey",
+          "on_delete": "n",
+          "target": "ad_contents",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "adset_id"
+          ],
+          "kind": "f",
+          "name": "meta_ads_adset_id_fkey",
+          "on_delete": "n",
+          "target": "meta_ad_sets",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "creative_id"
+          ],
+          "kind": "f",
+          "name": "meta_ads_creative_id_fkey",
+          "on_delete": "n",
+          "target": "meta_ad_creatives",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "meta_ads_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "status"
+          ],
+          "kind": "c",
+          "name": "meta_ads_status_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "sync_status"
+          ],
+          "kind": "c",
+          "name": "meta_ads_sync_status_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "meta_ads_workspace_id_fkey",
+          "on_delete": "c",
+          "target": "workspaces",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id",
+            "meta_ad_id"
+          ],
+          "kind": "u",
+          "name": "meta_ads_workspace_id_meta_ad_id_key",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "meta_ads_pkey",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "meta_ads_workspace_id_meta_ad_id_key",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "meta_ads",
+      "policies": [
+        {
+          "command": "SELECT",
+          "name": "meta_ads_member_select",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "ALL",
+          "name": "meta_ads_operator_write",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "uuid"
+        },
+        {
+          "name": "workspace_id",
+          "nullable": false,
+          "position": 2,
+          "type": "uuid"
+        },
+        {
+          "name": "actor_id",
+          "nullable": true,
+          "position": 3,
+          "type": "uuid"
+        },
+        {
+          "name": "action",
+          "nullable": false,
+          "position": 4,
+          "type": "text"
+        },
+        {
+          "name": "entity_type",
+          "nullable": false,
+          "position": 5,
+          "type": "text"
+        },
+        {
+          "name": "entity_id",
+          "nullable": true,
+          "position": 6,
+          "type": "text"
+        },
+        {
+          "name": "meta_id",
+          "nullable": true,
+          "position": 7,
+          "type": "text"
+        },
+        {
+          "name": "request_payload",
+          "nullable": false,
+          "position": 8,
+          "type": "jsonb"
+        },
+        {
+          "name": "response_payload",
+          "nullable": false,
+          "position": 9,
+          "type": "jsonb"
+        },
+        {
+          "name": "http_status",
+          "nullable": true,
+          "position": 10,
+          "type": "integer"
+        },
+        {
+          "name": "sync_status",
+          "nullable": false,
+          "position": 11,
+          "type": "text"
+        },
+        {
+          "name": "error_code",
+          "nullable": true,
+          "position": 12,
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "nullable": false,
+          "position": 13,
+          "type": "timestamp with time zone"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "action"
+          ],
+          "kind": "c",
+          "name": "meta_sync_logs_action_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "actor_id"
+          ],
+          "kind": "f",
+          "name": "meta_sync_logs_actor_id_fkey",
+          "on_delete": "n",
+          "target": "auth.users",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "entity_type"
+          ],
+          "kind": "c",
+          "name": "meta_sync_logs_entity_type_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "meta_sync_logs_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "sync_status"
+          ],
+          "kind": "c",
+          "name": "meta_sync_logs_sync_status_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "meta_sync_logs_workspace_id_fkey",
+          "on_delete": "c",
+          "target": "workspaces",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "idx_meta_sync_logs_workspace_created",
+          "unique": false,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "meta_sync_logs_pkey",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "meta_sync_logs",
+      "policies": [
+        {
+          "command": "SELECT",
+          "name": "meta_sync_logs_member_select",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "INSERT",
+          "name": "meta_sync_logs_operator_insert",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "uuid"
+        },
+        {
+          "name": "workspace_id",
+          "nullable": false,
+          "position": 2,
+          "type": "uuid"
+        },
+        {
+          "name": "user_id",
+          "nullable": false,
+          "position": 3,
+          "type": "uuid"
+        },
+        {
+          "name": "type",
+          "nullable": false,
+          "position": 4,
+          "type": "text"
+        },
+        {
+          "name": "message",
+          "nullable": false,
+          "position": 5,
+          "type": "text"
+        },
+        {
+          "name": "is_read",
+          "nullable": false,
+          "position": 6,
+          "type": "boolean"
+        },
+        {
+          "name": "created_at",
+          "nullable": false,
+          "position": 7,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "entity_id",
+          "nullable": true,
+          "position": 8,
+          "type": "uuid"
+        },
+        {
+          "name": "entity_type",
+          "nullable": true,
+          "position": 9,
+          "type": "text"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "notifications_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "user_id"
+          ],
+          "kind": "f",
+          "name": "notifications_user_id_fkey",
+          "on_delete": "c",
+          "target": "auth.users",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "notifications_workspace_id_fkey",
+          "on_delete": "c",
+          "target": "workspaces",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "idx_notifications_user_unread",
+          "unique": false,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "idx_notifications_workspace",
+          "unique": false,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "notifications_pkey",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "notifications",
+      "policies": [
+        {
+          "command": "DELETE",
+          "name": "notifications_recipient_delete",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "INSERT",
+          "name": "notifications_recipient_insert",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "name": "notifications_recipient_select",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "UPDATE",
+          "name": "notifications_recipient_update",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "ALL",
+          "name": "platform_active_tenant",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "uuid"
+        },
+        {
+          "name": "full_name",
+          "nullable": true,
+          "position": 2,
+          "type": "text"
+        },
+        {
+          "name": "avatar_url",
+          "nullable": true,
+          "position": 3,
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "nullable": false,
+          "position": 4,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "updated_at",
+          "nullable": false,
+          "position": 5,
+          "type": "timestamp with time zone"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "f",
+          "name": "profiles_id_fkey",
+          "on_delete": "c",
+          "target": "auth.users",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "profiles_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "profiles_pkey",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "profiles",
+      "policies": [
+        {
+          "command": "INSERT",
+          "name": "profiles_self_insert",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "name": "profiles_self_select",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "UPDATE",
+          "name": "profiles_self_update",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "uuid"
+        },
+        {
+          "name": "workspace_id",
+          "nullable": false,
+          "position": 2,
+          "type": "uuid"
+        },
+        {
+          "name": "approval_id",
+          "nullable": false,
+          "position": 3,
+          "type": "uuid"
+        },
+        {
+          "name": "version",
+          "nullable": false,
+          "position": 4,
+          "type": "integer"
+        },
+        {
+          "name": "actor_id",
+          "nullable": false,
+          "position": 5,
+          "type": "uuid"
+        },
+        {
+          "name": "operation",
+          "nullable": false,
+          "position": 6,
+          "type": "text"
+        },
+        {
+          "name": "payload",
+          "nullable": false,
+          "position": 7,
+          "type": "jsonb"
+        },
+        {
+          "name": "note",
+          "nullable": false,
+          "position": 8,
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "nullable": false,
+          "position": 9,
+          "type": "timestamp with time zone"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "actor_id"
+          ],
+          "kind": "f",
+          "name": "proposal_revisions_actor_id_fkey",
+          "on_delete": "a",
+          "target": "auth.users",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "approval_id"
+          ],
+          "kind": "f",
+          "name": "proposal_revisions_approval_id_fkey",
+          "on_delete": "c",
+          "target": "approvals",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "approval_id",
+            "version"
+          ],
+          "kind": "u",
+          "name": "proposal_revisions_approval_id_version_key",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "proposal_revisions_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "proposal_revisions_workspace_id_fkey",
+          "on_delete": "c",
+          "target": "workspaces",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "proposal_revisions_approval_id_version_key",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "proposal_revisions_pkey",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "proposal_revisions_workspace",
+          "unique": false,
+          "valid": true
+        }
+      ],
+      "name": "proposal_revisions",
+      "policies": [
+        {
+          "command": "ALL",
+          "name": "platform_active_tenant",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "name": "proposal_revisions_scoped_select",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "uuid"
+        },
+        {
+          "name": "workspace_id",
+          "nullable": false,
+          "position": 2,
+          "type": "uuid"
+        },
+        {
+          "name": "format",
+          "nullable": false,
+          "position": 3,
+          "type": "text"
+        },
+        {
+          "name": "params",
+          "nullable": true,
+          "position": 4,
+          "type": "jsonb"
+        },
+        {
+          "name": "file_url",
+          "nullable": true,
+          "position": 5,
+          "type": "text"
+        },
+        {
+          "name": "status",
+          "nullable": false,
+          "position": 6,
+          "type": "text"
+        },
+        {
+          "name": "requested_by",
+          "nullable": true,
+          "position": 7,
+          "type": "uuid"
+        },
+        {
+          "name": "created_at",
+          "nullable": false,
+          "position": 8,
+          "type": "timestamp with time zone"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "format"
+          ],
+          "kind": "c",
+          "name": "reports_format_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "reports_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "requested_by"
+          ],
+          "kind": "f",
+          "name": "reports_requested_by_fkey",
+          "on_delete": "a",
+          "target": "auth.users",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "status"
+          ],
+          "kind": "c",
+          "name": "reports_status_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "reports_workspace_id_fkey",
+          "on_delete": "c",
+          "target": "workspaces",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "idx_reports_workspace",
+          "unique": false,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "reports_pkey",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "reports",
+      "policies": [
+        {
+          "command": "SELECT",
+          "name": "manager_artifact_select_guard",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "ALL",
+          "name": "platform_active_tenant",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "name": "reports_member_select",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "INSERT",
+          "name": "reports_operator_insert",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "UPDATE",
+          "name": "reports_operator_update",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "uuid"
+        },
+        {
+          "name": "workspace_id",
+          "nullable": false,
+          "position": 2,
+          "type": "uuid"
+        },
+        {
+          "name": "business_profile_id",
+          "nullable": true,
+          "position": 3,
+          "type": "uuid"
+        },
+        {
+          "name": "objective",
+          "nullable": true,
+          "position": 4,
+          "type": "text"
+        },
+        {
+          "name": "expected_budget",
+          "nullable": true,
+          "position": 5,
+          "type": "numeric"
+        },
+        {
+          "name": "recommended_channels",
+          "nullable": true,
+          "position": 6,
+          "type": "jsonb"
+        },
+        {
+          "name": "key_message",
+          "nullable": true,
+          "position": 7,
+          "type": "text"
+        },
+        {
+          "name": "target_segment",
+          "nullable": true,
+          "position": 8,
+          "type": "text"
+        },
+        {
+          "name": "ai_reasoning",
+          "nullable": true,
+          "position": 9,
+          "type": "text"
+        },
+        {
+          "name": "created_by",
+          "nullable": true,
+          "position": 10,
+          "type": "uuid"
+        },
+        {
+          "name": "created_at",
+          "nullable": false,
+          "position": 11,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "team_id",
+          "nullable": true,
+          "position": 12,
+          "type": "uuid"
+        },
+        {
+          "name": "campaign_id",
+          "nullable": true,
+          "position": 13,
+          "type": "uuid"
+        },
+        {
+          "name": "generation",
+          "nullable": true,
+          "position": 14,
+          "type": "jsonb"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "business_profile_id"
+          ],
+          "kind": "f",
+          "name": "strategies_business_profile_id_fkey",
+          "on_delete": "a",
+          "target": "business_profiles",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "campaign_id",
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "strategies_campaign_id_workspace_id_fkey",
+          "on_delete": "a",
+          "target": "campaigns",
+          "target_columns": [
+            "id",
+            "workspace_id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "created_by"
+          ],
+          "kind": "f",
+          "name": "strategies_created_by_fkey",
+          "on_delete": "a",
+          "target": "auth.users",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "strategies_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "team_id",
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "strategies_team_id_workspace_id_fkey",
+          "on_delete": "a",
+          "target": "workspace_teams",
+          "target_columns": [
+            "id",
+            "workspace_id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "strategies_workspace_id_fkey",
+          "on_delete": "c",
+          "target": "workspaces",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "idx_strategies_workspace",
+          "unique": false,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "strategies_pkey",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "strategies",
+      "policies": [
+        {
+          "command": "ALL",
+          "name": "platform_active_tenant",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "name": "strategies_member_select",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "DELETE",
+          "name": "strategies_operator_delete",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "INSERT",
+          "name": "strategies_operator_insert",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "UPDATE",
+          "name": "strategies_operator_update",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "name": "workflow_draft_scope",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "DELETE",
+          "name": "workflow_rpc_delete",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "UPDATE",
+          "name": "workflow_rpc_update",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "ALL",
+          "name": "workflow_team_scope",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "uuid"
+        },
+        {
+          "name": "workspace_id",
+          "nullable": false,
+          "position": 2,
+          "type": "uuid"
+        },
+        {
+          "name": "source_type",
+          "nullable": false,
+          "position": 3,
+          "type": "text"
+        },
+        {
+          "name": "source_id",
+          "nullable": true,
+          "position": 4,
+          "type": "uuid"
+        },
+        {
+          "name": "content",
+          "nullable": false,
+          "position": 5,
+          "type": "text"
+        },
+        {
+          "name": "embedding",
+          "nullable": true,
+          "position": 6,
+          "type": "vector(1536)"
+        },
+        {
+          "name": "created_at",
+          "nullable": false,
+          "position": 7,
+          "type": "timestamp with time zone"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "strategy_context_embeddings_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "strategy_context_embeddings_workspace_id_fkey",
+          "on_delete": "c",
+          "target": "workspaces",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "ivfflat",
+          "name": "idx_embeddings_vector",
+          "unique": false,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "idx_strategy_embeddings_workspace",
+          "unique": false,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "strategy_context_embeddings_pkey",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "strategy_context_embeddings",
+      "policies": [
+        {
+          "command": "ALL",
+          "name": "platform_active_tenant",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "ALL",
+          "name": "strategy_context_embeddings_rpc_only",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "uuid"
+        },
+        {
+          "name": "workspace_id",
+          "nullable": false,
+          "position": 2,
+          "type": "uuid"
+        },
+        {
+          "name": "encrypted_payload",
+          "nullable": false,
+          "position": 3,
+          "type": "text"
+        },
+        {
+          "name": "configured_keys",
+          "nullable": false,
+          "position": 4,
+          "type": "text[]"
+        },
+        {
+          "name": "updated_by",
+          "nullable": true,
+          "position": 5,
+          "type": "uuid"
+        },
+        {
+          "name": "created_at",
+          "nullable": false,
+          "position": 6,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "updated_at",
+          "nullable": false,
+          "position": 7,
+          "type": "timestamp with time zone"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "workspace_env_settings_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "updated_by"
+          ],
+          "kind": "f",
+          "name": "workspace_env_settings_updated_by_fkey",
+          "on_delete": "n",
+          "target": "auth.users",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "workspace_env_settings_workspace_id_fkey",
+          "on_delete": "c",
+          "target": "workspaces",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id"
+          ],
+          "kind": "u",
+          "name": "workspace_env_settings_workspace_id_key",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "workspace_env_settings_pkey",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "workspace_env_settings_workspace_id_key",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "workspace_env_settings",
+      "policies": [
+        {
+          "command": "DELETE",
+          "name": "workspace_env_settings_admin_delete",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "INSERT",
+          "name": "workspace_env_settings_admin_insert",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "name": "workspace_env_settings_admin_select",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "UPDATE",
+          "name": "workspace_env_settings_admin_update",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "uuid"
+        },
+        {
+          "name": "workspace_id",
+          "nullable": false,
+          "position": 2,
+          "type": "uuid"
+        },
+        {
+          "name": "normalized_email",
+          "nullable": false,
+          "position": 3,
+          "type": "text"
+        },
+        {
+          "name": "invited_role",
+          "nullable": false,
+          "position": 4,
+          "type": "workspace_role"
+        },
+        {
+          "name": "team_id",
+          "nullable": true,
+          "position": 5,
+          "type": "uuid"
+        },
+        {
+          "name": "invited_by",
+          "nullable": false,
+          "position": 6,
+          "type": "uuid"
+        },
+        {
+          "name": "expires_at",
+          "nullable": false,
+          "position": 7,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "status",
+          "nullable": false,
+          "position": 8,
+          "type": "text"
+        },
+        {
+          "name": "accepted_by",
+          "nullable": true,
+          "position": 9,
+          "type": "uuid"
+        },
+        {
+          "name": "accepted_at",
+          "nullable": true,
+          "position": 10,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "created_at",
+          "nullable": false,
+          "position": 11,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "delivery_status",
+          "nullable": false,
+          "position": 12,
+          "type": "text"
+        },
+        {
+          "name": "last_sent_at",
+          "nullable": true,
+          "position": 13,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "delivery_attempt_id",
+          "nullable": true,
+          "position": 14,
+          "type": "uuid"
+        },
+        {
+          "name": "delivery_lease_until",
+          "nullable": true,
+          "position": 15,
+          "type": "timestamp with time zone"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "accepted_by"
+          ],
+          "kind": "f",
+          "name": "workspace_invitations_accepted_by_fkey",
+          "on_delete": "a",
+          "target": "auth.users",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "delivery_status"
+          ],
+          "kind": "c",
+          "name": "workspace_invitations_delivery_status_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "invited_by"
+          ],
+          "kind": "f",
+          "name": "workspace_invitations_invited_by_fkey",
+          "on_delete": "a",
+          "target": "auth.users",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "invited_role"
+          ],
+          "kind": "c",
+          "name": "workspace_invitations_invited_role_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "normalized_email"
+          ],
+          "kind": "c",
+          "name": "workspace_invitations_normalized_email_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "workspace_invitations_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "status"
+          ],
+          "kind": "c",
+          "name": "workspace_invitations_status_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "workspace_invitations_workspace_id_fkey",
+          "on_delete": "c",
+          "target": "workspaces",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id",
+            "team_id"
+          ],
+          "kind": "f",
+          "name": "workspace_invitations_workspace_id_team_id_fkey",
+          "on_delete": "a",
+          "target": "workspace_teams",
+          "target_columns": [
+            "workspace_id",
+            "id"
+          ],
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "workspace_invitations_one_pending",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "workspace_invitations_own",
+          "unique": false,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "workspace_invitations_pkey",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "workspace_invitations",
+      "policies": [
+        {
+          "command": "SELECT",
+          "name": "invitations_scoped_read",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "ALL",
+          "name": "platform_active_tenant",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "uuid"
+        },
+        {
+          "name": "workspace_id",
+          "nullable": false,
+          "position": 2,
+          "type": "uuid"
+        },
+        {
+          "name": "applicant_id",
+          "nullable": false,
+          "position": 3,
+          "type": "uuid"
+        },
+        {
+          "name": "message",
+          "nullable": false,
+          "position": 4,
+          "type": "text"
+        },
+        {
+          "name": "status",
+          "nullable": false,
+          "position": 5,
+          "type": "text"
+        },
+        {
+          "name": "requested_at",
+          "nullable": false,
+          "position": 6,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "reviewed_at",
+          "nullable": true,
+          "position": 7,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "reviewed_by",
+          "nullable": true,
+          "position": 8,
+          "type": "uuid"
+        },
+        {
+          "name": "rejection_reason",
+          "nullable": true,
+          "position": 9,
+          "type": "text"
+        },
+        {
+          "name": "assigned_team_id",
+          "nullable": true,
+          "position": 10,
+          "type": "uuid"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "applicant_id"
+          ],
+          "kind": "f",
+          "name": "workspace_join_requests_applicant_id_fkey",
+          "on_delete": "c",
+          "target": "auth.users",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "status",
+            "rejection_reason"
+          ],
+          "kind": "c",
+          "name": "workspace_join_requests_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "message"
+          ],
+          "kind": "c",
+          "name": "workspace_join_requests_message_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "workspace_join_requests_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "rejection_reason"
+          ],
+          "kind": "c",
+          "name": "workspace_join_requests_rejection_reason_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "reviewed_by"
+          ],
+          "kind": "f",
+          "name": "workspace_join_requests_reviewed_by_fkey",
+          "on_delete": "a",
+          "target": "auth.users",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "status"
+          ],
+          "kind": "c",
+          "name": "workspace_join_requests_status_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id",
+            "assigned_team_id"
+          ],
+          "kind": "f",
+          "name": "workspace_join_requests_workspace_id_assigned_team_id_fkey",
+          "on_delete": "a",
+          "target": "workspace_teams",
+          "target_columns": [
+            "workspace_id",
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "workspace_join_requests_workspace_id_fkey",
+          "on_delete": "c",
+          "target": "workspaces",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "workspace_join_requests_inbox",
+          "unique": false,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "workspace_join_requests_one_pending",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "workspace_join_requests_own",
+          "unique": false,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "workspace_join_requests_pkey",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "workspace_join_requests",
+      "policies": [
+        {
+          "command": "ALL",
+          "name": "platform_active_tenant",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "name": "requests_scoped_read",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "workspace_id",
+          "nullable": false,
+          "position": 1,
+          "type": "uuid"
+        },
+        {
+          "name": "user_id",
+          "nullable": false,
+          "position": 2,
+          "type": "uuid"
+        },
+        {
+          "name": "role",
+          "nullable": false,
+          "position": 3,
+          "type": "workspace_role"
+        },
+        {
+          "name": "invited_email",
+          "nullable": true,
+          "position": 4,
+          "type": "text"
+        },
+        {
+          "name": "joined_at",
+          "nullable": false,
+          "position": 5,
+          "type": "timestamp with time zone"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "workspace_id",
+            "user_id"
+          ],
+          "kind": "p",
+          "name": "workspace_members_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "user_id"
+          ],
+          "kind": "f",
+          "name": "workspace_members_user_id_fkey",
+          "on_delete": "c",
+          "target": "auth.users",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "workspace_members_workspace_id_fkey",
+          "on_delete": "c",
+          "target": "workspaces",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "idx_workspace_members_user",
+          "unique": false,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "workspace_members_pkey",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "workspace_members",
+      "policies": [
+        {
+          "command": "ALL",
+          "name": "platform_active_tenant",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "name": "workspace_members_member_select",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "workspace_id",
+          "nullable": false,
+          "position": 1,
+          "type": "uuid"
+        },
+        {
+          "name": "accepting_join_requests",
+          "nullable": false,
+          "position": 2,
+          "type": "boolean"
+        },
+        {
+          "name": "public_description",
+          "nullable": false,
+          "position": 3,
+          "type": "text"
+        },
+        {
+          "name": "updated_at",
+          "nullable": false,
+          "position": 4,
+          "type": "timestamp with time zone"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "workspace_id"
+          ],
+          "kind": "p",
+          "name": "workspace_recruitment_settings_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "public_description"
+          ],
+          "kind": "c",
+          "name": "workspace_recruitment_settings_public_description_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "workspace_recruitment_settings_workspace_id_fkey",
+          "on_delete": "c",
+          "target": "workspaces",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "workspace_recruitment_settings_pkey",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "workspace_recruitment_settings",
+      "policies": [
+        {
+          "command": "ALL",
+          "name": "platform_active_tenant",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "name": "recruitment_manager_read",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "uuid"
+        },
+        {
+          "name": "workspace_id",
+          "nullable": false,
+          "position": 2,
+          "type": "uuid"
+        },
+        {
+          "name": "team_id",
+          "nullable": false,
+          "position": 3,
+          "type": "uuid"
+        },
+        {
+          "name": "campaign_id",
+          "nullable": false,
+          "position": 4,
+          "type": "uuid"
+        },
+        {
+          "name": "assignee_id",
+          "nullable": false,
+          "position": 5,
+          "type": "uuid"
+        },
+        {
+          "name": "assigned_by",
+          "nullable": false,
+          "position": 6,
+          "type": "uuid"
+        },
+        {
+          "name": "title",
+          "nullable": false,
+          "position": 7,
+          "type": "text"
+        },
+        {
+          "name": "description",
+          "nullable": false,
+          "position": 8,
+          "type": "text"
+        },
+        {
+          "name": "due_at",
+          "nullable": true,
+          "position": 9,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "status",
+          "nullable": false,
+          "position": 10,
+          "type": "text"
+        },
+        {
+          "name": "proposal_id",
+          "nullable": true,
+          "position": 11,
+          "type": "uuid"
+        },
+        {
+          "name": "version",
+          "nullable": false,
+          "position": 12,
+          "type": "integer"
+        },
+        {
+          "name": "request_id",
+          "nullable": false,
+          "position": 13,
+          "type": "uuid"
+        },
+        {
+          "name": "request_payload",
+          "nullable": false,
+          "position": 14,
+          "type": "jsonb"
+        },
+        {
+          "name": "created_at",
+          "nullable": false,
+          "position": 15,
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "updated_at",
+          "nullable": false,
+          "position": 16,
+          "type": "timestamp with time zone"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "assigned_by"
+          ],
+          "kind": "f",
+          "name": "workspace_tasks_assigned_by_fkey",
+          "on_delete": "a",
+          "target": "auth.users",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "assignee_id"
+          ],
+          "kind": "f",
+          "name": "workspace_tasks_assignee_id_fkey",
+          "on_delete": "a",
+          "target": "auth.users",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "campaign_id",
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "workspace_tasks_campaign_id_workspace_id_fkey",
+          "on_delete": "a",
+          "target": "campaigns",
+          "target_columns": [
+            "id",
+            "workspace_id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "description"
+          ],
+          "kind": "c",
+          "name": "workspace_tasks_description_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "workspace_tasks_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "proposal_id"
+          ],
+          "kind": "f",
+          "name": "workspace_tasks_proposal_id_fkey",
+          "on_delete": "a",
+          "target": "approvals",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "status"
+          ],
+          "kind": "c",
+          "name": "workspace_tasks_status_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "team_id",
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "workspace_tasks_team_id_workspace_id_fkey",
+          "on_delete": "a",
+          "target": "workspace_teams",
+          "target_columns": [
+            "id",
+            "workspace_id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "title"
+          ],
+          "kind": "c",
+          "name": "workspace_tasks_title_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "version"
+          ],
+          "kind": "c",
+          "name": "workspace_tasks_version_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id",
+            "assigned_by",
+            "request_id"
+          ],
+          "kind": "u",
+          "name": "workspace_tasks_workspace_id_assigned_by_request_id_key",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "workspace_tasks_workspace_id_fkey",
+          "on_delete": "c",
+          "target": "workspaces",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "workspace_tasks_assignee",
+          "unique": false,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "workspace_tasks_pkey",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "workspace_tasks_workspace_id_assigned_by_request_id_key",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "workspace_tasks",
+      "policies": [
+        {
+          "command": "ALL",
+          "name": "platform_active_tenant",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "name": "workspace_tasks_scoped_select",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "workspace_id",
+          "nullable": false,
+          "position": 1,
+          "type": "uuid"
+        },
+        {
+          "name": "user_id",
+          "nullable": false,
+          "position": 2,
+          "type": "uuid"
+        },
+        {
+          "name": "team_id",
+          "nullable": false,
+          "position": 3,
+          "type": "uuid"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "workspace_id",
+            "user_id",
+            "team_id"
+          ],
+          "kind": "p",
+          "name": "workspace_team_members_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id",
+            "team_id"
+          ],
+          "kind": "f",
+          "name": "workspace_team_members_workspace_id_team_id_fkey",
+          "on_delete": "c",
+          "target": "workspace_teams",
+          "target_columns": [
+            "workspace_id",
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id",
+            "user_id"
+          ],
+          "kind": "f",
+          "name": "workspace_team_members_workspace_id_user_id_fkey",
+          "on_delete": "c",
+          "target": "workspace_members",
+          "target_columns": [
+            "workspace_id",
+            "user_id"
+          ],
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "workspace_team_members_pkey",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "workspace_team_members",
+      "policies": [
+        {
+          "command": "ALL",
+          "name": "platform_active_tenant",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "name": "team_members_manager_read",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "uuid"
+        },
+        {
+          "name": "workspace_id",
+          "nullable": false,
+          "position": 2,
+          "type": "uuid"
+        },
+        {
+          "name": "name",
+          "nullable": false,
+          "position": 3,
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "nullable": false,
+          "position": 4,
+          "type": "timestamp with time zone"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "name"
+          ],
+          "kind": "c",
+          "name": "workspace_teams_name_check",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "workspace_teams_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id"
+          ],
+          "kind": "f",
+          "name": "workspace_teams_workspace_id_fkey",
+          "on_delete": "c",
+          "target": "workspaces",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "workspace_id",
+            "id"
+          ],
+          "kind": "u",
+          "name": "workspace_teams_workspace_id_id_key",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "workspace_teams_name_unique",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "workspace_teams_pkey",
+          "unique": true,
+          "valid": true
+        },
+        {
+          "method": "btree",
+          "name": "workspace_teams_workspace_id_id_key",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "workspace_teams",
+      "policies": [
+        {
+          "command": "ALL",
+          "name": "platform_active_tenant",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "name": "teams_manager_read",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "rls": true,
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "position": 1,
+          "type": "uuid"
+        },
+        {
+          "name": "name",
+          "nullable": false,
+          "position": 2,
+          "type": "text"
+        },
+        {
+          "name": "owner_id",
+          "nullable": false,
+          "position": 3,
+          "type": "uuid"
+        },
+        {
+          "name": "created_at",
+          "nullable": false,
+          "position": 4,
+          "type": "timestamp with time zone"
+        }
+      ],
+      "constraints": [
+        {
+          "columns": [
+            "owner_id"
+          ],
+          "kind": "f",
+          "name": "workspaces_owner_id_fkey",
+          "on_delete": "a",
+          "target": "auth.users",
+          "target_columns": [
+            "id"
+          ],
+          "validated": true
+        },
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "p",
+          "name": "workspaces_pkey",
+          "on_delete": null,
+          "target": null,
+          "target_columns": null,
+          "validated": true
+        }
+      ],
+      "indexes": [
+        {
+          "method": "btree",
+          "name": "workspaces_pkey",
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "name": "workspaces",
+      "policies": [
+        {
+          "command": "ALL",
+          "name": "platform_active_tenant",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "UPDATE",
+          "name": "workspaces_admin_update",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "name": "workspaces_member_select",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "rls": true,
+      "schema": "public"
+    }
+  ],
+  "project_ref": "oviqgptccjjdaaqxabwv",
+  "repository_revision": "198538fee579c4075f99041ffcaa3f7a59464884"
+}

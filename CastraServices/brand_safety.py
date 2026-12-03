@@ -1,4 +1,7 @@
-"""Deterministic content-review warnings. No external calls, persistence or approval."""
+"""Rule/input validation and legacy advisory compatibility.
+
+Product enforcement and assessment use the authoritative SQL evaluator, not check_content.
+"""
 
 import hashlib
 import json
@@ -53,8 +56,7 @@ def _contains(text, term):
     return re.search(r"(?<!\w)" + re.escape(_normalize(term)) + r"(?!\w)", text) is not None
 
 
-def check_content(fields, rules):
-    validate_rules(rules)
+def validate_fields(fields):
     if (
         not isinstance(fields, dict)
         or not fields
@@ -64,6 +66,13 @@ def check_content(fields, rules):
         raise ValueError("INVALID_CONTENT")
     if sum(len(x) for x in fields.values()) > 8000 or not any(x.strip() for x in fields.values()):
         raise ValueError("INVALID_CONTENT")
+    return fields
+
+
+def check_content(fields, rules):
+    """Legacy pure advisory helper; never used to authorize a product write."""
+    validate_rules(rules)
+    validate_fields(fields)
     normalized = {key: _normalize(value) for key, value in fields.items()}
     findings = []
     for field, text in normalized.items():

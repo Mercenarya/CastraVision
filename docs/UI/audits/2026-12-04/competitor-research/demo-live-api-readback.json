@@ -1,0 +1,14 @@
+{
+  "workspaceId": "42f901f0-39d5-443b-a951-a10f55e9cddc",
+  "method": "Real Supabase Auth user JWT -> running Django API -> Supabase Data API",
+  "status": 200,
+  "registryRows": 7,
+  "sourcedProfiles": 4,
+  "keywords": [
+    "Allbirds",
+    "Ananas",
+    "Biti's Hunter",
+    "Rothy's"
+  ],
+  "sourceLinksPresent": true
+}

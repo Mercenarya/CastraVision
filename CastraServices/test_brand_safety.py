@@ -69,6 +69,18 @@ class BrandSafetyAPITests(SimpleTestCase):
         client.return_value.request.return_value = [
             {"brand_safety_rules": DEFAULT_RULES, "updated_at": self.version}
         ]
+        client.return_value.rpc.return_value = {
+            "decision": "warn",
+            "policyVersion": "1.0.0",
+            "findings": [
+                {
+                    "code": "ABSOLUTE_CLAIM",
+                    "field": "body",
+                    "ruleId": "ABSOLUTE_CLAIM",
+                    "severity": "warn",
+                }
+            ],
+        }
         response = self.client.post(
             "/api/employee/brand-safety/",
             {"fields": {"body": "guaranteed results"}, "expectedVersion": self.version},
@@ -77,6 +89,14 @@ class BrandSafetyAPITests(SimpleTestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["findings"][0]["code"], "ABSOLUTE_CLAIM")
         client.assert_called_once_with("fixture-jwt")
+        client.return_value.rpc.assert_called_once_with(
+            "assess_content_policy",
+            {
+                "p_workspace_id": str(UUID(int=2)),
+                "p_fields": {"body": "guaranteed results"},
+                "p_context": "content",
+            },
+        )
         self.assertEqual(
             client.return_value.request.call_args.kwargs["params"]["workspace_id"],
             "eq." + str(UUID(int=2)),

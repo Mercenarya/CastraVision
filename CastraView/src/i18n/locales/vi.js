@@ -529,11 +529,12 @@ const vi = {
     "sessionMismatch": "Phiên xác nhận không khớp tài khoản."
 },
   brandSafety: {
+    blocked: 'Nội dung bị chặn',
     "rulesTitle": "Quy tắc kiểm tra nội dung",
     "checkTitle": "Kiểm tra nội dung theo quy tắc",
-    "disclaimer": "Provider nội bộ kiểm tra các quy tắc giới hạn, không dùng AI bên ngoài. Kết quả chỉ là gợi ý xem lại, không xác nhận tuân thủ pháp lý hoặc tự duyệt nội dung.",
+    "disclaimer": "Bộ kiểm tra nội bộ dùng tập quy tắc giới hạn, không gọi AI bên ngoài. Cụm từ cấm chặn thao tác lưu hoặc gửi duyệt; phát hiện khác là cảnh báo, không xác nhận tuân thủ pháp lý hoặc tự duyệt nội dung.",
     "termHelp": "Mỗi dòng một cụm từ nguyên văn, tối đa 50 dòng mỗi danh sách, 80 ký tự mỗi dòng. Không dùng regex; không đặt cùng cụm từ vào cả hai danh sách.",
-    "bannedTerms": "Cụm từ cần tránh",
+    "bannedTerms": "Cụm từ bị chặn trong nội dung marketing",
     "requiredTerms": "Cụm từ bắt buộc trong nội dung",
     "claims": "Cảnh báo một số cam kết tuyệt đối (EN/VI)",
     "personal": "Cảnh báo email và số điện thoại Việt Nam",
@@ -564,7 +565,7 @@ const vi = {
         "WORKSPACE_INACTIVE": "Doanh nghiệp đang bị khóa hoạt động.",
         "UNAVAILABLE": "Chưa thể kết nối bộ kiểm tra/quy tắc trên máy chủ. Không có kết quả thay thế."
     },
-    "findings": {
+    "findings": { "PLATFORM_ABUSE": "Cụm từ bị chặn theo chính sách nền tảng",
         "BANNED_TERM": "Phát hiện cụm từ doanh nghiệp yêu cầu tránh.",
         "MISSING_REQUIRED_TERM": "Thiếu cụm từ doanh nghiệp yêu cầu.",
         "ABSOLUTE_CLAIM": "Cam kết tuyệt đối cần kiểm chứng bằng bằng chứng phù hợp.",

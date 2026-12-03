@@ -211,7 +211,7 @@ def reports(request, report_id=None):
     except (ValueError, KeyError, TypeError):
         return error_response("VALIDATION_ERROR", "Bộ lọc báo cáo chưa hợp lệ.", 400)
     except SupabaseAPIError as exc:
-        return error_response(exc.code, str(exc), exc.status)
+        return error_response(exc.code, str(exc), exc.status, details=exc.details)
     except (OSError, ImportError):
         return error_response(
             "PDF_UNAVAILABLE", "Chưa thể tạo PDF. Kiểm tra font và thư viện máy chủ.", 503
@@ -317,4 +317,4 @@ def competitors(request):
             400,
         )
     except SupabaseAPIError as exc:
-        return error_response(exc.code, str(exc), exc.status)
+        return error_response(exc.code, str(exc), exc.status, details=exc.details)

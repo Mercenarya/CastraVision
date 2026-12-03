@@ -1,24 +1,42 @@
-import { render, screen } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
+import { render, screen, within } from '@testing-library/react'
 import { expect, it, vi } from 'vitest'
 import MarketingManagerLayout from './MarketingManagerLayout'
 import { LanguageProvider } from '../contexts/LanguageContext'
 
 vi.mock('../services/marketingManager', () => ({
   managerSummary: vi.fn(async () => ({ admins: 1, leaders: 0, employees: 0, pending: 1, recent: { total: 0, items: [] } })),
-  searchManager: vi.fn(async search => search.includes('none') ? [] : [{ id: 'actual-proposal', label: 'Saved proposal', type: 'proposal' }]),
 }))
 vi.mock('../pages/membership/MembershipNotifications', () => ({ default: () => null }))
-vi.mock('../leader/WorkflowInbox', () => ({ default: ({ initialId }) => <h2>Review {initialId}</h2> }))
 
-it('keeps search usable after opening a result and hides the underlying dashboard', async () => {
-  const user = userEvent.setup()
-  render(<LanguageProvider><MarketingManagerLayout user={{ id: 'fixture', full_name: 'Manager' }} membership={{ workspaceId: '11111111-1111-4111-8111-111111111111', workspaceName: 'Actual company', role: 'admin' }} page="overview" setPage={vi.fn()} /></LanguageProvider>)
-  const search = screen.getByRole('searchbox', { name: 'Global search' })
-  await user.type(search, 'proposal')
-  await user.click(await screen.findByRole('button', { name: 'Đề xuất: Saved proposal' }))
-  expect(await screen.findByRole('heading', { name: 'Review actual-proposal' })).toBeInTheDocument()
-  expect(screen.queryByRole('heading', { name: 'Marketing Manager Dashboard' })).not.toBeInTheDocument()
-  await user.type(search, 'none')
-  expect(await screen.findByText('Không tìm thấy kết quả.')).toBeInTheDocument()
+it('renders header cleanly without search input and shows workspace name', () => {
+  render(
+    <LanguageProvider>
+      <MarketingManagerLayout
+        user={{ id: 'fixture', full_name: 'Manager' }}
+        membership={{ workspaceId: '11111111-1111-4111-8111-111111111111', workspaceName: 'Actual company', role: 'admin' }}
+        page="overview"
+        setPage={vi.fn()}
+      />
+    </LanguageProvider>
+  )
+  expect(screen.queryByRole('searchbox')).not.toBeInTheDocument()
+  expect(within(screen.getByRole('banner', { name: 'Marketing Manager Header' })).getByText('Actual company')).toBeInTheDocument()
+})
+
+it('renders the live role directory with authoritative counts after search removal', async () => {
+  render(<LanguageProvider><MarketingManagerLayout
+    user={{ id: 'fixture', full_name: 'Manager' }}
+    membership={{ workspaceId: '11111111-1111-4111-8111-111111111111', workspaceName: 'Actual company', role: 'admin' }}
+    page="roles" setPage={vi.fn()}
+  /></LanguageProvider>)
+  expect(await screen.findByText('1 Members')).toBeInTheDocument()
+  expect(screen.getAllByText('0 Members')).toHaveLength(2)
+  expect(screen.queryByRole('searchbox')).not.toBeInTheDocument()
+})
+
+it('renders roles without a selected workspace without fabricated company metadata', () => {
+  render(<LanguageProvider><MarketingManagerLayout user={{ id: 'fixture' }} page="roles" setPage={vi.fn()} /></LanguageProvider>)
+  expect(screen.queryByRole('searchbox')).not.toBeInTheDocument()
+  expect(screen.queryByText('Acme Corp')).not.toBeInTheDocument()
+  expect(screen.getAllByText('0 Members')).toHaveLength(3)
 })

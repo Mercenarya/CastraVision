@@ -1,0 +1,277 @@
+[
+  {
+    "file": "01_rls_helpers.test.sql",
+    "declared_plan": 28,
+    "assertion_count": 28,
+    "has_negative_checks": true,
+    "has_cross_workspace": false,
+    "has_role_switching": true,
+    "tables": [
+      "workspaces",
+      "finish",
+      "auth",
+      "workspace_members",
+      "pg_catalog"
+    ]
+  },
+  {
+    "file": "02_create_workspace_with_admin.test.sql",
+    "declared_plan": 12,
+    "assertion_count": 12,
+    "has_negative_checks": true,
+    "has_cross_workspace": true,
+    "has_role_switching": true,
+    "tables": [
+      "create_workspace_with_admin",
+      "workspaces",
+      "auth",
+      "finish",
+      "workspace_members"
+    ]
+  },
+  {
+    "file": "03_last_admin_protection.test.sql",
+    "declared_plan": 8,
+    "assertion_count": 8,
+    "has_negative_checks": true,
+    "has_cross_workspace": true,
+    "has_role_switching": true,
+    "tables": [
+      "workspaces",
+      "finish",
+      "auth",
+      "workspace_members"
+    ]
+  },
+  {
+    "file": "04_auth_and_campaign_integrity.test.sql",
+    "declared_plan": 15,
+    "assertion_count": 14,
+    "has_negative_checks": true,
+    "has_cross_workspace": true,
+    "has_role_switching": true,
+    "tables": [
+      "workspace_teams",
+      "campaign_performance",
+      "workspaces",
+      "pg_policy",
+      "another"
+    ]
+  },
+  {
+    "file": "05_admin_multi_workspace_privacy.test.sql",
+    "declared_plan": 6,
+    "assertion_count": 5,
+    "has_negative_checks": false,
+    "has_cross_workspace": true,
+    "has_role_switching": true,
+    "tables": [
+      "admin_workspace_overview",
+      "workspaces",
+      "finish",
+      "auth",
+      "workspace_members"
+    ]
+  },
+  {
+    "file": "05_membership_schema.test.sql",
+    "declared_plan": 10,
+    "assertion_count": 10,
+    "has_negative_checks": false,
+    "has_cross_workspace": false,
+    "has_role_switching": false,
+    "tables": [
+      "pg_class",
+      "finish"
+    ]
+  },
+  {
+    "file": "06_audit_log_triggers.test.sql",
+    "declared_plan": null,
+    "assertion_count": 44,
+    "has_negative_checks": true,
+    "has_cross_workspace": true,
+    "has_role_switching": true,
+    "tables": [
+      "approvals",
+      "retains",
+      "auth",
+      "business_profiles",
+      "workspace_members"
+    ]
+  },
+  {
+    "file": "06_membership_workflows.test.sql",
+    "declared_plan": 14,
+    "assertion_count": 14,
+    "has_negative_checks": true,
+    "has_cross_workspace": false,
+    "has_role_switching": true,
+    "tables": [
+      "workspaces",
+      "auth",
+      "finish",
+      "workspace_members",
+      "workspace_join_requests"
+    ]
+  },
+  {
+    "file": "07_membership_privacy.test.sql",
+    "declared_plan": 15,
+    "assertion_count": 15,
+    "has_negative_checks": true,
+    "has_cross_workspace": true,
+    "has_role_switching": true,
+    "tables": [
+      "workspaces",
+      "finish",
+      "auth",
+      "workspace_invitations",
+      "workspace_members"
+    ]
+  },
+  {
+    "file": "07_performance_indexes.test.sql",
+    "declared_plan": 3,
+    "assertion_count": 0,
+    "has_negative_checks": false,
+    "has_cross_workspace": false,
+    "has_role_switching": false,
+    "tables": [
+      "finish"
+    ]
+  },
+  {
+    "file": "08_membership_delivery_and_password.test.sql",
+    "declared_plan": 20,
+    "assertion_count": 20,
+    "has_negative_checks": true,
+    "has_cross_workspace": true,
+    "has_role_switching": true,
+    "tables": [
+      "membership_private",
+      "workspaces",
+      "auth",
+      "workspace_invitations",
+      "finish"
+    ]
+  },
+  {
+    "file": "09_leader_workflows.test.sql",
+    "declared_plan": null,
+    "assertion_count": 57,
+    "has_negative_checks": true,
+    "has_cross_workspace": true,
+    "has_role_switching": true,
+    "tables": [
+      "approvals",
+      "workspace_teams",
+      "campaign_performance",
+      "workspaces",
+      "workflow_test_state"
+    ]
+  },
+  {
+    "file": "10_leader_hosted_compatibility.test.sql",
+    "declared_plan": null,
+    "assertion_count": 4,
+    "has_negative_checks": false,
+    "has_cross_workspace": false,
+    "has_role_switching": true,
+    "tables": [
+      "pg_policies",
+      "workspaces",
+      "audit_logs",
+      "auth",
+      "finish"
+    ]
+  },
+  {
+    "file": "11_manager_artifact_privacy.test.sql",
+    "declared_plan": 8,
+    "assertion_count": 7,
+    "has_negative_checks": false,
+    "has_cross_workspace": true,
+    "has_role_switching": true,
+    "tables": [
+      "reports",
+      "workspaces",
+      "finish",
+      "auth",
+      "workspace_members"
+    ]
+  },
+  {
+    "file": "12_platform_workflows.test.sql",
+    "declared_plan": 13,
+    "assertion_count": 13,
+    "has_negative_checks": true,
+    "has_cross_workspace": true,
+    "has_role_switching": true,
+    "tables": [
+      "platform_private",
+      "finish",
+      "auth",
+      "workspace_members"
+    ]
+  },
+  {
+    "file": "13_platform_suspension.test.sql",
+    "declared_plan": 11,
+    "assertion_count": 11,
+    "has_negative_checks": true,
+    "has_cross_workspace": false,
+    "has_role_switching": true,
+    "tables": [
+      "finish",
+      "auth",
+      "business_profiles",
+      "workspace_members"
+    ]
+  },
+  {
+    "file": "14_platform_invitations.test.sql",
+    "declared_plan": 17,
+    "assertion_count": 17,
+    "has_negative_checks": true,
+    "has_cross_workspace": true,
+    "has_role_switching": true,
+    "tables": [
+      "platform_private",
+      "membership_private",
+      "workspace_team_members",
+      "auth",
+      "finish"
+    ]
+  },
+  {
+    "file": "15_employee_tasks.test.sql",
+    "declared_plan": null,
+    "assertion_count": 35,
+    "has_negative_checks": true,
+    "has_cross_workspace": true,
+    "has_role_switching": true,
+    "tables": [
+      "approvals",
+      "rejected",
+      "workspace_teams",
+      "workspace_tasks",
+      "platform_private"
+    ]
+  },
+  {
+    "file": "16_brand_safety_rules.test.sql",
+    "declared_plan": null,
+    "assertion_count": 11,
+    "has_negative_checks": true,
+    "has_cross_workspace": false,
+    "has_role_switching": true,
+    "tables": [
+      "previously",
+      "platform_private",
+      "workspaces",
+      "audit_logs",
+      "auth"
+    ]
+  }
+]

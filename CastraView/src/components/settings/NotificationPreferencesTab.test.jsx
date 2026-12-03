@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import { LanguageProvider } from '../../contexts/LanguageContext'
 import NotificationPreferencesTab from './NotificationPreferencesTab'
 
-beforeEach(() => localStorage.clear())
+beforeEach(() => { localStorage.clear(); localStorage.setItem('castravision_language', 'en') })
 const view = id => <LanguageProvider><NotificationPreferencesTab user={{ id }} /></LanguageProvider>
 test('employee preferences persist per user and restore after remount', () => {
   const first = render(view('employee-a'))

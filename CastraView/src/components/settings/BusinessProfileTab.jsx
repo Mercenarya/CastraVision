@@ -15,6 +15,7 @@ import {
   CheckCircle2,
 } from 'lucide-react'
 import ChannelPicker from '@/components/ChannelPicker'
+import ContentPolicyErrors from '@/components/ContentPolicyErrors'
 import { SIZES } from '@/utils/constants'
 import {
   getBusinessProfile,
@@ -69,6 +70,7 @@ export function BusinessProfileTab({
   const [originalData, setOriginalData] = useState(initialProfile || EMPTY_PROFILE)
   const [hasChanges, setHasChanges] = useState(false)
   const [validationError, setValidationError] = useState('')
+  const [policyError,setPolicyError] = useState(null)
   const [fetchError, setFetchError] = useState('')
   const [localSuccess, setLocalSuccess] = useState('')
 
@@ -179,6 +181,7 @@ export function BusinessProfileTab({
     }
 
     setIsSaving(true)
+    setPolicyError(null)
     const savingWorkspace = workspaceId
     try {
       let savedResult
@@ -200,7 +203,7 @@ export function BusinessProfileTab({
       if (notify) notify(t('employeeSettings.businessSuccess'))
       if (onProfileUpdated) onProfileUpdated(savedResult || draft)
     } catch (saveErr) {
-      if (context.current.workspaceId === savingWorkspace) setValidationError(saveErr.message || t('employeeSettings.businessSaveError'))
+      if (context.current.workspaceId === savingWorkspace) { setValidationError(saveErr.message || t('employeeSettings.businessSaveError'));setPolicyError(saveErr) }
     } finally {
       setIsSaving(false)
     }
@@ -354,6 +357,7 @@ export function BusinessProfileTab({
                   placeholder={t('employeeSettings.companyNamePlaceholder')}
                   className="w-full h-11 px-3.5 bg-[#0a0e18] text-[#dfe2f1] placeholder:text-[#908fa0] rounded-lg text-sm border border-[#464554] focus:outline-none focus:border-[#8083ff] transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                 />
+                <ContentPolicyErrors error={policyError} field="name" />
               </div>
 
               {/* Ngành hàng */}
@@ -372,6 +376,7 @@ export function BusinessProfileTab({
                   placeholder={t('employeeSettings.industryPlaceholder')}
                   className="w-full h-11 px-3.5 bg-[#0a0e18] text-[#dfe2f1] placeholder:text-[#908fa0] rounded-lg text-sm border border-[#464554] focus:outline-none focus:border-[#8083ff] transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                 />
+                <ContentPolicyErrors error={policyError} field="industry" />
               </div>
 
               {/* Quy mô doanh nghiệp */}
@@ -411,6 +416,7 @@ export function BusinessProfileTab({
                   placeholder={t('employeeSettings.customersPlaceholder')}
                   className="w-full p-3.5 bg-[#0a0e18] text-[#dfe2f1] placeholder:text-[#908fa0] rounded-lg text-sm border border-[#464554] focus:outline-none focus:border-[#8083ff] transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                 />
+                <ContentPolicyErrors error={policyError} field="target_customer" />
               </div>
             </div>
           </div>
@@ -436,6 +442,7 @@ export function BusinessProfileTab({
                   placeholder={t('employeeSettings.productPlaceholder')}
                   className="w-full h-11 px-3.5 bg-[#0a0e18] text-[#dfe2f1] placeholder:text-[#908fa0] rounded-lg text-sm border border-[#464554] focus:outline-none focus:border-[#8083ff] transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                 />
+                <ContentPolicyErrors error={policyError} field="product_service" />
               </div>
 
               {/* Mục tiêu chính */}
@@ -451,6 +458,7 @@ export function BusinessProfileTab({
                   placeholder={t('employeeSettings.goalPlaceholder')}
                   className="w-full h-11 px-3.5 bg-[#0a0e18] text-[#dfe2f1] placeholder:text-[#908fa0] rounded-lg text-sm border border-[#464554] focus:outline-none focus:border-[#8083ff] transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                 />
+                <ContentPolicyErrors error={policyError} field="primary_goal" />
               </div>
 
               {/* Ngân sách hàng tháng */}

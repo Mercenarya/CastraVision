@@ -16,8 +16,10 @@ import MainEmployeeDashboard from '../member/screens/MemberDashboard'
 import { ApprovalQueuePage } from '../actor-ui/ActorPages'
 import CompetitorInsightsPage from '../pages/CompetitorInsightsPage'
 import BudgetOptimizationPage from '../pages/BudgetOptimizationPage'
-import RecommendationReviewPage from '../pages/RecommendationReviewPage'
 import ReportsPage from '../pages/ReportsPage'
+import LiveManagerBudget from '../pages/LiveManagerBudget'
+import LiveManagerReports from '../pages/LiveManagerReports'
+import LiveManagerCompetitors from '../pages/LiveManagerCompetitors'
 
 
 // ─── Development Preview Mock Datasets ──────────────────────────────────────
@@ -233,23 +235,14 @@ export default function DashboardPreviewPage({ onExit, role: defaultRole = 'mark
                 notify={handleNotify}
               />
             )}
-            {previewPage === 'budget' && (
-              <BudgetOptimizationPage
-                user={currentUser}
-                profile={MOCK_PREVIEW_PROFILE}
-                membership={MOCK_PREVIEW_MEMBERSHIP}
-                notify={handleNotify}
-                setPage={setPreviewPage}
-              />
-            )}
-            {previewPage === 'budget-review' && (
-              <RecommendationReviewPage setPage={setPreviewPage} notify={handleNotify} />
+            {(previewPage === 'budget' || previewPage === 'budget-review') && (
+              <LiveManagerBudget key="preview-budget" />
             )}
             {previewPage === 'reports' && (
-              <ReportsPage profile={MOCK_PREVIEW_PROFILE} notify={handleNotify} />
+              <LiveManagerReports key="preview-reports" workspaceId="ws-preview-001" />
             )}
             {previewPage === 'insights' && (
-              <CompetitorInsightsPage notify={handleNotify} />
+              <LiveManagerCompetitors key="preview-insights" workspaceId="ws-preview-001" />
             )}
             {previewPage === 'import' && (
               <div className="card" style={{ padding: 32, margin: '20px 0' }}>

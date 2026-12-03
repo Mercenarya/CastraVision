@@ -133,6 +133,9 @@ class SprintOneAccountFlowTests(TestCase):
         self.addCleanup(transport.stop)
 
     def supabase_request(self, method, resource, **kwargs):
+        if resource == "rpc/save_business_profile":
+            self.profile = [kwargs["json"]["p_profile"]]
+            return {"ok": True}
         if resource == "rpc/leader_workflow":
             body = kwargs["json"]
             self.assertEqual(body["p_workspace_id"], str(UUID(int=2)))

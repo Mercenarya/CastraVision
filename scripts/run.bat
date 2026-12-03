@@ -6,12 +6,28 @@ echo [1/4] Checking Python environment...
 set "PYTHON_EXE=%CD%\.venv\Scripts\python.exe"
 
 if not exist "%PYTHON_EXE%" (
+    where py >nul 2>&1
+    if not errorlevel 1 (
+        py -3.12 -V >nul 2>&1
+        if not errorlevel 1 (
+            py -3.12 -m venv .venv
+            goto :venv_ready
+        )
+    )
     where python >nul 2>&1
     if errorlevel 1 (
         echo ERROR: Python is not installed or not available in PATH.
         goto :failed
     )
     python -m venv .venv
+    if errorlevel 1 goto :failed
+)
+:venv_ready
+
+"%PYTHON_EXE%" -c "import pip" >nul 2>&1
+if errorlevel 1 (
+    echo [1.5/4] Installing pip into .venv...
+    "%PYTHON_EXE%" -m ensurepip
     if errorlevel 1 goto :failed
 )
 

@@ -7,7 +7,8 @@ from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_http_methods, require_POST
 
-from .brand_safety import ENGINE_VERSION, check_content, validate_rules
+from .brand_safety import ENGINE_VERSION, validate_fields, validate_rules
+from .content_policy import assess
 from .permissions import request_auth, require_workspace_member
 from .supabase_client import SupabaseAPIError, user_client
 from .views import error_response
@@ -97,7 +98,7 @@ def brand_rules(request):
     except (ValueError, TypeError, KeyError, UnicodeDecodeError):
         return error_response("VALIDATION_ERROR", "Invalid rule configuration.", 400)
     except SupabaseAPIError as exc:
-        return error_response(exc.code, str(exc), exc.status)
+        return error_response(exc.code, str(exc), exc.status, details=exc.details)
 
 
 @csrf_exempt
@@ -107,16 +108,23 @@ def brand_check(request):
     try:
         data = _body(request, {"fields", "expectedVersion"})
         _version(data["expectedVersion"])
-        _, profile = _brand_profile(request_auth(request))
+        client, profile = _brand_profile(request_auth(request))
         if data["expectedVersion"] != profile["updated_at"]:
             return error_response("STALE_VERSION", "Rules changed; reload before checking.", 409)
-        result = check_content(data["fields"], profile["brand_safety_rules"])
+        # Python retains schema validation only; the DB owns all policy decisions.
+        validate_fields(data["fields"])
+        result = assess(client, request_auth(request).workspace_id, data["fields"])
+        result.update(
+            provider="internal_rules",
+            engineVersion=ENGINE_VERSION,
+            status="needs_review" if result["findings"] else "no_findings",
+        )
         result["rulesVersion"] = profile["updated_at"]
         return JsonResponse(result)
     except (ValueError, TypeError, KeyError, UnicodeDecodeError):
         return error_response("VALIDATION_ERROR", "Invalid content or rule configuration.", 400)
     except SupabaseAPIError as exc:
-        return error_response(exc.code, str(exc), exc.status)
+        return error_response(exc.code, str(exc), exc.status, details=exc.details)
 
 
 @csrf_exempt
@@ -144,4 +152,4 @@ def tasks(request, command):
     except (ValueError, TypeError, UnicodeDecodeError):
         return error_response("VALIDATION_ERROR", "Thông tin nhiệm vụ chưa hợp lệ.", 400)
     except SupabaseAPIError as exc:
-        return error_response(exc.code, str(exc), exc.status)
+        return error_response(exc.code, str(exc), exc.status, details=exc.details)

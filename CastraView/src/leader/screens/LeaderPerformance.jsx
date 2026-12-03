@@ -161,7 +161,7 @@ export default function LeaderPerformance({ setPage, notify }) {
               onClick={handleExport}
               className="flex items-center gap-1.5 border border-[#464554] text-[#dfe2f1] px-4 py-2 rounded-lg hover:bg-[#1c1f2a] text-xs md:text-sm font-medium transition-colors shadow-sm cursor-pointer"
             >
-              <Download className="w-4 h-4 text-[#c7c4d7]" />
+              <Download className="w-4 h-4" />
               <span>Export Report</span>
             </button>
           </div>

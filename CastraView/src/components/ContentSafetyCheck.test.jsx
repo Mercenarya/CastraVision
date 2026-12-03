@@ -26,7 +26,7 @@ test('changing content invalidates an in-flight result rather than claiming the 
 test('failed or stale saves preserve the edited rule and do not claim it was saved; errors switch locale', async () => {
   saveBrandRules.mockRejectedValue(Object.assign(new Error('conflict'), { code: 'STALE_VERSION' }))
   render(<LanguageProvider><Switch /><BrandSafetyRules scopeKey="manager:workspace" allowEdit /></LanguageProvider>)
-  const input = await screen.findByRole('textbox', { name: 'Cụm từ cần tránh' })
+  const input = await screen.findByRole('textbox', { name: 'Cụm từ bị chặn trong nội dung marketing' })
   fireEvent.change(input, { target: { value: 'Keep my edit' } })
   fireEvent.submit(input.closest('form'))
   expect(await screen.findByRole('alert')).toHaveTextContent('Quy tắc đã thay đổi')
@@ -34,7 +34,7 @@ test('failed or stale saves preserve the edited rule and do not claim it was sav
   expect(screen.queryByText('Quy tắc đã được lưu trên máy chủ.')).not.toBeInTheDocument()
   fireEvent.click(screen.getByText('Switch EN'))
   expect(screen.getByRole('alert')).toHaveTextContent('Rules changed')
-  expect(screen.getByRole('textbox', { name: 'Phrases to avoid' })).toHaveValue('Keep my edit')
+  expect(screen.getByRole('textbox', { name: 'Phrases blocked in marketing content' })).toHaveValue('Keep my edit')
 })
 
 test('read-only users get configuration, not the edit form', async () => {

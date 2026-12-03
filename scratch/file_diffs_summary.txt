@@ -1,0 +1,998 @@
+
+==================== MarketingManagerLayout.jsx ====================
+Total diff lines: 302, Adds: 80, Dels: 93
+--- DELETED (from HEAD) ---
+-import { useState, useEffect } from 'react'
+-import { useLanguage } from '@/hooks/useLanguage'
+-import InviteMemberModal from './screens/InviteMemberModal'
+-import WorkspaceMembersScreen from './screens/WorkspaceMembersScreen'
+-import ApprovalQueueScreen from './screens/ApprovalQueueScreen'
+-  const { t } = useLanguage()
+-  const [members, setMembers] = useState(INITIAL_MEMBERS)
+-  const [proposals, setProposals] = useState(INITIAL_PROPOSALS)
+-  async function handleInviteMember({ email: _email, role: _role } = {}) {
+-    // Phase 4.1: Strictly prevent creating fake member records or claiming email delivery
+-    // when no authoritative backend invitation endpoint exists.
+-    notify?.(t('marketingManager.inviteNotAvailable'), 'warning')
+-    return {
+-      success: false,
+-      error: 'Invitations are not available yet. Email delivery has not been configured.',
+-    }
+-  }
+-
+-  function handleUpdateMemberRole(memberId, newRole) {
+-    setMembers((prev) =>
+-      prev.map((m) => {
+-        if (m.id === memberId) {
+-          return {
+-            ...m,
+-            role: newRole,
+-            permissionsSummary:
+-              newRole === 'Admin'
+-                ? 'Full access, RBAC, Approvals, Billing & Audit'
+-                : newRole === 'Manager'
+-                  ? 'FR04 Proposal Approval, Edit Proposals, Strategy'
+-                  : 'FR02 Strategy & FR03 Content Creation, Data Import',
+-          }
+-        }
+-        return m
+-      })
+-    )
+-  }
+-
+-  function handleRemoveMember(memberId) {
+-    setMembers((prev) => prev.filter((m) => m.id !== memberId))
+-  }
+-
+-  const activeWorkspaceRole = resolveWorkspaceRole(user, profile)
+-  const canApprove = canAccessFR04ApprovalQueue(user, profile)
+-  const canViewAudit = canAccessFR11AuditLog(user, profile)
+-    <div className="std-shell flex h-screen overflow-hidden bg-[#0f131d] text-[#dfe2f1] antialiased">
+-        pendingApprovalsCount={
+-          proposals.filter((p) => p.status === 'pending' || p.status === 'edited').length
+-        }
+-        workspaceName={workspace.name}
+-        planName={workspace.tierShort}
+-              pendingApprovalsCount={
+-                proposals.filter((p) => p.status === 'pending' || p.status === 'edited').length
+-              }
+-              workspaceName={workspace.name}
+-              planName={workspace.tierShort}
+-      <div className="std-main-wrap flex-1 flex flex-col min-w-0 h-full overflow-hidden bg-[#0f131d]">
+-          workspaceName={workspace.name}
+-          onNavigate={handleNavigate}
+-            {(page === 'overview' || page === 'admin') && (
+-            )}
+-            {/* Screen 6: Workspace Members & Access Control */}
+-            {page === 'members' && (
+-              <WorkspaceMembersScreen
+-                workspace={workspace}
+-                members={members}
+-                onOpenInvite={handleOpenInvite}
+-                onNavigate={handleNavigate}
+-                onUpdateMemberRole={handleUpdateMemberRole}
+-                onRemoveMember={handleRemoveMember}
+-                notify={notify}
+-                currentUser={user}
+-              />
+-            )}
+-            {/* Screen 7: Proposal Approval Queue (FR04 Gated) */}
+-            {page === 'approvals' && (
+-              <ApprovalQueueScreen
+-                user={user}
+-                workspaceRole={activeWorkspaceRole}
+-                onNavigate={handleNavigate}
+-                notify={notify}
+-                proposals={proposals}
+-                setProposals={setProposals}
+-              />
+-            )}
+-            {page === 'audit' && !selectedAuditRecord && (
+-      <InviteMemberModal
+-        isOpen={inviteModalOpen}
+-        onClose={() => setInviteModalOpen(false)}
+-        onInvite={handleInviteMember}
+-        existingMembers={members}
+-        workspaceName={workspace.name}
+-      />
+--- ADDED (from origin/Dat) ---
++import { useState, useEffect, useCallback } from 'react'
++import LiveManagerDashboard from './screens/LiveManagerDashboard'
++import LiveAuditLog from './screens/LiveAuditLog'
++import ManagerSearch from './ManagerSearch'
++import { managerSummary } from '../services/marketingManager'
++import { useManagerQuery } from '../hooks/useManagerQuery'
++import WorkflowPerformance from '../leader/screens/WorkflowPerformance'
++import PersonnelPage from '../pages/membership/PersonnelPage'
++import { membershipService } from '../services/membership'
++import MembershipNotifications from '../pages/membership/MembershipNotifications'
++import WorkflowInbox from '../leader/WorkflowInbox'
++  membership = null,
++  personnelService = membershipService,
++  onSelectWorkspace,
++  const [members] = useState(INITIAL_MEMBERS)
++  const [proposals] = useState(INITIAL_PROPOSALS)
++  const [notificationTarget, setNotificationTarget] = useState(null)
++  const [headerSearch, setHeaderSearch] = useState('')
++  const [searchSelection, setSearchSelection] = useState(null)
++  const [summaryRevision, setSummaryRevision] = useState(0)
++  useEffect(() => {
++    const update = () => setSummaryRevision(value => value + 1)
++    window.addEventListener('castra:workflow-changed', update)
++    return () => window.removeEventListener('castra:workflow-changed', update)
++  }, [])
++  const liveWorkspaceId = membership?.workspaceId
++  const isLive = /^[0-9a-f-]{36}$/i.test(liveWorkspaceId || '')
++  const summaryLoad = useCallback(signal => isLive ? managerSummary(liveWorkspaceId, signal) : Promise.resolve(null), [isLive, liveWorkspaceId])
++  const summary = useManagerQuery(`${membership?.workspaceId}:${page}:${summaryRevision}`, summaryLoad)
++  const liveName = isLive ? membership.workspaceName : workspace.name
++  const pendingCount = isLive ? (summary.data?.pending ?? '—') : proposals.filter(p => p.status === 'pending' || p.status === 'edited').length
++    setSearchSelection(null)
++    handleNavigate('members')
++  const activeWorkspaceRole = resolveWorkspaceRole(user, membership)
++  const canApprove = canAccessFR04ApprovalQueue(user, membership)
++  const canViewAudit = canAccessFR11AuditLog(user, membership)
++    <div className="flex h-screen overflow-hidden bg-[#0f131d] text-[#dfe2f1] font-sans antialiased">
++        pendingApprovalsCount={pendingCount}
++        workspaceName={liveName}
++        planName={isLive ? membership.workspaceId : workspace.tierShort}
++              pendingApprovalsCount={pendingCount}
++              workspaceName={liveName}
++              planName={isLive ? membership.workspaceId : workspace.tierShort}
++      <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden bg-[#0f131d]">
++          workspaceName={liveName}
++          onNavigate={handleNavigate}
++          searchValue={headerSearch}
++          onSearchChange={setHeaderSearch}
++          notifications={<MembershipNotifications userId={user?.id} service={personnelService} onOpenResource={async item => {
++            window.history.replaceState({}, '', window.location.pathname + window.location.search + '#personnel-requests')
++            if (item.workspaceId !== membership?.workspaceId) onSelectWorkspace?.(item.workspaceId)
++            setNotificationTarget(item.requestId || item.invitationId || 'requests')
++            handleNavigate('members')
++          }} />}
++            {isLive && <ManagerSearch key={membership.workspaceId} query={headerSearch} workspaceId={membership.workspaceId} onSelect={item => { setSearchSelection(item); setHeaderSearch('') }} />}
++            {searchSelection && (searchSelection.type === 'proposal' ? <WorkflowInbox key={searchSelection.id} initialId={searchSelection.id} /> : <WorkflowPerformance key={searchSelection.id} initialCampaign={searchSelection.id} onCreated={id => setSearchSelection({ type: 'proposal', id })} />)}
++            {!searchSelection && <>
++            {!searchSelection && (page === 'overview' || page === 'admin') && (isLive ? <LiveManagerDashboard query={summary} membership={membership} user={user} onNavigate={handleNavigate} onInvite={handleOpenInvite} /> : (
++            ))}
++          {/* Screen 6: Workspace Members & Access Control */}
++          {page === 'members' && (
++            <PersonnelPage
++              key={`${membership?.workspaceId}:${notificationTarget || ''}`}
++              initialTab={notificationTarget || window.location.hash === '#personnel-requests' ? 'requests' : 'members'}
++              initialSearch={notificationTarget && notificationTarget !== 'requests' ? notificationTarget : ''}
++              workspaceId={membership?.workspaceId}
++              userId={user?.id}
++              service={personnelService}
++              openInvite={inviteModalOpen}
++              onInviteClose={() => setInviteModalOpen(false)}
++              notify={notify}
++            />
++          )}
++          {/* Screen 7: Proposal Approval Queue (FR04 Gated) */}
++          {page === 'approvals' && (
++            <WorkflowInbox />
++          )}
++            {page === 'audit' && isLive && <LiveAuditLog key={membership.workspaceId} workspaceId={membership.workspaceId} />}
++            {page === 'audit' && !isLive && !selectedAuditRecord && (
++            </>}
+
+==================== MarketingManagerSidebar.jsx ====================
+Total diff lines: 49, Adds: 8, Dels: 7
+--- DELETED (from HEAD) ---
+-            if (activeKey !== 'overview') onNavigate('overview')
+-              if (activeKey !== 'overview') onNavigate('overview')
+-                    if (activeKey !== item.key) {
+-                      onNavigate(item.key)
+-                    }
+-          className="bg-[#0a0e18] border border-[#464554]/70 rounded-lg p-2.5 flex items-center justify-between"
+-
+--- ADDED (from origin/Dat) ---
++            onNavigate('overview')
++              onNavigate('overview')
++                    onNavigate(item.key)
++          className="bg-[#0a0e18] border border-[#464554]/70 rounded-lg p-2.5 flex items-center justify-between cursor-pointer hover:border-[#8083ff]/50 transition-colors"
++          role="button"
++          tabIndex={0}
++          onClick={() => onNavigate('overview')}
++          onKeyDown={(e) => e.key === 'Enter' && onNavigate('overview')}
+
+==================== MarketingManagerHeader.jsx ====================
+Total diff lines: 179, Adds: 41, Dels: 43
+--- DELETED (from HEAD) ---
+-      className="sticky top-0 h-16 bg-[#171b26] border-b border-[#464554] px-4 sm:px-6 flex items-center justify-between flex-shrink-0 z-20"
+-      <div className="flex items-center gap-3 min-w-0">
+-        <div className="flex items-center gap-2 text-[13px] font-medium text-[#c7c4d7] truncate">
+-            className="hover:text-[#dfe2f1] cursor-pointer transition-colors whitespace-nowrap"
+-            className="w-3.5 h-3.5 text-[#464554] flex-shrink-0"
+-            viewBox="0 0 24 24"
+-            strokeWidth="2.5"
+-          <span className="text-[#dfe2f1] font-semibold truncate">{currentPageTitle}</span>
+-        </div>
+-      <div className="flex items-center gap-3 sm:gap-5 flex-shrink-0">
+-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#28A745] opacity-75" />
+-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#28A745]" />
+-        <button
+-          type="button"
+-          className="relative p-2 text-[#c7c4d7] hover:text-[#dfe2f1] hover:bg-[#262a35] rounded-lg transition-colors focus:outline-none cursor-pointer"
+-          aria-label={t('navigation.notifications')}
+-          title="3 unread notifications"
+-        >
+-          <svg
+-            className="w-4 h-4"
+-            fill="none"
+-            stroke="currentColor"
+-            strokeLinecap="round"
+-            strokeLinejoin="round"
+-            strokeWidth="2"
+-            viewBox="0 0 24 24"
+-          >
+-            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+-            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+-          </svg>
+-          <span className="absolute top-1 right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#ffb4ab] text-[#690005] text-[10px] font-extrabold flex items-center justify-center leading-none ring-2 ring-[#171b26]">
+-            3
+-          </span>
+-        </button>
+-            className="flex items-center gap-3 pl-1 text-left rounded-lg p-1 hover:bg-[#262a35]/40 transition-colors cursor-pointer focus:outline-none"
+-            <div className="relative flex-shrink-0">
+-              <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#3b82f6] to-[#8083ff] text-white flex items-center justify-center font-bold text-xs shadow-md shadow-[#8083ff]/10">
+-              <div className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-[#28A745] rounded-full ring-2 ring-[#171b26]" />
+-            <div className="hidden md:flex flex-col text-left min-w-0">
+-                <span className="text-[13px] font-semibold text-[#dfe2f1] truncate">{displayName}</span>
+-              <span className="text-[11px] text-[#c7c4d7]/70 font-mono mt-1 truncate max-w-[140px]">
+-            <div className="absolute right-0 mt-2 w-52 rounded-xl bg-[#171b26] border border-[#464554] shadow-2xl py-2 z-50 text-[13px]">
+-
+--- ADDED (from origin/Dat) ---
++  IconSearch,
++  searchValue = '',
++  onSearchChange,
++  notifications,
++      className="h-16 bg-[#171b26] border-b border-[#464554] px-6 flex items-center justify-between flex-shrink-0 z-20"
++      <div className="flex items-center gap-3">
++        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] font-medium text-[#c7c4d7]">
++            className="hover:text-[#dfe2f1] cursor-pointer transition-colors"
++            className="w-3.5 h-3.5 text-[#464554]"
++            strokeWidth="2.5"
++            viewBox="0 0 24 24"
++          <span className="text-[#dfe2f1] font-semibold">{currentPageTitle}</span>
++        </nav>
++      <div className="flex items-center gap-4 sm:gap-5">
++        {/* Global Search Field (optional) */}
++        {onSearchChange && (
++          <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0a0e18] border border-[#464554]/60 text-xs text-[#c7c4d7] w-64">
++            <IconSearch size={14} className="text-[#908fa0]" />
++            <input
++              type="search"
++              className="bg-transparent border-0 outline-none text-[#dfe2f1] placeholder-[#908fa0] w-full text-xs"
++              placeholder="Tìm chiến dịch, đề xuất…"
++              maxLength={120}
++              value={searchValue}
++              onChange={(e) => onSearchChange(e.target.value)}
++              aria-label="Global search"
++            />
++          </div>
++        )}
++
++            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#03b5d3] opacity-75" />
++            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#03b5d3]" />
++        {notifications}
++            className="flex items-center gap-3 pl-1 cursor-pointer focus:outline-none"
++            <div className="relative">
++              <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#6366f1] to-[#8083ff] text-white flex items-center justify-center font-bold text-xs shadow-md shadow-[#8083ff]/10">
++              <div className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-[#03b5d3] rounded-full ring-2 ring-[#171b26]" />
++            <div className="hidden md:flex flex-col text-left">
++                <span className="text-[13px] font-semibold text-[#dfe2f1]">{displayName}</span>
++              <span className="text-[11px] text-[#c7c4d7]/70 font-mono mt-1">
++            <div className="absolute right-0 mt-2 w-56 rounded-xl bg-[#171b26] border border-[#464554] shadow-2xl py-2 z-50 text-[13px]">
+
+==================== LeaderLayout.jsx ====================
+Total diff lines: 86, Adds: 14, Dels: 7
+--- DELETED (from HEAD) ---
+-  const userName = user?.full_name || 'David Kross'
+-  const userEmail = user?.email || 'd.kross@acmecorp.com'
+-  const companyName = profile?.business_name || 'Acme Corp Enterprise'
+-  const companyCode = 'acme-corp-prod-01'
+-                {t('header.allSystemsNominal')}
+-              aria-label={t('navigation.notifications')}
+-                5
+--- ADDED (from origin/Dat) ---
++  proposal: 'Proposal Review',
++  notificationCount,
++  approvalCount,
++  const userName = user?.full_name || user?.email || 'Tài khoản'
++  const userEmail = user?.email || ''
++  const companyName = profile?.business_name || 'Workspace'
++  const companyCode = profile?.workspace_id || ''
++        approvalCount={approvalCount}
++              approvalCount={approvalCount}
++                Leader Workspace
++              aria-label={`${notificationCount ?? '—'} thông báo chưa đọc`}
++                {notificationCount ?? '—'}
++  notificationCount: PropTypes.number,
++  approvalCount: PropTypes.number,
+
+==================== LeaderSidebar.jsx ====================
+Total diff lines: 27, Adds: 3, Dels: 1
+--- DELETED (from HEAD) ---
+-      navItems={LEADER_NAV_ITEMS}
+--- ADDED (from origin/Dat) ---
++  approvalCount,
++      navItems={LEADER_NAV_ITEMS.map(item => item.key === 'approvals' ? { ...item, badge: approvalCount || undefined } : item)}
++  approvalCount: PropTypes.number,
+
+==================== MemberLayout.jsx ====================
+Total diff lines: 127, Adds: 28, Dels: 24
+--- DELETED (from HEAD) ---
+-  overview: 'My Dashboard',
+-  tasks: 'My Tasks',
+-  'emp-tasks': 'My Tasks',
+-  content: 'Content Studio',
+-  'assigned-campaigns': 'Assigned Campaigns',
+-  campaigns: 'Assigned Campaigns',
+-  submissions: 'My Submissions',
+-  strategy: 'Strategy Reference',
+-  notifications: 'Notifications',
+-  profile: 'My Profile',
+-  const userName = user?.full_name || 'Alex Mercer'
+-  const userEmail = user?.email || 'alex.mercer@acmecorp.com'
+-  const companyName = profile?.business_name || 'Acme Corp Enterprise'
+-  const companyCode = 'acme-corp-prod-01'
+-                {MEMBER_PAGE_TITLES[page] || t('navigation.dashboard')}
+-              <span className="relative flex h-2 w-2">
+-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#28A745] opacity-75" />
+-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#28A745]" />
+-              </span>
+-                {t('header.allSystemsNominal')}
+-              <span className="absolute top-1 right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#ffb4ab] text-[#690005] text-[10px] font-extrabold flex items-center justify-center leading-none ring-2 ring-[#171b26]">
+-                2
+-              </span>
+-                  <LanguageDropdownSubmenu />
+--- ADDED (from origin/Dat) ---
++  overview: 'navigation.overview',
++  tasks: 'navigation.myTasks',
++  'emp-tasks': 'navigation.myTasks',
++  content: 'navigation.contentGen',
++  'assigned-campaigns': 'navigation.assignedCampaigns',
++  campaigns: 'navigation.assignedCampaigns',
++  submissions: 'navigation.mySubmissions',
++  strategy: 'navigation.strategyReference',
++  notifications: 'navigation.notifications',
++  profile: 'navigation.settings',
++  workspaceId,
++  unreadCount,
++  taskCount,
++  const userName = user?.full_name || user?.email || 'Người dùng'
++  const userEmail = user?.email || ''
++  const companyName = profile?.business_name || 'Workspace'
++  const companyCode = workspaceId || ''
++        unreadCount={unreadCount}
++        taskCount={taskCount}
++              unreadCount={unreadCount}
++              taskCount={taskCount}
++                {t(MEMBER_PAGE_TITLES[page] || 'navigation.overview')}
++                {t('employeeLive.monitoringUnavailable')}
++              {Number.isInteger(unreadCount) && unreadCount > 0 && <span className="absolute right-0 top-0 rounded-full bg-info px-1 text-xs text-info-foreground">{unreadCount}</span>}
++                  <LanguageDropdownSubmenu onLanguageChange={() => setProfileDropdownOpen(false)} />
++  workspaceId: PropTypes.string,
++  unreadCount: PropTypes.number,
++  taskCount: PropTypes.number,
+
+==================== EmployeeSidebar.jsx ====================
+Total diff lines: 33, Adds: 7, Dels: 3
+--- DELETED (from HEAD) ---
+-  companyName = 'Acme Corp Enterprise',
+-  companyCode = 'acme-corp-prod-01',
+-      navItems={EMPLOYEE_NAV_ITEMS}
+--- ADDED (from origin/Dat) ---
++  companyName = 'Workspace',
++  companyCode = '',
++  unreadCount,
++  taskCount,
++      navItems={EMPLOYEE_NAV_ITEMS.map(item => item.key === 'notifications' && Number.isInteger(unreadCount) ? { ...item, badge: unreadCount } : item.key === 'tasks' && Number.isInteger(taskCount) ? { ...item, badge: taskCount } : item)}
++  unreadCount: PropTypes.number,
++  taskCount: PropTypes.number,
+
+==================== SystemAdminLayout.jsx ====================
+Total diff lines: 170, Adds: 62, Dels: 29
+--- DELETED (from HEAD) ---
+-import { INITIAL_COMPANIES } from './mockData'
+-export function SystemAdminLayout({ user, page, onNavigate, onLogout, onSignOut, notify, onUserUpdate }) {
+-  const [internalTab, setInternalTab] = useState(page || 'sa-dashboard')
+-  const activeTab = page === 'profile' ? 'profile' : internalTab
+-  const [companies, setCompanies] = useState(INITIAL_COMPANIES)
+-  const [selectedCompanyId, setSelectedCompanyId] = useState(
+-    INITIAL_COMPANIES[0]?.id || 'cv-org-9041'
+-  )
+-  useEffect(() => {
+-    if (page && page !== internalTab) {
+-      setInternalTab(page)
+-    }
+-  }, [page, internalTab])
+-
+-    return companies.find((c) => c.id === selectedCompanyId) || companies[0]
+-  const handleCreateCompany = (newCompany) => {
+-    setCompanies((prev) => [newCompany, ...prev])
+-    setSelectedCompanyId(newCompany.id)
+-    if (notify) notify(`Company "${newCompany.name}" added to the local demo session. No backend tenant was provisioned.`)
+-  const handleUpdateCompany = (updatedCompany) => {
+-    setCompanies((prev) =>
+-      prev.map((c) => (c.id === updatedCompany.id ? updatedCompany : c))
+-    )
+-    if (notify) notify(`Organization details for "${updatedCompany.name}" updated.`)
+-  const handleRefresh = () => {
+-    if (notify) notify('Platform state refreshed (local simulation).')
+-  }
+-          {(activeTab === 'sa-dashboard' || activeTab === 'overview') && (
+-              company={selectedCompany}
+--- ADDED (from origin/Dat) ---
++import { platformService } from '../services/platform'
++import { usePlatformCompanies } from '../hooks/usePlatformCompanies'
++export function SystemAdminLayout({ user, page, onNavigate, onLogout, onSignOut, notify, onUserUpdate, service = platformService }) {
++  const [internalTab, setInternalTab] = useState(page || (new URLSearchParams(window.location.search).has('company') ? 'sa-company-overview' : 'sa-dashboard'))
++  const [previousPage, setPreviousPage] = useState(page)
++  if (page !== previousPage) {
++    setPreviousPage(page)
++    if (page) setInternalTab(page)
++  }
++  const activeTab = internalTab
++  const { companies, loading, error, refresh } = usePlatformCompanies(service, user?.id)
++  const [selectedCompanyId, setSelectedCompanyId] = useState(() => new URLSearchParams(window.location.search).get('company'))
++  const [detail, setDetail] = useState(null)
++  const detailGeneration = React.useRef(0)
++  const [detailError, setDetailError] = useState('')
++  const [detailRefresh, setDetailRefresh] = useState(0)
++  useEffect(() => {
++    if (!selectedCompanyId) return undefined
++    const controller = new AbortController()
++    const generation = ++detailGeneration.current
++    service.company(selectedCompanyId, controller.signal).then(record => {
++      if (!controller.signal.aborted && generation === detailGeneration.current) setDetail(record)
++    }).catch(failure => {
++      if (!controller.signal.aborted && generation === detailGeneration.current) setDetailError(failure.message)
++    })
++    return () => controller.abort()
++  }, [selectedCompanyId, service, user?.id, detailRefresh])
++
++    return companies.find((c) => c.id === selectedCompanyId) || (selectedCompanyId ? null : companies[0])
++    const url = new URL(window.location.href)
++    url.searchParams.set('company', company.id)
++    window.history.replaceState({}, '', url)
++    setDetail(null)
++    setDetailError('')
++    setDetailRefresh(value => value + 1)
++  const handleCreateCompany = async (data) => {
++    const saved = await service.create(data)
++    await refresh()
++    handleSelectCompany(saved)
++    notify?.('Đã lưu doanh nghiệp. Lời mời Marketing Manager đang chờ gửi; gửi tại trang chi tiết.')
++    return saved
++  const handleUpdateCompany = async (id, data) => {
++    const saved = await service.update(id, data)
++    setDetail(await service.company(saved.id))
++    await refresh()
++    notify?.('Đã lưu và đọc lại thông tin doanh nghiệp.')
++    return saved
++  const handleRefresh = () => refresh().catch(() => {})
++          service={service}
++          {loading && <p role="status">Đang tải dữ liệu nền tảng…</p>}
++          {error && <div role="alert">{error}<button type="button" onClick={handleRefresh}>Thử lại</button></div>}
++          {!loading && !error && <>
++          {activeTab === 'sa-dashboard' && (
++              externalSearch={globalSearch}
++              externalSearch={globalSearch}
++              company={detail?.id === selectedCompanyId ? detail : null}
++              error={detailError}
++              onRefresh={() => selectedCompany && handleSelectCompany(selectedCompany)}
++              onSendInvitation={id => service.sendInvitation(id).then(async result => { handleSelectCompany(selectedCompany); return result })}
++              onRevokeInvitation={id => service.revokeInvitation(id).then(() => handleSelectCompany(selectedCompany))}
++              onIssueInvitation={email => service.issueInvitation(selectedCompanyId,email).then(() => handleSelectCompany(selectedCompany))}
++          </>}
+
+==================== SystemAdminSidebar.jsx ====================
+Total diff lines: 24, Adds: 2, Dels: 4
+--- DELETED (from HEAD) ---
+-                  if (!isActive) {
+-                    onNavigate(item.id)
+-                  }
+-            Zero Employee PII Exposure active across all tenant clusters.
+--- ADDED (from origin/Dat) ---
++                  onNavigate(item.id)
++            Quản trị metadata và số liệu tổng hợp; không cung cấp danh sách nhân viên.
+
+==================== SettingsPage.jsx ====================
+Total diff lines: 49, Adds: 6, Dels: 3
+--- DELETED (from HEAD) ---
+-          <BusinessProfileTab
+-          />
+-          <AccountSecurityTab
+--- ADDED (from origin/Dat) ---
++import BrandSafetyRules from '@/components/BrandSafetyRules'
++  accountContent,
++          <> <BusinessProfileTab
++          /><BrandSafetyRules key={String(user?.id) + ':' + membership?.workspaceId} scopeKey={/^[0-9a-f-]{36}$/i.test(user?.id || '') && /^[0-9a-f-]{36}$/i.test(membership?.workspaceId || '') ? user.id + ':' + membership.workspaceId : ''} allowEdit={normalizedRole === 'manager'} /></>
++          accountContent || <AccountSecurityTab
++  accountContent: PropTypes.node,
+
+==================== AccountSecurityTab.jsx ====================
+Total diff lines: 379, Adds: 49, Dels: 84
+--- DELETED (from HEAD) ---
+-    user?.user_metadata?.job_title ||
+-    (role === 'manager'
+-      ? 'Senior Marketing Director'
+-      : role === 'leader'
+-      ? 'Growth Marketing Lead'
+-      : role === 'system_admin'
+-      ? 'Root System Administrator'
+-      : 'Senior Content Specialist')
+-    user?.id?.startsWith('mbr-') ||
+-    !user?.aud
+-    setPersonalMsg({ text: t('settings.accountSecurity.undoSuccess'), type: 'info' })
+-      setPersonalMsg({ text: t('settings.accountSecurity.fullNameRequired'), type: 'error' })
+-            text: t('settings.accountSecurity.authErrorPrefix', {
+-              error: authError.message || t('settings.accountSecurity.authErrorDefault')
+-            }),
+-          const { error: pErr } = await supabase
+-          if (pErr) {
+-            profileSyncError = pErr
+-          const fullSuccessMsg = t('settings.accountSecurity.fullSuccess')
+-          const partialMsg = t('settings.accountSecurity.partialWarning', {
+-            error: profileSyncError.message || 'RLS'
+-          })
+-          if (notify) notify(t('settings.accountSecurity.partialNotify'))
+-        const demoMsg = t('settings.accountSecurity.demoSuccess')
+-        text: err.message || t('settings.accountSecurity.personalErrorDefault'),
+-      setPasswordError(t('settings.accountSecurity.currentPasswordRequired'))
+-      setPasswordError(t('settings.accountSecurity.securityStandardError'))
+-      setPasswordError(t('settings.accountSecurity.mismatchError'))
+-      setPasswordError(t('settings.accountSecurity.samePasswordError'))
+-      setPasswordError(t('settings.accountSecurity.demoPasswordUnavailable'))
+-      const { error: signInErr } = await supabase.auth.signInWithPassword({
+-        email: user.email,
+-        password: currentPassword,
+-      })
+-
+-      if (signInErr) {
+-        setPasswordError(t('settings.accountSecurity.wrongCurrentPassword'))
+-        setUpdatingPassword(false)
+-        return
+-      }
+-
+-      // 4. Update password
+-      const { error: updateErr } = await supabase.auth.updateUser({
+-        password: newPassword,
+-      })
+-
+-      if (updateErr) {
+-        setPasswordError(updateErr.message || t('settings.accountSecurity.passwordSystemError'))
+-        setUpdatingPassword(false)
+-        return
+-      }
+-      setPasswordSuccess(t('settings.accountSecurity.changePasswordSuccess'))
+-      if (notify) notify(t('settings.accountSecurity.changePasswordNotify'))
+-      setPasswordError(err.message || t('settings.accountSecurity.passwordSystemError'))
+-                >
+-                  {t('settings.accountSecurity.fullName')}
+-                </label>
+-                    placeholder={t('settings.accountSecurity.fullNamePlaceholder')}
+-                >
+-                  {t('settings.accountSecurity.jobTitle')}
+-                </label>
+-                    required
+-                    placeholder={t('settings.accountSecurity.jobTitlePlaceholder')}
+-                  <span>{t('settings.accountSecurity.email')}</span>
+-                  <span>{t('settings.accountSecurity.role')}</span>
+-              >
+-                {t('settings.accountSecurity.currentPassword')}
+-              </label>
+-                  placeholder={t('settings.accountSecurity.currentPasswordPlaceholder')}
+-              >
+-                {t('settings.accountSecurity.newPassword')}
+-              </label>
+-                  placeholder={t('settings.accountSecurity.newPasswordPlaceholder')}
+-              >
+-                {t('settings.accountSecurity.confirmPassword')}
+-              </label>
+-                  placeholder={t('settings.accountSecurity.confirmPasswordPlaceholder')}
+-                  <span>{t('settings.accountSecurity.passwordMismatch')}</span>
+-              <span className="text-[11px] font-mono uppercase tracking-wider text-[#908fa0] font-semibold">
+-                {t('settings.accountSecurity.standardsTitle')}
+-              </span>
+-                  <span>{t('settings.accountSecurity.ruleMinLength')}</span>
+-                  <span>{t('settings.accountSecurity.ruleUppercase')}</span>
+-                  <span>{t('settings.accountSecurity.ruleSpecialChar')}</span>
+--- ADDED (from origin/Dat) ---
++import { useWorkflowError } from '@/hooks/useWorkflowError'
++import { changeAccountPassword } from '@/services/accountSecurityService'
++  const formatError = useWorkflowError()
++    user?.full_name ||
++    user?.job_title ?? user?.user_metadata?.job_title ?? ''
++    user?.id?.startsWith('mbr-')
++    setPersonalMsg({ text: t('employeeSettings.personalReset'), type: 'info' })
++      setPersonalMsg({ text: t('employeeSettings.nameRequired'), type: 'error' })
++            text: t('employeeSettings.accountError', {message: authError.message || t('employeeSettings.authSaveError')}),
++          const { data: savedProfile, error: pErr } = await supabase
++            .select('id')
++            .maybeSingle()
++          if (pErr || !savedProfile) {
++            profileSyncError = pErr || new Error(t('employeeSettings.profileMissing'))
++          const fullSuccessMsg = t('employeeSettings.personalSaved')
++          const partialMsg = t('employeeSettings.partialError', {message: profileSyncError.message || t('employeeSettings.rlsError')})
++          if (notify) notify(t('employeeSettings.partialNotice'))
++        const demoMsg = t('employeeSettings.demoPersonalSaved')
++        text: err.message || t('employeeSettings.personalSaveError'),
++      setPasswordError(t('employeeSettings.currentPasswordRequired'))
++      setPasswordError(t('employeeSettings.passwordRulesError'))
++      setPasswordError(t('employeeSettings.passwordMismatchError'))
++      setPasswordError(t('employeeSettings.samePasswordError'))
++      setPasswordError(
++        t('employeeSettings.demoPasswordError')
++      )
++      await changeAccountPassword(user.id, currentPassword, newPassword)
++      setPasswordSuccess(t('employeeSettings.passwordSaved'))
++      if (notify) notify(t('employeeSettings.passwordSuccess'))
++      setPasswordError(formatError(err) || t('employeeSettings.passwordSaveError'))
++                >{t('employeeSettings.fullName')}</label>
++                    maxLength={120}
++                    placeholder={t('employeeSettings.fullNamePlaceholder')}
++                >{t('employeeSettings.jobTitle')}</label>
++                    maxLength={120}
++                    placeholder={t('employeeSettings.jobTitlePlaceholder')}
++                  <span>{t('employeeSettings.emailAddress')}</span>
++                  <span>{t('employeeSettings.currentRole')}</span>
++              >{t('employeeSettings.currentPassword')}</label>
++                  placeholder={t('employeeSettings.currentPasswordPlaceholder')}
++              >{t('employeeSettings.newPassword')}</label>
++                  placeholder={t('employeeSettings.newPasswordPlaceholder')}
++              >{t('employeeSettings.confirmPassword')}</label>
++                  placeholder={t('employeeSettings.confirmPasswordPlaceholder')}
++                  <span>{t('employeeSettings.passwordMismatch')}</span>
++              <span className="text-[11px] font-mono uppercase tracking-wider text-[#908fa0] font-semibold">{t('employeeSettings.passwordRequirements')}</span>
++                  <span>{t('employeeSettings.passwordLength')}</span>
++                  <span>{t('employeeSettings.passwordUpper')}</span>
++                  <span>{t('employeeSettings.passwordNumber')}</span>
+
+==================== BusinessProfileTab.jsx ====================
+Total diff lines: 480, Adds: 97, Dels: 121
+--- DELETED (from HEAD) ---
+-import React, { useState, useEffect, useMemo, useCallback } from 'react'
+-  const workspaceName = membership?.workspaceName || draft.business_name || 'CastraVision Workspace'
+-  const loadProfile = useCallback(async () => {
+-    if (!workspaceId) return
+-
+-    setLoading(true)
+-    setFetchError('')
+-    try {
+-      const result = await getBusinessProfile(workspaceId, workspaceName)
+-      if (result?.profile) {
+-        if (onProfileUpdated) {
+-          onProfileUpdated(result.profile)
+-        }
+-      } else {
+-        setIsExistingProfile(false)
+-    } catch (err) {
+-      // In demo mode or offline, fallback to initialProfile
+-      if (initialProfile) {
+-        setDraft(initialProfile)
+-        setOriginalData(initialProfile)
+-        setIsExistingProfile(true)
+-      } else {
+-        setFetchError(err.message || t('settings.businessProfile.errorLoading'))
+-      }
+-    } finally {
+-      setLoading(false)
+-    }
+-  }, [workspaceId, workspaceName, initialProfile, onProfileUpdated, t])
+-
+-  useEffect(() => {
+-    loadProfile()
+-  }, [loadProfile])
+-    if (notify) notify(t('settings.businessProfile.undoToast'))
+-      setValidationError(t('settings.businessProfile.readOnlyWarning'))
+-      setValidationError(t('settings.businessProfile.nameRequired'))
+-      setValidationError(t('settings.businessProfile.industryRequired'))
+-      setValidationError(t('settings.businessProfile.sizeRequired'))
+-      setValidationError(t('settings.businessProfile.targetRequired'))
+-      setValidationError(t('settings.businessProfile.budgetRangeError'))
+-        await saveProfile(draft)
+-        savedResult = draft
+-      setLocalSuccess(t('settings.businessProfile.saveSuccess'))
+-      if (notify) notify(t('settings.businessProfile.saveSuccessNotify'))
+-      setValidationError(saveErr.message || t('settings.businessProfile.saveError'))
+-  const isActionBusy = busy || isSaving || loading
+-                ? t('settings.businessProfile.subtitle')
+-                : t('settings.businessProfile.readOnlySubtitle')}
+-            <span>{t('settings.businessProfile.readOnlyPermission', { role: membership?.role?.toUpperCase() || actorRole?.toUpperCase() })}</span>
+-          <p className="font-semibold text-[#4cd7f6]">{t('settings.businessProfile.rlsNoticeTitle')}</p>
+-          <p className="text-[#c7c4d7]">
+-            {t('settings.businessProfile.rlsNoticeDesc', {
+-              table: 'public.business_profiles',
+-              workspace: workspaceName,
+-            })}
+-            {!canEdit && t('settings.businessProfile.rlsNoticeNoEdit')}
+-          </p>
+-            <span className="font-semibold text-[#4cd7f6]">{t('settings.businessProfile.readOnlyNoticeTitle')}</span>
+-            <span className="text-[#c7c4d7]">
+-              {t('settings.businessProfile.readOnlyNoticeDesc')}
+-            </span>
+-            <span className="font-semibold text-[#ffb4ab]">{t('settings.businessProfile.uninitializedTitle')}</span>
+-                ? t('settings.businessProfile.uninitializedManagerDesc')
+-                : t('settings.businessProfile.uninitializedMemberDesc')}
+-          <span>{validationError || fetchError || error}</span>
+-          <span className="text-sm">{t('settings.businessProfile.loadingFromDb')}</span>
+-          {/* Section 1: Basic Information */}
+-              <h3 className="text-xs font-bold text-[#dfe2f1] uppercase font-mono tracking-wider">
+-                {t('settings.businessProfile.section1')}
+-              </h3>
+-              {/* Business name */}
+-                <label htmlFor="biz-name" className="text-xs font-medium text-[#c7c4d7]">
+-                  {t('settings.businessProfile.companyNameLabel')} <span className="text-[#ffb4ab]">*</span>
+-                  placeholder={t('settings.businessProfile.companyNamePlaceholder')}
+-              {/* Industry */}
+-                <label htmlFor="biz-industry" className="text-xs font-medium text-[#c7c4d7]">
+-                  {t('settings.businessProfile.industryLabel')} <span className="text-[#ffb4ab]">*</span>
+-                  placeholder={t('settings.businessProfile.industryPlaceholder')}
+-              {/* Business size */}
+-                <label htmlFor="biz-size" className="text-xs font-medium text-[#c7c4d7]">
+-                  {t('settings.businessProfile.sizeLabel')} <span className="text-[#ffb4ab]">*</span>
+-                  <option value="">{t('settings.businessProfile.sizeSelectPrompt')}</option>
+-                  {Object.entries(SIZES).map(([val, label]) => (
+-                      {val} ({label})
+-              {/* Target customers */}
+-                <label htmlFor="biz-target" className="text-xs font-medium text-[#c7c4d7]">
+-                  {t('settings.businessProfile.targetLabel')} <span className="text-[#ffb4ab]">*</span>
+-                  placeholder={t('settings.businessProfile.targetPlaceholder')}
+-          {/* Section 2: Goals & Strategy */}
+-              <h3 className="text-xs font-bold text-[#dfe2f1] uppercase font-mono tracking-wider">
+-                {t('settings.businessProfile.section2')}
+-              </h3>
+-              {/* Product / Service */}
+-                <label htmlFor="biz-product" className="text-xs font-medium text-[#c7c4d7]">
+-                  {t('settings.businessProfile.productLabel')}
+-                </label>
+-                  placeholder={t('settings.businessProfile.productPlaceholder')}
+-              {/* Primary goal */}
+-                <label htmlFor="biz-goal" className="text-xs font-medium text-[#c7c4d7]">
+-                  {t('settings.businessProfile.primaryGoalLabel')}
+-                </label>
+-                  placeholder={t('settings.businessProfile.primaryGoalPlaceholder')}
+-              {/* Monthly budget */}
+-                <label htmlFor="biz-budget" className="text-xs font-medium text-[#c7c4d7]">
+-                  {t('settings.businessProfile.monthlyBudgetLabel')}
+-                </label>
+-                  placeholder={t('settings.businessProfile.monthlyBudgetPlaceholder')}
+-              {/* Currency */}
+-                <label htmlFor="biz-currency" className="text-xs font-medium text-[#c7c4d7]">
+-                  {t('settings.businessProfile.currencyLabel')}
+-                </label>
+-                  <option value="VND">VND</option>
+-                  <option value="USD">USD</option>
+-              {/* Preferred channels */}
+-                  <span className="text-xs font-medium text-[#c7c4d7]">
+-                    {t('settings.businessProfile.channelsLabel')}
+-                  </span>
+-                    <span className="text-[10px] text-[#908fa0] italic">{t('settings.businessProfile.readOnlyBadgeShort')}</span>
+-              >
+-                {t('settings.businessProfile.cancelChanges')}
+-              </button>
+-                <span>{isSaving ? t('common.saving') : isExistingProfile ? t('settings.businessProfile.saveProfile') : t('settings.businessProfile.initProfile')}</span>
+--- ADDED (from origin/Dat) ---
++import React, { useState, useEffect, useMemo, useRef, useLayoutEffect } from 'react'
++  const workspaceName = membership?.workspaceName || 'CastraVision Workspace'
++  const context = useRef({ workspaceId, workspaceName, onProfileUpdated })
++  useLayoutEffect(() => {
++    context.current = { workspaceId, workspaceName, onProfileUpdated }
++    return () => { context.current = { workspaceId: null } }
++  }, [workspaceId, workspaceName, onProfileUpdated])
++  const [loadRevision, setLoadRevision] = useState(0)
++  useEffect(() => {
++    let active = true
++    const name = context.current.workspaceName
++    Promise.resolve().then(async () => {
++      if (!active) return
++      setDraft(EMPTY_PROFILE)
++      setOriginalData(EMPTY_PROFILE)
++      setHasChanges(false)
++      setLocalSuccess('')
++      setValidationError('')
++      setFetchError('')
++      if (!workspaceId) { setLoading(false); setFetchError({ key: 'noWorkspace' }); return }
++      setLoading(true)
++      try {
++        const result = await getBusinessProfile(workspaceId, name)
++        if (!active) return
++        if (!result?.profile) throw new Error('PROFILE_UNAVAILABLE')
++        context.current.onProfileUpdated?.(result.profile)
++      } catch (err) {
++        if (active) setFetchError(err.message && err.message !== 'PROFILE_UNAVAILABLE' ? { message: err.message } : { key: 'businessLoadError' })
++      } finally {
++        if (active) setLoading(false)
++    })
++    return () => { active = false }
++  }, [workspaceId, loadRevision])
++    if (notify) notify(t('employeeSettings.businessReset'))
++    if (isSaving || busy || loading || fetchError) return
++      setValidationError(t('employeeSettings.businessReadOnlyError'))
++      setValidationError(t('employeeSettings.businessNameRequired'))
++      setValidationError(t('employeeSettings.industryRequired'))
++      setValidationError(t('employeeSettings.sizeRequired'))
++      setValidationError(t('employeeSettings.customerRequired'))
++      setValidationError(t('employeeSettings.budgetRange'))
++    const savingWorkspace = workspaceId
++        savedResult = await saveProfile(draft)
++        if (!savedResult) throw new Error(t('employeeSettings.saveUnconfirmed'))
++      if (context.current.workspaceId !== savingWorkspace) return
++      setLocalSuccess(t('employeeSettings.businessSaved'))
++      if (notify) notify(t('employeeSettings.businessSuccess'))
++      if (context.current.workspaceId === savingWorkspace) setValidationError(saveErr.message || t('employeeSettings.businessSaveError'))
++  const isActionBusy = busy || isSaving || loading || Boolean(fetchError)
++                ? t('employeeSettings.profileSubtitle')
++                : t('employeeSettings.profileReadOnlySubtitle')}
++            <span>{t('employeeSettings.viewPermission', {role: membership?.role?.toUpperCase() || actorRole?.toUpperCase()})}</span>
++          <p>{t('employeeSettings.profileScope')}</p>
++            <span className="font-semibold text-[#4cd7f6]">{t('employeeSettings.readOnlyMode')}</span>
++            <span className="text-[#c7c4d7]">{t('employeeSettings.profileReadOnlyNotice')}</span>
++            <span className="font-semibold text-[#ffb4ab]">{t('employeeSettings.profileUninitialized')}</span>
++                ? t('employeeSettings.profileInitializeHelp')
++                : t('employeeSettings.profileContactHelp')}
++          <span>{validationError || (fetchError && (fetchError.key ? t('employeeSettings.' + fetchError.key) : fetchError.message)) || error}</span>
++          {fetchError && <button type="button" onClick={() => setLoadRevision(n => n + 1)}>{t('employeeFlow.retry')}</button>}
++          <span className="text-sm">{t('employeeSettings.profileLoading')}</span>
++          {/* Section 1: Thông tin cơ bản */}
++              <h3 className="text-xs font-bold text-[#dfe2f1] uppercase font-mono tracking-wider">{t('employeeSettings.businessSection')}</h3>
++              {/* Tên doanh nghiệp */}
++                <label htmlFor="biz-name" className="text-xs font-medium text-[#c7c4d7]">{t('employeeSettings.companyName')}<span className="text-[#ffb4ab]">*</span>
++                  placeholder={t('employeeSettings.companyNamePlaceholder')}
++              {/* Ngành hàng */}
++                <label htmlFor="biz-industry" className="text-xs font-medium text-[#c7c4d7]">{t('employeeSettings.industry')}<span className="text-[#ffb4ab]">*</span>
++                  placeholder={t('employeeSettings.industryPlaceholder')}
++              {/* Quy mô doanh nghiệp */}
++                <label htmlFor="biz-size" className="text-xs font-medium text-[#c7c4d7]">{t('employeeSettings.companySize')}<span className="text-[#ffb4ab]">*</span>
++                  <option value="">{t('employeeSettings.chooseSize')}</option>
++                  {Object.keys(SIZES).map(val => (
++                      {t('employeeSettings.size.' + val)}
++              {/* Khách hàng mục tiêu */}
++                <label htmlFor="biz-target" className="text-xs font-medium text-[#c7c4d7]">{t('employeeSettings.customers')}<span className="text-[#ffb4ab]">*</span>
++                  placeholder={t('employeeSettings.customersPlaceholder')}
++          {/* Section 2: Mục tiêu & Chiến lược */}
++              <h3 className="text-xs font-bold text-[#dfe2f1] uppercase font-mono tracking-wider">{t('employeeSettings.goalsSection')}</h3>
++              {/* Sản phẩm / Dịch vụ */}
++                <label htmlFor="biz-product" className="text-xs font-medium text-[#c7c4d7]">{t('employeeSettings.product')}</label>
++                  placeholder={t('employeeSettings.productPlaceholder')}
++              {/* Mục tiêu chính */}
++                <label htmlFor="biz-goal" className="text-xs font-medium text-[#c7c4d7]">{t('employeeSettings.goal')}</label>
++                  placeholder={t('employeeSettings.goalPlaceholder')}
++              {/* Ngân sách hàng tháng */}
++                <label htmlFor="biz-budget" className="text-xs font-medium text-[#c7c4d7]">{t('employeeSettings.monthlyBudget')}</label>
++                  placeholder={t('employeeSettings.budgetPlaceholder')}
++              {/* Đơn vị tiền */}
++                <label htmlFor="biz-currency" className="text-xs font-medium text-[#c7c4d7]">{t('employeeSettings.currency')}</label>
++                  <option value="VND">{t('employeeSettings.vnd')}</option>
++                  <option value="USD">{t('employeeSettings.usd')}</option>
++              {/* Kênh tiếp thị ưu tiên */}
++                  <span className="text-xs font-medium text-[#c7c4d7]">{t('employeeSettings.preferredChannels')}</span>
++                    <span className="text-[10px] text-[#908fa0] italic">{t('employeeSettings.readOnly')}</span>
++              >{t('employeeSettings.cancelChanges')}</button>
++                <span>{isSaving ? t('employeeSettings.saving') : isExistingProfile ? t('employeeSettings.saveProfile') : t('employeeSettings.initProfile')}</span>
+
+==================== NotificationPreferencesTab.jsx ====================
+Total diff lines: 275, Adds: 34, Dels: 83
+--- DELETED (from HEAD) ---
+-        text: t('settings.notificationPreferences.identitySaveError'),
+-      const successMsg = t('settings.notificationPreferences.saveSuccessLocal')
+-        text: t('settings.notificationPreferences.saveErrorLocal'),
+-    setPreferences(DEFAULT_PREFERENCES)
+-        // Ignore
+-    const resetMsg = t('settings.notificationPreferences.resetSuccess')
+-              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#ffb4ab]/15 text-[#ffb4ab] border border-[#ffb4ab]/30">
+-                {t('settings.notificationPreferences.unsavedBadge')}
+-              </span>
+-          <span>
+-            {t('settings.notificationPreferences.identityWarning')}
+-          </span>
+-            <h3 className="text-xs font-bold text-[#dfe2f1] uppercase font-mono tracking-wider">
+-              {t('settings.notificationPreferences.groupCampaign')}
+-            </h3>
+-                <p className="text-sm font-medium text-[#dfe2f1]">
+-                  {t('settings.notificationPreferences.campaignPerformance')}
+-                </p>
+-                <p className="text-xs text-[#c7c4d7]">
+-                  {t('settings.notificationPreferences.campaignPerformanceDesc')}
+-                </p>
+-                <p className="text-sm font-medium text-[#dfe2f1]">
+-                  {t('settings.notificationPreferences.campaignStatus')}
+-                </p>
+-                <p className="text-xs text-[#c7c4d7]">
+-                  {t('settings.notificationPreferences.campaignStatusDesc')}
+-                </p>
+-            <h3 className="text-xs font-bold text-[#dfe2f1] uppercase font-mono tracking-wider">
+-              {t('settings.notificationPreferences.groupApprovals')}
+-            </h3>
+-                <p className="text-sm font-medium text-[#dfe2f1]">
+-                  {t('settings.notificationPreferences.approvalPending')}
+-                </p>
+-                <p className="text-xs text-[#c7c4d7]">
+-                  {t('settings.notificationPreferences.approvalPendingDesc')}
+-                </p>
+-                <p className="text-sm font-medium text-[#dfe2f1]">
+-                  {t('settings.notificationPreferences.approvalRevision')}
+-                </p>
+-                <p className="text-xs text-[#c7c4d7]">
+-                  {t('settings.notificationPreferences.approvalRevisionDesc')}
+-                </p>
+-                <p className="text-sm font-medium text-[#dfe2f1]">
+-                  {t('settings.notificationPreferences.approvalResults')}
+-                </p>
+-                <p className="text-xs text-[#c7c4d7]">
+-                  {t('settings.notificationPreferences.approvalResultsDesc')}
+-                </p>
+-            <h3 className="text-xs font-bold text-[#dfe2f1] uppercase font-mono tracking-wider">
+-              {t('settings.notificationPreferences.groupBudget')}
+-            </h3>
+-                <p className="text-sm font-medium text-[#dfe2f1]">
+-                  {t('settings.notificationPreferences.budgetDeviation')}
+-                </p>
+-                <p className="text-xs text-[#c7c4d7]">
+-                  {t('settings.notificationPreferences.budgetDeviationDesc')}
+-                </p>
+-                <p className="text-sm font-medium text-[#dfe2f1]">
+-                  {t('settings.notificationPreferences.budgetUsage')}
+-                </p>
+-                <p className="text-xs text-[#c7c4d7]">
+-                  {t('settings.notificationPreferences.budgetUsageDesc')}
+-                </p>
+-            <h3 className="text-xs font-bold text-[#dfe2f1] uppercase font-mono tracking-wider">
+-              {t('settings.notificationPreferences.groupGeneral')}
+-            </h3>
+-                <p className="text-sm font-medium text-[#dfe2f1]">
+-                  {t('settings.notificationPreferences.generalAnnouncements')}
+-                </p>
+-                <p className="text-xs text-[#c7c4d7]">
+-                  {t('settings.notificationPreferences.generalAnnouncementsDesc')}
+-                </p>
+-                <p className="text-sm font-medium text-[#dfe2f1]">
+-                  {t('settings.notificationPreferences.generalProductUpdates')}
+-                </p>
+-                <p className="text-xs text-[#c7c4d7]">
+-                  {t('settings.notificationPreferences.generalProductUpdatesDesc')}
+-                </p>
+-          <span>
+-            {t('settings.notificationPreferences.footerStorageNote')}
+-          </span>
+-            <span>{t('common.reset')}</span>
+-            <span>{t('settings.notificationPreferences.savePreferences')}</span>
+--- ADDED (from origin/Dat) ---
++        text: t('employeeSettings.prefsNoIdentity'),
++      const successMsg = t('employeeSettings.prefsSaved')
++        text: t('employeeSettings.prefsSaveError'),
++        setFeedback({ text: t('employeeSettings.prefsResetError'), type: 'error' })
++        return
++    setPreferences(DEFAULT_PREFERENCES)
++    const resetMsg = t('employeeSettings.prefsReset')
++              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#ffb4ab]/15 text-[#ffb4ab] border border-[#ffb4ab]/30">{t('employeeSettings.unsaved')}</span>
++          <span>{t('employeeSettings.prefsLogin')}</span>
++            <h3 className="text-xs font-bold text-[#dfe2f1] uppercase font-mono tracking-wider">{t('employeeSettings.campaignNotifications')}</h3>
++                <p className="text-sm font-medium text-[#dfe2f1]">{t('employeeSettings.campaignPerformance')}</p>
++                <p className="text-xs text-[#c7c4d7]">{t('employeeSettings.campaignPerformanceDescription')}</p>
++                <p className="text-sm font-medium text-[#dfe2f1]">{t('employeeSettings.campaignStatus')}</p>
++                <p className="text-xs text-[#c7c4d7]">{t('employeeSettings.campaignStatusDescription')}</p>
++            <h3 className="text-xs font-bold text-[#dfe2f1] uppercase font-mono tracking-wider">{t('employeeSettings.approvalNotifications')}</h3>
++                <p className="text-sm font-medium text-[#dfe2f1]">{t('employeeSettings.pendingContent')}</p>
++                <p className="text-xs text-[#c7c4d7]">{t('employeeSettings.pendingContentDescription')}</p>
++                <p className="text-sm font-medium text-[#dfe2f1]">{t('employeeSettings.revisionContent')}</p>
++                <p className="text-xs text-[#c7c4d7]">{t('employeeSettings.revisionContentDescription')}</p>
++                <p className="text-sm font-medium text-[#dfe2f1]">{t('employeeSettings.approvalResult')}</p>
++                <p className="text-xs text-[#c7c4d7]">{t('employeeSettings.approvalResultDescription')}</p>
++            <h3 className="text-xs font-bold text-[#dfe2f1] uppercase font-mono tracking-wider">{t('employeeSettings.budgetNotifications')}</h3>
++                <p className="text-sm font-medium text-[#dfe2f1]">{t('employeeSettings.budgetDeviation')}</p>
++                <p className="text-xs text-[#c7c4d7]">{t('employeeSettings.budgetDeviationDescription')}</p>
++                <p className="text-sm font-medium text-[#dfe2f1]">{t('employeeSettings.budgetUsage')}</p>
++                <p className="text-xs text-[#c7c4d7]">{t('employeeSettings.budgetUsageDescription')}</p>
++            <h3 className="text-xs font-bold text-[#dfe2f1] uppercase font-mono tracking-wider">{t('employeeSettings.generalNotifications')}</h3>
++                <p className="text-sm font-medium text-[#dfe2f1]">{t('employeeSettings.workspaceAnnouncements')}</p>
++                <p className="text-xs text-[#c7c4d7]">{t('employeeSettings.workspaceAnnouncementsDescription')}</p>
++                <p className="text-sm font-medium text-[#dfe2f1]">{t('employeeSettings.productUpdates')}</p>
++                <p className="text-xs text-[#c7c4d7]">{t('employeeSettings.productUpdatesDescription')}</p>
++          <span>{t('employeeSettings.prefsScope')}</span>
++            <span>Đặt lại</span>
++            <span>{t('employeeSettings.savePrefs')}</span>

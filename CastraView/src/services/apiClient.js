@@ -26,7 +26,7 @@ export function createApiClient({ getSession, getWorkspaceId, fetchImpl = fetch,
     if (!response.ok) {
       if (response.status === 401) onUnauthorized?.()
       throw Object.assign(new Error(payload.error?.message || `Yêu cầu thất bại (${response.status}).`), {
-        status: response.status, code: payload.error?.code,
+        status: response.status, code: payload.error?.code, details: payload.error?.details,
       })
     }
     return payload

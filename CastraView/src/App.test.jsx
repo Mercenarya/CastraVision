@@ -93,14 +93,14 @@ describe('ImportScreen', () => {
     await user.selectOptions(await screen.findByRole('combobox', { name: 'Chiến dịch' }), 'qa-campaign')
 
     await user.upload(container.querySelector('input[type=file]'), new File(['channel,period\nMeta,2026-09'], 'campaign.csv', { type: 'text/csv' }))
-    const commit = await screen.findByRole('button', { name: /Import Data/ })
+    const commit = await screen.findByRole('button', { name: /Nhập dữ liệu/i })
     expect(commit).toBeEnabled()
     expect(onImported).not.toHaveBeenCalled()
     await user.click(commit)
 
-    await screen.findByRole('heading', { name: 'Drag & drop file here' })
+    await screen.findByRole('heading', { name: /Kéo.*thả/ })
     expect(onImported).toHaveBeenCalledOnce()
-    expect(notify).toHaveBeenCalledWith('9 records imported successfully.')
+    expect(notify).toHaveBeenCalledWith('Đã nhập thành công 9 bản ghi dữ liệu.')
     expect(api).toHaveBeenLastCalledWith('campaign-imports/upload/', expect.objectContaining({ method: 'POST' }))
   })
 })

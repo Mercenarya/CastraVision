@@ -1,0 +1,4 @@
+# Generated documents must remain byte-for-byte binary artifacts.
+*.pdf binary
+*.docx binary
+*.zip binary

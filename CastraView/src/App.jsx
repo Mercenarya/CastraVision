@@ -17,6 +17,7 @@ import { AuthProvider } from './auth/AuthProvider'
 import { useAuth } from './auth/AuthContext'
 import { api } from './services/api'
 import { LanguageProvider } from './contexts/LanguageContext'
+import { useLanguage } from './hooks/useLanguage'
 import SettingsPage from './pages/SettingsPage'
 import LiveManagerReports from './pages/LiveManagerReports'
 import LiveManagerCompetitors from './pages/LiveManagerCompetitors'
@@ -55,6 +56,7 @@ function Notice({ kind = 'error', children }) { return <div className={`notice $
 function ChannelPicker({ channels, toggle }) { return <div className="channel-grid">{CHANNELS.map((channel) => <button type="button" key={channel} className={`channel-card ${channels.includes(channel) ? 'selected' : ''}`} onClick={() => toggle(channel)}><span className="channel-glyph">{channel === 'Meta' ? '∞' : channel === 'TikTok' ? '♪' : 'G'}</span><strong>{channel}</strong><span className="check-box">{channels.includes(channel) ? '✓' : ''}</span></button>)}</div> }
 
 export function ImportScreen({ imports, onImported, notify }) {
+  const { t, isVietnamese } = useLanguage()
   const [campaignId, setCampaignId] = useState('')
   const [file, setFile] = useState(null)
   const [preview, setPreview] = useState(null)
@@ -87,7 +89,7 @@ export function ImportScreen({ imports, onImported, notify }) {
       body.append('campaign_id', campaignId)
       const data = await api('campaign-imports/upload/', { method: 'POST', body })
       await onImported()
-      notify(`${data.row_count} records imported successfully.`)
+      notify(isVietnamese ? `Đã nhập thành công ${data.row_count} bản ghi dữ liệu.` : `${data.row_count} records imported successfully.`)
       setFile(null)
       setPreview(null)
       if (input.current) input.current.value = ''
@@ -109,9 +111,9 @@ export function ImportScreen({ imports, onImported, notify }) {
     <div className="flex-1 bg-[#0f131d] overflow-y-auto p-6 md:p-8 min-h-[calc(100vh-64px)] text-[#dfe2f1] font-sans">
       <div className="max-w-[1360px] w-full mx-auto space-y-6 pb-12">
         <Heading
-          eyebrow="DATA INGESTION HUB"
-          title="Campaign Data Import"
-          subtitle="Upload historical campaign performance data to enrich AI strategy blueprints."
+          eyebrow={t('campaignImport.eyebrow')}
+          title={t('campaignImport.title')}
+          subtitle={t('campaignImport.subtitle')}
         />
         <WorkflowCampaignSelect value={campaignId} onChange={setCampaignId} />
         <div
@@ -123,26 +125,26 @@ export function ImportScreen({ imports, onImported, notify }) {
           }}
         >
           <div className="upload-icon">⇧</div>
-          <h2>Drag &amp; drop file here</h2>
-          <p>or browse from your device</p>
-          <span className="upload-separator">OR</span>
+          <h2>{t('campaignImport.dragDropTitle')}</h2>
+          <p>{t('campaignImport.dragDropSubtitle')}</p>
+          <span className="upload-separator">{isVietnamese ? 'HOẶC' : 'OR'}</span>
           <button className="button primary" type="button" onClick={() => input.current?.click()} disabled={busy}>
-            ⇧ Select CSV / Excel File
+            {t('campaignImport.selectFileButton')}
           </button>
           <input className="sr-only" ref={input} type="file" accept=".csv,.xlsx" onChange={(e) => stage(e.target.files[0])} />
-          <small>Max 5 MB · CSV UTF-8 or XLSX</small>
+          <small>{t('campaignImport.maxSize')}</small>
           <button type="button" className="inline-link" onClick={downloadSample}>
-            ↓ Download Sample CSV
+            {t('campaignImport.downloadSample')}
           </button>
         </div>
         {file && (
           <div className="file-card card">
             <div className="file-success">✓</div>
             <div className="file-info">
-              <span className="mini-label">SELECTED FILE · {(file.size / 1024 / 1024).toFixed(2)} MB</span>
+              <span className="mini-label">{t('campaignImport.selectedFile')} · {(file.size / 1024 / 1024).toFixed(2)} MB</span>
               <strong>{file.name}</strong>
               <small>
-                {busy ? 'Validating…' : preview ? `${preview.row_count} valid rows · ${preview.error_count} errors` : 'Unverified'}
+                {busy ? t('campaignImport.validating') : preview ? t('campaignImport.validationSummary', { rowCount: preview.row_count, errorCount: preview.error_count }) : (isVietnamese ? 'Chưa xác thực' : 'Unverified')}
               </small>
             </div>
             <div className="file-actions">
@@ -155,7 +157,7 @@ export function ImportScreen({ imports, onImported, notify }) {
                   setError('')
                 }}
               >
-                Remove
+                {isVietnamese ? 'Gỡ bỏ' : 'Remove'}
               </button>
               <button
                 className="button primary"
@@ -163,7 +165,7 @@ export function ImportScreen({ imports, onImported, notify }) {
                 disabled={busy || !campaignId || !preview || preview.error_count > 0 || preview.row_count === 0}
                 onClick={commit}
               >
-                Import Data →
+                {t('campaignImport.importButton')}
               </button>
             </div>
           </div>
@@ -171,20 +173,20 @@ export function ImportScreen({ imports, onImported, notify }) {
         {error && <Notice>{error}</Notice>}
         {preview?.errors?.length > 0 && (
           <div className="card validation-card">
-            <h3>Resolve {preview.error_count} error(s) before importing</h3>
+            <h3>{t('campaignImport.resolveErrorsTitle', { errorCount: preview.error_count })}</h3>
             {preview.errors.map((item) => (
-              <p key={item.row}>Row {item.row}: {item.message}</p>
+              <p key={item.row}>{isVietnamese ? `Hàng ${item.row}: ${item.message}` : `Row ${item.row}: ${item.message}`}</p>
             ))}
           </div>
         )}
         {preview?.preview?.length > 0 && (
           <div className="card preview-card">
-            <h3>Standardized Data Preview</h3>
+            <h3>{t('campaignImport.standardizedPreview')}</h3>
             <div className="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    {['Channel', 'Period', 'Spend', 'Clicks', 'Impressions', 'Conversions', 'Revenue'].map((value) => (
+                    {[isVietnamese ? 'Kênh' : 'Channel', isVietnamese ? 'Kỳ' : 'Period', isVietnamese ? 'Chi phí' : 'Spend', isVietnamese ? 'Lượt nhấp' : 'Clicks', isVietnamese ? 'Lượt hiển thị' : 'Impressions', isVietnamese ? 'Chuyển đổi' : 'Conversions', isVietnamese ? 'Doanh thu' : 'Revenue'].map((value) => (
                       <th key={value}>{value}</th>
                     ))}
                   </tr>
@@ -194,11 +196,11 @@ export function ImportScreen({ imports, onImported, notify }) {
                     <tr key={index}>
                       <td>{row.channel}</td>
                       <td>{row.period}</td>
-                      <td>{Number(row.spend).toLocaleString('en-US')}</td>
+                      <td>{Number(row.spend).toLocaleString(isVietnamese ? 'vi-VN' : 'en-US')}</td>
                       <td>{row.clicks}</td>
                       <td>{row.impressions}</td>
                       <td>{row.conversions}</td>
-                      <td>{Number(row.revenue).toLocaleString('en-US')}</td>
+                      <td>{Number(row.revenue).toLocaleString(isVietnamese ? 'vi-VN' : 'en-US')}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -209,27 +211,27 @@ export function ImportScreen({ imports, onImported, notify }) {
         <div className="benefit-grid">
           <div className="card">
             <b>▣</b>
-            <strong>Standardized Formatting</strong>
-            <p>Automatically maps spend, clicks, impressions, and conversions.</p>
+            <strong>{t('campaignImport.benefits.formatting')}</strong>
+            <p>{t('campaignImport.benefits.formattingDesc')}</p>
           </div>
           <div className="card">
             <b>♢</b>
-            <strong>Automated Verification</strong>
-            <p>Flags missing columns, negative numbers, and invalid rows prior to ingestion.</p>
+            <strong>{t('campaignImport.benefits.verification')}</strong>
+            <p>{t('campaignImport.benefits.verificationDesc')}</p>
           </div>
           <div className="card">
             <b>ϟ</b>
-            <strong>Strategic Analytics</strong>
-            <p>Ingested performance metrics feed directly into the AI strategy engine.</p>
+            <strong>{t('campaignImport.benefits.analytics')}</strong>
+            <p>{t('campaignImport.benefits.analyticsDesc')}</p>
           </div>
         </div>
         {imports.length > 0 && (
           <div className="card import-history">
-            <h3>Recent Ingestions</h3>
+            <h3>{t('campaignImport.recentIngestions')}</h3>
             {imports.map((item) => (
               <div key={item.id}>
                 <span>{item.filename}</span>
-                <small>{item.row_count} rows · {new Date(item.created_at).toLocaleDateString('en-US')}</small>
+                <small>{item.row_count} {isVietnamese ? 'dòng' : 'rows'} · {new Date(item.created_at).toLocaleDateString(isVietnamese ? 'vi-VN' : 'en-US')}</small>
               </div>
             ))}
           </div>

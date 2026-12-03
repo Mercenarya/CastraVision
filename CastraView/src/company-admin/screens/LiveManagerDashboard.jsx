@@ -39,12 +39,17 @@ export default function LiveManagerDashboard({ query, membership, user, onNaviga
           <div>
             <h2 className="text-xl font-semibold">Tích hợp dữ liệu Meta Marketing API</h2>
             <p className="text-sm text-muted-foreground mt-0.5">
-              Xem trạng thái kết nối quảng cáo của doanh nghiệp. Cần xác minh kết nối riêng trước khi đồng bộ dữ liệu Meta.
+              Phân cấp: Chiến dịch → Nhóm quảng cáo → Quảng cáo & Sản phẩm (kết nối Datasources/facebookAgent và .env).
             </p>
           </div>
-          <Button variant="outline" className="gap-2 text-info" onClick={() => setShowMetaModal(true)}>
-            <Layers className="h-4 w-4" /> Mở phân cấp Meta Ads
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button className="gap-2" onClick={() => onNavigate('meta-ads')}>
+              Quản lý chiến dịch & QC
+            </Button>
+            <Button variant="outline" className="gap-2 text-info" onClick={() => setShowMetaModal(true)}>
+              <Layers className="h-4 w-4" /> Mở phân cấp Meta Ads
+            </Button>
+          </div>
         </div>
       </article>
 

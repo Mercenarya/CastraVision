@@ -187,6 +187,9 @@ def _normalise_rows(rows):
         raise ValueError(f"Mỗi lần chỉ được nhập tối đa {MAX_ROWS:,} dòng.")
 
     headers = {str(key).strip().lower().replace(" ", "_"): key for key in rows[0]}
+    allowed_headers = set().union(*ALIASES.values())
+    if any(header not in allowed_headers for header in headers):
+        raise ValueError("Tệp có cột chưa được hỗ trợ. Chỉ dùng các cột trong mẫu CSV/XLSX.")
     mapping = {
         field: next((headers[alias] for alias in aliases if alias in headers), None)
         for field, aliases in ALIASES.items()
@@ -224,7 +227,8 @@ def _normalise_rows(rows):
                 }
             )
         except (TypeError, ValueError) as exc:
-            errors.append({"row": index, "message": str(exc)})
+            column = next((name for name in ALIASES if str(exc).startswith(name)), None)
+            errors.append({"row": index, "column": column, "message": str(exc)})
     return normalized, errors
 
 

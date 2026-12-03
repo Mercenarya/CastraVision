@@ -1,0 +1,307 @@
+[
+  [
+    "is_workspace_member",
+    "ws_id uuid",
+    "20261004083830_init_schema.sql"
+  ],
+  [
+    "is_workspace_member",
+    "ws_id uuid",
+    "20261005020000_harden_rls_policies.sql"
+  ],
+  [
+    "workspace_role",
+    "ws_id uuid",
+    "20261006010000_supabase_auth_role_policies.sql"
+  ],
+  [
+    "has_workspace_role",
+    "ws_id uuid,   allowed_roles public.workspace_role[]",
+    "20261006010000_supabase_auth_role_policies.sql"
+  ],
+  [
+    "create_workspace_with_admin",
+    "workspace_name text",
+    "20261006010000_supabase_auth_role_policies.sql"
+  ],
+  [
+    "protect_workspace_admin",
+    "",
+    "20261006010000_supabase_auth_role_policies.sql"
+  ],
+  [
+    "validate_workspace_reference",
+    "",
+    "20261006010000_supabase_auth_role_policies.sql"
+  ],
+  [
+    "match_strategy_context",
+    "query_embedding vector(1536",
+    "20261006010000_supabase_auth_role_policies.sql"
+  ],
+  [
+    "is_workspace_member",
+    "ws_id uuid",
+    "20261013041250_rls_helpers_and_onboarding_rpc.sql"
+  ],
+  [
+    "workspace_role",
+    "ws_id uuid",
+    "20261013041250_rls_helpers_and_onboarding_rpc.sql"
+  ],
+  [
+    "has_workspace_role",
+    "ws_id uuid,   allowed_roles public.workspace_role[]",
+    "20261013041250_rls_helpers_and_onboarding_rpc.sql"
+  ],
+  [
+    "create_workspace_with_admin",
+    "workspace_name text",
+    "20261013041250_rls_helpers_and_onboarding_rpc.sql"
+  ],
+  [
+    "protect_workspace_admin",
+    "",
+    "20261013041254_last_admin_protection.sql"
+  ],
+  [
+    "handle_new_auth_user",
+    "",
+    "20261015090000_auth_profile_and_input_integrity.sql"
+  ],
+  [
+    "set_updated_at",
+    "",
+    "20261015090000_auth_profile_and_input_integrity.sql"
+  ],
+  [
+    "match_strategy_context",
+    "query_embedding vector(1536",
+    "20261015090000_auth_profile_and_input_integrity.sql"
+  ],
+  [
+    "admin_workspace_overview",
+    "",
+    "20261016090000_admin_multi_workspace_privacy.sql"
+  ],
+  [
+    "validate_workspace_reference",
+    "",
+    "20261017090000_fix_workspace_reference_trigger.sql"
+  ],
+  [
+    "audit_row_change",
+    "",
+    "20261021042614_audit_log_triggers.sql"
+  ],
+  [
+    "attach_audit_trigger",
+    "target regclass",
+    "20261021042614_audit_log_triggers.sql"
+  ],
+  [
+    "prevent_audit_log_mutation",
+    "",
+    "20261021042614_audit_log_triggers.sql"
+  ],
+  [
+    "membership_onboarding_state",
+    "",
+    "20261117063244_membership_join_schema.sql"
+  ],
+  [
+    "membership_company_directory",
+    "p_search text default '',p_limit int default 20,p_offset int default 0",
+    "20261117063244_membership_join_schema.sql"
+  ],
+  [
+    "membership_invite",
+    "p_workspace_id uuid,p_email text,p_role text default 'member',p_team_id uuid default null",
+    "20261117063248_membership_join_workflows.sql"
+  ],
+  [
+    "membership_revoke_invitation",
+    "p_workspace_id uuid,p_invitation_id uuid",
+    "20261117063248_membership_join_workflows.sql"
+  ],
+  [
+    "membership_my_invitations",
+    "p_limit int default 20,p_offset int default 0",
+    "20261117063248_membership_join_workflows.sql"
+  ],
+  [
+    "membership_accept_invitation",
+    "p_invitation_id uuid",
+    "20261117063248_membership_join_workflows.sql"
+  ],
+  [
+    "membership_claim_delivery",
+    "p_workspace_id uuid,p_invitation_id uuid",
+    "20261117063248_membership_join_workflows.sql"
+  ],
+  [
+    "membership_record_delivery",
+    "p_invitation_id uuid,p_attempt_id uuid,p_succeeded boolean",
+    "20261117063248_membership_join_workflows.sql"
+  ],
+  [
+    "membership_personnel",
+    "p_workspace_id uuid,p_tab text default 'members',p_search text default '',p_role text default '',p_status text default '',p_team_id uuid default null,p_sort text default 'newest',p_limit int default 20,p_offset int default 0",
+    "20261117063248_membership_join_workflows.sql"
+  ],
+  [
+    "membership_update_member",
+    "p_workspace_id uuid,p_user_id uuid,p_role text,p_team_ids uuid[] default '{}'",
+    "20261117063248_membership_join_workflows.sql"
+  ],
+  [
+    "membership_remove_member",
+    "p_workspace_id uuid,p_user_id uuid",
+    "20261117063248_membership_join_workflows.sql"
+  ],
+  [
+    "membership_get_recruitment",
+    "p_workspace_id uuid",
+    "20261117063248_membership_join_workflows.sql"
+  ],
+  [
+    "membership_set_recruitment",
+    "p_workspace_id uuid,p_accepting boolean,p_description text",
+    "20261117063248_membership_join_workflows.sql"
+  ],
+  [
+    "membership_teams",
+    "p_workspace_id uuid",
+    "20261117063248_membership_join_workflows.sql"
+  ],
+  [
+    "membership_create_team",
+    "p_workspace_id uuid,p_name text",
+    "20261117063248_membership_join_workflows.sql"
+  ],
+  [
+    "membership_my_requests",
+    "p_limit int default 20,p_offset int default 0",
+    "20261117063248_membership_join_workflows.sql"
+  ],
+  [
+    "membership_request_join",
+    "p_workspace_id uuid,p_message text default ''",
+    "20261117063248_membership_join_workflows.sql"
+  ],
+  [
+    "membership_cancel_request",
+    "p_request_id uuid",
+    "20261117063248_membership_join_workflows.sql"
+  ],
+  [
+    "membership_review_request",
+    "p_workspace_id uuid,p_request_id uuid,p_decision text,p_team_id uuid default null,p_reason text default ''",
+    "20261117063248_membership_join_workflows.sql"
+  ],
+  [
+    "membership_list_notifications",
+    "p_unread_only boolean default false,p_limit int default 20,p_offset int default 0",
+    "20261117063248_membership_join_workflows.sql"
+  ],
+  [
+    "membership_read_notification",
+    "p_notification_id uuid",
+    "20261117063248_membership_join_workflows.sql"
+  ],
+  [
+    "leader_workflow",
+    "p_workspace_id uuid,p_command text,p_data jsonb default '{}'",
+    "20261118092000_leader_workflow_rpc.sql"
+  ],
+  [
+    "validate_workspace_reference",
+    "",
+    "20261118103827_leader_hosted_baseline_compatibility.sql"
+  ],
+  [
+    "audit_row_change",
+    "",
+    "20261118103827_leader_hosted_baseline_compatibility.sql"
+  ],
+  [
+    "attach_audit_trigger",
+    "target regclass",
+    "20261118103827_leader_hosted_baseline_compatibility.sql"
+  ],
+  [
+    "prevent_audit_log_mutation",
+    "",
+    "20261118103827_leader_hosted_baseline_compatibility.sql"
+  ],
+  [
+    "membership_manager_tools_ready",
+    "p_workspace_id uuid",
+    "20261118195135_marketing_manager_report_files.sql"
+  ],
+  [
+    "platform_directory",
+    "",
+    "20261119204654_platform_registry_and_manager_invitations.sql"
+  ],
+  [
+    "platform_company",
+    "p_id uuid",
+    "20261119204654_platform_registry_and_manager_invitations.sql"
+  ],
+  [
+    "platform_create",
+    "p_data jsonb",
+    "20261119204654_platform_registry_and_manager_invitations.sql"
+  ],
+  [
+    "platform_update",
+    "p_id uuid,p_version int,p_data jsonb",
+    "20261119204654_platform_registry_and_manager_invitations.sql"
+  ],
+  [
+    "platform_notifications",
+    "p_read_id uuid default null",
+    "20261119204654_platform_registry_and_manager_invitations.sql"
+  ],
+  [
+    "platform_workspace_access",
+    "p_id uuid",
+    "20261119205026_platform_tenant_suspension_and_delivery.sql"
+  ],
+  [
+    "platform_invitation_action",
+    "p_id uuid,p_action text",
+    "20261119205026_platform_tenant_suspension_and_delivery.sql"
+  ],
+  [
+    "platform_record_delivery",
+    "p_id uuid,p_attempt uuid,p_succeeded boolean",
+    "20261119205026_platform_tenant_suspension_and_delivery.sql"
+  ],
+  [
+    "platform_my_manager_invitations",
+    "",
+    "20261119205026_platform_tenant_suspension_and_delivery.sql"
+  ],
+  [
+    "platform_accept_manager_invitation",
+    "p_id uuid",
+    "20261119205026_platform_tenant_suspension_and_delivery.sql"
+  ],
+  [
+    "platform_my_workspace_states",
+    "",
+    "20261119212558_platform_access_and_invitation_hardening.sql"
+  ],
+  [
+    "platform_issue_manager_invitation",
+    "p_workspace_id uuid,p_email text",
+    "20261119212558_platform_access_and_invitation_hardening.sql"
+  ],
+  [
+    "employee_tasks",
+    "p_workspace_id uuid,p_command text,p_data jsonb default '{}'",
+    "20261120104659_employee_assigned_tasks.sql"
+  ]
+]

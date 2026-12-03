@@ -16,9 +16,13 @@ import {
   Pencil,
   Trash2,
   Power,
+  Play,
+  Film,
+  Image as ImageIcon,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { MetaCreativePreviewModal } from './MetaCreativePreviewModal'
 import {
   getMetaHierarchy,
   createMetaCampaign,
@@ -68,6 +72,7 @@ export function MetaAdsHierarchyModal({ isOpen, onClose }) {
   const [adsetModal, setAdsetModal] = useState({ open: false, mode: 'create', parentCampId: null, data: null })
   const [adModal, setAdModal] = useState({ open: false, mode: 'create', parentAdsetId: null, data: null })
   const [deleteConfirm, setDeleteConfirm] = useState({ open: false, type: '', id: '', name: '' })
+  const [previewMediaItem, setPreviewMediaItem] = useState(null)
 
   const showToast = (message, isError = false) => {
     setNotification({ message, isError })
@@ -315,7 +320,7 @@ export function MetaAdsHierarchyModal({ isOpen, onClose }) {
             <div>
               <div className="flex items-center gap-2 flex-wrap">
                 <h2 className="text-xl font-bold tracking-tight text-foreground">
-                  Kết nối chiến dịch Meta Ads
+                  Quản lý Chiến dịch Meta Ads (Đồng bộ 2 chiều)
                 </h2>
                 {data?.is_live ? (
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-success/15 text-success border border-success/30">
@@ -328,7 +333,7 @@ export function MetaAdsHierarchyModal({ isOpen, onClose }) {
                 )}
               </div>
               <p className="text-xs text-muted-foreground mt-0.5">
-                Chiến dịch → Nhóm quảng cáo → Quảng cáo · Tài khoản doanh nghiệp:{' '}
+                CRUD phân cấp: Chiến dịch → Nhóm quảng cáo → Quảng cáo & Sản phẩm · Tài khoản:{' '}
                 <span className="font-mono text-foreground font-medium">
                   {data?.account_id || 'Chưa kết nối doanh nghiệp'}
                 </span>
@@ -341,7 +346,7 @@ export function MetaAdsHierarchyModal({ isOpen, onClose }) {
               size="sm"
               className="gap-1.5 text-xs bg-primary text-primary-foreground font-semibold"
               onClick={() => setCampaignModal({ open: true, mode: 'create', data: null })}
-              disabled={!data?.is_live || !data?.writes_enabled || loading || actionLoading}
+              disabled={!data?.is_live || data?.writes_enabled === false || loading || actionLoading}
             >
               <Plus className="h-4 w-4" /> Tạo Chiến dịch mới
             </Button>
@@ -497,9 +502,8 @@ export function MetaAdsHierarchyModal({ isOpen, onClose }) {
               {formatNumber(summary.total_clicks)}
             </p>
           </div>
-        </div>
+        </div>}
 
-        }
         {/* Hierarchy Tree Area */}
         <div className="flex-1 overflow-y-auto p-5 space-y-4">
           {error && (
@@ -516,7 +520,7 @@ export function MetaAdsHierarchyModal({ isOpen, onClose }) {
             </div>
           )}
 
-          {!loading && !error && data?.is_live && data.campaigns?.length === 0 && (
+          {!loading && !error && data?.is_live && (!data?.campaigns || data.campaigns.length === 0) && (
             <div className="py-16 text-center text-muted-foreground space-y-3 rounded-xl border border-dashed border-border p-8">
               <FolderKanban className="h-10 w-10 mx-auto text-muted-foreground/60" />
               <h3 className="text-base font-semibold text-foreground">Không có chiến dịch nào theo bộ lọc</h3>
@@ -906,6 +910,60 @@ export function MetaAdsHierarchyModal({ isOpen, onClose }) {
                                         </div>
                                       </div>
 
+                                      {/* Creative Media Preview Thumbnail */}
+                                      {ad.image_url && (
+                                        <div className="flex items-center gap-2.5 p-2 rounded-lg bg-muted/30 border border-border/50">
+                                          <div
+                                            role="button"
+                                            tabIndex={0}
+                                            onClick={() => setPreviewMediaItem(ad)}
+                                            onKeyDown={(e) => {
+                                              if (e.key === 'Enter' || e.key === ' ') {
+                                                e.preventDefault()
+                                                setPreviewMediaItem(ad)
+                                              }
+                                            }}
+                                            className="relative group cursor-pointer shrink-0"
+                                            title={ad.media_type === 'video' ? 'Xem Video Meta' : 'Xem Ảnh Meta'}
+                                          >
+                                            <img
+                                              src={ad.image_url}
+                                              alt={ad.ad_name}
+                                              className="w-10 h-10 rounded object-cover border border-border group-hover:border-info transition-all shadow-xs"
+                                            />
+                                            {ad.media_type === 'video' && (
+                                              <div className="absolute inset-0 bg-black/45 rounded flex items-center justify-center">
+                                                <Play className="h-3.5 w-3.5 text-white fill-white" />
+                                              </div>
+                                            )}
+                                          </div>
+                                          <div className="min-w-0 flex-1">
+                                            <div className="flex items-center gap-1.5">
+                                              {ad.media_type === 'video' ? (
+                                                <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-400 font-semibold border border-indigo-500/30 flex items-center gap-0.5">
+                                                  <Film className="h-2.5 w-2.5" /> VIDEO
+                                                </span>
+                                              ) : (
+                                                <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-info/20 text-info font-semibold border border-info/30 flex items-center gap-0.5">
+                                                  <ImageIcon className="h-2.5 w-2.5" /> ẢNH
+                                                </span>
+                                              )}
+                                              <button
+                                                type="button"
+                                                onClick={() => setPreviewMediaItem(ad)}
+                                                className="text-[11px] text-info hover:underline font-medium cursor-pointer"
+                                              >
+                                                Xem Media
+                                              </button>
+                                            </div>
+                                            {ad.body && (
+                                              <p className="text-[11px] text-muted-foreground truncate mt-0.5">
+                                                {ad.body}
+                                              </p>
+                                            )}
+                                          </div>
+                                        </div>
+                                      )}
                                       {/* Product Details Tag */}
                                       <div className="flex items-center justify-between text-xs py-1.5 px-2.5 rounded bg-muted/40 border border-border/50">
                                         <span className="font-mono text-muted-foreground">
@@ -988,7 +1046,7 @@ export function MetaAdsHierarchyModal({ isOpen, onClose }) {
         {/* Footer */}
         <div className="flex items-center justify-between p-4 border-t border-border bg-card/90 text-xs text-muted-foreground">
           <span>
-            Chỉ sử dụng dữ liệu từ kết nối Meta đã xác minh riêng theo doanh nghiệp.
+            Hệ thống CastraVision · Hỗ trợ đồng bộ 2 chiều (Bidirectional Meta Marketing API)
           </span>
           <Button variant="outline" size="sm" onClick={onClose}>
             Đóng
@@ -1268,6 +1326,8 @@ export function MetaAdsHierarchyModal({ isOpen, onClose }) {
           </div>
         </div>
       )}
+      {/* Meta Creative Video & Image Preview Modal */}
+      <MetaCreativePreviewModal item={previewMediaItem} onClose={() => setPreviewMediaItem(null)} />
     </div>
   )
 }

@@ -94,32 +94,27 @@ def profile(request):
             if not 0 <= budget <= 1_000_000_000:
                 return error_response("VALIDATION_ERROR", "Ngân sách không hợp lệ.", 400)
             client = user_client(context.access_token)
-            client.request(
-                "PATCH",
-                "workspaces",
-                params={"id": f"eq.{context.workspace_id}"},
-                json={"name": data["business_name"].strip()},
-                prefer="return=minimal",
-            )
-            client.request(
-                "POST",
-                "business_profiles",
-                params={"on_conflict": "workspace_id"},
-                json={
-                    "workspace_id": str(context.workspace_id),
-                    "industry": data["industry"].strip(),
-                    "company_size": SIZES_TO_DB[data["business_size"]],
-                    "target_customer": data["target_customers"].strip(),
-                    "product_service": data.get("product_service", "").strip(),
-                    "primary_goal": data.get("primary_goal", "").strip(),
-                    "preferred_channels": channels,
-                    "monthly_budget": budget,
-                    "currency": data.get("currency", "VND"),
+            client.rpc(
+                "save_business_profile",
+                {
+                    "p_workspace_id": str(context.workspace_id),
+                    "p_name": data["business_name"].strip(),
+                    "p_profile": {
+                        "industry": data["industry"].strip(),
+                        "company_size": SIZES_TO_DB[data["business_size"]],
+                        "target_customer": data["target_customers"].strip(),
+                        "product_service": data.get("product_service", "").strip(),
+                        "primary_goal": data.get("primary_goal", "").strip(),
+                        "preferred_channels": channels,
+                        "monthly_budget": budget,
+                        "currency": data.get("currency", "VND"),
+                    },
                 },
-                prefer="resolution=merge-duplicates,return=minimal",
             )
         return JsonResponse({"profile": _read_profile(context)})
-    except SupabaseAPIError:
+    except SupabaseAPIError as exc:
+        if exc.code == "CONTENT_POLICY_BLOCKED":
+            return error_response(exc.code, str(exc), exc.status, details=exc.details)
         return error_response(
             "WORKSPACE_DATA_UNAVAILABLE", "Không thể đọc/lưu hồ sơ Supabase.", 502
         )

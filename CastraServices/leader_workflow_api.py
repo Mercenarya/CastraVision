@@ -7,6 +7,7 @@ from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_http_methods
 
+from .content_policy import enforce
 from .permissions import request_auth, require_workspace_member
 from .schemas import BusinessProfile
 from .strategy import generate_strategy
@@ -99,6 +100,14 @@ def workflow(request, command):
             business = _read_profile(context)
             if not business:
                 return error_response("VALIDATION_ERROR", "Doanh nghiệp chưa có hồ sơ.", 400)
+            enforce(
+                client,
+                context.workspace_id,
+                {
+                    "title": data.get("objective") or business["primary_goal"],
+                    "audience": data.get("audience") or business["target_customers"],
+                },
+            )
             profile = BusinessProfile.model_validate(
                 {
                     "business_name": business["business_name"],
@@ -137,4 +146,4 @@ def workflow(request, command):
     except (ValueError, TypeError, UnicodeDecodeError):
         return error_response("VALIDATION_ERROR", "Thông tin chưa hợp lệ.", 400)
     except SupabaseAPIError as exc:
-        return error_response(exc.code, str(exc), exc.status)
+        return error_response(exc.code, str(exc), exc.status, details=exc.details)

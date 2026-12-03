@@ -208,31 +208,24 @@ export async function saveBusinessProfile(workspaceId, draft, isManager = false)
   const client = requireSupabase()
 
   try {
-    // 1. Synchronize workspace name if changed
+    // Name and profile are committed together; a policy failure rolls both back.
     const trimmedName = draft.business_name.trim()
-    const { error: workspaceError } = await client
-      .from('workspaces')
-      .update({ name: trimmedName })
-      .eq('id', workspaceId)
-
-    if (workspaceError) {
-      throw workspaceError
-    }
-
-    // 2. Upsert business profile with unique conflict resolution on workspace_id
     const payload = mapBusinessProfileToDb(workspaceId, draft)
-    const { data, error: profileError } = await client
-      .from('business_profiles')
-      .upsert(payload, { onConflict: 'workspace_id' })
-      .select()
-      .single()
+    delete payload.workspace_id
+    delete payload.updated_at
+    const { data, error: profileError } = await client.rpc('save_business_profile', { p_workspace_id: workspaceId, p_name: trimmedName, p_profile: payload })
 
     if (profileError) {
       throw profileError
     }
 
-    return mapBusinessProfileFromDb({ id: workspaceId, name: trimmedName }, data)
+    return mapBusinessProfileFromDb({ id: workspaceId, name: trimmedName }, data.profile)
   } catch (error) {
+    if (error.message === 'CONTENT_POLICY_BLOCKED') {
+      let details = {}
+      try { details = JSON.parse(error.details || '{}') } catch { /* No raw DB details in the UI. */ }
+      throw Object.assign(new Error('Content violates the configured policy.'), { code: 'CONTENT_POLICY_BLOCKED', details })
+    }
     throw new Error(explainProfileError('Không thể lưu hồ sơ doanh nghiệp.', error))
   }
 }

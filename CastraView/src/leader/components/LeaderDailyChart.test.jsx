@@ -1,11 +1,12 @@
 import { fireEvent, render, screen } from '@testing-library/react'
-import { expect, it, vi } from 'vitest'
+import { beforeEach, expect, it, vi } from 'vitest'
 import { LanguageProvider } from '@/contexts/LanguageContext'
 import LeaderDailyChart from './LeaderDailyChart'
 
 const data = { currency: 'VND', channels: [{ channel: 'facebook' }], daily: [{ date: '2026-11-27', channel: 'facebook', spend: 100000, revenue: 350000, conversions: 3, cpa: 100000 / 3, roas: 3.5 }] }
 const props = { data, from: '2026-11-21', to: '2026-11-27', period: '7', onPeriod: vi.fn() }
 const view = p => <LanguageProvider><LeaderDailyChart {...props} {...p} /></LanguageProvider>
+beforeEach(() => localStorage.setItem('castravision_language', 'en'))
 
 it('keeps full axis labels inside the SVG and shows the unabridged daily value above a hovered or focused bar', () => {
   const { container } = render(view())
