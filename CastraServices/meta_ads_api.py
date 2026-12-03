@@ -1221,7 +1221,7 @@ def ad_crud(request, ad_id: Optional[str] = None):
             "product_sku": sku,
             "product_price": price,
             "creative_type": creative_type,
-            "image_url": body.get("image_url", "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=150&auto=format&fit=crop&q=80"),
+            "image_url": None,
             "spend": 0.0,
             "impressions": 0,
             "reach": 0,

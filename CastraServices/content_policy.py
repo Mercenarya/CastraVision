@@ -36,6 +36,32 @@ def guard_meta_text(view):
             data = json.loads(request.body or b"{}")
             if not isinstance(data, dict):
                 raise ValueError
+
+            def external_media(value):
+                if isinstance(value, dict):
+                    return any(
+                        (
+                            key
+                            in {
+                                "image_url",
+                                "video_url",
+                                "imageUrl",
+                                "videoUrl",
+                                "embed_html",
+                                "creative_url",
+                                "mediaUrl",
+                            }
+                            and item not in (None, "")
+                        )
+                        or external_media(item)
+                        for key, item in value.items()
+                    )
+                return isinstance(value, list) and any(external_media(item) for item in value)
+
+            if external_media(data):
+                return error_response(
+                    "MEDIA_NOT_ALLOWED", "External media URLs have not been scanned.", 409
+                )
             fields = {
                 key: data[key]
                 for key in (

@@ -116,7 +116,7 @@ class LeaderWorkflowApiTests(SimpleTestCase):
                 "campaign_id": str(UUID(int=3)),
             },
         )
-        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.status_code, 409)
         response = self.client.post(
             "/api/campaign-imports/upload/",
             {
@@ -127,5 +127,5 @@ class LeaderWorkflowApiTests(SimpleTestCase):
                 "mode": "commit",
             },
         )
-        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.status_code, 409)
         rpc.assert_not_called()

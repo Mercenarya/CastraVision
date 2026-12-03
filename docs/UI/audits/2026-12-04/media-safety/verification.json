@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-04",
+  "timezone": "Asia/Bangkok",
+  "implementationWorktree": ".tmp/publish-dat",
+  "committed": false,
+  "hostedMediaApplied": false,
+  "hostedPreflight": "read-only",
+  "database": {
+    "files": 21,
+    "assertions": 406,
+    "passed": true,
+    "finalCleanResetReplay": true
+  },
+  "django": {
+    "tests": 100,
+    "passed": true
+  },
+  "frontend": {
+    "files": 62,
+    "tests": 164,
+    "maxWorkers": 2,
+    "passed": true,
+    "focusedRerunAfterRefCleanup": true,
+    "lint": "PASS with existing warnings",
+    "build": "PASS with existing chunk-size warning"
+  },
+  "workerUnitTests": {
+    "tests": 10,
+    "passed": true
+  },
+  "realEngineTests": {
+    "tests": 6,
+    "passed": true
+  },
+  "realIntegrationAfterFinalReset": "PASS; see real-integration.json",
+  "actualConcurrency": {
+    "doubleClaim": "PASS",
+    "cancelClaimRace": "PASS"
+  },
+  "cleanup": "PASS; dry-run preserves, apply purges verified stale local object",
+  "pythonRuff": {
+    "mediaCoreAndHelpers": "PASS",
+    "legacyMetaApiBaseline": 52,
+    "legacyMetaApiCurrent": 52,
+    "sameDiagnosticCodes": true
+  },
+  "whitespace": "git diff --check PASS",
+  "secretScan": {
+    "tool": "gitleaks 8.30.1",
+    "scope": "task working-tree whitelist only",
+    "findings": 0,
+    "historyScanned": false,
+    "envRead": false
+  },
+  "limitations": [
+    "Visual calibration not established; all visuals held for review",
+    "Audio speech not classified",
+    "No universal malware/DLP guarantee",
+    "Browser coverage is two changed Manager journeys, not all-role GUI certification",
+    "Orchestrator Storage service key remains a privileged trusted boundary"
+  ]
+}

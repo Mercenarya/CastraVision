@@ -1,0 +1,19 @@
+[
+  {
+    "preflight": {
+      "assetTableExists": false,
+      "bucketExists": false,
+      "historyConflicts": 0,
+      "legacyWorkflowExists": true,
+      "prerequisites": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "schemaExists": false,
+      "workerRoleExists": false
+    }
+  }
+]

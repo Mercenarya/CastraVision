@@ -117,6 +117,11 @@ class SupabaseDataClient:
                         details=sanitize_policy_details(database_error.get("details")),
                     )
                 safe_codes = {
+                    "MEDIA_NOT_ALLOWED": 409,
+                    "MEDIA_STATE_CONFLICT": 409,
+                    "MEDIA_HASH_MISMATCH": 409,
+                    "MEDIA_QUEUE_LIMIT": 429,
+                    "MEDIA_LIMIT": 413,
                     "AUTH_REQUIRED": 401,
                     "WORKSPACE_INACTIVE": 403,
                     "PERMISSION_DENIED": 403,
@@ -172,6 +177,9 @@ class SupabaseDataClient:
             and name != "employee_tasks"
             and name != "assess_content_policy"
             and name != "save_business_profile"
+            and name != "media_asset_command"
+            and name != "media_commit_import"
+            and name != "media_commit_sandbox_import"
             and (not name.startswith("membership_") or not name.replace("_", "").isalnum())
         ):
             raise SupabaseAPIError("Unsupported product RPC.")

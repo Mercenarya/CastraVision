@@ -23,15 +23,15 @@ describe('Leader settings after UI import', () => {
     await waitFor(() => expect(changeAccountPassword).toHaveBeenCalledWith('leader-user', 'Fixture-current-Only', 'Fixture-new-Only-2026'))
   })
 
-  it('previews an HTTPS avatar and saves its URL through the scoped profile RPC', async () => {
+  it('does not offer an unscanned URL input and keeps profile saving usable', async () => {
     localStorage.setItem('castravision_language', 'vi')
     workflow.mockResolvedValue({})
     render(<LanguageProvider><WorkflowAccount context={{ actor: { id: 'leader-user', email: 'leader@example.test', fullName: 'Leader', avatarUrl: '' }, workspace: { id: 'workspace-a', name: 'GreenStep' }, role: 'manager' }} /></LanguageProvider>)
     const user = userEvent.setup()
-    await user.type(screen.getByRole('textbox', { name: 'URL ảnh đại diện (HTTPS)' }), 'https://example.test/avatar.png')
-    expect(screen.getByRole('img', { name: 'Xem trước ảnh đại diện' })).toHaveAttribute('src', 'https://example.test/avatar.png')
+    expect(screen.queryByRole('textbox', { name: 'URL ảnh đại diện (HTTPS)' })).not.toBeInTheDocument()
+    expect(screen.getByText(/Không nhận URL ảnh đại diện mới chưa quét/)).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Lưu hồ sơ' }))
-    await waitFor(() => expect(workflow).toHaveBeenCalledWith('save_profile', { fullName: 'Leader', avatarUrl: 'https://example.test/avatar.png' }))
+    await waitFor(() => expect(workflow).toHaveBeenCalledWith('save_profile', { fullName: 'Leader', avatarUrl: '' }))
   })
   it('keeps profile saving through the scoped RPC inside the new Settings tabs', async () => {
     workflow.mockResolvedValue({ fullName: 'Updated Leader' })

@@ -7,6 +7,7 @@ from . import (
     employee_api,
     leader_workflow_api,
     manager_tools_api,
+    media_api,
     membership_api,
     membership_notifications_api,
     meta_ads_api,
@@ -18,11 +19,27 @@ from . import (
 app_name = "castra_services"
 
 urlpatterns = [
+    path("media/assets/", media_api.assets),
+    path("media/assets/<uuid:asset_id>/", media_api.detail),
+    path("media/assets/<uuid:asset_id>/access/", media_api.access),
+    path("media/assets/<uuid:asset_id>/cancel/", media_api.cancel),
     path("marketing/meta-hierarchy/", meta_ads_api.meta_hierarchy, name="meta-hierarchy"),
-    path("marketing/meta-hierarchy/campaign/", meta_ads_api.campaign_crud, name="meta-campaign-create"),
-    path("marketing/meta-hierarchy/campaign/<str:campaign_id>/", meta_ads_api.campaign_crud, name="meta-campaign-detail"),
+    path(
+        "marketing/meta-hierarchy/campaign/",
+        meta_ads_api.campaign_crud,
+        name="meta-campaign-create",
+    ),
+    path(
+        "marketing/meta-hierarchy/campaign/<str:campaign_id>/",
+        meta_ads_api.campaign_crud,
+        name="meta-campaign-detail",
+    ),
     path("marketing/meta-hierarchy/adset/", meta_ads_api.adset_crud, name="meta-adset-create"),
-    path("marketing/meta-hierarchy/adset/<str:adset_id>/", meta_ads_api.adset_crud, name="meta-adset-detail"),
+    path(
+        "marketing/meta-hierarchy/adset/<str:adset_id>/",
+        meta_ads_api.adset_crud,
+        name="meta-adset-detail",
+    ),
     path("marketing/meta-hierarchy/ad/", meta_ads_api.ad_crud, name="meta-ad-create"),
     path("marketing/meta-hierarchy/ad/<str:ad_id>/", meta_ads_api.ad_crud, name="meta-ad-detail"),
     path("platform/companies/", platform_api.companies),

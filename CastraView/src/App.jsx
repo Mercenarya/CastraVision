@@ -10,6 +10,7 @@ import { SystemAdminLayout } from './system-admin/SystemAdminLayout'
 import MarketingManagerLayout from './company-admin/MarketingManagerLayout'
 import LeaderWorkspace from './leader/LeaderWorkspace'
 import WorkflowCampaignSelect from './leader/components/WorkflowCampaignSelect'
+import MediaUpload from './components/media/MediaUpload'
 import WorkflowStudio from './leader/WorkflowStudio'
 import EmployeeWorkspace from './member/EmployeeWorkspace'
 import DashboardPreviewPage from './preview/DashboardPreviewPage'
@@ -62,7 +63,6 @@ export function ImportScreen({ imports, onImported, notify }) {
   const [preview, setPreview] = useState(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  const input = useRef(null)
   async function stage(selected) {
     if (!selected) return
     setFile(selected)
@@ -71,7 +71,8 @@ export function ImportScreen({ imports, onImported, notify }) {
     setBusy(true)
     try {
       const body = new FormData()
-      body.append('file', selected)
+      body.append('asset_id', selected.id)
+      body.append('campaign_id', campaignId)
       setPreview(await api('campaign-imports/upload/', { method: 'POST', body }))
     } catch (cause) {
       setError(cause.message)
@@ -84,7 +85,7 @@ export function ImportScreen({ imports, onImported, notify }) {
     setError('')
     try {
       const body = new FormData()
-      body.append('file', file)
+      body.append('asset_id', file.id)
       body.append('mode', 'commit')
       body.append('campaign_id', campaignId)
       const data = await api('campaign-imports/upload/', { method: 'POST', body })
@@ -92,7 +93,6 @@ export function ImportScreen({ imports, onImported, notify }) {
       notify(isVietnamese ? `Đã nhập thành công ${data.row_count} bản ghi dữ liệu.` : `${data.row_count} records imported successfully.`)
       setFile(null)
       setPreview(null)
-      if (input.current) input.current.value = ''
     } catch (cause) {
       setError(cause.message)
     } finally {
@@ -115,28 +115,11 @@ export function ImportScreen({ imports, onImported, notify }) {
           title={t('campaignImport.title')}
           subtitle={t('campaignImport.subtitle')}
         />
-        <WorkflowCampaignSelect value={campaignId} onChange={setCampaignId} />
-        <div
-          className={`upload-zone card ${file ? 'has-file' : ''}`}
-          onDragOver={(e) => e.preventDefault()}
-          onDrop={(e) => {
-            e.preventDefault()
-            stage(e.dataTransfer.files[0])
-          }}
-        >
-          <div className="upload-icon">⇧</div>
-          <h2>{t('campaignImport.dragDropTitle')}</h2>
-          <p>{t('campaignImport.dragDropSubtitle')}</p>
-          <span className="upload-separator">{isVietnamese ? 'HOẶC' : 'OR'}</span>
-          <button className="button primary" type="button" onClick={() => input.current?.click()} disabled={busy}>
-            {t('campaignImport.selectFileButton')}
-          </button>
-          <input className="sr-only" ref={input} type="file" accept=".csv,.xlsx" onChange={(e) => stage(e.target.files[0])} />
-          <small>{t('campaignImport.maxSize')}</small>
-          <button type="button" className="inline-link" onClick={downloadSample}>
-            {t('campaignImport.downloadSample')}
-          </button>
-        </div>
+        <WorkflowCampaignSelect value={campaignId} onChange={value => { setCampaignId(value); setFile(null); setPreview(null) }} />
+        <MediaUpload key={campaignId} campaignId={campaignId} purpose="campaign_import"
+          onPending={() => { setFile(null); setPreview(null) }}
+          onAllowed={asset => stage({ ...asset, name: asset.filename, size: asset.size_bytes })} />
+        <button type="button" className="inline-link" onClick={downloadSample}>{t('campaignImport.downloadSample')}</button>
         {file && (
           <div className="file-card card">
             <div className="file-success">✓</div>

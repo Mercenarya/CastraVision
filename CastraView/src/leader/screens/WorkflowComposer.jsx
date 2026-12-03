@@ -1,4 +1,5 @@
 import ContentSafetyCheck from '../../components/ContentSafetyCheck'
+import MediaUpload from '@/components/media/MediaUpload'
 import ContentPolicyErrors from '@/components/ContentPolicyErrors'
 import { policyRulesFor } from '@/utils/contentPolicy'
 import { AgentContentAssistant } from '../../components/campaigns/AgentContentAssistant'
@@ -67,6 +68,7 @@ export default function WorkflowComposer({ kind, onCreated, revision, context, c
         <Button type="button" variant="outline" disabled={action.busy} onClick={() => action.run(async () => { await navigator.clipboard.writeText([payload.hook, payload.headline, payload.body, payload.cta].join('\n')); return true })}>{t('employeeFlow.copyContent')}</Button>
       </>}
       {kind === 'content' && context && <ContentSafetyCheck scopeKey={context.actor.id + ':' + context.workspace.id} fields={{ hook: payload.hook, headline: payload.headline, body: payload.body, cta: payload.cta }} />}
+      {kind === 'content' && <MediaUpload key={campaignId} campaignId={campaignId} purpose="creative" onPending={() => setPayload(current => ({ ...current, mediaAssetIds: [] }))} onAllowed={asset => change(setPayload, { ...payload, mediaAssetIds: [asset.id] })} />}
       <div><Button disabled={action.busy || !campaignId}>{action.busy ? t('employeeFlow.processing') : kind === 'strategy' ? t('employeeFlow.generateStrategy') : t('employeeFlow.saveDraft')}</Button></div>
     </form>
   </WorkflowPanel></div>

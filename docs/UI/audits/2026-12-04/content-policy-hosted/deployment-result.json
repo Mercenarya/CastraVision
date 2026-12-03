@@ -1,0 +1,31 @@
+{
+  "project": "oviqgptccjjdaaqxabwv",
+  "migration": "20261202060000_content_policy_enforcement.sql",
+  "sha256": "6ea4c14e4b742e722020aec9bd4e12e880a79a8147289953f822f64feeba7a69",
+  "authorization": "User requested shared hosted Supabase and deployment of the existing local policy",
+  "deployed": true,
+  "rehearsalRolledBack": true,
+  "permanentTestRows": 0,
+  "checks": [
+    "13 triggers",
+    "private schema privileges",
+    "authorized assessment",
+    "clean text",
+    "Vietnamese phrase",
+    "bounded separator evasion",
+    "feedback context",
+    "SECURITY DEFINER blocked create",
+    "clean create subtransaction rollback"
+  ],
+  "postflight": {
+    "history_count": 1,
+    "policy_schema_exists": true,
+    "policy_triggers": 13
+  },
+  "notCovered": [
+    "media malware scanning",
+    "OCR",
+    "image/video moderation",
+    "new full local pgTAP run"
+  ]
+}

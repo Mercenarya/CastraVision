@@ -2,7 +2,6 @@ import json
 from unittest.mock import patch
 from uuid import UUID
 
-from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 from django.urls import reverse
 
@@ -109,7 +108,11 @@ class RagPipelineTests(TestCase):
         self.assertGreater(results[0].score, 0)
 
 
-@override_settings(SUPABASE_URL="http://127.0.0.1:58321", SUPABASE_PUBLISHABLE_KEY="fixture-public")
+@override_settings(
+    SUPABASE_URL="http://127.0.0.1:58321",
+    SUPABASE_PUBLISHABLE_KEY="fixture-public",
+    SUPABASE_SERVICE_ROLE_KEY="fixture-server",
+)
 class SprintOneAccountFlowTests(TestCase):
     def setUp(self):
         self.profile = []
@@ -136,10 +139,15 @@ class SprintOneAccountFlowTests(TestCase):
         if resource == "rpc/save_business_profile":
             self.profile = [kwargs["json"]["p_profile"]]
             return {"ok": True}
-        if resource == "rpc/leader_workflow":
+        if resource == "rpc/media_asset_command":
+            return {"id": str(UUID(int=8)), "filename": "metrics.csv"}
+        if resource == "rpc/leader_workflow" or resource == "rpc/media_commit_import":
             body = kwargs["json"]
             self.assertEqual(body["p_workspace_id"], str(UUID(int=2)))
-            self.assertEqual(body["p_command"], "import")
+            if resource == "rpc/media_commit_import":
+                self.assertEqual(body["p_actor_id"], str(UUID(int=1)))
+            else:
+                self.assertEqual(body["p_command"], "import")
             self.campaigns.extend(body["p_data"]["rows"])
             return {"batchId": body["p_data"]["batchId"], "rowCount": len(body["p_data"]["rows"])}
         if resource == "workspaces":
@@ -207,7 +215,8 @@ class SprintOneAccountFlowTests(TestCase):
         )
         self.assertEqual(login.status_code, 410)
 
-    def test_import_preview_validation_and_commit(self):
+    @patch("CastraServices.media_storage.QuarantineStorage.download")
+    def test_import_preview_validation_and_commit(self, download):
         self.client.post(
             reverse("castra_services:register"),
             data=json.dumps(
@@ -222,17 +231,18 @@ class SprintOneAccountFlowTests(TestCase):
             b"channel,period,spend,clicks,impressions,conversions,revenue\n"
             b"Meta,2026-09,1000,40,2000,3,2500\n"
         )
+        download.return_value = data
         endpoint = reverse("castra_services:campaign-import-upload")
         preview = self.client.post(
             endpoint,
-            {"file": SimpleUploadedFile("metrics.csv", data, content_type="text/csv")},
+            {"asset_id": str(UUID(int=8)), "campaign_id": str(UUID(int=3))},
         )
         self.assertEqual(preview.status_code, 200)
         self.assertEqual(preview.json()["row_count"], 1)
         committed = self.client.post(
             endpoint,
             {
-                "file": SimpleUploadedFile("metrics.csv", data, content_type="text/csv"),
+                "asset_id": str(UUID(int=8)),
                 "mode": "commit",
                 "campaign_id": str(UUID(int=3)),
             },
@@ -242,8 +252,9 @@ class SprintOneAccountFlowTests(TestCase):
         self.assertEqual(history["imports"][0]["row_count"], 1)
         self.assertEqual(history["latest_rows"][0]["channel"], "Meta")
         bad = b"channel,period,spend,clicks,impressions,conversions\nMeta,2026-09,-10,40,2000,3\n"
+        download.return_value = bad
         invalid = self.client.post(
             endpoint,
-            {"file": SimpleUploadedFile("bad.csv", bad, content_type="text/csv")},
+            {"asset_id": str(UUID(int=8)), "campaign_id": str(UUID(int=3))},
         )
         self.assertEqual(invalid.json()["error_count"], 1)

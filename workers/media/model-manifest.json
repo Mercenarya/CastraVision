@@ -1,0 +1,10 @@
+{
+  "package": "nudenet==3.4.2",
+  "model": "320n.onnx",
+  "sha256": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f",
+  "bytes": 12150158,
+  "source": "https://pypi.org/project/nudenet/3.4.2/",
+  "license": "AGPL-3.0",
+  "visualAutoRelease": false,
+  "calibration": "not established; visual files require review"
+}

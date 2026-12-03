@@ -12,13 +12,14 @@ from itertools import islice
 from uuid import NAMESPACE_URL, UUID, uuid5
 from zipfile import BadZipFile
 
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 from openpyxl import load_workbook
 
 from .permissions import request_auth, require_workspace_member
-from .supabase_client import SupabaseAPIError, user_client
+from .supabase_client import SupabaseAPIError, service_client, user_client
 from .views import error_response
 
 MAX_FILE_BYTES = 5_000_000
@@ -266,7 +267,7 @@ def _public_rows(rows):
     return [{key: value for key, value in row.items() if key != "db_channel"} for row in rows]
 
 
-def _persist(request, rows, *, filename: str, source: str):
+def _persist(request, rows, *, filename: str, source: str, asset_id=None):
     context = request_auth(request)
     try:
         campaign_id = str(UUID(request.POST.get("campaign_id", "")))
@@ -288,11 +289,25 @@ def _persist(request, rows, *, filename: str, source: str):
         NAMESPACE_URL, f"{context.workspace_id}/{context.user_id}/{campaign_id}/{filename}/{digest}"
     )
     try:
-        user_client(context.access_token).rpc(
-            "leader_workflow",
+        trusted_sandbox = source == "sandbox_api"
+        transport = (
+            service_client() if asset_id or trusted_sandbox else user_client(context.access_token)
+        )
+        transport.rpc(
+            "media_commit_import"
+            if asset_id
+            else "media_commit_sandbox_import"
+            if trusted_sandbox
+            else "leader_workflow",
             {
                 "p_workspace_id": str(context.workspace_id),
-                "p_command": "import",
+                **(
+                    {"p_actor_id": str(context.user_id), "p_asset_id": asset_id}
+                    if asset_id
+                    else {"p_actor_id": str(context.user_id)}
+                    if trusted_sandbox
+                    else {"p_command": "import"}
+                ),
                 "p_data": {
                     "campaignId": campaign_id,
                     "batchId": str(batch_id),
@@ -314,13 +329,29 @@ def _persist(request, rows, *, filename: str, source: str):
 @require_POST
 @require_workspace_member
 def import_file(request):
-    upload = request.FILES.get("file")
-    if not upload:
-        return error_response("MISSING_FILE", "Vui lòng chọn tệp CSV hoặc XLSX.", 400)
-    if upload.size > MAX_FILE_BYTES:
-        return error_response("FILE_TOO_LARGE", "Tệp không được vượt quá 5 MB.", 413)
+    from .media_api import command
+    from .media_storage import QuarantineStorage
+
+    context = request_auth(request)
+    asset_id = request.POST.get("asset_id")
+    if not asset_id or request.FILES:
+        return error_response(
+            "MEDIA_NOT_ALLOWED", "Hãy tải tệp vào khu cách ly và chờ quét trước khi nhập.", 409
+        )
     try:
+        asset = command(
+            context,
+            "authorize_use",
+            {
+                "id": str(UUID(asset_id)),
+                "purpose": "campaign_import",
+                "campaignId": request.POST.get("campaign_id"),
+            },
+        )
+        upload = SimpleUploadedFile(asset["filename"], QuarantineStorage().download(asset))
         rows, errors = _normalise_rows(_read_rows(upload))
+    except SupabaseAPIError as exc:
+        return error_response(exc.code, str(exc), exc.status)
     except (ValueError, UnicodeDecodeError, StopIteration, OSError, BadZipFile) as exc:
         return error_response("INVALID_FILE", str(exc), 400)
 
@@ -339,7 +370,9 @@ def import_file(request):
         return error_response(
             "VALIDATION_ERROR", "Hãy sửa các dòng lỗi trước khi nhập.", 400, errors[:20]
         )
-    batch_id, failure = _persist(request, rows, filename=upload.name, source="csv_import")
+    batch_id, failure = _persist(
+        request, rows, filename=upload.name, source="csv_import", asset_id=asset_id
+    )
     if failure:
         return failure
     result.update({"source": "file_upload", "import_id": batch_id})

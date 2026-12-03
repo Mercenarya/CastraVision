@@ -1,5 +1,13 @@
 # Chạy chốt kiểm soát nội dung trên máy thành viên
 
+## Cập nhật triển khai hosted ngày 04/12/2026
+
+Sau khi người dùng yêu cầu cả nhóm dùng chung Supabase thật, migration `20261202060000_content_policy_enforcement.sql` đã được triển khai riêng lên project `oviqgptccjjdaaqxabwv`, sau rehearsal có rollback và kiểm tra prerequisite. Đã xác nhận 13 trigger, hai RPC và history; kiểm chứng JWT thật của cả 4 role, API Django trả 422 khi ghi nội dung vi phạm và không để lại Team thử.
+
+Vì vậy thành viên dùng nhánh Dat đã có backend/frontend tương thích và cùng project Supabase này không cần tự áp dụng migration chốt một lần nữa. Vẫn phải có cấu hình môi trường riêng, không lấy service-role để đưa vào frontend. Mỗi Supabase project khác phải được kiểm tra/triển khai riêng; không suy rằng mọi project đều đã cập nhật.
+
+Báo cáo: `docs/UI/audits/2026-12-04/content-policy-hosted/`. Các đoạn “chưa deployed” bên dưới mô tả trạng thái tại lần bàn giao ban đầu trước cutover; không phải trạng thái mới nhất. Chốt media/mã độc/OCR chưa được triển khai trong cutover văn bản này.
+
 ## Trả lời trực tiếp
 
 Code có thể chia sẻ bằng Git, nhưng schema database không tự đổi theo Git. Để chạy giống bản chốt đã kiểm thử, thành viên cần cả frontend, backend, migration `20261202060000_content_policy_enforcement.sql` và database đích đã áp dụng đủ các migration trước nó.
