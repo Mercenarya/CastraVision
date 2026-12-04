@@ -267,3 +267,27 @@ class MetaRBACTests(SimpleTestCase):
     def test_anonymous_request_rejected_with_401(self):
         self.assertEqual(self.client.get("/api/marketing/meta-hierarchy/").status_code, 401)
         self.assertEqual(self.client.get("/api/marketing/meta-hierarchy/sync-logs/").status_code, 401)
+
+    def test_request_exception_maps_to_503_meta_api_error(self):
+        import requests as req_lib
+        from CastraServices.meta_client import MetaAPIError
+
+        sess = MagicMock()
+        sess.request.side_effect = req_lib.ConnectionError("upstream unreachable")
+        sess.post.side_effect = req_lib.Timeout("batch timeout")
+        client = MetaAdsClient(
+            access_token="EAAB-test",
+            ad_account_id="act_123",
+            session=sess,
+            max_retries=1,
+            sleep_fn=lambda _: None,
+        )
+        with self.assertRaises(MetaAPIError) as cm_req:
+            client._request("GET", "act_123/campaigns")
+        self.assertEqual(cm_req.exception.status, 503)
+        self.assertEqual(cm_req.exception.code, "META_UPSTREAM_UNAVAILABLE")
+
+        with self.assertRaises(MetaAPIError) as cm_batch:
+            client.batch_request([{"method": "GET", "relative_url": "act_123/campaigns"}])
+        self.assertEqual(cm_batch.exception.status, 503)
+        self.assertEqual(cm_batch.exception.code, "META_UPSTREAM_UNAVAILABLE")

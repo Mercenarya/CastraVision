@@ -86,6 +86,21 @@ export function resolveLoadingLabel(path = '', method = 'GET') {
   if (cleanPath.includes('invitations') || cleanPath.includes('members')) {
     return 'Đang cập nhật nhân sự Workspace...'
   }
+  if (cleanPath.includes('workspace/env-settings')) {
+    return 'Đang lưu cấu hình tích hợp Workspace...'
+  }
+  if (cleanPath.includes('business-profile')) {
+    return 'Đang lưu hồ sơ doanh nghiệp...'
+  }
+  if (cleanPath.includes('leader/submit') || cleanPath.includes('leader/revise')) {
+    return 'Đang gửi yêu cầu xét duyệt...'
+  }
+  if (cleanPath.includes('leader/campaigns')) {
+    return 'Đang tải dữ liệu chiến dịch Team...'
+  }
+  if (cleanPath.includes('manager/reports') || cleanPath.includes('manager/competitors')) {
+    return 'Đang tổng hợp dữ liệu báo cáo & đối thủ...'
+  }
   const upperMethod = String(method || 'GET').toUpperCase()
   if (upperMethod === 'DELETE') return 'Đang xóa dữ liệu...'
   if (['POST', 'PUT', 'PATCH'].includes(upperMethod)) return 'Đang xử lý yêu cầu...'

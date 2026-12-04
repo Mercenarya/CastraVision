@@ -93,5 +93,47 @@ describe('RadialSpinner & GlobalLoadingDialog', () => {
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
+
+  it('shows contextual label for workspace/env-settings and closes when API call fails', async () => {
+    let rejectFetch
+    const fetchMock = vi.fn(
+      () =>
+        new Promise((_, reject) => {
+          rejectFetch = reject
+        })
+    )
+    const client = createApiClient({
+      getSession: async () => ({
+        data: { session: { access_token: 'tok', user: { id: 'u1' } } },
+        error: null,
+      }),
+      getWorkspaceId: () => 'ws-1',
+      fetchImpl: fetchMock,
+    })
+
+    render(
+      <LanguageProvider>
+        <GlobalLoadingDialog />
+      </LanguageProvider>
+    )
+
+    let promise
+    await act(async () => {
+      promise = client('workspace/env-settings/', {
+        method: 'PUT',
+        body: JSON.stringify({ env_values: { FB_ACCESS_TOKEN: 'tok' } }),
+      })
+    })
+
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
+    expect(screen.getByText('Đang lưu cấu hình tích hợp Workspace...')).toBeInTheDocument()
+
+    await act(async () => {
+      rejectFetch(new Error('Network down'))
+      await expect(promise).rejects.toThrow('Không kết nối được backend')
+    })
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
 })
 

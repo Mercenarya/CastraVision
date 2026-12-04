@@ -150,13 +150,24 @@ class MetaAdsClient:
                 body_data[k] = json.dumps(v, ensure_ascii=False) if isinstance(v, (dict, list)) else v
 
         for attempt in range(self.max_retries):
-            response = self.session.request(
-                method=method.upper(),
-                url=url,
-                params=query_params if method.upper() == "GET" else {"access_token": self.access_token},
-                data=body_data if method.upper() != "GET" else None,
-                timeout=self.timeout,
-            )
+            try:
+                response = self.session.request(
+                    method=method.upper(),
+                    url=url,
+                    params=query_params if method.upper() == "GET" else {"access_token": self.access_token},
+                    data=body_data if method.upper() != "GET" else None,
+                    timeout=self.timeout,
+                )
+            except requests.RequestException as exc:
+                if attempt + 1 < self.max_retries:
+                    delay = min(4.0, (0.5 * (2**attempt)))
+                    self._sleep(delay)
+                    continue
+                raise MetaAPIError(
+                    f"Không thể kết nối Meta Graph API: {exc}",
+                    code="META_UPSTREAM_UNAVAILABLE",
+                    status=503,
+                ) from exc
             self.last_usage_pct = _extract_usage_percentage(getattr(response, "headers", {}))
             if self.last_usage_pct >= 85.0:
                 logger.warning("Meta API usage high (%.1f%%), throttling briefly.", self.last_usage_pct)
@@ -210,14 +221,21 @@ class MetaAdsClient:
                     )
                 batch_payload.append(entry)
 
-            resp = self.session.post(
-                f"https://graph.facebook.com/{self.graph_version}/",
-                data={
-                    "access_token": self.access_token,
-                    "batch": json.dumps(batch_payload, ensure_ascii=False),
-                },
-                timeout=self.timeout,
-            )
+            try:
+                resp = self.session.post(
+                    f"https://graph.facebook.com/{self.graph_version}/",
+                    data={
+                        "access_token": self.access_token,
+                        "batch": json.dumps(batch_payload, ensure_ascii=False),
+                    },
+                    timeout=self.timeout,
+                )
+            except requests.RequestException as exc:
+                raise MetaAPIError(
+                    f"Không thể kết nối Meta Graph API (batch): {exc}",
+                    code="META_UPSTREAM_UNAVAILABLE",
+                    status=503,
+                ) from exc
             parsed = resp.json() if resp.content else []
             if isinstance(parsed, dict) and "error" in parsed:
                 err = parsed["error"]

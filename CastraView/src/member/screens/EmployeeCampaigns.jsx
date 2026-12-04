@@ -158,12 +158,12 @@ export default function EmployeeCampaigns() {
   })
 
   const summary = metaData?.summary || {
-    total_campaigns: 11,
-    active_campaigns: 3,
-    paused_campaigns: 5,
-    draft_campaigns: 1,
-    archived_campaigns: 1,
-    completed_campaigns: 1,
+    total_campaigns: 0,
+    active_campaigns: 0,
+    paused_campaigns: 0,
+    draft_campaigns: 0,
+    archived_campaigns: 0,
+    completed_campaigns: 0,
   }
 
   return (
@@ -184,7 +184,7 @@ export default function EmployeeCampaigns() {
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-card border border-border text-xs text-muted-foreground">
             <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="font-mono">{metaData?.account_name || 'volga advertisement (1459980572331391)'}</span>
+            <span className="font-mono">{metaData?.account_name || (error ? 'Chưa kết nối Meta Ads' : 'Chưa cấu hình tài khoản Meta Ads')}</span>
           </div>
           <Button
             variant="outline"
@@ -220,7 +220,7 @@ export default function EmployeeCampaigns() {
           )}
         >
           <div className="text-xs text-muted-foreground font-medium">Tất cả chiến dịch</div>
-          <div className="text-xl font-bold mt-1 text-foreground">{summary.total_campaigns || 11}</div>
+          <div className="text-xl font-bold mt-1 text-foreground">{summary.total_campaigns ?? 0}</div>
         </button>
 
         <button
@@ -237,7 +237,7 @@ export default function EmployeeCampaigns() {
             <span className="h-2 w-2 rounded-full bg-emerald-400" />
             Đang chạy
           </div>
-          <div className="text-xl font-bold mt-1 text-emerald-400">{summary.active_campaigns || 3}</div>
+          <div className="text-xl font-bold mt-1 text-emerald-400">{summary.active_campaigns ?? 0}</div>
         </button>
 
         <button
@@ -254,7 +254,7 @@ export default function EmployeeCampaigns() {
             <span className="h-2 w-2 rounded-full bg-amber-400" />
             Bản nháp
           </div>
-          <div className="text-xl font-bold mt-1 text-amber-400">{summary.draft_campaigns || 1}</div>
+          <div className="text-xl font-bold mt-1 text-amber-400">{summary.draft_campaigns ?? 0}</div>
         </button>
 
         <button
@@ -271,7 +271,7 @@ export default function EmployeeCampaigns() {
             <span className="h-2 w-2 rounded-full bg-muted-foreground" />
             Đang tắt
           </div>
-          <div className="text-xl font-bold mt-1 text-muted-foreground">{summary.paused_campaigns || 5}</div>
+          <div className="text-xl font-bold mt-1 text-muted-foreground">{summary.paused_campaigns ?? 0}</div>
         </button>
 
         <button
@@ -285,7 +285,7 @@ export default function EmployeeCampaigns() {
           )}
         >
           <div className="text-xs text-muted-foreground font-medium">Đã lưu trữ</div>
-          <div className="text-xl font-bold mt-1 text-muted-foreground">{summary.archived_campaigns || 1}</div>
+          <div className="text-xl font-bold mt-1 text-muted-foreground">{summary.archived_campaigns ?? 0}</div>
         </button>
 
         <button
@@ -299,7 +299,7 @@ export default function EmployeeCampaigns() {
           )}
         >
           <div className="text-xs text-muted-foreground font-medium">Hoàn thành</div>
-          <div className="text-xl font-bold mt-1 text-muted-foreground">{summary.completed_campaigns || 1}</div>
+          <div className="text-xl font-bold mt-1 text-muted-foreground">{summary.completed_campaigns ?? 0}</div>
         </button>
       </div>
 

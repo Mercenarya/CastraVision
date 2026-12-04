@@ -349,7 +349,7 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
         <div className="flex items-center gap-2">
           <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
           <span className="text-xs text-muted-foreground font-mono">
-            {metaData?.account_name || 'volga advertisement (1459980572331391)'}
+            {metaData?.account_name || (metaError ? 'Chưa kết nối Meta Ads' : 'Chưa cấu hình tài khoản Meta Ads')}
           </span>
         </div>
       </div>
@@ -432,7 +432,7 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
               <Radio className="h-3.5 w-3.5" />
               Chiến dịch Meta Ads
               <span className="ml-1 px-1.5 py-0.2 rounded-full text-xs font-mono bg-black/20 text-inherit">
-                {metaData?.campaigns?.length || 11}
+                {metaData?.campaigns?.length ?? 0}
               </span>
             </button>
 
@@ -452,7 +452,7 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
               <Layers className="h-3.5 w-3.5" />
               Nhóm quảng cáo
               <span className="ml-1 px-1.5 py-0.2 rounded-full text-xs font-mono bg-black/20 text-inherit">
-                {metaData?.flat_adsets?.length || 5}
+                {metaData?.flat_adsets?.length ?? 0}
               </span>
             </button>
 
@@ -851,7 +851,7 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
               <div className="flex items-center gap-2">
                 <ImageIcon className="h-4 w-4 shrink-0 text-info" />
                 <span>
-                  Quảng cáo thực tế từ <strong>volga advertisement (1459980572331391)</strong> kèm hình ảnh CDN và Video Meta Ads chính hãng.
+                  Quảng cáo thực tế từ <strong>{metaData?.account_name || 'tài khoản Meta Ads đã cấu hình'}</strong> kèm hình ảnh CDN và Video Meta Ads chính hãng.
                 </span>
               </div>
               <div className="flex items-center gap-1.5 flex-wrap">

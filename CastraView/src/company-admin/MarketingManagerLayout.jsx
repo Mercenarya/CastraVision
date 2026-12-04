@@ -232,11 +232,10 @@ export default function MarketingManagerLayout({
             {/* Screen 5: Role Management & RBAC */}
             {page === 'roles' && (
               <RoleManagementScreen
-                members={members}
                 roleCounts={isLive ? summary.data : undefined}
                 countsPending={isLive && !summary.data}
                 countsError={isLive ? summary.error : null}
-                workspace={isLive ? { id: liveWorkspaceId, name: liveName } : workspace}
+                workspace={isLive ? { id: liveWorkspaceId, name: liveName } : { id: 'workspace', name: liveName }}
                 onNavigate={handleNavigate}
                 notify={notify}
               />
