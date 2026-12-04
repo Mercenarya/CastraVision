@@ -472,15 +472,15 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
               <ImageIcon className="h-3.5 w-3.5" />
               Quảng cáo & Sản phẩm
               <span className="ml-1 px-1.5 py-0.2 rounded-full text-xs font-mono bg-black/20 text-inherit">
-                {metaData?.flat_ads?.length || 7}
+                {metaData?.flat_ads?.length ?? 0}
               </span>
             </button>
           </div>
 
           <div className="text-xs text-muted-foreground font-mono">
-            {activeTab === 'meta-ads' && 'Hiển thị 6 quảng cáo chuẩn xác theo Ads Manager'}
-            {activeTab === 'meta-campaigns' && '11 Chiến dịch Meta Ads thuộc mọi trạng thái'}
-            {activeTab === 'meta-adsets' && 'Tất cả Nhóm quảng cáo đang liên kết'}
+            {activeTab === 'meta-ads' && `Hiển thị ${metaData?.flat_ads?.length ?? 0} quảng cáo theo Ads Manager`}
+            {activeTab === 'meta-campaigns' && `${metaData?.campaigns?.length ?? 0} Chiến dịch Meta Ads thuộc mọi trạng thái`}
+            {activeTab === 'meta-adsets' && `${metaData?.flat_adsets?.length ?? 0} Nhóm quảng cáo đang liên kết`}
           </div>
         </div>
 
