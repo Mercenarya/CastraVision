@@ -1,12 +1,13 @@
 import BrandSafetyRules from '@/components/BrandSafetyRules'
 import React, { useState, useMemo } from 'react'
 import PropTypes from 'prop-types'
-import { Building2, ShieldCheck, Bell } from 'lucide-react'
+import { Building2, ShieldCheck, Bell, KeyRound } from 'lucide-react'
 import { useLanguage } from '@/hooks/useLanguage'
 import SettingsHeader from '@/components/settings/SettingsHeader'
 import BusinessProfileTab from '@/components/settings/BusinessProfileTab'
 import AccountSecurityTab from '@/components/settings/AccountSecurityTab'
 import NotificationPreferencesTab from '@/components/settings/NotificationPreferencesTab'
+import EnvSettingsTab from '@/components/settings/EnvSettingsTab'
 
 /**
  * SettingsPage
@@ -61,9 +62,9 @@ export function SettingsPage({
       ]
     }
 
-    // Workspace actors (Manager, Leader, Member) have all 3 tabs
-    // Manager has edit rights; Leader and Member have read-only rights
-    return [
+    // Workspace actors (Manager, Leader, Member) have shared tabs;
+    // Manager also has Env & Token Vault tab backed by encrypted Supabase storage
+    const workspaceTabs = [
       {
         id: 'business',
         label: normalizedRole === 'manager' ? t('settings.tabs.business') : t('settings.tabs.businessReadOnly'),
@@ -80,6 +81,14 @@ export function SettingsPage({
         icon: Bell,
       },
     ]
+    if (normalizedRole === 'manager') {
+      workspaceTabs.push({
+        id: 'integrations',
+        label: 'Cấu hình .env & Token',
+        icon: KeyRound,
+      })
+    }
+    return workspaceTabs
   }, [normalizedRole, t])
 
   // Default active tab: 'business' for Manager, 'security' for other roles
@@ -135,6 +144,11 @@ export function SettingsPage({
             user={user}
             notify={notify}
           />
+        )}
+
+        {/* TAB 4: Encrypted .env & Token Vault (Marketing Manager / Workspace Admin only) */}
+        {activeTab === 'integrations' && normalizedRole === 'manager' && (
+          <EnvSettingsTab notify={notify} />
         )}
       </main>
     </div>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="1300" height="800" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1300 800" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1300" height="800"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-800)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="1300" height="800" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="25" y="772" style="font-family: Helvetica-Bold; font-size: 18px;fill: rgb(9%,19%,32%); stroke:none;" transform="translate(0,1544) scale(1,-1)">Existing Django / auxiliary persistence</text>
+			<text x="25" y="752" style="font-family: Times-Roman; font-size: 10px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,1504) scale(1,-1)">Observed hosted catalog | 03 Dec 2026 | solid arrows: child FK -&gt; parent | NULL shown explicitly</text>
+			<path d="M 820,677 L 832,677 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 832,677 L 832,96 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 832,96 L 403,96 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="400 96, 407 99, 407 93" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 820,677 L 832,677 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 832,677 L 832,671 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 832,671 L 403,671 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="400 671, 407 674, 407 668" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 1240,677 L 1252,677 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 1252,677 L 1252,96 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 1252,96 L 823,96 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="820 96, 827 99, 827 93" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 1240,677 L 1252,677 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 1252,677 L 1252,671 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 1252,671 L 403,671 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="400 671, 407 674, 407 668" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 400,367 L 832,367 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 832,367 L 832,361 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 832,361 L 823,361 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="820 361, 827 364, 827 358" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 400,367 L 412,367 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 412,367 L 412,671 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 412,671 L 403,671 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="400 671, 407 674, 407 668" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="25" y="485" width="375" height="230" style="stroke: rgb(9%,19%,32%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="25" y="686" width="375" height="29" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,19%,32%); fill-rule: evenodd;"/>
+			<text x="34" y="696" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,1392) scale(1,-1)">public.auth_user</text>
+			<text x="34" y="668" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1336) scale(1,-1)">id : integer [NOT NULL] PK</text>
+			<text x="34" y="653" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1306) scale(1,-1)">password : character varying(128) [NOT NULL]</text>
+			<text x="34" y="638" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1276) scale(1,-1)">last_login : timestamptz [NULL]</text>
+			<text x="34" y="623" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1246) scale(1,-1)">is_superuser : boolean [NOT NULL]</text>
+			<text x="34" y="608" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1216) scale(1,-1)">username : character varying(150) [NOT NULL] UQ</text>
+			<text x="34" y="593" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1186) scale(1,-1)">first_name : character varying(150) [NOT NULL]</text>
+			<text x="34" y="578" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1156) scale(1,-1)">last_name : character varying(150) [NOT NULL]</text>
+			<text x="34" y="563" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1126) scale(1,-1)">email : character varying(254) [NOT NULL]</text>
+			<text x="34" y="548" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1096) scale(1,-1)">is_staff : boolean [NOT NULL]</text>
+			<text x="34" y="533" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1066) scale(1,-1)">is_active : boolean [NOT NULL]</text>
+			<text x="34" y="518" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1036) scale(1,-1)">date_joined : timestamptz [NOT NULL]</text>
+			<rect x="445" y="605" width="375" height="110" style="stroke: rgb(9%,19%,32%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="445" y="686" width="375" height="29" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,19%,32%); fill-rule: evenodd;"/>
+			<text x="454" y="696" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,1392) scale(1,-1)">public.auth_user_groups</text>
+			<text x="454" y="668" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1336) scale(1,-1)">id : bigint [NOT NULL] PK</text>
+			<text x="454" y="653" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1306) scale(1,-1)">user_id : integer [NOT NULL] FK/UQ</text>
+			<text x="454" y="638" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1276) scale(1,-1)">group_id : integer [NOT NULL] FK/UQ</text>
+			<rect x="865" y="605" width="375" height="110" style="stroke: rgb(9%,19%,32%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="865" y="686" width="375" height="29" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,19%,32%); fill-rule: evenodd;"/>
+			<text x="874" y="696" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,1392) scale(1,-1)">public.auth_user_user_permissions</text>
+			<text x="874" y="668" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1336) scale(1,-1)">id : bigint [NOT NULL] PK</text>
+			<text x="874" y="653" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1306) scale(1,-1)">user_id : integer [NOT NULL] FK/UQ</text>
+			<text x="874" y="638" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1276) scale(1,-1)">permission_id : integer [NOT NULL] FK/UQ</text>
+			<rect x="25" y="220" width="375" height="185" style="stroke: rgb(9%,19%,32%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="25" y="376" width="375" height="29" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,19%,32%); fill-rule: evenodd;"/>
+			<text x="34" y="386" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,772) scale(1,-1)">public.django_admin_log</text>
+			<text x="34" y="358" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,716) scale(1,-1)">id : integer [NOT NULL] PK</text>
+			<text x="34" y="343" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,686) scale(1,-1)">action_time : timestamptz [NOT NULL]</text>
+			<text x="34" y="328" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,656) scale(1,-1)">object_id : text [NULL]</text>
+			<text x="34" y="313" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,626) scale(1,-1)">object_repr : character varying(200) [NOT NULL]</text>
+			<text x="34" y="298" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,596) scale(1,-1)">action_flag : smallint [NOT NULL]</text>
+			<text x="34" y="283" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,566) scale(1,-1)">change_message : text [NOT NULL]</text>
+			<text x="34" y="268" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,536) scale(1,-1)">content_type_id : integer [NULL] FK</text>
+			<text x="34" y="253" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,506) scale(1,-1)">user_id : integer [NOT NULL] FK</text>
+			<rect x="445" y="295" width="375" height="110" style="stroke: rgb(9%,19%,32%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="445" y="376" width="375" height="29" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,19%,32%); fill-rule: evenodd;"/>
+			<text x="454" y="386" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,772) scale(1,-1)">public.django_content_type</text>
+			<text x="454" y="358" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,716) scale(1,-1)">id : integer [NOT NULL] PK</text>
+			<text x="454" y="343" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,686) scale(1,-1)">app_label : character varying(100) [NOT NULL] UQ</text>
+			<text x="454" y="328" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,656) scale(1,-1)">model : character varying(100) [NOT NULL] UQ</text>
+			<rect x="865" y="280" width="375" height="125" style="stroke: rgb(9%,19%,32%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="865" y="376" width="375" height="29" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,19%,32%); fill-rule: evenodd;"/>
+			<text x="874" y="386" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,772) scale(1,-1)">public.django_migrations</text>
+			<text x="874" y="358" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,716) scale(1,-1)">id : bigint [NOT NULL] PK</text>
+			<text x="874" y="343" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,686) scale(1,-1)">app : character varying(255) [NOT NULL]</text>
+			<text x="874" y="328" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,656) scale(1,-1)">name : character varying(255) [NOT NULL]</text>
+			<text x="874" y="313" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,626) scale(1,-1)">applied : timestamptz [NOT NULL]</text>
+			<rect x="25" y="75" width="375" height="65" style="stroke: rgb(9%,19%,32%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="25" y="111" width="375" height="29" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,19%,32%); fill-rule: evenodd;"/>
+			<text x="34" y="121" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,242) scale(1,-1)">public.auth_group</text>
+			<text x="34" y="92" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,184) scale(1,-1)">External parent; full fields in its own diagram / dictionary</text>
+			<rect x="445" y="75" width="375" height="65" style="stroke: rgb(9%,19%,32%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="445" y="111" width="375" height="29" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,19%,32%); fill-rule: evenodd;"/>
+			<text x="454" y="121" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,242) scale(1,-1)">public.auth_permission</text>
+			<text x="454" y="92" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,184) scale(1,-1)">External parent; full fields in its own diagram / dictionary</text>
+		</g>
+	</g>
+</svg>

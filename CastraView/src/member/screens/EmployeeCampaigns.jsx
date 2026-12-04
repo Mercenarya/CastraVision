@@ -477,7 +477,7 @@ export default function EmployeeCampaigns() {
                       const isActive = camp.status === 'ACTIVE'
                       const isDraft = camp.status === 'DRAFT' || camp.delivery_status === 'Bản nháp'
                       return (
-                        <tr key={camp.campaign_id} className="hover:bg-muted/20 transition-colors">
+                        <tr key={camp.campaign_id || camp.id} className="hover:bg-muted/20 transition-colors">
                           <td className="p-3">
                             <div className="font-semibold text-foreground flex items-center gap-2">
                               {camp.campaign_name}

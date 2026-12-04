@@ -18,6 +18,8 @@ import MembershipNotifications from '../pages/membership/MembershipNotifications
 import RoleManagementScreen from './screens/RoleManagementScreen'
 import ManagerCampaigns from './screens/ManagerCampaigns'
 import WorkflowInbox from '../leader/WorkflowInbox'
+import WorkflowPerformance from '../leader/screens/WorkflowPerformance'
+import ManagerSearch from './ManagerSearch'
 import {
   canAccessFR04ApprovalQueue,
   canAccessFR11AuditLog,
@@ -39,6 +41,8 @@ export default function MarketingManagerLayout({
   const [notificationTarget, setNotificationTarget] = useState(null)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [summaryRevision, setSummaryRevision] = useState(0)
+  const [headerSearch, setHeaderSearch] = useState('')
+  const [searchSelection, setSearchSelection] = useState(null)
   useEffect(() => {
     const update = () => setSummaryRevision(value => value + 1)
     window.addEventListener('castra:workflow-changed', update)
@@ -78,6 +82,8 @@ export default function MarketingManagerLayout({
         : page
 
   function handleNavigate(targetPage) {
+    setSearchSelection(null)
+    setHeaderSearch('')
     if (setPage) {
       setPage(targetPage)
     }
@@ -160,6 +166,8 @@ export default function MarketingManagerLayout({
           onNavigate={handleNavigate}
           currentPageTitle={currentTitle}
           user={user}
+          searchValue={headerSearch}
+          onSearchChange={setHeaderSearch}
           onSignOut={onSignOut}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
           notifications={<MembershipNotifications userId={user?.id} service={personnelService} onOpenResource={async item => {

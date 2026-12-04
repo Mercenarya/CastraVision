@@ -1,0 +1,12 @@
+{
+  "tables": 47,
+  "columns": 432,
+  "foreign_keys": 98,
+  "diagrams": 9,
+  "pdf_pages": 28,
+  "all_tables_diagrammed": true,
+  "blank_pdf_pages": 0,
+  "scope": "Hosted metadata only; no database mutations or business-row reads",
+  "pdf_out_of_page_text_blocks": 0,
+  "erd_pdf_pages": 9
+}

@@ -7,6 +7,7 @@ import { useState, useRef, useEffect } from 'react'
 import { useLanguage } from '@/hooks/useLanguage'
 import { LanguageDropdownSubmenu } from '@/components/LanguageDropdownSubmenu'
 import {
+  IconSearch,
   IconSignOut,
   IconUser,
 } from './ui/Icons'
@@ -15,6 +16,8 @@ export default function MarketingManagerHeader({
   workspaceName = 'Workspace',
   currentPageTitle = 'Marketing Manager Console',
   user,
+  searchValue = '',
+  onSearchChange,
   onSignOut,
   onOpenMobileMenu,
   notifications,
