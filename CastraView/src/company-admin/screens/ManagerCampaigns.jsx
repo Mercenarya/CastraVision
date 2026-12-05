@@ -340,7 +340,7 @@ export default function ManagerCampaigns({ onNavigate: _onNavigate, user: _user 
             </span>
           </div>
           <p className="text-sm text-muted-foreground mt-1">
-            Đồng bộ dữ liệu thời gian thực tài khoản <strong className="text-foreground">{metaData?.account_name || 'volga advertisement (1459980572331391)'}</strong> ở mọi chế độ trạng thái.
+            Đồng bộ dữ liệu thời gian thực tài khoản <strong className="text-foreground">{metaData?.account_name || (error ? 'Chưa kết nối Meta Ads' : 'Chưa cấu hình tài khoản Meta Ads')}</strong> ở mọi chế độ trạng thái.
           </p>
         </div>
 
@@ -834,7 +834,7 @@ export default function ManagerCampaigns({ onNavigate: _onNavigate, user: _user 
               <div className="flex items-center gap-2">
                 <ImageIcon className="h-4 w-4 shrink-0 text-info" />
                 <span>
-                  Quảng cáo thực tế từ <strong>volga advertisement (1459980572331391)</strong> kèm hình ảnh CDN và Video Meta Ads chính hãng.
+                  Quảng cáo thực tế từ <strong>{metaData?.account_name || 'tài khoản Meta Ads đã cấu hình'}</strong> kèm hình ảnh CDN và Video Meta Ads chính hãng.
                 </span>
               </div>
               <div className="flex items-center gap-1.5 flex-wrap">

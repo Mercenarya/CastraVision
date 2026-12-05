@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="1300" height="860" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1300 860" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1300" height="860"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-860)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="1300" height="860" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="25" y="832" style="font-family: Helvetica-Bold; font-size: 18px;fill: rgb(9%,19%,32%); stroke:none;" transform="translate(0,1664) scale(1,-1)">Invitations and join requests</text>
+			<text x="25" y="812" style="font-family: Times-Roman; font-size: 10px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,1624) scale(1,-1)">Observed hosted catalog | 03 Dec 2026 | solid arrows: child FK -&gt; parent | NULL shown explicitly</text>
+			<path d="M 400,737 L 1252,737 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 1252,737 L 1252,361 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 1252,361 L 1243,361 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="1240 361, 1247 364, 1247 358" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 400,737 L 1252,737 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 1252,737 L 1252,361 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 1252,361 L 1243,361 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="1240 361, 1247 364, 1247 358" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 400,737 L 832,737 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 832,737 L 832,96 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 832,96 L 823,96 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="820 96, 827 99, 827 93" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 400,737 L 412,737 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 412,737 L 412,96 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 412,96 L 403,96 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="400 96, 407 99, 407 93" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 820,737 L 1252,737 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 1252,737 L 1252,361 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 1252,361 L 1243,361 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="1240 361, 1247 364, 1247 358" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 820,737 L 1252,737 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 1252,737 L 1252,361 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 1252,361 L 1243,361 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="1240 361, 1247 364, 1247 358" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 820,737 L 832,737 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 832,737 L 832,96 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 832,96 L 403,96 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="400 96, 407 99, 407 93" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 820,737 L 832,737 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 832,737 L 832,96 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 832,96 L 823,96 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="820 96, 827 99, 827 93" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 1240,737 L 1252,737 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 1252,737 L 1252,96 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 1252,96 L 823,96 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="820 96, 827 99, 827 93" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 400,367 L 412,367 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 412,367 L 412,731 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 412,731 L 403,731 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="400 731, 407 734, 407 728" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 400,367 L 1252,367 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 1252,367 L 1252,361 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 1252,361 L 1243,361 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="1240 361, 1247 364, 1247 358" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 400,367 L 832,367 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 832,367 L 832,731 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 832,731 L 823,731 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="820 731, 827 734, 827 728" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 400,367 L 832,367 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 832,367 L 832,96 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 832,96 L 823,96 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="820 96, 827 99, 827 93" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 820,367 L 1252,367 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 1252,367 L 1252,361 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 1252,361 L 1243,361 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="1240 361, 1247 364, 1247 358" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="25" y="485" width="375" height="290" style="stroke: rgb(9%,19%,32%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="25" y="746" width="375" height="29" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,19%,32%); fill-rule: evenodd;"/>
+			<text x="34" y="756" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,1512) scale(1,-1)">public.workspace_invitations</text>
+			<text x="34" y="728" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1456) scale(1,-1)">id : uuid [NOT NULL] PK</text>
+			<text x="34" y="713" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1426) scale(1,-1)">workspace_id : uuid [NOT NULL] FK</text>
+			<text x="34" y="698" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1396) scale(1,-1)">normalized_email : text [NOT NULL]</text>
+			<text x="34" y="683" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1366) scale(1,-1)">invited_role : workspace_role [NOT NULL]</text>
+			<text x="34" y="668" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1336) scale(1,-1)">team_id : uuid [NULL] FK</text>
+			<text x="34" y="653" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1306) scale(1,-1)">invited_by : uuid [NOT NULL] FK</text>
+			<text x="34" y="638" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1276) scale(1,-1)">expires_at : timestamptz [NOT NULL]</text>
+			<text x="34" y="623" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1246) scale(1,-1)">status : text [NOT NULL]</text>
+			<text x="34" y="608" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1216) scale(1,-1)">accepted_by : uuid [NULL] FK</text>
+			<text x="34" y="593" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1186) scale(1,-1)">accepted_at : timestamptz [NULL]</text>
+			<text x="34" y="578" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1156) scale(1,-1)">created_at : timestamptz [NOT NULL]</text>
+			<text x="34" y="563" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1126) scale(1,-1)">delivery_status : text [NOT NULL]</text>
+			<text x="34" y="548" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1096) scale(1,-1)">last_sent_at : timestamptz [NULL]</text>
+			<text x="34" y="533" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1066) scale(1,-1)">delivery_attempt_id : uuid [NULL]</text>
+			<text x="34" y="518" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1036) scale(1,-1)">delivery_lease_until : timestamptz [NULL]</text>
+			<rect x="445" y="560" width="375" height="215" style="stroke: rgb(9%,19%,32%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="445" y="746" width="375" height="29" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,19%,32%); fill-rule: evenodd;"/>
+			<text x="454" y="756" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,1512) scale(1,-1)">public.workspace_join_requests</text>
+			<text x="454" y="728" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1456) scale(1,-1)">id : uuid [NOT NULL] PK</text>
+			<text x="454" y="713" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1426) scale(1,-1)">workspace_id : uuid [NOT NULL] FK</text>
+			<text x="454" y="698" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1396) scale(1,-1)">applicant_id : uuid [NOT NULL] FK</text>
+			<text x="454" y="683" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1366) scale(1,-1)">message : text [NOT NULL]</text>
+			<text x="454" y="668" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1336) scale(1,-1)">status : text [NOT NULL]</text>
+			<text x="454" y="653" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1306) scale(1,-1)">requested_at : timestamptz [NOT NULL]</text>
+			<text x="454" y="638" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1276) scale(1,-1)">reviewed_at : timestamptz [NULL]</text>
+			<text x="454" y="623" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1246) scale(1,-1)">reviewed_by : uuid [NULL] FK</text>
+			<text x="454" y="608" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1216) scale(1,-1)">rejection_reason : text [NULL]</text>
+			<text x="454" y="593" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1186) scale(1,-1)">assigned_team_id : uuid [NULL] FK</text>
+			<rect x="865" y="650" width="375" height="125" style="stroke: rgb(9%,19%,32%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="865" y="746" width="375" height="29" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,19%,32%); fill-rule: evenodd;"/>
+			<text x="874" y="756" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,1512) scale(1,-1)">public.workspace_recruitment_settings</text>
+			<text x="874" y="728" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1456) scale(1,-1)">workspace_id : uuid [NOT NULL] PK/FK</text>
+			<text x="874" y="713" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1426) scale(1,-1)">accepting_join_requests : boolean [NOT NULL]</text>
+			<text x="874" y="698" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1396) scale(1,-1)">public_description : text [NOT NULL]</text>
+			<text x="874" y="683" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,1366) scale(1,-1)">updated_at : timestamptz [NOT NULL]</text>
+			<rect x="25" y="220" width="375" height="185" style="stroke: rgb(9%,19%,32%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="25" y="376" width="375" height="29" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,19%,32%); fill-rule: evenodd;"/>
+			<text x="34" y="386" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,772) scale(1,-1)">public.membership_notifications</text>
+			<text x="34" y="358" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,716) scale(1,-1)">id : uuid [NOT NULL] PK</text>
+			<text x="34" y="343" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,686) scale(1,-1)">workspace_id : uuid [NOT NULL] FK</text>
+			<text x="34" y="328" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,656) scale(1,-1)">recipient_id : uuid [NOT NULL] FK</text>
+			<text x="34" y="313" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,626) scale(1,-1)">event_type : text [NOT NULL]</text>
+			<text x="34" y="298" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,596) scale(1,-1)">request_id : uuid [NULL] FK</text>
+			<text x="34" y="283" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,566) scale(1,-1)">invitation_id : uuid [NULL] FK</text>
+			<text x="34" y="268" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,536) scale(1,-1)">created_at : timestamptz [NOT NULL]</text>
+			<text x="34" y="253" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,506) scale(1,-1)">read_at : timestamptz [NULL]</text>
+			<rect x="445" y="310" width="375" height="95" style="stroke: rgb(9%,19%,32%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="445" y="376" width="375" height="29" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,19%,32%); fill-rule: evenodd;"/>
+			<text x="454" y="386" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,772) scale(1,-1)">membership_private.password_setup</text>
+			<text x="454" y="358" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,716) scale(1,-1)">user_id : uuid [NOT NULL] PK/FK</text>
+			<text x="454" y="343" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,686) scale(1,-1)">completed : boolean [NOT NULL]</text>
+			<rect x="865" y="340" width="375" height="65" style="stroke: rgb(9%,19%,32%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="865" y="376" width="375" height="29" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,19%,32%); fill-rule: evenodd;"/>
+			<text x="874" y="386" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,772) scale(1,-1)">auth.users</text>
+			<text x="874" y="357" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,714) scale(1,-1)">External parent; full fields in its own diagram / dictionary</text>
+			<rect x="25" y="75" width="375" height="65" style="stroke: rgb(9%,19%,32%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="25" y="111" width="375" height="29" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,19%,32%); fill-rule: evenodd;"/>
+			<text x="34" y="121" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,242) scale(1,-1)">public.workspace_teams</text>
+			<text x="34" y="92" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,184) scale(1,-1)">External parent; full fields in its own diagram / dictionary</text>
+			<rect x="445" y="75" width="375" height="65" style="stroke: rgb(9%,19%,32%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="445" y="111" width="375" height="29" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,19%,32%); fill-rule: evenodd;"/>
+			<text x="454" y="121" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,242) scale(1,-1)">public.workspaces</text>
+			<text x="454" y="92" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,184) scale(1,-1)">External parent; full fields in its own diagram / dictionary</text>
+		</g>
+	</g>
+</svg>

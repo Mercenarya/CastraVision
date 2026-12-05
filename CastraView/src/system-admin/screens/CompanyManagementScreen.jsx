@@ -25,7 +25,7 @@ export function CompanyManagementScreen({
   if (pagination.search !== externalSearch) {
     setPagination({ search: externalSearch, page: 1 })
   }
-  const currentPage = pagination.search === externalSearch ? pagination.page : 1
+  const requestedPage = pagination.search === externalSearch ? pagination.page : 1
   const setCurrentPage = next => setPagination(previous => ({
     search: externalSearch,
     page: typeof next === 'function' ? next(previous.search === externalSearch ? previous.page : 1) : next,
@@ -86,6 +86,7 @@ export function CompanyManagementScreen({
   // Pagination
   const totalFiltered = processedCompanies.length
   const totalPages = Math.ceil(totalFiltered / pageSize) || 1
+  const currentPage = Math.min(requestedPage, totalPages)
   const paginatedCompanies = useMemo(() => {
     const start = (currentPage - 1) * pageSize
     return processedCompanies.slice(start, start + pageSize)
@@ -152,7 +153,7 @@ export function CompanyManagementScreen({
               <line x1="12" y1="5" x2="12" y2="19" />
               <line x1="5" y1="12" x2="19" y2="12" />
             </svg>
-            + Create Company
+            Create Company
           </button>
         </div>
       </div>
@@ -177,7 +178,7 @@ export function CompanyManagementScreen({
         <MetricCard
           label="ACTIVE ROUTING STATES"
           value={metrics.activeTenants}
-          badge={`${operationalRate}% operational`}
+          badge={`${operationalRate}% active`}
           badgeType="green-solid"
           subtext="Doanh nghiệp đang được phép hoạt động"
           dotColor="green"
@@ -205,23 +206,10 @@ export function CompanyManagementScreen({
           }
         />
         <MetricCard
-          label="ALLOCATED TOTAL SEATS"
-          value={
-            metrics.allocatedSeats !== null && metrics.allocatedSeats !== undefined
-              ? metrics.allocatedSeats.toLocaleString()
-              : 'Unavailable'
-          }
-          unit={
-            metrics.allocatedSeats !== null && metrics.allocatedSeats !== undefined
-              ? `seats${metrics.isPartialSeats ? ' (partial)' : ''}`
-              : ''
-          }
-          subtext={
-            metrics.allocatedSeats !== null && metrics.allocatedSeats !== undefined
-              ? `Demo capacity ledger (${metrics.seatReportingCount}/${metrics.totalRegistered} tenants reporting)`
-              : 'No tenant seat allocation data recorded'
-          }
-          dotColor={metrics.allocatedSeats !== null ? 'purple' : 'slate'}
+          label="TỔNG THÀNH VIÊN"
+          value={metrics.aggregateHeadcount.toLocaleString()}
+          subtext="Tổng membership trong các doanh nghiệp; không áp hạn mức"
+          dotColor="purple"
           highlight={true}
           icon={
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c084fc" strokeWidth="2">

@@ -310,9 +310,120 @@ def _fit_exact_char_count(text: str, target_chars: int | None) -> str:
     return expanded[:target_chars]
 
 
-def _build_agent_messages(message: str, context: dict, target_chars: int | None = None) -> list:
+def _truncate_word_boundary(text: str, max_len: int) -> str:
+    cleaned = " ".join((text or "").replace("\r\n", "\n").split()).strip()
+    if len(cleaned) <= max_len:
+        return cleaned
+    cut = cleaned[:max_len]
+    if " " in cut:
+        word_cut = cut.rsplit(" ", 1)[0].rstrip(" ,;:-")
+        if len(word_cut) >= int(max_len * 0.5):
+            return word_cut
+    return cut
+
+
+def _parse_structured_sections(
+    raw_text: str,
+    target_chars: int | None = None,
+    campaign_name: str = "",
+) -> dict:
+    """Tách kết quả AI Agent thành 5 phần chuẩn cho Content Gen: proposal_title, hook, headline, body, cta."""
+    text = (raw_text or "").strip()
+    parsed: dict = {}
+
+    # 1. Thử parse JSON trực tiếp hoặc trích block JSON từ markdown
+    json_candidate = text
+    if "```" in json_candidate:
+        parts = json_candidate.split("```")
+        for part in parts:
+            stripped = part.strip()
+            if stripped.startswith("json"):
+                stripped = stripped[4:].strip()
+            if stripped.startswith("{") and "}" in stripped:
+                json_candidate = stripped
+                break
+    if "{" in json_candidate and "}" in json_candidate:
+        start = json_candidate.find("{")
+        end = json_candidate.rfind("}") + 1
+        try:
+            obj = json.loads(json_candidate[start:end])
+            if isinstance(obj, dict):
+                parsed = {str(k).lower().strip(): str(v or "").strip() for k, v in obj.items()}
+        except (json.JSONDecodeError, TypeError, ValueError):
+            parsed = {}
+
+    # 2. Fallback tách theo dòng nếu LLM không trả JSON hợp lệ
+    if not parsed:
+        lines = [line.strip() for line in text.splitlines() if line.strip()]
+        parsed = {
+            "proposal_title": f"{campaign_name} - Đề xuất nội dung".strip(" -") if campaign_name else (lines[0] if lines else "Đề xuất nội dung AI"),
+            "hook": lines[0] if lines else text,
+            "headline": lines[1] if len(lines) > 1 else (lines[0] if lines else ""),
+            "body": "\n".join(lines[1:-1]) if len(lines) > 2 else text,
+            "cta": lines[-1] if len(lines) > 1 else "Tìm hiểu thêm ngay",
+        }
+
+    hook_raw = parsed.get("hook") or parsed.get("hook_0_3s") or ""
+    headline_raw = parsed.get("headline") or ""
+    body_raw = parsed.get("body") or parsed.get("body_copy") or text
+    cta_raw = parsed.get("cta") or parsed.get("call_to_action") or ""
+    title_raw = parsed.get("proposal_title") or parsed.get("title") or ""
+
+    hook = _truncate_word_boundary(hook_raw, 500)
+    if len(hook) < 10:
+        fallback_hook = _truncate_word_boundary(body_raw, 120)
+        hook = fallback_hook if len(fallback_hook) >= 10 else "Khám phá giải pháp nổi bật ngay hôm nay!"
+
+    headline = _truncate_word_boundary(headline_raw or hook, 60)
+    cta = _truncate_word_boundary(cta_raw or "Tìm hiểu thêm ngay", 80)
+    proposal_title = _truncate_word_boundary(
+        title_raw or (f"{campaign_name} — {headline}" if campaign_name else headline),
+        120,
+    )
+    if len(proposal_title) < 3:
+        proposal_title = "Đề xuất nội dung AI"
+
+    body = _fit_exact_char_count(body_raw, target_chars) if target_chars is not None else (body_raw or "").strip()
+    if not body:
+        body = hook
+
+    return {
+        "proposal_title": proposal_title,
+        "hook": hook,
+        "headline": headline,
+        "body": body,
+        "cta": cta,
+    }
+
+
+def _build_agent_messages(
+    message: str,
+    context: dict,
+    target_chars: int | None = None,
+    structured: bool = False,
+) -> list:
     limit = _normalize_target_chars(target_chars)
-    if limit is not None:
+    if structured:
+        body_rule = (
+            f"Trường 'body' PHẢI có ĐÚNG {limit} ký tự (tính cả khoảng trắng và dấu câu). "
+            if limit is not None
+            else "Trường 'body' súc tích, thuyết phục (khoảng 150-600 ký tự). "
+        )
+        system_prompt = (
+            "Bạn là trợ lý sáng tạo nội dung và phân tích Meta Ads của CastraVision.\n"
+            "QUY TẮC BẮT BUỘC:\n"
+            "1. CHỈ trả lời các yêu cầu liên quan đến Marketing, Meta Ads, sáng tạo nội dung quảng cáo, chỉ số quảng cáo và media quảng cáo.\n"
+            "2. Sử dụng dữ liệu thực tế từ CONTEXT (không bịa số liệu).\n"
+            "3. Trả về DUY NHẤT một JSON object hợp lệ (không markdown, không giải thích) gồm đúng 5 khóa:\n"
+            '   {"proposal_title": "...", "hook": "...", "headline": "...", "body": "...", "cta": "..."}\n'
+            "   - proposal_title: Tên đề xuất ngắn gọn (10-120 ký tự).\n"
+            "   - hook: Câu mở đầu thu hút 0-3s đầu (15-500 ký tự), KHÔNG lặp lại trong body.\n"
+            "   - headline: Tiêu đề chính súc tích (tối đa 60 ký tự).\n"
+            f"   - body: Phần thân nội dung quảng cáo (KHÔNG lặp hook/headline/cta). {body_rule}\n"
+            "   - cta: Lời kêu gọi hành động ngắn gọn (tối đa 80 ký tự)."
+        )
+        length_rule = f"\nYÊU CẦU ĐỘ DÀI BODY: {limit} ký tự." if limit is not None else ""
+    elif limit is not None:
         length_rule = (
             f"\nYÊU CẦU ĐỘ DÀI CHÍNH XÁC: Toàn bộ nội dung content trả về PHẢI CÓ ĐÚNG {limit} KÝ TỰ "
             "(tính cả khoảng trắng và dấu câu, không ngắn hơn và không dài hơn). "
@@ -397,14 +508,34 @@ def run_agent(
     days_back: int = 7,
     max_chars: int | None = None,
     target_chars: int | None = None,
+    structured: bool = False,
+    campaign_name: str = "",
 ) -> dict:
     """Thực thi Agent và trả về kết quả dạng dict phục vụ API Backend (Content Gen / Roles)."""
     ads_context = context if context is not None else extract_ads_context(days_back=days_back)
     requested_chars = target_chars if target_chars is not None else max_chars
     limit = _normalize_target_chars(requested_chars)
-    max_tokens = max(256, min(2048, limit * 2)) if limit is not None else 1024
-    messages = _build_agent_messages(message, ads_context, target_chars=limit)
+    max_tokens = max(512 if structured else 256, min(2560, (limit or 500) * 2 + 300)) if (limit is not None or structured) else 1024
+    messages = _build_agent_messages(message, ads_context, target_chars=limit, structured=structured)
     reply = _invoke_llm(messages, max_tokens=max_tokens).strip()
+
+    if structured:
+        sections = _parse_structured_sections(reply, target_chars=limit, campaign_name=campaign_name)
+        final_reply = sections["body"]
+        return {
+            "reply": final_reply,
+            "sections": sections,
+            "char_count": len(final_reply),
+            "target_chars": limit,
+            "max_chars": limit,
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+            "api_status": ads_context.get("api_status", False),
+            "account_id": ads_context.get("account_id"),
+            "metrics_count": len(ads_context.get("metrics", [])),
+            "ads_count": len(ads_context.get("ads_content", [])),
+            "media_count": len(ads_context.get("media_files", [])),
+            "error": ads_context.get("error"),
+        }
 
     # Nếu chưa đạt gần đúng độ dài yêu cầu, thực hiện 1 vòng tinh chỉnh để LLM tự viết lại sát độ dài
     if limit is not None and abs(len(reply) - limit) > max(10, int(limit * 0.08)):

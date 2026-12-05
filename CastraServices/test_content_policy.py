@@ -50,7 +50,7 @@ class ContentPolicyTransportTests(SimpleTestCase):
         self.assertEqual(errors[0]["column"], "spend")
         self.assertNotIn("private fixture value", str(errors))
 
-    @patch("CastraServices.supabase_client.httpx.request")
+    @patch("CastraServices.supabase_client.supabase_http.request")
     def test_database_rejection_preserves_only_sanitized_field_metadata(self, request):
         request.return_value = httpx.Response(
             400,
@@ -99,7 +99,7 @@ class ContentPolicyTransportTests(SimpleTestCase):
         self.assertEqual(response.status_code, 422)
         provider.assert_not_called()
 
-    @patch("CastraServices.meta_ads_api._load_store")
+    @patch("CastraServices.meta_ads_api._build_sync_service")
     @patch("CastraServices.content_policy.user_client")
     @patch("CastraServices.permissions.authenticate_request")
     def test_meta_name_blocked_before_store_or_external_effects(self, auth, client, store):

@@ -137,7 +137,7 @@ class JWTVerificationTests(SimpleTestCase):
         SUPABASE_URL="https://example.supabase.co",
         SUPABASE_PUBLISHABLE_KEY="publishable-test-key",
     )
-    @patch("CastraServices.identity.httpx.get")
+    @patch("CastraServices.identity.supabase_http.get")
     def test_verifies_opaque_token_through_supabase_auth(self, get):
         expected = UUID("11111111-1111-1111-1111-111111111111")
         get.return_value.status_code = 200
@@ -162,7 +162,7 @@ class JWTVerificationTests(SimpleTestCase):
         SUPABASE_URL="https://example.supabase.co",
         SUPABASE_PUBLISHABLE_KEY="publishable-test-key",
     )
-    @patch("CastraServices.identity.httpx.get")
+    @patch("CastraServices.identity.supabase_http.get")
     def test_rejects_token_rejected_by_supabase(self, get):
         get.return_value.status_code = 401
 

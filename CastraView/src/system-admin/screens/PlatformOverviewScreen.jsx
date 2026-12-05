@@ -25,7 +25,7 @@ export function PlatformOverviewScreen({
   if (pagination.search !== externalSearch) {
     setPagination({ search: externalSearch, page: 1 })
   }
-  const currentPage = pagination.search === externalSearch ? pagination.page : 1
+  const requestedPage = pagination.search === externalSearch ? pagination.page : 1
   const setCurrentPage = next => setPagination(previous => ({
     search: externalSearch,
     page: typeof next === 'function' ? next(previous.search === externalSearch ? previous.page : 1) : next,
@@ -55,6 +55,7 @@ export function PlatformOverviewScreen({
   // Pagination calculation
   const totalRecords = filteredCompanies.length
   const totalPages = Math.ceil(totalRecords / pageSize) || 1
+  const currentPage = Math.min(requestedPage, totalPages)
   const paginatedCompanies = useMemo(() => {
     const start = (currentPage - 1) * pageSize
     return filteredCompanies.slice(start, start + pageSize)
@@ -73,7 +74,7 @@ export function PlatformOverviewScreen({
         <div className="sa-page-header-text">
           <div className="sa-telemetry-tag">
             <span className="sa-telemetry-cyan-dot" />
-            INFRASTRUCTURE TELEMETRY // ROOT CONSOLE
+            PLATFORM DIRECTORY // ROOT CONSOLE
           </div>
           <h1 className="sa-page-title">{t('systemAdminScreen.overviewTitle')}</h1>
           <p className="sa-page-desc">
@@ -143,7 +144,7 @@ export function PlatformOverviewScreen({
           label="ACTIVE TENANTS"
           value={metrics.activeTenants}
           subtext="Doanh nghiệp được phép sử dụng hệ thống"
-          badge={`● ${operationalRate}% OPERATIONAL`}
+          badge={`● ${operationalRate}% ACTIVE`}
           badgeType="green-solid"
           icon={
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" strokeWidth="2">

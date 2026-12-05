@@ -11,6 +11,8 @@ from uuid import UUID
 import httpx
 from django.conf import settings
 
+from . import supabase_http
+
 
 class SupabaseAPIError(RuntimeError):
     """A sanitized Data API failure safe to expose to application code."""
@@ -93,7 +95,7 @@ class SupabaseDataClient:
         if prefer:
             headers["Prefer"] = prefer
         try:
-            response = httpx.request(
+            response = supabase_http.request(
                 method,
                 f"{self._base_url}/rest/v1/{resource.lstrip('/')}",
                 headers=headers,

@@ -351,7 +351,7 @@ const en = {
 
   systemAdminScreen: {
     overviewTitle: 'Platform Overview',
-    overviewSubtitle: 'Ecosystem-wide health, active tenant clusters, and resource telemetry.',
+    overviewSubtitle: 'Company directory, operational status, and aggregate membership counts.',
     companyManagementTitle: 'Company Management',
     companyManagementSubtitle: 'Manage provisioned enterprise tenant workspaces and licensing.',
     createCompanyTitle: 'Provision New Company Workspace',
@@ -372,8 +372,8 @@ const en = {
     activeBadge: 'Active',
     pendingBadge: 'Provisioning',
     suspendedBadge: 'Suspended',
-    refreshTelemetry: 'Refresh Telemetry',
-    registerCompany: '+ Register Company',
+    refreshTelemetry: 'Refresh Data',
+    registerCompany: 'Register Company',
     totalRegistered: 'TOTAL REGISTERED',
     activeTenantsLabel: 'ACTIVE TENANTS',
     inactiveTenantsLabel: 'INACTIVE / ONBOARDING',

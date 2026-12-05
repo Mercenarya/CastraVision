@@ -24,7 +24,7 @@ Evidence: `real-jwt-api-verification.json`, `deployment-result.json`. Những fi
 
 ## Giới hạn
 
-- Không chạy lại toàn bộ 382 pgTAP local trong lượt cutover này; đó là kết quả lịch sử. Có rehearsal và smoke hosted mới, không gọi chúng là full regression.
+- Sau cutover đã chạy lại toàn bộ pgTAP trên stack local riêng: 20 file, 382/382 test PASS. Có rehearsal và smoke hosted độc lập; không gọi local regression là kiểm thử toàn bộ dữ liệu hosted.
 - Chưa chạy browser E2E cho cả bốn role sau cutover. HTTP thật/Data API thật và SQL/RPC được báo riêng.
 - Các quy tắc chỉ bao phủ corpus đã nêu; không có quét mã độc, OCR hoặc nhận diện ảnh/video trong migration này.
 - Không sửa/xóa nội dung lịch sử. Trigger kiểm tra các thao tác thuộc phạm vi; không phải batch tự kiểm duyệt toàn bộ dữ liệu cũ.

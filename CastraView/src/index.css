@@ -690,3 +690,16 @@ button {
     box-sizing: border-box;
   }
 }
+
+@keyframes radial-bar-fade {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.16;
+  }
+}
+
+.radial-spinner-bar {
+  animation: radial-bar-fade 1s linear infinite;
+}
