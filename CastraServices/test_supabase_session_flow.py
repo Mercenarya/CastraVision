@@ -26,8 +26,12 @@ class SupabaseSessionFlowTests(TestCase):
             "user_metadata": {"role": "system_admin"},
         }
         self.writes = []
-        self.auth_patch = patch("httpx.get", side_effect=self.auth_response)
-        self.data_patch = patch("httpx.request", side_effect=self.data_response)
+        self.auth_patch = patch(
+            "CastraServices.identity.supabase_http.get", side_effect=self.auth_response
+        )
+        self.data_patch = patch(
+            "CastraServices.supabase_client.supabase_http.request", side_effect=self.data_response
+        )
         self.auth_patch.start()
         self.data_patch.start()
         self.addCleanup(self.auth_patch.stop)
@@ -120,7 +124,10 @@ class SupabaseSessionFlowTests(TestCase):
         )
 
     def test_auth_outage_does_not_fall_back_to_django_identity(self):
-        with patch("httpx.get", side_effect=httpx.ConnectError("fixture outage")):
+        with patch(
+            "CastraServices.identity.supabase_http.get",
+            side_effect=httpx.ConnectError("fixture outage"),
+        ):
             response = self.client.get("/api/auth/session/", **self.headers)
         self.assertEqual(response.status_code, 503)
         self.assertEqual(response.json()["error"]["code"], "AUTH_UNAVAILABLE")

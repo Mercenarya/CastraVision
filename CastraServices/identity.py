@@ -5,6 +5,7 @@ from uuid import UUID
 import httpx
 from django.conf import settings
 
+from . import supabase_http
 from .authentication import AuthenticationError, _bearer_token
 
 
@@ -15,7 +16,7 @@ def verified_identity(request):
     if not base or not key:
         raise AuthenticationError("AUTH_UNAVAILABLE", "Supabase authentication is unavailable.")
     try:
-        response = httpx.get(
+        response = supabase_http.get(
             f"{base}/auth/v1/user",
             headers={"apikey": key, "Authorization": f"Bearer {token}"},
             timeout=getattr(settings, "SUPABASE_HTTP_TIMEOUT_SECONDS", 10),

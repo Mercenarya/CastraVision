@@ -351,7 +351,7 @@ const vi = {
 
   systemAdminScreen: {
     overviewTitle: 'Tổng quan Nền tảng',
-    overviewSubtitle: 'Tình trạng toàn bộ hệ sinh thái, cụm doanh nghiệp hoạt động và đo từ xa tài nguyên.',
+    overviewSubtitle: 'Danh bạ doanh nghiệp, trạng thái hoạt động và số thành viên tổng hợp.',
     companyManagementTitle: 'Quản lý Công ty',
     companyManagementSubtitle: 'Quản lý các không gian làm việc doanh nghiệp được cấp phép và trạng thái gói thuê bao.',
     createCompanyTitle: 'Cấp mới Không gian Làm việc Công ty',
@@ -373,7 +373,7 @@ const vi = {
     pendingBadge: 'Đang khởi tạo',
     suspendedBadge: 'Đã tạm dừng',
     refreshTelemetry: 'Làm mới dữ liệu',
-    registerCompany: '+ Đăng ký Công ty',
+    registerCompany: 'Đăng ký Công ty',
     totalRegistered: 'TỔNG DOANH NGHIỆP',
     activeTenantsLabel: 'ĐANG HOẠT ĐỘNG',
     inactiveTenantsLabel: 'CHƯA KÍCH HOẠT / KHỞI TẠO',

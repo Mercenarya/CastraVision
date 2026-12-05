@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { useLanguage } from '@/hooks/useLanguage'
 import { LanguageDropdownSubmenu } from '@/components/LanguageDropdownSubmenu'
 import { PlatformNotifications } from './PlatformNotifications'
+import { cn } from '@/lib/utils'
 
 /**
  * SystemAdminHeader
@@ -17,9 +18,17 @@ export function SystemAdminHeader({
   onSearchChange,
   onOpenMobileMenu,
   service,
+  connectionHealth,
+  connectionLoading = false,
+  connectionError = '',
 }) {
   const { t } = useLanguage()
   const [showProfileMenu, setShowProfileMenu] = useState(false)
+  const connected = !connectionLoading && !connectionError &&
+    connectionHealth?.backend === 'available' && connectionHealth?.database === 'reachable'
+  const connectionTitle = connected
+    ? `Kiểm tra lúc ${new Date(connectionHealth.checkedAt).toLocaleString('vi-VN')}; đọc Supabase ${connectionHealth.databaseLatencyMs} ms. Kết quả tại lần tải này, không phải uptime hay số đo CPU/RAM.`
+    : 'Làm mới dữ liệu để kiểm tra kết nối backend và database.'
 
   // Construct breadcrumb items based on current route
   const getBreadcrumbs = () => {
@@ -125,8 +134,10 @@ export function SystemAdminHeader({
       <div className="sa-header-right">
         {/* Platform Node Status */}
         <div className="sa-node-status">
-          <span className="sa-node-pulse-dot" />
-          <span className="sa-node-status-text">Telemetry: chưa cấu hình</span>
+          <span aria-hidden="true" className={cn('size-1.5 rounded-full', connected ? 'bg-success' : 'bg-warning')} />
+          <span role="status" title={connectionTitle} className={cn('sa-node-status-text', connected ? 'text-success' : 'text-warning')}>
+            {connectionLoading ? 'Đang kiểm tra kết nối…' : connected ? 'Backend + CSDL: kết nối được' : 'Kết nối: chưa xác minh'}
+          </span>
         </div>
 
         {/* Global Company Search */}

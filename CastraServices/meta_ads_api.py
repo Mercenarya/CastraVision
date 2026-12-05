@@ -64,8 +64,27 @@ def _build_sync_service(request) -> tuple[MetaSyncService | None, dict[str, str]
     context = request_auth(request)
     try:
         creds = get_workspace_meta_credentials(context)
+    except SupabaseAPIError as exc:
+        return None, {}, JsonResponse(
+            {
+                "is_live": False,
+                "source_mode": "configuration_error",
+                "error": {"code": exc.code, "message": str(exc)},
+            },
+            status=exc.status,
+        )
     except Exception:
-        return None, {}, _unconfigured_response()
+        return None, {}, JsonResponse(
+            {
+                "is_live": False,
+                "source_mode": "configuration_error",
+                "error": {
+                    "code": "META_CONFIGURATION_UNAVAILABLE",
+                    "message": "Chưa thể đọc cấu hình Meta của Workspace. Vui lòng thử lại.",
+                },
+            },
+            status=503,
+        )
 
     if not creds.get("access_token") or not creds.get("ad_account_id"):
         return None, creds, _unconfigured_response()

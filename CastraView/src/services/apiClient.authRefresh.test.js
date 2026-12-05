@@ -2,6 +2,23 @@ import { describe, expect, it, vi } from 'vitest'
 import { createApiClient } from './apiClient'
 
 describe('apiClient 401 handling', () => {
+  it('does not refresh or invalidate auth when response reading is cancelled', async () => {
+    const controller = new AbortController()
+    const onUnauthorized = vi.fn()
+    const refreshSession = vi.fn()
+    const api = createApiClient({
+      getSession: async () => ({ data: { session: { access_token: 'fixture', user: { id: 'u' } } } }),
+      getWorkspaceId: () => 'ws', refreshSession, onUnauthorized,
+      fetchImpl: async () => ({ ok: false, status: 401, json: async () => {
+        controller.abort()
+        throw controller.signal.reason
+      } }),
+    })
+    await expect(api('workspace/teams/', { signal: controller.signal }))
+      .rejects.toMatchObject({ name: 'AbortError' })
+    expect(refreshSession).not.toHaveBeenCalled()
+    expect(onUnauthorized).not.toHaveBeenCalled()
+  })
   it('does not call onUnauthorized when backend returns META_TOKEN_EXPIRED 401', async () => {
     const onUnauthorized = vi.fn()
     const refreshSession = vi.fn()

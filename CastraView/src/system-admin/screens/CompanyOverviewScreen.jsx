@@ -34,7 +34,7 @@ export function CompanyOverviewScreen({ company, error, onNavigate, onUpdateComp
     <button type="button" className="sa-btn" onClick={() => onNavigate('sa-company-mgmt')}>Back to Company Management</button>
     <header className="sa-page-header"><h1 className="sa-page-title">{company.name}</h1><button className="sa-btn" onClick={onRefresh} disabled={busy}>Refresh Status</button></header>
     {message && <p role="status" className="rounded border border-border p-3">{message}</p>}
-    <div className="grid gap-4 md:grid-cols-3"><div className="sa-card p-5">Thành viên: {company.employeeCount}</div><div className="sa-card p-5">Trạng thái: {company.status}</div><div className="sa-card p-5">Quota / telemetry: Chưa cấu hình</div></div>
+    <div className="grid gap-4 md:grid-cols-3"><div className="sa-card p-5">Thành viên: {company.employeeCount}</div><div className="sa-card p-5">Trạng thái: {company.status}</div><div className="sa-card p-5">Thành viên: không áp hạn mức</div></div>
     <form className="sa-card grid gap-4 p-5" onSubmit={save}>
       <h2 className="font-semibold">Thông tin doanh nghiệp</h2>
       {[['name','Tên doanh nghiệp',120],['legalEntity','Pháp nhân',120],['domain','Domain',253],['notes','Ghi chú',2000]].map(([field,label,max]) => <label key={field} className="grid gap-2">{label}<input className="sa-form-input" required={field==='name'||field==='legalEntity'} maxLength={max} disabled={!editing||busy} value={values[field] || ''} onChange={event => change(field,event.target.value)} /></label>)}

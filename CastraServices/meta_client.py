@@ -242,8 +242,46 @@ class MetaAdsClient:
                 if err.get("code") in TOKEN_EXPIRED_CODES:
                     raise MetaTokenExpiredError(err.get("message", "Token expired"), meta_code=err.get("code"), payload=parsed)
                 raise MetaAPIError(err.get("message", "Batch error"), meta_code=err.get("code"), payload=parsed)
-            if isinstance(parsed, list):
-                results.extend(parsed)
+            if not isinstance(parsed, list) or len(parsed) != len(chunk):
+                raise MetaAPIError(
+                    "Meta trả về batch thiếu hoặc sai cấu trúc.",
+                    code="META_INVALID_RESPONSE",
+                )
+            for entry in parsed:
+                if not isinstance(entry, dict) or not isinstance(entry.get("code"), int):
+                    raise MetaAPIError(
+                        "Meta trả về kết quả batch không hợp lệ.", code="META_INVALID_RESPONSE"
+                    )
+                raw_body = entry.get("body") or {}
+                try:
+                    body = json.loads(raw_body) if isinstance(raw_body, str) else raw_body
+                except (TypeError, ValueError) as exc:
+                    raise MetaAPIError(
+                        "Meta trả về dữ liệu batch không hợp lệ.", code="META_INVALID_RESPONSE"
+                    ) from exc
+                if not isinstance(body, dict):
+                    raise MetaAPIError(
+                        "Meta trả về dữ liệu batch không hợp lệ.", code="META_INVALID_RESPONSE"
+                    )
+                error = body.get("error") or {}
+                if not 200 <= entry["code"] < 300 or error:
+                    meta_code = error.get("code") if isinstance(error, dict) else None
+                    if meta_code in TOKEN_EXPIRED_CODES:
+                        raise MetaTokenExpiredError(meta_code=meta_code)
+                    if entry["code"] == 403 or meta_code in (10, 200):
+                        raise MetaAPIError(
+                            "Token Meta chưa được cấp quyền trên tài khoản quảng cáo đã chọn. "
+                            "Kiểm tra quyền truy cập tài khoản quảng cáo và kết nối lại.",
+                            code="META_PERMISSION_DENIED", meta_code=meta_code, status=403,
+                        )
+                    if meta_code in RATE_LIMIT_ERROR_CODES:
+                        raise MetaRateLimitError(meta_code=meta_code)
+                    raise MetaAPIError(
+                        "Meta từ chối một phần yêu cầu đồng bộ. Chưa có dữ liệu hợp lệ để hiển thị.",
+                        meta_code=meta_code,
+                        status=entry["code"] if entry["code"] >= 400 else 502,
+                    )
+            results.extend(parsed)
         return results
 
     # ── 1. Campaign CRUD ────────────────────────────────────────────────

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 export function usePlatformCompanies(service, identity) {
-  const [state, setState] = useState({ identity, companies: [], loading: true, error: '' })
+  const [state, setState] = useState({ identity, companies: [], connectionHealth: null, loading: true, error: '' })
   const generation = useRef(0)
   const controller = useRef(null)
   const refresh = useCallback(async () => {
@@ -13,10 +13,10 @@ export function usePlatformCompanies(service, identity) {
     try {
       const result = await service.list(pending.signal)
       if (!Array.isArray(result?.companies)) throw new Error('Danh bạ doanh nghiệp không hợp lệ.')
-      if (revision === generation.current) setState({ identity, companies: result.companies, loading: false, error: '' })
+      if (revision === generation.current) setState({ identity, companies: result.companies, connectionHealth: result.connectionHealth || null, loading: false, error: '' })
       return result
     } catch (error) {
-      if (revision === generation.current && !pending.signal.aborted) setState({ identity, companies: [], loading: false, error: error.message || 'Không thể tải danh bạ.' })
+      if (revision === generation.current && !pending.signal.aborted) setState({ identity, companies: [], connectionHealth: null, loading: false, error: error.message || 'Không thể tải danh bạ.' })
       throw error
     }
   }, [service, identity])
@@ -26,5 +26,5 @@ export function usePlatformCompanies(service, identity) {
     queueMicrotask(() => { if (active) refresh().catch(() => {}) })
     return () => { active = false; cancel() }
   }, [refresh, cancel])
-  return { ...(state.identity === identity ? state : { companies: [], loading: true, error: '' }), refresh }
+  return { ...(state.identity === identity ? state : { companies: [], connectionHealth: null, loading: true, error: '' }), refresh }
 }

@@ -79,8 +79,14 @@ def decrypt_settings_payload(token: str) -> dict[str, str]:
         if isinstance(parsed, dict):
             return {str(k): str(v) for k, v in parsed.items() if v is not None}
     except (InvalidToken, json.JSONDecodeError, UnicodeDecodeError, TypeError):
-        return {}
-    return {}
+        pass
+    raise SupabaseAPIError(
+        "Không thể giải mã cấu hình tích hợp của Workspace bằng khóa hiện tại. "
+        "Cần khôi phục đúng CRYPTOGRAPHY_KEY/SECRET_KEY hoặc phục hồi cấu hình từ bản sao lưu. "
+        "Hệ thống chưa ghi đè bản cấu hình cũ.",
+        code="WORKSPACE_SETTINGS_DECRYPTION_FAILED",
+        status=503,
+    )
 
 
 def _mask_secret(value: str) -> str:
@@ -117,7 +123,8 @@ def _build_settings_response(stored: dict[str, str], row: dict[str, Any] | None)
                 "label": spec["label"],
                 "secret": spec["secret"],
                 "max_len": spec["max_len"],
-                "configured": bool(effective),
+                "configured": bool(stored_val),
+                "available_in_env": bool(env_val),
                 "source": source,
                 "value": "" if spec["secret"] else effective,
                 "masked_value": _mask_secret(effective) if spec["secret"] and effective else "",
@@ -283,7 +290,9 @@ def sync_env_to_supabase(request):
         for spec in ENV_SETTING_SPECS:
             key = spec["key"]
             env_val = (os.getenv(key) or "").strip()
-            if env_val and not merged.get(key):
+            # This explicit admin action imports current values, including a
+            # rotated token. Unset environment variables never erase saved keys.
+            if env_val:
                 merged[key] = env_val[: spec["max_len"]]
         saved_row = _upsert_workspace_settings(context, merged)
         return JsonResponse(_build_settings_response(merged, saved_row or row), status=200)

@@ -33,3 +33,26 @@ it('never exposes the previous workspace resources while a different workspace l
   expect(result.current.data).toBeNull()
   expect(result.current.loading).toBe(true)
 })
+
+it('does not cancel and restart requests for an equivalent query object', async () => {
+  const service = fixture()
+  const { result, rerender } = renderHook(({ parameters }) => useMembershipWorkspace({
+    workspaceId: 'workspace-a', userId: 'manager-a', service, query: parameters,
+  }), { initialProps: { parameters: { ...query } } })
+  await waitFor(() => expect(result.current.loading).toBe(false))
+  rerender({ parameters: { ...query } })
+  await act(async () => {})
+  expect(service.listWorkspacePersonnel).toHaveBeenCalledTimes(1)
+})
+
+it('handles a request cancelled on unmount without an unhandled rejection', async () => {
+  const service = fixture()
+  service.listWorkspacePersonnel.mockImplementation((_query, { signal }) => new Promise((resolve, reject) => {
+    signal.addEventListener('abort', () => reject(signal.reason), { once: true })
+  }))
+  const { unmount } = renderHook(() => useMembershipWorkspace({
+    workspaceId: 'workspace-a', userId: 'manager-a', service, query,
+  }))
+  await waitFor(() => expect(service.listWorkspacePersonnel).toHaveBeenCalledTimes(1))
+  await act(async () => { unmount() })
+})

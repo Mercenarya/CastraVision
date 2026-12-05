@@ -7,16 +7,28 @@ export function useLeaderDailyPerformance(params, enabled, revision) {
   useEffect(() => {
     if (!enabled) return undefined
     let active = true
+    let settled = false
     const controller = new AbortController()
-    const timeout = setTimeout(() => controller.abort(),30000)
+    const timeout = setTimeout(() => {
+      if (!active || settled) return
+      settled = true
+      setState({ key,data:null,loading:false,error:'timeout' })
+      controller.abort()
+    },30000)
     Promise.resolve().then(() => {
       if (!active) return undefined
       setState({ key,data:null,loading:true,error:'' })
       return leaderDailyPerformance(JSON.parse(key),{signal:controller.signal})
     }).then(data => {
-      if (active) setState({ key,data,loading:false,error:'' })
+      if (active && !settled) {
+        settled = true
+        setState({ key,data,loading:false,error:'' })
+      }
     }).catch(() => {
-      if (active) setState({ key,data:null,loading:false,error:controller.signal.aborted ? 'timeout' : 'unavailable' })
+      if (active && !settled) {
+        settled = true
+        setState({ key,data:null,loading:false,error:controller.signal.aborted ? 'timeout' : 'unavailable' })
+      }
     }).finally(() => clearTimeout(timeout))
     return () => { active = false; clearTimeout(timeout); controller.abort() }
   },[key,enabled,revision])
