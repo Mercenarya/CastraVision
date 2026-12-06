@@ -12,6 +12,7 @@ from . import (
     membership_notifications_api,
     meta_ads_api,
     platform_api,
+    trending_api,
     views,
     workspace_api,
 )
@@ -29,6 +30,7 @@ urlpatterns = [
     path("marketing/meta-hierarchy/ad/<str:ad_id>/", meta_ads_api.ad_crud, name="meta-ad-detail"),
     path("marketing/meta-hierarchy/sync/", meta_ads_api.meta_sync_trigger, name="meta-sync-trigger"),
     path("marketing/meta-hierarchy/sync-logs/", meta_ads_api.meta_sync_logs, name="meta-sync-logs"),
+    path("marketing/trending-keywords/", trending_api.trending_keywords_search, name="marketing-trending-keywords"),
     path("platform/companies/", platform_api.companies),
     path("platform/companies/<uuid:id>/", platform_api.company),
     path("platform/companies/<uuid:id>/invitations/", platform_api.issue_invitation),

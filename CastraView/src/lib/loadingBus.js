@@ -77,6 +77,9 @@ export function resolveLoadingLabel(path = '', method = 'GET') {
   if (cleanPath.includes('marketing/meta-hierarchy')) {
     return 'Đang đồng bộ dữ liệu Meta Ads...'
   }
+  if (cleanPath.includes('marketing/trending-keywords')) {
+    return 'Đang tìm kiếm từ khóa xu hướng...'
+  }
   if (cleanPath.includes('brand-safety')) {
     return 'Đang kiểm tra an toàn nội dung...'
   }

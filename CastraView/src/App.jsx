@@ -24,6 +24,7 @@ import LiveManagerCompetitors from './pages/LiveManagerCompetitors'
 import LiveManagerBudget from './pages/LiveManagerBudget'
 import { GlobalLoadingDialog } from './components/GlobalLoadingDialog'
 import { RadialSpinner } from './components/RadialSpinner'
+import { TrendingKeywordExplorer } from './components/campaigns/TrendingKeywordExplorer'
 import './App.css'
 
 const CHANNELS = ['Meta', 'Google Ads', 'TikTok']
@@ -334,6 +335,24 @@ export function StrategyScreen({ profile, latestRows, result, setResult, notify 
             <span className="data-chip">✓ {latestRows.length} historical records utilized</span>
           )}
         </Heading>
+        <div className="mb-5">
+          <TrendingKeywordExplorer
+            campaignName={draft.campaign_goal || profile?.business_name || ''}
+            onSelectKeyword={(kw) =>
+              setDraft((prev) => ({
+                ...prev,
+                target_audience: prev.target_audience ? `${prev.target_audience}, ${kw}` : kw,
+              }))
+            }
+            onApplyStrategy={({ objective, audience: nextAudience }) =>
+              setDraft((prev) => ({
+                ...prev,
+                campaign_goal: objective || prev.campaign_goal,
+                target_audience: nextAudience || prev.target_audience,
+              }))
+            }
+          />
+        </div>
         <div className="strategy-grid">
           <form className="card strategy-form" onSubmit={generate}>
             <div className="section-head">

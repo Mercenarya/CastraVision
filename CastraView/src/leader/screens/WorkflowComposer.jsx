@@ -1,6 +1,7 @@
 import ContentSafetyCheck from '../../components/ContentSafetyCheck'
 import { AgentContentAssistant } from '../../components/campaigns/AgentContentAssistant'
 import { AgentContentValidation } from '../../components/campaigns/AgentContentValidation'
+import { TrendingKeywordExplorer } from '../../components/campaigns/TrendingKeywordExplorer'
 import { useLanguage } from '@/hooks/useLanguage'
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
@@ -15,6 +16,8 @@ export default function WorkflowComposer({ kind, onCreated, revision, context, c
   const { t } = useLanguage()
   const [campaignId, setCampaignId] = useState('')
   const [selectedCampaign, setSelectedCampaign] = useState(null)
+  const [adSetId, setAdSetId] = useState('')
+  const [selectedAdSet, setSelectedAdSet] = useState(null)
   const [title, setTitle] = useState('')
   const [audience, setAudience] = useState('')
   const [strategyId, setStrategyId] = useState('')
@@ -66,13 +69,40 @@ export default function WorkflowComposer({ kind, onCreated, revision, context, c
   function change(setter, value) { setter(value); setRequestId(crypto.randomUUID()); action.clearError() }
   async function submit(event) {
     event.preventDefault()
+    const payloadToSend = adSetId
+      ? {
+          ...payload,
+          adset_id: adSetId,
+          adset_name: selectedAdSet?.adset_name || selectedAdSet?.name || '',
+        }
+      : payload
     const result = await action.run(() => kind === 'strategy'
       ? workflow('generate', { campaignId, objective: title, audience, requestId })
-      : workflow('submit', { campaignId, kind: 'ad_content', title, payload, requestId, submit: false }))
+      : workflow('submit', { campaignId, kind: 'ad_content', title, payload: payloadToSend, requestId, submit: false }))
     if (result) onCreated(result.id)
   }
   return <div className={compact ? 'min-w-0' : 'p-6'}><WorkflowPanel bare={compact} title={compact ? undefined : kind === 'strategy' ? t('employeeFlow.strategyStudio') : t('employeeFlow.contentStudio')} action={action}>
     <p className="text-muted-foreground">{kind === 'strategy' ? t('employeeFlow.strategyDescription') : t('employeeFlow.contentDescription')}</p>
+    {kind === 'strategy' && (
+      <div className="mb-4">
+        <TrendingKeywordExplorer
+          campaignName={
+            selectedAdSet
+              ? `${selectedCampaign?.name || ''} — ${selectedAdSet.adset_name || selectedAdSet.name}`
+              : (selectedCampaign?.name || '')
+          }
+          onSelectKeyword={(kw) => {
+            change(setAudience, audience ? `${audience}, ${kw}` : kw)
+          }}
+          onApplyStrategy={({ objective, audience: nextAudience }) => {
+            if (objective) setTitle(objective.slice(0, 120))
+            if (nextAudience) setAudience(nextAudience.slice(0, 2000))
+            setRequestId(crypto.randomUUID())
+            action.clearError()
+          }}
+        />
+      </div>
+    )}
     {kind === 'content' && (
       <div className="mb-4">
         <AgentContentAssistant
@@ -86,7 +116,18 @@ export default function WorkflowComposer({ kind, onCreated, revision, context, c
     )}
     {kind === 'content' && <div className="space-y-3 rounded-lg border border-border p-3"><label className="block">{t('employeeFlow.approvedStrategy')}<select className={field} value={strategyId} onChange={e => setStrategyId(e.target.value)}><option value="">{t('employeeFlow.chooseStrategy')}</option>{strategies.data?.items.map(s => <option value={s.id} key={s.id}>{s.title} · {s.campaign_name}</option>)}</select></label>{strategies.error && <p role="alert">{strategies.error}</p>}<Button variant="outline" disabled={!strategyId || action.busy} onClick={useStrategy}>{t('employeeFlow.useTemplate')}</Button><p className="text-xs text-muted-foreground">{t('employeeFlow.templateNotice')}</p></div>}
     <form className="space-y-4" onSubmit={submit}>
-      <WorkflowCampaignSelect value={campaignId} onChange={v => change(setCampaignId, v)} onSelectCampaign={setSelectedCampaign} revision={revision} />
+      <WorkflowCampaignSelect
+        value={campaignId}
+        onChange={v => change(setCampaignId, v)}
+        onSelectCampaign={setSelectedCampaign}
+        adSetId={adSetId}
+        onAdSetChange={(nextId, nextItem) => {
+          setAdSetId(nextId)
+          setSelectedAdSet(nextItem)
+        }}
+        showAdSetSelect
+        revision={revision}
+      />
       <label className="block">{kind === 'strategy' ? t('employeeFlow.strategyObjective') : t('employeeFlow.proposalTitle')}<input required minLength={3} maxLength={120} className={field} value={title} onChange={e => change(setTitle, e.target.value)} /></label>
       {kind === 'strategy' ? <label className="block">{t('employeeFlow.audience')}<textarea required maxLength={2000} className={field} value={audience} onChange={e => change(setAudience, e.target.value)} /></label> : <>
         <label className="block">{t('employeeFlow.channels')}<select className={field} value={payload.channel} onChange={e => change(setPayload, { ...payload, channel: e.target.value })}>{['Meta', 'Google Ads', 'TikTok'].map(x => <option key={x}>{x}</option>)}</select></label>
