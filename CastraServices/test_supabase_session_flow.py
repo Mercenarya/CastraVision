@@ -3,7 +3,6 @@ from uuid import UUID
 
 import httpx
 from django.contrib.auth import get_user_model
-from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import Client, TestCase, override_settings
 
 USER = "11111111-1111-1111-1111-111111111111"
@@ -11,7 +10,9 @@ WS = "22222222-2222-2222-2222-222222222222"
 
 
 @override_settings(
-    SUPABASE_URL="https://example.supabase.co", SUPABASE_PUBLISHABLE_KEY="fixture-public"
+    SUPABASE_URL="https://example.supabase.co",
+    SUPABASE_PUBLISHABLE_KEY="fixture-public",
+    SUPABASE_SERVICE_ROLE_KEY="fixture-server",
 )
 class SupabaseSessionFlowTests(TestCase):
     def setUp(self):
@@ -26,8 +27,12 @@ class SupabaseSessionFlowTests(TestCase):
             "user_metadata": {"role": "system_admin"},
         }
         self.writes = []
-        self.auth_patch = patch("httpx.get", side_effect=self.auth_response)
-        self.data_patch = patch("httpx.request", side_effect=self.data_response)
+        self.auth_patch = patch(
+            "CastraServices.identity.supabase_http.get", side_effect=self.auth_response
+        )
+        self.data_patch = patch(
+            "CastraServices.supabase_client.supabase_http.request", side_effect=self.data_response
+        )
         self.auth_patch.start()
         self.data_patch.start()
         self.addCleanup(self.auth_patch.stop)
@@ -61,6 +66,8 @@ class SupabaseSessionFlowTests(TestCase):
             data = [{"id": WS, "name": "Fixture"}]
         elif resource == "business_profiles":
             data = [{"workspace_id": WS, "industry": "Retail", "company_size": "sme"}]
+        elif resource == "media_asset_command":
+            data = {"id": str(UUID(int=8)), "filename": "fixture.csv"}
         else:
             data = []
         return httpx.Response(200, json=data, request=httpx.Request(method, url))
@@ -120,7 +127,10 @@ class SupabaseSessionFlowTests(TestCase):
         )
 
     def test_auth_outage_does_not_fall_back_to_django_identity(self):
-        with patch("httpx.get", side_effect=httpx.ConnectError("fixture outage")):
+        with patch(
+            "CastraServices.identity.supabase_http.get",
+            side_effect=httpx.ConnectError("fixture outage"),
+        ):
             response = self.client.get("/api/auth/session/", **self.headers)
         self.assertEqual(response.status_code, 503)
         self.assertEqual(response.json()["error"]["code"], "AUTH_UNAVAILABLE")
@@ -142,26 +152,31 @@ class SupabaseSessionFlowTests(TestCase):
         self.assertEqual(response.status_code, 403)
         self.assertEqual(response.json()["error"]["code"], "WORKSPACE_INACTIVE")
 
-    def test_csv_preview_and_commit_use_user_jwt_without_django_session(self):
+    @patch("CastraServices.campaign_api.service_client")
+    @patch("CastraServices.media_storage.QuarantineStorage.download")
+    def test_csv_preview_and_commit_use_user_jwt_without_django_session(self, download, server):
         content = (
             b"channel,period,spend,clicks,impressions,conversions,revenue\n"
             b"Meta,2026-11,100,10,1000,1,200\n"
         )
+        download.return_value = content
         for mode, status in (("preview", 200), ("commit", 201)):
             response = self.client.post(
                 "/api/campaign-imports/upload/",
                 {
-                    "file": SimpleUploadedFile("fixture.csv", content, "text/csv"),
+                    "asset_id": str(UUID(int=8)),
                     "mode": mode,
                     "campaign_id": str(UUID(int=3)),
                 },
                 **self.headers,
             )
             self.assertEqual(response.status_code, status)
-        self.assertEqual(self.writes[-1][0], "leader_workflow")
-        body = self.writes[-1][1]["json"]
+        self.assertEqual(self.writes[-1][0], "media_asset_command")
+        self.assertEqual(self.writes[-1][1]["json"]["p_command"], "authorize_use")
+        self.assertEqual(server.return_value.rpc.call_args.args[0], "media_commit_import")
+        body = server.return_value.rpc.call_args.args[1]
         self.assertEqual(body["p_workspace_id"], WS)
-        self.assertEqual(body["p_command"], "import")
+        self.assertEqual(body["p_actor_id"], USER)
         self.assertEqual(body["p_data"]["campaignId"], str(UUID(int=3)))
         self.assertNotIn("created_by", body["p_data"]["rows"][0])
 

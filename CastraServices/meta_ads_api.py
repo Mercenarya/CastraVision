@@ -11,6 +11,7 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_http_methods, require_POST
 
 from .env_settings_api import get_workspace_meta_credentials
+from .content_policy import guard_meta_text
 from .meta_client import MetaAPIError, MetaAdsClient
 from .meta_sync_service import MetaSyncService
 from .permissions import request_auth, require_workspace_roles
@@ -64,8 +65,27 @@ def _build_sync_service(request) -> tuple[MetaSyncService | None, dict[str, str]
     context = request_auth(request)
     try:
         creds = get_workspace_meta_credentials(context)
+    except SupabaseAPIError as exc:
+        return None, {}, JsonResponse(
+            {
+                "is_live": False,
+                "source_mode": "configuration_error",
+                "error": {"code": exc.code, "message": str(exc)},
+            },
+            status=exc.status,
+        )
     except Exception:
-        return None, {}, _unconfigured_response()
+        return None, {}, JsonResponse(
+            {
+                "is_live": False,
+                "source_mode": "configuration_error",
+                "error": {
+                    "code": "META_CONFIGURATION_UNAVAILABLE",
+                    "message": "Chưa thể đọc cấu hình Meta của Workspace. Vui lòng thử lại.",
+                },
+            },
+            status=503,
+        )
 
     if not creds.get("access_token") or not creds.get("ad_account_id"):
         return None, creds, _unconfigured_response()
@@ -163,6 +183,7 @@ def meta_hierarchy(request):
 @csrf_exempt
 @require_http_methods(["POST", "PUT", "DELETE"])
 @require_workspace_roles("admin", "manager")
+@guard_meta_text
 def campaign_crud(request, campaign_id: Optional[str] = None):
     context = request_auth(request)
     if request.method == "DELETE" and context.role != "admin":
@@ -223,6 +244,7 @@ def campaign_crud(request, campaign_id: Optional[str] = None):
 @csrf_exempt
 @require_http_methods(["POST", "PUT", "DELETE"])
 @require_workspace_roles("admin", "manager")
+@guard_meta_text
 def adset_crud(request, adset_id: Optional[str] = None):
     context = request_auth(request)
     if request.method == "DELETE" and context.role != "admin":
@@ -317,6 +339,7 @@ def creative_crud(request):
 @csrf_exempt
 @require_http_methods(["POST", "PUT", "DELETE"])
 @require_workspace_roles("admin", "manager")
+@guard_meta_text
 def ad_crud(request, ad_id: Optional[str] = None):
     context = request_auth(request)
     if request.method == "DELETE" and context.role != "admin":

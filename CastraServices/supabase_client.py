@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json as json_module
+import re
 from dataclasses import dataclass
 from typing import Any
 from uuid import UUID
@@ -9,18 +11,53 @@ from uuid import UUID
 import httpx
 from django.conf import settings
 
+from . import supabase_http
+
 
 class SupabaseAPIError(RuntimeError):
     """A sanitized Data API failure safe to expose to application code."""
 
-    def __init__(self, message, *, code="SUPABASE_UNAVAILABLE", status=502):
+    def __init__(self, message, *, code="SUPABASE_UNAVAILABLE", status=502, details=None):
         super().__init__(message)
         self.code = code
         self.status = status
+        self.details = details or []
 
 
 class MembershipNotFound(SupabaseAPIError):
     pass
+
+
+def sanitize_policy_details(raw):
+    """Allow only bounded rule/field identifiers, never database prose or user content."""
+    try:
+        value = json_module.loads(raw) if isinstance(raw, str) and len(raw) <= 32768 else raw
+    except ValueError:
+        value = None
+    result = {"fieldErrors": {}, "ruleIds": [], "severity": "block", "policyVersion": "1.0.0"}
+    if not isinstance(value, dict):
+        return result
+
+    def valid_rule(value):
+        return isinstance(value, str) and re.fullmatch(
+            r"(?:PLATFORM_ABUSE_00[1-3]|BRAND_BANNED_[0-9]{1,2})", value
+        )
+
+    fields = value.get("fieldErrors", {})
+    if isinstance(fields, dict):
+        for field, rules in list(fields.items())[:128]:
+            if (
+                isinstance(field, str)
+                and re.fullmatch(r"[\w.\[\]-]{1,160}", field)
+                and isinstance(rules, list)
+            ):
+                allowed = [x for x in rules[:50] if valid_rule(x)]
+                if allowed:
+                    result["fieldErrors"][field] = allowed
+    ids = value.get("ruleIds", [])
+    if isinstance(ids, list):
+        result["ruleIds"] = [x for x in ids[:50] if valid_rule(x)]
+    return result
 
 
 class MembershipAmbiguous(SupabaseAPIError):
@@ -58,7 +95,7 @@ class SupabaseDataClient:
         if prefer:
             headers["Prefer"] = prefer
         try:
-            response = httpx.request(
+            response = supabase_http.request(
                 method,
                 f"{self._base_url}/rest/v1/{resource.lstrip('/')}",
                 headers=headers,
@@ -67,7 +104,26 @@ class SupabaseDataClient:
                 timeout=settings.SUPABASE_HTTP_TIMEOUT_SECONDS,
             )
             if response.is_error:
+                try:
+                    database_error = response.json()
+                except ValueError:
+                    database_error = {}
+                if (
+                    isinstance(database_error, dict)
+                    and database_error.get("message") == "CONTENT_POLICY_BLOCKED"
+                ):
+                    raise SupabaseAPIError(
+                        "Content violates the configured policy.",
+                        code="CONTENT_POLICY_BLOCKED",
+                        status=422,
+                        details=sanitize_policy_details(database_error.get("details")),
+                    )
                 safe_codes = {
+                    "MEDIA_NOT_ALLOWED": 409,
+                    "MEDIA_STATE_CONFLICT": 409,
+                    "MEDIA_HASH_MISMATCH": 409,
+                    "MEDIA_QUEUE_LIMIT": 429,
+                    "MEDIA_LIMIT": 413,
                     "AUTH_REQUIRED": 401,
                     "WORKSPACE_INACTIVE": 403,
                     "PERMISSION_DENIED": 403,
@@ -121,6 +177,11 @@ class SupabaseDataClient:
             name not in platform_rpcs
             and name != "leader_workflow"
             and name != "employee_tasks"
+            and name != "assess_content_policy"
+            and name != "save_business_profile"
+            and name != "media_asset_command"
+            and name != "media_commit_import"
+            and name != "media_commit_sandbox_import"
             and (not name.startswith("membership_") or not name.replace("_", "").isalnum())
         ):
             raise SupabaseAPIError("Unsupported product RPC.")

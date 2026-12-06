@@ -1,4 +1,7 @@
 import ContentSafetyCheck from '../../components/ContentSafetyCheck'
+import MediaUpload from '@/components/media/MediaUpload'
+import ContentPolicyErrors from '@/components/ContentPolicyErrors'
+import { policyRulesFor } from '@/utils/contentPolicy'
 import { AgentContentAssistant } from '../../components/campaigns/AgentContentAssistant'
 import { AgentContentValidation } from '../../components/campaigns/AgentContentValidation'
 import { TrendingKeywordExplorer } from '../../components/campaigns/TrendingKeywordExplorer'
@@ -128,10 +131,10 @@ export default function WorkflowComposer({ kind, onCreated, revision, context, c
         showAdSetSelect
         revision={revision}
       />
-      <label className="block">{kind === 'strategy' ? t('employeeFlow.strategyObjective') : t('employeeFlow.proposalTitle')}<input required minLength={3} maxLength={120} className={field} value={title} onChange={e => change(setTitle, e.target.value)} /></label>
+      <label className="block">{kind === 'strategy' ? t('employeeFlow.strategyObjective') : t('employeeFlow.proposalTitle')}<input required minLength={3} maxLength={120} className={field} value={title} aria-invalid={policyRulesFor(action.policyError,'title').length>0} aria-describedby="policy-title" onChange={e => change(setTitle, e.target.value)} /><ContentPolicyErrors error={action.policyError} field="title" id="policy-title" /></label>
       {kind === 'strategy' ? <label className="block">{t('employeeFlow.audience')}<textarea required maxLength={2000} className={field} value={audience} onChange={e => change(setAudience, e.target.value)} /></label> : <>
         <label className="block">{t('employeeFlow.channels')}<select className={field} value={payload.channel} onChange={e => change(setPayload, { ...payload, channel: e.target.value })}>{['Meta', 'Google Ads', 'TikTok'].map(x => <option key={x}>{x}</option>)}</select></label>
-        {[['hook', t('employeeFlow.hook'), 500], ['headline', t('employeeFlow.headline'), 60], ['body', t('employeeFlow.body'), 4000], ['cta', t('employeeFlow.cta'), 80]].map(([key, label, max]) => <label className="block" key={key}>{label}<textarea required minLength={key === 'hook' ? 10 : 1} maxLength={max} className={field} value={payload[key]} onChange={e => change(setPayload, { ...payload, [key]: e.target.value })} /><span className="text-xs text-muted-foreground">{payload[key].length}/{max}</span></label>)}
+        {[['hook', t('employeeFlow.hook'), 500], ['headline', t('employeeFlow.headline'), 60], ['body', t('employeeFlow.body'), 4000], ['cta', t('employeeFlow.cta'), 80]].map(([key, label, max]) => <label className="block" key={key}>{label}<textarea required minLength={key === 'hook' ? 10 : 1} maxLength={max} className={field} value={payload[key]} aria-invalid={policyRulesFor(action.policyError,key).length>0} aria-describedby={'policy-'+key} onChange={e => change(setPayload, { ...payload, [key]: e.target.value })} /><span className="text-xs text-muted-foreground">{payload[key].length}/{max}</span><ContentPolicyErrors error={action.policyError} field={key} id={'policy-'+key} /></label>)}
         <Button type="button" variant="outline" disabled={action.busy} onClick={() => action.run(async () => { await navigator.clipboard.writeText([payload.hook, payload.headline, payload.body, payload.cta].join('\n')); return true })}>{t('employeeFlow.copyContent')}</Button>
       </>}
       {kind === 'strategy' ? (
@@ -164,6 +167,7 @@ export default function WorkflowComposer({ kind, onCreated, revision, context, c
         />
       )}
       {kind === 'content' && context && <ContentSafetyCheck scopeKey={context.actor.id + ':' + context.workspace.id} fields={{ hook: payload.hook, headline: payload.headline, body: payload.body, cta: payload.cta }} />}
+      {kind === 'content' && <MediaUpload key={campaignId} campaignId={campaignId} purpose="creative" onPending={() => setPayload(current => ({ ...current, mediaAssetIds: [] }))} onAllowed={asset => change(setPayload, { ...payload, mediaAssetIds: [asset.id] })} />}
       <div><Button disabled={action.busy || !campaignId}>{action.busy ? t('employeeFlow.processing') : kind === 'strategy' ? t('employeeFlow.generateStrategy') : t('employeeFlow.saveDraft')}</Button></div>
     </form>
   </WorkflowPanel></div>

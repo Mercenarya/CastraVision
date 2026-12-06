@@ -1,6 +1,19 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 select no_plan();
+-- This fixture simulates the trusted import bridge AFTER a scan. Actual scanners
+-- are exercised by worker integration tests; no scanner claim is made here.
+create function pg_temp.scanned_import(p_ws uuid,p_data jsonb) returns jsonb
+language plpgsql security definer set search_path='' as $$
+declare v_id uuid:=gen_random_uuid(); v_actor uuid:=auth.uid(); v_team uuid;
+begin
+ if workflow_private.actor_role(p_ws) not in ('admin','manager') then raise exception 'PERMISSION_DENIED';end if;
+ select team_id into v_team from public.campaigns where id=(p_data->>'campaignId')::uuid and workspace_id=p_ws;
+ perform workflow_private.require_team(p_ws,v_team);
+ insert into public.media_assets(id,workspace_id,team_id,campaign_id,uploader_id,purpose,filename,object_key,size_bytes,sha256,state,policy_revision)
+ values(v_id,p_ws,v_team,(p_data->>'campaignId')::uuid,v_actor,'campaign_import','test.csv',v_id::text||'/1',10,repeat('a',64),'allowed',media_private.policy_revision(p_ws));
+ return public.media_commit_import(p_ws,v_actor,v_id,p_data);
+end $$;
 select has_function('public','leader_workflow',array['uuid','text','jsonb'],
   'Leader workflow executes authenticated scoped commands');
 insert into auth.users(id,instance_id,aud,role,email,email_confirmed_at,encrypted_password,raw_app_meta_data,raw_user_meta_data,created_at,updated_at)
@@ -72,16 +85,16 @@ select is(public.leader_workflow('29000000-0000-4000-8000-000000000001','decide'
 select is((select count(*)::int from public.audit_logs where entity_type='approvals' and entity_id=(select (value->>'id')::uuid from workflow_test_state where key='budget') and actor_id='19000000-0000-4000-8000-000000000001' and after_value->>'status'='approved'),1,'approval decision is also recorded in the existing FR11 audit ledger');
 select set_config('request.jwt.claims','{"sub":"19000000-0000-4000-8000-000000000002","role":"authenticated"}',true);
 insert into workflow_test_state values('import',jsonb_build_object('campaignId',(select value->>'id' from workflow_test_state where key='campaign'),'batchId','59000000-0000-4000-8000-000000000001','filename','test.csv','rows',jsonb_build_array(jsonb_build_object('channel','facebook','record_date',current_date,'spend',100,'impressions',1000,'clicks',20,'conversions',2,'revenue',250))));
-select lives_ok($$select public.leader_workflow('29000000-0000-4000-8000-000000000001','import',(select value from workflow_test_state where key='import'))$$,'real import succeeds');
-select lives_ok($$select public.leader_workflow('29000000-0000-4000-8000-000000000001','import',(select value from workflow_test_state where key='import'))$$,'repeat import is idempotent');
-select throws_ok($$select public.leader_workflow('29000000-0000-4000-8000-000000000001','import',jsonb_set((select value from workflow_test_state where key='import'),'{rows,0,spend}','999'))$$,'P0001','REQUEST_CONFLICT','same batch with different metric cannot replay');
+select lives_ok($$select pg_temp.scanned_import('29000000-0000-4000-8000-000000000001',(select value from workflow_test_state where key='import'))$$,'real import succeeds');
+select lives_ok($$select pg_temp.scanned_import('29000000-0000-4000-8000-000000000001',(select value from workflow_test_state where key='import'))$$,'repeat import is idempotent');
+select throws_ok($$select pg_temp.scanned_import('29000000-0000-4000-8000-000000000001',jsonb_set((select value from workflow_test_state where key='import'),'{rows,0,spend}','999'))$$,'P0001','REQUEST_CONFLICT','same batch with different metric cannot replay');
 select is((public.leader_workflow('29000000-0000-4000-8000-000000000001','analytics')->>'spend')::numeric,0::numeric,'workspace VND summary does not mix USD metrics');
 select throws_ok($$select public.leader_workflow('29000000-0000-4000-8000-000000000001','submit',jsonb_build_object('campaignId',(select value->>'id' from workflow_test_state where key='campaign'),'kind','budget_proposal','title','Invalid null allocation','requestId','49000000-0000-4000-8000-000000000099','payload','{"totalBudget":1000,"allocations":[{"channel":"Meta","current":700,"proposed":null},{"channel":"Google Ads","current":300,"proposed":1000}]}'::jsonb))$$,'P0001','VALIDATION_ERROR','NULL budget allocation rejected');
 select is((select count(*)::int from public.campaign_performance where import_batch_id='59000000-0000-4000-8000-000000000001'),1,'one persisted metric row');
 select is((public.leader_workflow('29000000-0000-4000-8000-000000000001','imports')->'items'->0->>'row_count')::int,1,'import history counts stored rows rather than a truncated client sample');
 insert into workflow_test_state values('bad_import',jsonb_set(jsonb_set((select value from workflow_test_state where key='import'),'{batchId}','"59000000-0000-4000-8000-000000000099"'),'{rows}',
   (select value->'rows' from workflow_test_state where key='import') || jsonb_build_array(jsonb_build_object('channel','facebook','record_date',current_date,'spend',-1,'impressions',100,'clicks',5,'conversions',1,'revenue',20))));
-select throws_ok($$select public.leader_workflow('29000000-0000-4000-8000-000000000001','import',(select value from workflow_test_state where key='bad_import'))$$,'P0001','VALIDATION_ERROR','invalid later row rejects the entire batch');
+select throws_ok($$select pg_temp.scanned_import('29000000-0000-4000-8000-000000000001',(select value from workflow_test_state where key='bad_import'))$$,'P0001','VALIDATION_ERROR','invalid later row rejects the entire batch');
 select is((select count(*)::int from public.campaign_performance where import_batch_id='59000000-0000-4000-8000-000000000099'),0,'no partial import rows survive a failed batch');
 insert into workflow_test_state values('pause',public.leader_workflow('29000000-0000-4000-8000-000000000001','submit',jsonb_build_object('campaignId',(select value->>'id' from workflow_test_state where key='campaign'),'kind','pause_variant','title','Pause request','requestId','49000000-0000-4000-8000-000000000097','submit',true,'payload',jsonb_build_object('variantId',(select value->>'target_id' from workflow_test_state where key='content'),'reason','Review low performance'))));
 select is((select value->>'status' from workflow_test_state where key='pause'),'pending','Pause is a governance request, not a fake applied action');

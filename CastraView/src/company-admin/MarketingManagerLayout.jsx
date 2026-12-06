@@ -18,8 +18,6 @@ import MembershipNotifications from '../pages/membership/MembershipNotifications
 import RoleManagementScreen from './screens/RoleManagementScreen'
 import ManagerCampaigns from './screens/ManagerCampaigns'
 import WorkflowInbox from '../leader/WorkflowInbox'
-import WorkflowPerformance from '../leader/screens/WorkflowPerformance'
-import ManagerSearch from './ManagerSearch'
 import {
   canAccessFR04ApprovalQueue,
   canAccessFR11AuditLog,
@@ -41,8 +39,6 @@ export default function MarketingManagerLayout({
   const [notificationTarget, setNotificationTarget] = useState(null)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [summaryRevision, setSummaryRevision] = useState(0)
-  const [headerSearch, setHeaderSearch] = useState('')
-  const [searchSelection, setSearchSelection] = useState(null)
   useEffect(() => {
     const update = () => setSummaryRevision(value => value + 1)
     window.addEventListener('castra:workflow-changed', update)
@@ -82,8 +78,6 @@ export default function MarketingManagerLayout({
         : page
 
   function handleNavigate(targetPage) {
-    setSearchSelection(null)
-    setHeaderSearch('')
     if (setPage) {
       setPage(targetPage)
     }
@@ -166,8 +160,6 @@ export default function MarketingManagerLayout({
           onNavigate={handleNavigate}
           currentPageTitle={currentTitle}
           user={user}
-          searchValue={headerSearch}
-          onSearchChange={setHeaderSearch}
           onSignOut={onSignOut}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
           notifications={<MembershipNotifications userId={user?.id} service={personnelService} onOpenResource={async item => {
@@ -181,9 +173,6 @@ export default function MarketingManagerLayout({
         {/* ── PAGE CONTENT CANVAS ── */}
         <main className="min-w-0 flex-1 bg-background overflow-y-auto custom-scrollbar p-4 sm:p-6 lg:p-8 space-y-6">
           <div className="min-w-0 max-w-7xl mx-auto space-y-6 w-full">
-            {isLive && <ManagerSearch key={membership.workspaceId} query={headerSearch} workspaceId={membership.workspaceId} onSelect={item => { setSearchSelection(item); setHeaderSearch('') }} />}
-            {searchSelection && (searchSelection.type === 'proposal' ? <WorkflowInbox key={searchSelection.id} initialId={searchSelection.id} /> : <WorkflowPerformance key={searchSelection.id} initialCampaign={searchSelection.id} onCreated={id => setSearchSelection({ type: 'proposal', id })} />)}
-            {!searchSelection && <>
             {/* Screen 1: Marketing Manager Console Dashboard / Overview */}
             {(page === 'overview' || page === 'admin') && (isLive ? <LiveManagerDashboard query={summary} membership={membership} user={user} onNavigate={handleNavigate} onInvite={handleOpenInvite} /> : (
               (children && (!Array.isArray(children) || children.some(Boolean)))
@@ -235,7 +224,7 @@ export default function MarketingManagerLayout({
                 roleCounts={isLive ? summary.data : undefined}
                 countsPending={isLive && !summary.data}
                 countsError={isLive ? summary.error : null}
-                workspace={isLive ? { id: liveWorkspaceId, name: liveName } : { id: 'workspace', name: liveName }}
+                workspace={{ id: liveWorkspaceId || '', name: liveName }}
                 onNavigate={handleNavigate}
                 notify={notify}
               />
@@ -276,7 +265,6 @@ export default function MarketingManagerLayout({
             {!['overview', 'admin', 'members', 'roles', 'approvals', 'audit', 'meta-ads', 'campaigns'].includes(page) && (
               children
             )}
-            </>}
           </div>
         </main>
       </div>

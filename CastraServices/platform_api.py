@@ -1,8 +1,10 @@
 """Platform-only metadata APIs. Authority and mutations remain in guarded RPCs."""
 
 from functools import wraps
+from time import perf_counter
 
 from django.http import JsonResponse
+from django.utils import timezone
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_http_methods
 
@@ -47,6 +49,7 @@ def endpoint(*methods, platform=True):
                     {
                         "error": {
                             "code": exc.code,
+                            "details": exc.details,
                             "message": "Không thể hoàn tất thao tác. Tải lại dữ liệu hoặc thử lại.",
                         }
                     },
@@ -61,7 +64,17 @@ def endpoint(*methods, platform=True):
 @endpoint("GET", "POST")
 def companies(request):
     if request.method == "GET":
-        return JsonResponse(request.platform_client.rpc("platform_directory", {}))
+        started = perf_counter()
+        result = request.platform_client.rpc("platform_directory", {})
+        return JsonResponse({
+            **result,
+            "connectionHealth": {
+                "backend": "available",
+                "database": "reachable",
+                "databaseLatencyMs": round((perf_counter() - started) * 1000, 2),
+                "checkedAt": timezone.now().isoformat(),
+            },
+        })
     data = body(
         request,
         ("requestId", "name", "slug", "accountEmail", "legalEntity", "domain", "notes", "status"),

@@ -22,7 +22,7 @@ export function SystemAdminLayout({ user, page, onNavigate, onLogout, onSignOut,
   }
   const activeTab = internalTab
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const { companies, loading, error, refresh } = usePlatformCompanies(service, user?.id)
+  const { companies, connectionHealth, loading, error, refresh } = usePlatformCompanies(service, user?.id)
   const [selectedCompanyId, setSelectedCompanyId] = useState(() => new URLSearchParams(window.location.search).get('company'))
   const [detail, setDetail] = useState(null)
   const detailGeneration = React.useRef(0)
@@ -73,31 +73,11 @@ export function SystemAdminLayout({ user, page, onNavigate, onLogout, onSignOut,
       0
     )
 
-    // Accurate licensed seats calculation: sum only valid numeric values >= 0
-    let validSeatCount = 0
-    let seatSum = 0
-    companies.forEach((c) => {
-      if (
-        typeof c.licensedSeats === 'number' &&
-        !isNaN(c.licensedSeats) &&
-        c.licensedSeats >= 0
-      ) {
-        seatSum += c.licensedSeats
-        validSeatCount++
-      }
-    })
-
-    const hasSeatData = validSeatCount > 0
-    const isPartialSeats = validSeatCount > 0 && validSeatCount < total
-
     return {
       totalRegistered: total,
       activeTenants: active,
       inactiveTenants: inactive,
       aggregateHeadcount: aggregateEmployees,
-      allocatedSeats: hasSeatData ? seatSum : null,
-      isPartialSeats,
-      seatReportingCount: validSeatCount,
     }
   }, [companies])
 
@@ -191,6 +171,9 @@ export function SystemAdminLayout({ user, page, onNavigate, onLogout, onSignOut,
           onSearchChange={handleHeaderSearch}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
           service={service}
+          connectionHealth={connectionHealth}
+          connectionLoading={loading}
+          connectionError={error}
         />
 
         {/* Screen Routing */}

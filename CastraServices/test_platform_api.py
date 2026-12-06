@@ -2,8 +2,40 @@ from unittest.mock import patch
 
 from django.test import SimpleTestCase
 
+from .supabase_client import SupabaseAPIError
+
 
 class PlatformAPITests(SimpleTestCase):
+    @patch("CastraServices.platform_api.user_client")
+    @patch("CastraServices.platform_api.verified_identity")
+    def test_database_failure_has_no_healthy_status_or_provider_details(self, identity, client):
+        identity.return_value = (
+            "transport-fixture", {"app_metadata": {"platform_role": "system_admin"}},
+        )
+        client.return_value.rpc.side_effect = SupabaseAPIError(
+            "private upstream diagnostic", code="DATABASE_UNAVAILABLE", status=503,
+        )
+        response = self.client.get("/api/platform/companies/")
+        self.assertEqual(response.status_code, 503)
+        self.assertNotIn("connectionHealth", response.json())
+        self.assertNotContains(response, "private upstream diagnostic", status_code=503)
+
+    @patch("CastraServices.platform_api.user_client")
+    @patch("CastraServices.platform_api.verified_identity")
+    def test_directory_reports_only_measured_connection_health(self, identity, client):
+        identity.return_value = (
+            "transport-fixture", {"app_metadata": {"platform_role": "system_admin"}},
+        )
+        client.return_value.rpc.return_value = {"companies": [], "metrics": {}}
+        response = self.client.get("/api/platform/companies/")
+        self.assertEqual(response.status_code, 200)
+        health = response.json()["connectionHealth"]
+        self.assertEqual(health["backend"], "available")
+        self.assertEqual(health["database"], "reachable")
+        self.assertGreaterEqual(health["databaseLatencyMs"], 0)
+        self.assertTrue(health["checkedAt"].endswith("+00:00"))
+        self.assertEqual(set(health), {"backend", "database", "databaseLatencyMs", "checkedAt"})
+
     def test_anonymous_denied(self):
         self.assertEqual(self.client.get("/api/platform/companies/").status_code, 401)
 

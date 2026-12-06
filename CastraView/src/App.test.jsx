@@ -1,5 +1,5 @@
 import { LanguageProvider } from './contexts/LanguageContext'
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
@@ -84,6 +84,9 @@ describe('ImportScreen', () => {
     }
     api.mockImplementation(path => Promise.resolve(path === 'leader/campaigns/'
       ? { items: [{ id: 'qa-campaign', name: 'QA Campaign', currency: 'USD' }], total: 1 }
+      : path === 'leader/campaign/' ? { team_id: 'qa-team' }
+      : path === 'media/assets/' ? { assetId: 'qa-asset', state: 'queued' }
+      : path === 'media/assets/qa-asset/' ? { id: 'qa-asset', state: 'allowed', filename: 'campaign.csv', size_bytes: 100 }
       : { ...response, error_count: 0 }))
     const onImported = vi.fn().mockResolvedValue(undefined)
     const notify = vi.fn()
@@ -93,14 +96,15 @@ describe('ImportScreen', () => {
     await user.selectOptions(await screen.findByRole('combobox', { name: 'Chiến dịch' }), 'qa-campaign')
 
     await user.upload(container.querySelector('input[type=file]'), new File(['channel,period\nMeta,2026-09'], 'campaign.csv', { type: 'text/csv' }))
-    const commit = await screen.findByRole('button', { name: /Import Data/ })
+    await user.click(screen.getByRole('button', { name: 'Tải lên và kiểm tra' }))
+    const commit = await screen.findByRole('button', { name: /Nhập dữ liệu/i })
     expect(commit).toBeEnabled()
     expect(onImported).not.toHaveBeenCalled()
     await user.click(commit)
 
-    await screen.findByRole('heading', { name: 'Drag & drop file here' })
+    await waitFor(() => expect(onImported).toHaveBeenCalledOnce())
     expect(onImported).toHaveBeenCalledOnce()
-    expect(notify).toHaveBeenCalledWith('9 records imported successfully.')
+    expect(notify).toHaveBeenCalledWith('Đã nhập thành công 9 bản ghi dữ liệu.')
     expect(api).toHaveBeenLastCalledWith('campaign-imports/upload/', expect.objectContaining({ method: 'POST' }))
   })
 })

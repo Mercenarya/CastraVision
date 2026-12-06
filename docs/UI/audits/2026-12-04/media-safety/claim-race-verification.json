@@ -1,0 +1,7 @@
+{
+  "concurrentConnections": 2,
+  "workerRole": "media_worker",
+  "claimedJobs": 1,
+  "secondClaimEmpty": true,
+  "hostedTouched": false
+}

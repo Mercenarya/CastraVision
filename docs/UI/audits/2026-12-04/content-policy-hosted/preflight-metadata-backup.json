@@ -1,0 +1,199 @@
+{
+  "assessmentExists": false,
+  "existingTriggers": [
+    {
+      "name": "platform_active_write",
+      "schema": "public",
+      "table": "strategy_context_embeddings"
+    },
+    {
+      "name": "platform_active_write",
+      "schema": "public",
+      "table": "campaign_performance"
+    },
+    {
+      "name": "platform_active_write",
+      "schema": "public",
+      "table": "workspaces"
+    },
+    {
+      "name": "platform_register_workspace",
+      "schema": "public",
+      "table": "workspaces"
+    },
+    {
+      "name": "audit_business_profiles",
+      "schema": "public",
+      "table": "business_profiles"
+    },
+    {
+      "name": "platform_active_write",
+      "schema": "public",
+      "table": "business_profiles"
+    },
+    {
+      "name": "audit_workspace_members",
+      "schema": "public",
+      "table": "workspace_members"
+    },
+    {
+      "name": "platform_active_write",
+      "schema": "public",
+      "table": "workspace_members"
+    },
+    {
+      "name": "protect_workspace_admin_trigger",
+      "schema": "public",
+      "table": "workspace_members"
+    },
+    {
+      "name": "platform_active_write",
+      "schema": "public",
+      "table": "competitor_insights"
+    },
+    {
+      "name": "platform_active_write",
+      "schema": "public",
+      "table": "reports"
+    },
+    {
+      "name": "platform_active_write",
+      "schema": "public",
+      "table": "workspace_recruitment_settings"
+    },
+    {
+      "name": "platform_active_write",
+      "schema": "public",
+      "table": "workspace_teams"
+    },
+    {
+      "name": "platform_active_write",
+      "schema": "public",
+      "table": "workspace_team_members"
+    },
+    {
+      "name": "platform_active_write",
+      "schema": "public",
+      "table": "workspace_join_requests"
+    },
+    {
+      "name": "platform_active_write",
+      "schema": "public",
+      "table": "workspace_invitations"
+    },
+    {
+      "name": "platform_active_write",
+      "schema": "public",
+      "table": "membership_notifications"
+    },
+    {
+      "name": "audit_approvals",
+      "schema": "public",
+      "table": "approvals"
+    },
+    {
+      "name": "platform_active_write",
+      "schema": "public",
+      "table": "approvals"
+    },
+    {
+      "name": "validate_approval_workspace",
+      "schema": "public",
+      "table": "approvals"
+    },
+    {
+      "name": "platform_active_write",
+      "schema": "public",
+      "table": "strategies"
+    },
+    {
+      "name": "validate_strategy_workspace",
+      "schema": "public",
+      "table": "strategies"
+    },
+    {
+      "name": "audit_budget_proposals",
+      "schema": "public",
+      "table": "budget_proposals"
+    },
+    {
+      "name": "platform_active_write",
+      "schema": "public",
+      "table": "budget_proposals"
+    },
+    {
+      "name": "platform_active_write",
+      "schema": "public",
+      "table": "notifications"
+    },
+    {
+      "name": "platform_active_write",
+      "schema": "public",
+      "table": "proposal_revisions"
+    },
+    {
+      "name": "platform_active_write",
+      "schema": "public",
+      "table": "campaigns"
+    },
+    {
+      "name": "audit_ad_contents",
+      "schema": "public",
+      "table": "ad_contents"
+    },
+    {
+      "name": "platform_active_write",
+      "schema": "public",
+      "table": "ad_contents"
+    },
+    {
+      "name": "validate_ad_content_workspace",
+      "schema": "public",
+      "table": "ad_contents"
+    },
+    {
+      "name": "audit_logs_immutable",
+      "schema": "public",
+      "table": "audit_logs"
+    },
+    {
+      "name": "platform_active_write",
+      "schema": "public",
+      "table": "audit_logs"
+    },
+    {
+      "name": "platform_audit_immutable",
+      "schema": "platform_private",
+      "table": "audit_events"
+    },
+    {
+      "name": "audit_workspace_tasks",
+      "schema": "public",
+      "table": "workspace_tasks"
+    },
+    {
+      "name": "platform_active_write",
+      "schema": "public",
+      "table": "workspace_tasks"
+    },
+    {
+      "name": "workspace_task_scope",
+      "schema": "public",
+      "table": "workspace_tasks"
+    }
+  ],
+  "historyCount": 0,
+  "managerMembership": 1,
+  "prerequisites": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "profileExists": false,
+  "project": "oviqgptccjjdaaqxabwv",
+  "schemaExists": false
+}

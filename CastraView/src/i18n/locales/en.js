@@ -351,7 +351,7 @@ const en = {
 
   systemAdminScreen: {
     overviewTitle: 'Platform Overview',
-    overviewSubtitle: 'Ecosystem-wide health, active tenant clusters, and resource telemetry.',
+    overviewSubtitle: 'Company directory, operational status, and aggregate membership counts.',
     companyManagementTitle: 'Company Management',
     companyManagementSubtitle: 'Manage provisioned enterprise tenant workspaces and licensing.',
     createCompanyTitle: 'Provision New Company Workspace',
@@ -372,8 +372,8 @@ const en = {
     activeBadge: 'Active',
     pendingBadge: 'Provisioning',
     suspendedBadge: 'Suspended',
-    refreshTelemetry: 'Refresh Telemetry',
-    registerCompany: '+ Register Company',
+    refreshTelemetry: 'Refresh Data',
+    registerCompany: 'Register Company',
     totalRegistered: 'TOTAL REGISTERED',
     activeTenantsLabel: 'ACTIVE TENANTS',
     inactiveTenantsLabel: 'INACTIVE / ONBOARDING',
@@ -529,11 +529,12 @@ const en = {
     "sessionMismatch": "The confirmation session does not match this account."
 },
   brandSafety: {
+    blocked: 'Content blocked',
     "rulesTitle": "Content review rules",
     "checkTitle": "Rule-based content review",
-    "disclaimer": "The internal provider checks a limited set of rules without external AI. Results are review suggestions, not legal certification or content approval.",
+    "disclaimer": "The internal provider checks a limited rule set without external AI. Prohibited phrases block saving or submission; other findings are review warnings, not legal certification or content approval.",
     "termHelp": "One literal phrase per line, up to 50 phrases per list and 80 characters per phrase. Regex is not supported; a phrase cannot appear in both lists.",
-    "bannedTerms": "Phrases to avoid",
+    "bannedTerms": "Phrases blocked in marketing content",
     "requiredTerms": "Required content phrases",
     "claims": "Flag selected absolute claims (EN/VI)",
     "personal": "Flag email addresses and Vietnamese phone numbers",
@@ -564,7 +565,7 @@ const en = {
         "WORKSPACE_INACTIVE": "This company's workspace is inactive.",
         "UNAVAILABLE": "The review provider or server rules are unavailable. No substitute result was generated."
     },
-    "findings": {
+    "findings": { "PLATFORM_ABUSE": "Prohibited phrase blocked by platform policy",
         "BANNED_TERM": "Contains a phrase the company asks authors to avoid.",
         "MISSING_REQUIRED_TERM": "Missing a phrase required by the company.",
         "ABSOLUTE_CLAIM": "An absolute claim needs appropriate supporting evidence.",

@@ -7,7 +7,6 @@ import { useState, useRef, useEffect } from 'react'
 import { useLanguage } from '@/hooks/useLanguage'
 import { LanguageDropdownSubmenu } from '@/components/LanguageDropdownSubmenu'
 import {
-  IconSearch,
   IconSignOut,
   IconUser,
 } from './ui/Icons'
@@ -16,8 +15,6 @@ export default function MarketingManagerHeader({
   workspaceName = 'Workspace',
   currentPageTitle = 'Marketing Manager Console',
   user,
-  searchValue = '',
-  onSearchChange,
   onSignOut,
   onOpenMobileMenu,
   notifications,
@@ -121,21 +118,6 @@ export default function MarketingManagerHeader({
 
       {/* Header Actions & Utilities */}
       <div className="flex items-center gap-3 sm:gap-5 shrink-0">
-        {/* Global Search Field (optional) */}
-        {onSearchChange && (
-          <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant/60 text-xs text-on-surface-variant w-44 2xl:w-64 shrink-0">
-            <IconSearch size={14} className="text-[#908fa0] shrink-0" />
-            <input
-              type="search"
-              className="bg-transparent border-0 outline-none text-[#dfe2f1] placeholder-[#908fa0] w-full text-xs"
-              placeholder="Tìm chiến dịch, đề xuất…"
-              maxLength={120}
-              value={searchValue}
-              onChange={(e) => onSearchChange(e.target.value)}
-              aria-label="Global search"
-            />
-          </div>
-        )}
         {/* System Status Indicator */}
         <div
           className="hidden 2xl:flex flex-row flex-nowrap items-center gap-2 px-3 py-1.5 rounded-full bg-[#0a0e18] border border-[#464554]/60 shrink-0 whitespace-nowrap select-none"

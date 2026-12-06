@@ -1,0 +1,7 @@
+{
+  "authorizedAccess": 200,
+  "signedDownload": 200,
+  "ttlSeconds": 60,
+  "exactHashMatches": true,
+  "hostedTouched": false
+}

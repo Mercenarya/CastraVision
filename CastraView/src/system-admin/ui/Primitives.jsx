@@ -90,7 +90,7 @@ export function TenantPrivacyNotice({ variant = 'overview', compact = false }) {
           <p className="sa-privacy-desc">
             Số thành viên là tổng hợp membership, không phải quota. Màn hình quản trị không cung cấp danh sách nhân viên hoặc nội dung chiến dịch.{' '}
             <span className="sa-privacy-note">
-              Quota và thông số hạ tầng chỉ xuất hiện khi có nguồn dữ liệu được cấu hình.
+              Hệ thống không áp hạn mức thành viên; một người thuộc hai doanh nghiệp được tính là hai membership.
             </span>
           </p>
         </div>
@@ -114,7 +114,7 @@ export function TenantPrivacyNotice({ variant = 'overview', compact = false }) {
         <p className="sa-privacy-desc">
           System Admin quản trị thông tin doanh nghiệp và số liệu tổng hợp; không có quyền truy cập nội dung chiến dịch hay danh sách nhân viên qua màn hình này.{' '}
           <span className="sa-privacy-note">
-            Chưa cấu hình nguồn đo uptime, storage hoặc xác minh DNS.
+            Active/Inactive là trạng thái quản trị. Kiểm tra kết nối tại lần tải không phải cam kết uptime hoặc đo tài nguyên máy chủ.
           </span>
         </p>
       </div>

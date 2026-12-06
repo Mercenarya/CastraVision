@@ -1,0 +1,47 @@
+name: castravision-media
+services:
+  clam:
+    image: clamav/clamav@sha256:cc5dfc094ba3afcec914ce00a860e9263d24ac6625131fc69c943cdd2bae5f56
+    restart: unless-stopped
+    networks: [scanner-control]
+    mem_limit: 1500m
+    cpus: 1
+    volumes: [clam-signatures:/var/lib/clamav]
+  decoder:
+    build:
+      context: .
+      dockerfile: workers/media/Dockerfile
+    image: castravision-media:local
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 64
+    mem_limit: 1g
+    cpus: 1
+    tmpfs: [/tmp:size=256m,mode=1777,noexec,nosuid]
+    volumes: [media-spool:/jobs]
+    restart: unless-stopped
+  worker:
+    image: castravision-media:local
+    command: [python, -m, workers.media.main]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      MEDIA_WORKER_DSN: ${MEDIA_WORKER_DSN:?Dedicated worker login required}
+      MEDIA_SUPABASE_URL: ${MEDIA_SUPABASE_URL:?Supabase URL required}
+      MEDIA_STORAGE_KEY: ${MEDIA_STORAGE_KEY:?Server-only storage key required}
+      MEDIA_WORKER_ID: ${MEDIA_WORKER_ID:-central-worker}
+    extra_hosts: [host.docker.internal:host-gateway]
+    networks: [scanner-control]
+    volumes: [media-spool:/jobs]
+    mem_limit: 256m
+    cpus: 0.5
+    restart: unless-stopped
+networks:
+  scanner-control:
+    driver: bridge
+volumes:
+  clam-signatures:
+  media-spool:

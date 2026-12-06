@@ -4,7 +4,8 @@ export function useMembershipWorkspace({ workspaceId, userId, service, query, en
   const [state, setState] = useState({ key: '', data: null, error: '', loading: true })
   const request = useRef(null)
   const scope = `${userId}:${workspaceId}`
-  const identity = `${userId}:${workspaceId}:${JSON.stringify(query)}`
+  const queryKey = JSON.stringify(query)
+  const identity = `${userId}:${workspaceId}:${queryKey}`
   const refresh = useCallback(async () => {
     if (!enabled) return
     request.current?.abort()
@@ -14,17 +15,17 @@ export function useMembershipWorkspace({ workspaceId, userId, service, query, en
     try {
       const options = { signal: controller.signal }
       const [personnel, teams, recruitment] = await Promise.all([
-        service.listWorkspacePersonnel(query, options), service.listTeams(options), service.getRecruitmentSettings(options),
+        service.listWorkspacePersonnel(JSON.parse(queryKey), options), service.listTeams(options), service.getRecruitmentSettings(options),
       ])
       if (!controller.signal.aborted && request.current === controller) {
         setState({ key: identity, scope, data: { personnel, teams: teams.items, recruitment }, error: '', loading: false })
       }
     } catch (error) {
-      if (error.name !== 'AbortError' && request.current === controller && !controller.signal.aborted) {
+      if (error?.name !== 'AbortError' && request.current === controller && !controller.signal.aborted) {
         setState(previous => ({ key: identity, scope, data: previous.scope === scope ? previous.data : null, error: error.message, loading: false }))
       }
     }
-  }, [enabled, identity, scope, query, service])
+  }, [enabled, identity, scope, queryKey, service])
   useEffect(() => {
     let active = true
     queueMicrotask(() => { if (active) void refresh() })

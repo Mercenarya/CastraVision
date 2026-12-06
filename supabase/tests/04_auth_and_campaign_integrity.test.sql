@@ -85,12 +85,18 @@ select set_config(
   true
 );
 
-select lives_ok(
+select throws_ok(
   $$select public.leader_workflow('23000000-0000-0000-0000-000000000001','import',jsonb_build_object(
     'campaignId','53000000-0000-4000-8000-000000000001','batchId','33000000-0000-0000-0000-000000000001','filename','valid.csv',
     'rows',jsonb_build_array(jsonb_build_object('channel','facebook','spend',500000,'impressions',1000,'clicks',25,'conversions',10,'revenue',1600000,'record_date',current_date))))$$,
-  'workspace member imports a valid campaign row through its assigned Team RPC'
+  'P0001', 'MEDIA_USE_IMPORT_API',
+  'raw authenticated import must go through scanned-file API'
 );
+reset role;
+-- Independent metric storage fixture, not evidence of a file scan.
+insert into public.campaign_performance(workspace_id,channel,campaign_name,spend,impressions,clicks,conversions,revenue,record_date,created_by,team_id,campaign_id)
+values('23000000-0000-0000-0000-000000000001','facebook','Valid import',500000,1000,25,10,1600000,current_date,'13000000-0000-0000-0000-000000000001','43000000-0000-4000-8000-000000000001','53000000-0000-4000-8000-000000000001');
+set local role authenticated;
 select is(
   (select count(*)::integer from public.campaign_performance where campaign_name = 'Valid import'),
   1,

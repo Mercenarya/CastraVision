@@ -9,6 +9,8 @@ from django.views.decorators.http import require_POST
 from Agents.lang_nemotron_super import run_agent
 from Agents.lang_validation import run_validation_agent
 
+from .content_policy import enforce
+from .supabase_client import SupabaseAPIError, user_client
 from .permissions import request_auth, require_workspace_roles
 from .views import error_response
 
@@ -88,6 +90,8 @@ def content_gen_agent(request):
     )
 
     try:
+        client = user_client(auth_ctx.access_token)
+        enforce(client, auth_ctx.workspace_id, {"message": message, "tone": tone, "campaign_name": campaign_name, "strategy_title": strategy_title, "strategy_message": strategy_message, "strategy_rationale": strategy_rationale})
         result = run_agent(
             full_message,
             days_back=days_back,
@@ -95,12 +99,11 @@ def content_gen_agent(request):
             structured=structured,
             campaign_name=campaign_name,
         )
-    except Exception as exc:
-        return error_response(
-            "AGENT_UNAVAILABLE",
-            f"Không thể kết nối AI Agent lúc này: {exc}",
-            503,
-        )
+        enforce(client, auth_ctx.workspace_id, {"body": result.get("reply", ""), **{str(k): str(v) for k, v in (result.get("sections") or {}).items()}})
+    except SupabaseAPIError as exc:
+        return error_response(exc.code, str(exc), exc.status, details=exc.details)
+    except Exception:
+        return error_response("AGENT_UNAVAILABLE", "Kh?ng th? k?t n?i AI Agent l?c n?y.", 503)
 
     return JsonResponse(
         {

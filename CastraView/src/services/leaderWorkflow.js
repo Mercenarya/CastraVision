@@ -37,9 +37,9 @@ export function downloadCsv(filename, headers, rows) {
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
-export function importCampaignFile(file, campaignId, mode) {
+export function importCampaignFile(assetId, campaignId, mode) {
   const form = new FormData()
-  form.append('file', file)
+  form.append('asset_id', assetId)
   form.append('campaign_id', campaignId)
   form.append('mode', mode)
   return api('campaign-imports/upload/', { method: 'POST', body: form })

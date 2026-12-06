@@ -33,7 +33,7 @@ const SOURCE_BADGES = {
     className: 'border-success/40 bg-success/10 text-success',
   },
   env: {
-    label: 'Mặc định từ .env',
+    label: 'Có trong .env, chưa lưu Workspace',
     className: 'border-info/40 bg-info/10 text-info',
   },
   unset: {

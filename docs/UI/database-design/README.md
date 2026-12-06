@@ -1,5 +1,16 @@
 # CastraVision Database Design
 
+## Latest hosted refresh — 03 December 2026
+
+- [Vietnamese team-lead handoff PDF](2026-12-03-hosted/Bao-cao-gui-nhom-truong-Meta-Ads-Supabase-2026-12-03.pdf), [editable Markdown](2026-12-03-hosted/Bao-cao-gui-nhom-truong-Meta-Ads-Supabase-2026-12-03.md), and [complete handoff ZIP](2026-12-03-hosted/Bao-cao-gui-nhom-truong-Meta-Ads-Supabase-2026-12-03.zip): full evidence, 12 findings, field mapping, source references, schema dictionary, migration reconciliation and proposed acceptance checks. Explicitly distinguishes committed main from the uncommitted local connector guard.
+- [Updated ERD PDF](2026-12-03-hosted/CastraVision_ERD_2026-12-03.pdf): nine vector diagrams with all captured fields and physical FK relationships.
+- [Hosted schema report PDF](2026-12-03-hosted/CastraVision_Database_Design_2026-12-03.pdf) and [editable Markdown](2026-12-03-hosted/CastraVision_Database_Design_2026-12-03.md): as-deployed field dictionary, Meta component mappings and reconciliation notes.
+- [Mermaid ERD source](2026-12-03-hosted/all-relations.mmd) and [schema-only metadata](2026-12-03-hosted/hosted-schema-metadata.json).
+
+The refresh was captured with read-only catalog SELECTs from the hosted project. It covers 47 tables / 432 columns / 98 physical FKs, including existing Django/framework persistence. Five Meta tables, `workspace_env_settings`, and additional fields in existing application tables are absent from the previous application inventory. Main still resolves to `198538f`; no Meta DDL is present in its migration files and no corresponding new history entry identifies the Meta changes. The current Meta API still uses a JSON store, so the mapping report explicitly identifies missing persistence paths rather than claiming integration is complete. No hosted data or schema was modified; no environment file was read.
+
+Regenerate the snapshot with `capture_hosted_catalog.py` using the existing Supabase CLI login, then `export_hosted_diagrams.py`. The latter needs the existing virtualenv's ReportLab and system Python's pypdf. No new dependency was installed. The older files below remain the historical 26-November baseline; they are not an as-deployed specification for the new Meta schema.
+
 ## Deliverables
 
 - `CastraVision_Database_Design.pdf`: English capstone-style report formatted against the supplied reference, with linked contents and bookmarks.

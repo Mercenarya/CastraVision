@@ -1,0 +1,420 @@
+{
+  "project": "oviqgptccjjdaaqxabwv",
+  "date": "2026-12-04",
+  "storage": "public.competitor_insights.summary",
+  "authorization": "User explicitly selected both GreenStep workspaces",
+  "verified": true,
+  "schema_changed": false,
+  "unrelated_rows_preserved": true,
+  "new_rows_author": "NULL: operator-seeded public research, no user impersonation",
+  "workspaces": [
+    {
+      "id": "947b469d-5355-42ed-9867-b1c4b4a4851a",
+      "name": "GreenStep Việt Nam",
+      "sourced_profiles": 4,
+      "total_registry_rows": 4
+    },
+    {
+      "id": "42f901f0-39d5-443b-a951-a10f55e9cddc",
+      "name": "GreenStep Việt Nam — Demo",
+      "sourced_profiles": 4,
+      "total_registry_rows": 7
+    }
+  ],
+  "items": [
+    {
+      "id": "3e8d6d2e-5dc4-438c-8ad7-717a9b921216",
+      "workspace_id": "42f901f0-39d5-443b-a951-a10f55e9cddc",
+      "keyword": "Allbirds",
+      "research": {
+        "market": "Website Hoa Kỳ · giày thường ngày · thương hiệu tham chiếu vật liệu, không mặc định đối thủ trực tiếp tại Việt Nam",
+        "website": "https://www.allbirds.com/",
+        "findings": [
+          {
+            "basis": "observed_listing",
+            "topic": "Giá và điều kiện bán",
+            "detail": "Trang Cruiser hiển thị 105 USD và điều kiện final sale. Giá này không đại diện toàn thương hiệu hay thị trường Việt Nam.",
+            "sourceUrl": "https://www.allbirds.com/products/mens-cruiser-medium-grey"
+          },
+          {
+            "basis": "company_statement",
+            "topic": "Vật liệu do hãng công bố",
+            "detail": "Mô tả nêu thân pha sợi TENCEL Lyocell, lớp lót pha merino và đệm SweetFoam nguồn gốc mía. Chưa kiểm chứng độc lập tác động môi trường.",
+            "sourceUrl": "https://www.allbirds.com/products/mens-cruiser-medium-grey"
+          },
+          {
+            "basis": "company_statement",
+            "topic": "Tình huống sử dụng",
+            "detail": "Thương hiệu giới thiệu Cruiser cho đi bộ và sinh hoạt thường ngày, không phải từ nguồn này mà kết luận là giày thi đấu chuyên dụng.",
+            "sourceUrl": "https://www.allbirds.com/products/mens-cruiser-medium-grey"
+          }
+        ],
+        "products": [
+          {
+            "name": "Men's Cruiser · Medium Grey",
+            "price": 105,
+            "currency": "USD",
+            "priceNote": "Website Hoa Kỳ hiển thị 105 USD và final sale; chưa xác nhận còn hàng từng size; không tự quy đổi VND.",
+            "sourceUrl": "https://www.allbirds.com/products/mens-cruiser-medium-grey"
+          }
+        ],
+        "observedOn": "2026-12-04",
+        "positioning": "Trang Cruiser kết hợp tiện nghi thường ngày với thông tin vật liệu; đây là cách thương hiệu tự trình bày sản phẩm.",
+        "opportunities": [
+          {
+            "detail": "GreenStep nên thu thập bằng chứng vật liệu của chính mình trước khi dùng thông điệp bền vững, rồi thử nghiệm thông điệp theo nhu cầu sử dụng. Không lấy tuyên bố Allbirds làm chứng nhận GreenStep.",
+            "sourceUrls": [
+              "https://www.allbirds.com/products/mens-cruiser-medium-grey"
+            ]
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "e0d590b1-fd82-414f-b0f5-fb6467c3c071",
+      "workspace_id": "42f901f0-39d5-443b-a951-a10f55e9cddc",
+      "keyword": "Ananas",
+      "research": {
+        "market": "Việt Nam · sneaker casual / unisex · đối chiếu thị trường nội địa",
+        "website": "https://ananas.vn/",
+        "findings": [
+          {
+            "basis": "observed_listing",
+            "topic": "Sản phẩm và giá công khai",
+            "detail": "Trang AV00142 hiển thị Basas Evergreen Low Top giá 580.000 VND. Không suy ra doanh số hoặc giá trung bình thương hiệu.",
+            "sourceUrl": "https://ananas.vn/product-detail/av00142/"
+          },
+          {
+            "basis": "company_statement",
+            "topic": "Thông số do hãng công bố",
+            "detail": "Trang ghi unisex, size 35–46, thân Canvas NE và đế cao su. Không có cơ sở từ trang này để gọi toàn bộ dòng giày là tái chế.",
+            "sourceUrl": "https://ananas.vn/product-detail/av00142/"
+          },
+          {
+            "basis": "company_statement",
+            "topic": "Dịch vụ sau bán",
+            "detail": "Trang sản phẩm nêu đổi hàng online trong 14 ngày và hỗ trợ lỗi sản xuất trong 6 tháng, kèm điều kiện. Không diễn giải thành bảo đảm đổi/trả vô điều kiện.",
+            "sourceUrl": "https://ananas.vn/product-detail/av00142/"
+          }
+        ],
+        "products": [
+          {
+            "name": "Basas Evergreen Low Top · AV00142",
+            "price": 580000,
+            "currency": "VND",
+            "priceNote": "Giá niêm yết trên trang tại lần đối chiếu 04/12/2026; chưa xác nhận tồn kho từng size.",
+            "sourceUrl": "https://ananas.vn/product-detail/av00142/"
+          }
+        ],
+        "observedOn": "2026-12-04",
+        "positioning": "Danh mục Basas và thông tin sản phẩm công khai là nguồn tham khảo về kiểu dáng, vật liệu, giá và dịch vụ sau bán.",
+        "opportunities": [
+          {
+            "detail": "GreenStep có thể thử trang giới thiệu theo phong cách sử dụng, bảng size và điều kiện đổi hàng rõ ràng; đây là đề xuất nghiên cứu, chưa phải lợi thế đã chứng minh.",
+            "sourceUrls": [
+              "https://ananas.vn/product-detail/av00142/"
+            ]
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "7bd116d0-fadc-4224-9a36-087bffe66960",
+      "workspace_id": "42f901f0-39d5-443b-a951-a10f55e9cddc",
+      "keyword": "Biti's Hunter",
+      "research": {
+        "market": "Việt Nam · sneaker, thời trang trẻ · đối chiếu thị trường nội địa",
+        "website": "https://bitis.com.vn/",
+        "findings": [
+          {
+            "basis": "observed_listing",
+            "topic": "Sản phẩm và giá công khai",
+            "detail": "Trang HSM014700DEN hiển thị 930.000 VND, gồm VAT. Đây là giá một mẫu giày, không phải giá trung bình thương hiệu.",
+            "sourceUrl": "https://bitis.com.vn/products/giay-the-thao-biti-s-hunter-nam-ez-fit-mau-den-hsm014700den"
+          },
+          {
+            "basis": "company_statement",
+            "topic": "Vật liệu và tính năng do hãng công bố",
+            "detail": "Trang sản phẩm nêu thân lưới, cấu trúc ép Nosew và đế IP. Các đặc tính sử dụng chưa được kiểm chứng độc lập.",
+            "sourceUrl": "https://bitis.com.vn/products/giay-the-thao-biti-s-hunter-nam-ez-fit-mau-den-hsm014700den"
+          },
+          {
+            "basis": "company_statement",
+            "topic": "Định vị và truyền thông",
+            "detail": "Trang doanh nghiệp ghi nhận Hunter tái định vị vào tháng 10/2024 theo hướng thương hiệu thời trang dành cho thế hệ trẻ.",
+            "sourceUrl": "https://bitis.com.vn/pages/corporate/"
+          }
+        ],
+        "products": [
+          {
+            "name": "Hunter EZ Fit HSM014700DEN · Đen",
+            "price": 930000,
+            "currency": "VND",
+            "priceNote": "Giá trên trang gồm VAT tại lần đối chiếu 04/12/2026; phụ thuộc biến thể và chương trình bán.",
+            "sourceUrl": "https://bitis.com.vn/products/giay-the-thao-biti-s-hunter-nam-ez-fit-mau-den-hsm014700den"
+          }
+        ],
+        "observedOn": "2026-12-04",
+        "positioning": "Biti's công bố định hướng Hunter sang thời trang cho người trẻ; không phải kết luận về thị phần.",
+        "opportunities": [
+          {
+            "detail": "Giả thuyết để GreenStep thử nghiệm: mô tả vật liệu và tình huống sử dụng cho từng SKU, thay vì chỉ dùng từ Eco. Chưa có dữ liệu chứng minh tăng chuyển đổi.",
+            "sourceUrls": [
+              "https://bitis.com.vn/products/giay-the-thao-biti-s-hunter-nam-ez-fit-mau-den-hsm014700den",
+              "https://bitis.com.vn/pages/corporate/"
+            ]
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "ed2cf7ec-49ec-47bf-b32d-e107ba844145",
+      "workspace_id": "42f901f0-39d5-443b-a951-a10f55e9cddc",
+      "keyword": "Rothy's",
+      "research": {
+        "market": "Website Hoa Kỳ · sneaker nữ · thương hiệu tham chiếu vật liệu và chăm sóc sản phẩm",
+        "website": "https://rothys.com/",
+        "findings": [
+          {
+            "basis": "observed_listing",
+            "topic": "Sản phẩm và giá công khai",
+            "detail": "Trang Ivy Sneaker ReVelvet Evergreen hiển thị 145 USD. Không dùng giá mẫu này để suy ra doanh thu hoặc mức chi quảng cáo.",
+            "sourceUrl": "https://rothys.com/products/womens-ivy-sneaker-revelvet-evergreen"
+          },
+          {
+            "basis": "company_statement",
+            "topic": "Vật liệu do hãng công bố",
+            "detail": "Rothy's nêu ReVelvet dệt từ chai nhựa và ước tính khoảng 14 chai cho đôi này. Con số là phương pháp quy đổi của hãng, không phải đánh giá độc lập toàn vòng đời.",
+            "sourceUrl": "https://rothys.com/products/womens-ivy-sneaker-revelvet-evergreen"
+          },
+          {
+            "basis": "company_statement",
+            "topic": "Hướng dẫn chăm sóc",
+            "detail": "Trang hướng dẫn tháo lót, giặt lạnh và để khô tự nhiên; tránh nhiệt. Thông tin bảo quản có thể được dùng làm nội dung sau mua.",
+            "sourceUrl": "https://rothys.com/products/womens-ivy-sneaker-revelvet-evergreen"
+          }
+        ],
+        "products": [
+          {
+            "name": "The Ivy Sneaker · ReVelvet Evergreen",
+            "price": 145,
+            "currency": "USD",
+            "priceNote": "Trang Hoa Kỳ hiển thị 145 USD tại lần đối chiếu 04/12/2026; tồn kho phụ thuộc size; không quy đổi VND.",
+            "sourceUrl": "https://rothys.com/products/womens-ivy-sneaker-revelvet-evergreen"
+          }
+        ],
+        "observedOn": "2026-12-04",
+        "positioning": "Ivy Sneaker được giới thiệu với khả năng giặt máy và sợi ReVelvet từ chai nhựa; đây là tuyên bố của thương hiệu.",
+        "opportunities": [
+          {
+            "detail": "GreenStep có thể thử nội dung hướng dẫn bảo quản và giải thích vật liệu theo từng sản phẩm nếu có bằng chứng riêng; cần thử nghiệm trước khi kết luận giúp tăng hiệu quả marketing.",
+            "sourceUrls": [
+              "https://rothys.com/products/womens-ivy-sneaker-revelvet-evergreen"
+            ]
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "e3802f3e-11fd-42f3-aec4-3a99222cc0b8",
+      "workspace_id": "947b469d-5355-42ed-9867-b1c4b4a4851a",
+      "keyword": "Allbirds",
+      "research": {
+        "market": "Website Hoa Kỳ · giày thường ngày · thương hiệu tham chiếu vật liệu, không mặc định đối thủ trực tiếp tại Việt Nam",
+        "website": "https://www.allbirds.com/",
+        "findings": [
+          {
+            "basis": "observed_listing",
+            "topic": "Giá và điều kiện bán",
+            "detail": "Trang Cruiser hiển thị 105 USD và điều kiện final sale. Giá này không đại diện toàn thương hiệu hay thị trường Việt Nam.",
+            "sourceUrl": "https://www.allbirds.com/products/mens-cruiser-medium-grey"
+          },
+          {
+            "basis": "company_statement",
+            "topic": "Vật liệu do hãng công bố",
+            "detail": "Mô tả nêu thân pha sợi TENCEL Lyocell, lớp lót pha merino và đệm SweetFoam nguồn gốc mía. Chưa kiểm chứng độc lập tác động môi trường.",
+            "sourceUrl": "https://www.allbirds.com/products/mens-cruiser-medium-grey"
+          },
+          {
+            "basis": "company_statement",
+            "topic": "Tình huống sử dụng",
+            "detail": "Thương hiệu giới thiệu Cruiser cho đi bộ và sinh hoạt thường ngày, không phải từ nguồn này mà kết luận là giày thi đấu chuyên dụng.",
+            "sourceUrl": "https://www.allbirds.com/products/mens-cruiser-medium-grey"
+          }
+        ],
+        "products": [
+          {
+            "name": "Men's Cruiser · Medium Grey",
+            "price": 105,
+            "currency": "USD",
+            "priceNote": "Website Hoa Kỳ hiển thị 105 USD và final sale; chưa xác nhận còn hàng từng size; không tự quy đổi VND.",
+            "sourceUrl": "https://www.allbirds.com/products/mens-cruiser-medium-grey"
+          }
+        ],
+        "observedOn": "2026-12-04",
+        "positioning": "Trang Cruiser kết hợp tiện nghi thường ngày với thông tin vật liệu; đây là cách thương hiệu tự trình bày sản phẩm.",
+        "opportunities": [
+          {
+            "detail": "GreenStep nên thu thập bằng chứng vật liệu của chính mình trước khi dùng thông điệp bền vững, rồi thử nghiệm thông điệp theo nhu cầu sử dụng. Không lấy tuyên bố Allbirds làm chứng nhận GreenStep.",
+            "sourceUrls": [
+              "https://www.allbirds.com/products/mens-cruiser-medium-grey"
+            ]
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "19d5aab6-aed0-484d-8fd5-503b576a7328",
+      "workspace_id": "947b469d-5355-42ed-9867-b1c4b4a4851a",
+      "keyword": "Ananas",
+      "research": {
+        "market": "Việt Nam · sneaker casual / unisex · đối chiếu thị trường nội địa",
+        "website": "https://ananas.vn/",
+        "findings": [
+          {
+            "basis": "observed_listing",
+            "topic": "Sản phẩm và giá công khai",
+            "detail": "Trang AV00142 hiển thị Basas Evergreen Low Top giá 580.000 VND. Không suy ra doanh số hoặc giá trung bình thương hiệu.",
+            "sourceUrl": "https://ananas.vn/product-detail/av00142/"
+          },
+          {
+            "basis": "company_statement",
+            "topic": "Thông số do hãng công bố",
+            "detail": "Trang ghi unisex, size 35–46, thân Canvas NE và đế cao su. Không có cơ sở từ trang này để gọi toàn bộ dòng giày là tái chế.",
+            "sourceUrl": "https://ananas.vn/product-detail/av00142/"
+          },
+          {
+            "basis": "company_statement",
+            "topic": "Dịch vụ sau bán",
+            "detail": "Trang sản phẩm nêu đổi hàng online trong 14 ngày và hỗ trợ lỗi sản xuất trong 6 tháng, kèm điều kiện. Không diễn giải thành bảo đảm đổi/trả vô điều kiện.",
+            "sourceUrl": "https://ananas.vn/product-detail/av00142/"
+          }
+        ],
+        "products": [
+          {
+            "name": "Basas Evergreen Low Top · AV00142",
+            "price": 580000,
+            "currency": "VND",
+            "priceNote": "Giá niêm yết trên trang tại lần đối chiếu 04/12/2026; chưa xác nhận tồn kho từng size.",
+            "sourceUrl": "https://ananas.vn/product-detail/av00142/"
+          }
+        ],
+        "observedOn": "2026-12-04",
+        "positioning": "Danh mục Basas và thông tin sản phẩm công khai là nguồn tham khảo về kiểu dáng, vật liệu, giá và dịch vụ sau bán.",
+        "opportunities": [
+          {
+            "detail": "GreenStep có thể thử trang giới thiệu theo phong cách sử dụng, bảng size và điều kiện đổi hàng rõ ràng; đây là đề xuất nghiên cứu, chưa phải lợi thế đã chứng minh.",
+            "sourceUrls": [
+              "https://ananas.vn/product-detail/av00142/"
+            ]
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "157edd5a-3774-46a6-8287-4f1b21d66841",
+      "workspace_id": "947b469d-5355-42ed-9867-b1c4b4a4851a",
+      "keyword": "Biti's Hunter",
+      "research": {
+        "market": "Việt Nam · sneaker, thời trang trẻ · đối chiếu thị trường nội địa",
+        "website": "https://bitis.com.vn/",
+        "findings": [
+          {
+            "basis": "observed_listing",
+            "topic": "Sản phẩm và giá công khai",
+            "detail": "Trang HSM014700DEN hiển thị 930.000 VND, gồm VAT. Đây là giá một mẫu giày, không phải giá trung bình thương hiệu.",
+            "sourceUrl": "https://bitis.com.vn/products/giay-the-thao-biti-s-hunter-nam-ez-fit-mau-den-hsm014700den"
+          },
+          {
+            "basis": "company_statement",
+            "topic": "Vật liệu và tính năng do hãng công bố",
+            "detail": "Trang sản phẩm nêu thân lưới, cấu trúc ép Nosew và đế IP. Các đặc tính sử dụng chưa được kiểm chứng độc lập.",
+            "sourceUrl": "https://bitis.com.vn/products/giay-the-thao-biti-s-hunter-nam-ez-fit-mau-den-hsm014700den"
+          },
+          {
+            "basis": "company_statement",
+            "topic": "Định vị và truyền thông",
+            "detail": "Trang doanh nghiệp ghi nhận Hunter tái định vị vào tháng 10/2024 theo hướng thương hiệu thời trang dành cho thế hệ trẻ.",
+            "sourceUrl": "https://bitis.com.vn/pages/corporate/"
+          }
+        ],
+        "products": [
+          {
+            "name": "Hunter EZ Fit HSM014700DEN · Đen",
+            "price": 930000,
+            "currency": "VND",
+            "priceNote": "Giá trên trang gồm VAT tại lần đối chiếu 04/12/2026; phụ thuộc biến thể và chương trình bán.",
+            "sourceUrl": "https://bitis.com.vn/products/giay-the-thao-biti-s-hunter-nam-ez-fit-mau-den-hsm014700den"
+          }
+        ],
+        "observedOn": "2026-12-04",
+        "positioning": "Biti's công bố định hướng Hunter sang thời trang cho người trẻ; không phải kết luận về thị phần.",
+        "opportunities": [
+          {
+            "detail": "Giả thuyết để GreenStep thử nghiệm: mô tả vật liệu và tình huống sử dụng cho từng SKU, thay vì chỉ dùng từ Eco. Chưa có dữ liệu chứng minh tăng chuyển đổi.",
+            "sourceUrls": [
+              "https://bitis.com.vn/products/giay-the-thao-biti-s-hunter-nam-ez-fit-mau-den-hsm014700den",
+              "https://bitis.com.vn/pages/corporate/"
+            ]
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "caaa9c25-8512-474d-8075-e24a43e42d8e",
+      "workspace_id": "947b469d-5355-42ed-9867-b1c4b4a4851a",
+      "keyword": "Rothy's",
+      "research": {
+        "market": "Website Hoa Kỳ · sneaker nữ · thương hiệu tham chiếu vật liệu và chăm sóc sản phẩm",
+        "website": "https://rothys.com/",
+        "findings": [
+          {
+            "basis": "observed_listing",
+            "topic": "Sản phẩm và giá công khai",
+            "detail": "Trang Ivy Sneaker ReVelvet Evergreen hiển thị 145 USD. Không dùng giá mẫu này để suy ra doanh thu hoặc mức chi quảng cáo.",
+            "sourceUrl": "https://rothys.com/products/womens-ivy-sneaker-revelvet-evergreen"
+          },
+          {
+            "basis": "company_statement",
+            "topic": "Vật liệu do hãng công bố",
+            "detail": "Rothy's nêu ReVelvet dệt từ chai nhựa và ước tính khoảng 14 chai cho đôi này. Con số là phương pháp quy đổi của hãng, không phải đánh giá độc lập toàn vòng đời.",
+            "sourceUrl": "https://rothys.com/products/womens-ivy-sneaker-revelvet-evergreen"
+          },
+          {
+            "basis": "company_statement",
+            "topic": "Hướng dẫn chăm sóc",
+            "detail": "Trang hướng dẫn tháo lót, giặt lạnh và để khô tự nhiên; tránh nhiệt. Thông tin bảo quản có thể được dùng làm nội dung sau mua.",
+            "sourceUrl": "https://rothys.com/products/womens-ivy-sneaker-revelvet-evergreen"
+          }
+        ],
+        "products": [
+          {
+            "name": "The Ivy Sneaker · ReVelvet Evergreen",
+            "price": 145,
+            "currency": "USD",
+            "priceNote": "Trang Hoa Kỳ hiển thị 145 USD tại lần đối chiếu 04/12/2026; tồn kho phụ thuộc size; không quy đổi VND.",
+            "sourceUrl": "https://rothys.com/products/womens-ivy-sneaker-revelvet-evergreen"
+          }
+        ],
+        "observedOn": "2026-12-04",
+        "positioning": "Ivy Sneaker được giới thiệu với khả năng giặt máy và sợi ReVelvet từ chai nhựa; đây là tuyên bố của thương hiệu.",
+        "opportunities": [
+          {
+            "detail": "GreenStep có thể thử nội dung hướng dẫn bảo quản và giải thích vật liệu theo từng sản phẩm nếu có bằng chứng riêng; cần thử nghiệm trước khi kết luận giúp tăng hiệu quả marketing.",
+            "sourceUrls": [
+              "https://rothys.com/products/womens-ivy-sneaker-revelvet-evergreen"
+            ]
+          }
+        ],
+        "schemaVersion": 1
+      }
+    }
+  ]
+}

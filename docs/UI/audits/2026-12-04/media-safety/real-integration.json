@@ -1,0 +1,32 @@
+{
+  "project": "CastraVision-media-safety-test",
+  "hostedTouched": false,
+  "cases": {
+    "clean_csv": "allowed",
+    "import_preview": 200,
+    "import_commit": 201,
+    "other_employee_asset_access": 403,
+    "outsider_tenant_access": 403,
+    "system_admin_tenant_access": 403,
+    "eicar": {
+      "state": "blocked",
+      "code": "MALWARE_FOUND"
+    },
+    "eicar_download": 409,
+    "ocr": {
+      "state": "blocked",
+      "code": "CONTENT_POLICY_BLOCKED"
+    },
+    "ocr_download": 409,
+    "member_creative": {
+      "state": "review_required",
+      "code": "VISUAL_UNCALIBRATED"
+    },
+    "member_creative_download": 409,
+    "member_assigned_creative_read": 200,
+    "manager_assigned_creative_read": 200,
+    "admin_assigned_creative_read": 200
+  },
+  "visualCalibration": "not established",
+  "passed": true
+}

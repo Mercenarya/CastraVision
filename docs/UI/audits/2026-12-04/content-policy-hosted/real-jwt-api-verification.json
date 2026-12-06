@@ -1,0 +1,88 @@
+{
+  "project": "https://oviqgptccjjdaaqxabwv.supabase.co",
+  "workspaceId": "484517cd-6487-4bc9-9808-390033672e49",
+  "roleCount": 4,
+  "checks": [
+    {
+      "role": "Marketing Manager",
+      "case": "clean",
+      "http": 200,
+      "decision": "allow"
+    },
+    {
+      "role": "Marketing Manager",
+      "case": "blocked",
+      "http": 200,
+      "decision": "block"
+    },
+    {
+      "role": "Marketing Manager",
+      "case": "separator",
+      "http": 200,
+      "decision": "block"
+    },
+    {
+      "role": "Marketing Manager",
+      "case": "Real Django team create blocked and registry unchanged",
+      "http": 422,
+      "error": "CONTENT_POLICY_BLOCKED",
+      "permanentRows": 0
+    },
+    {
+      "role": "Leader",
+      "case": "clean",
+      "http": 200,
+      "decision": "allow"
+    },
+    {
+      "role": "Leader",
+      "case": "blocked",
+      "http": 200,
+      "decision": "block"
+    },
+    {
+      "role": "Leader",
+      "case": "separator",
+      "http": 200,
+      "decision": "block"
+    },
+    {
+      "role": "Employee",
+      "case": "clean",
+      "http": 200,
+      "decision": "allow"
+    },
+    {
+      "role": "Employee",
+      "case": "blocked",
+      "http": 200,
+      "decision": "block"
+    },
+    {
+      "role": "Employee",
+      "case": "separator",
+      "http": 200,
+      "decision": "block"
+    },
+    {
+      "role": "System Admin",
+      "case": "clean",
+      "http": 200,
+      "decision": "allow"
+    },
+    {
+      "role": "System Admin",
+      "case": "blocked",
+      "http": 200,
+      "decision": "block"
+    },
+    {
+      "role": "System Admin",
+      "case": "separator",
+      "http": 200,
+      "decision": "block"
+    }
+  ],
+  "verification": "Real existing Supabase Auth JWTs and hosted Data API; real Django HTTP for blocked Manager write",
+  "notClaimed": "No browser E2E, universal moderation, malware, OCR or image/video scanning"
+}
