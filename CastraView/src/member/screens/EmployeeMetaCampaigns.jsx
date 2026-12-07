@@ -4,6 +4,7 @@
  */
 
 import { useState, useEffect, useCallback } from 'react'
+import { usePersistedState } from '@/lib/browserCache'
 import {
   Layers,
   RefreshCw,
@@ -20,15 +21,15 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import { getMetaHierarchy } from '@/services/metaAdsService'
+import { getMetaHierarchy, resolveAdPreviewImage } from '@/services/metaAdsService'
 import { money } from '@/services/leaderWorkflowContract'
 import { MetaCreativePreviewModal } from '@/components/campaigns/MetaCreativePreviewModal'
 
 const field = 'w-full rounded-lg border border-border bg-background px-3 py-2 text-sm'
 
 export default function EmployeeMetaCampaigns() {
-  const [activeTab, setActiveTab] = useState('campaigns') // 'campaigns' | 'adsets' | 'ads'
-  const [statusFilter, setStatusFilter] = useState('ALL')
+  const [activeTab, setActiveTab] = usePersistedState('employeeCampaigns:activeTab', 'campaigns') // 'campaigns' | 'adsets' | 'ads'
+  const [statusFilter, setStatusFilter] = usePersistedState('employeeCampaigns:statusFilter', 'ALL')
   const [search, setSearch] = useState('')
   const [copiedId, setCopiedId] = useState(null)
 
@@ -59,7 +60,11 @@ export default function EmployeeMetaCampaigns() {
         setError(res.diagnostic_message || 'Không thể tải dữ liệu chiến dịch từ Meta Ads.')
       }
     } catch (err) {
-      setError(err.message || 'Lỗi kết nối Meta Ads API.')
+      if (err?.code === 'META_TOKEN_EXPIRED' || err?.status === 401) {
+        setError('Meta Access Token của Workspace đã hết hạn. Vui lòng nhờ Marketing Manager cập nhật lại FB_ACCESS_TOKEN mới trong Cài đặt.')
+      } else {
+        setError(err.message || 'Lỗi kết nối Meta Ads API.')
+      }
     } finally {
       setLoading(false)
     }
@@ -730,17 +735,20 @@ export default function EmployeeMetaCampaigns() {
                               className="relative group cursor-pointer inline-block mx-auto"
                               title={isVideo ? 'Bấm để mở video Meta Ads' : 'Bấm để xem ảnh phóng to'}
                             >
-                              {ad.image_url ? (
-                                <img
-                                  src={ad.image_url}
-                                  alt={ad.ad_name}
-                                  className="w-12 h-12 rounded-lg object-cover border border-border group-hover:border-info transition-all shadow-xs"
-                                />
-                              ) : (
-                                <div className="w-12 h-12 rounded-lg bg-muted/60 border border-border/80 flex items-center justify-center text-muted-foreground mx-auto">
-                                  <ImageIcon className="h-4 w-4" />
-                                </div>
-                              )}
+                              {(() => {
+                                const adImageUrl = typeof resolveAdPreviewImage === 'function' ? resolveAdPreviewImage(ad) : ad.image_url
+                                return adImageUrl ? (
+                                  <img
+                                    src={adImageUrl}
+                                    alt={ad.ad_name}
+                                    className="w-12 h-12 rounded-lg object-cover border border-border group-hover:border-info transition-all shadow-xs"
+                                  />
+                                ) : (
+                                  <div className="w-12 h-12 rounded-lg bg-muted/60 border border-border/80 flex items-center justify-center text-muted-foreground mx-auto">
+                                    <ImageIcon className="h-4 w-4" />
+                                  </div>
+                                )
+                              })()}
                               {isVideo && (
                                 <div className="absolute inset-0 bg-black/45 rounded-lg flex items-center justify-center group-hover:bg-black/60 transition-colors">
                                   <Play className="h-4 w-4 text-white fill-white" />
@@ -887,15 +895,18 @@ export default function EmployeeMetaCampaigns() {
             <div className="space-y-3 text-sm divide-y divide-border/60">
               {selectedItem.kind === 'ad' && (
                 <>
-                  {selectedItem.data.image_url && (
-                    <div className="pt-2 text-center">
-                      <img
-                        src={selectedItem.data.image_url}
-                        alt="Creative thumbnail"
-                        className="w-full max-h-48 object-cover rounded-lg border border-border"
-                      />
-                    </div>
-                  )}
+                  {(() => {
+                    const detailImageUrl = typeof resolveAdPreviewImage === 'function' ? resolveAdPreviewImage(selectedItem.data) : selectedItem.data.image_url
+                    return detailImageUrl ? (
+                      <div className="pt-2 text-center">
+                        <img
+                          src={detailImageUrl}
+                          alt="Creative thumbnail"
+                          className="w-full max-h-48 object-cover rounded-lg border border-border"
+                        />
+                      </div>
+                    ) : null
+                  })()}
                   <div className="pt-2 flex justify-between items-center">
                     <span className="text-muted-foreground">Sản phẩm:</span>
                     <strong className="text-foreground">{selectedItem.data.product_name}</strong>

@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
+import { usePersistedState } from '@/lib/browserCache'
 import {
   Layers,
   RefreshCw,
@@ -22,6 +23,7 @@ import { MetaAdsHierarchyModal } from '@/components/campaigns/MetaAdsHierarchyMo
 import { MetaCreativePreviewModal } from '@/components/campaigns/MetaCreativePreviewModal'
 import {
   getMetaHierarchy,
+  resolveAdPreviewImage,
   updateMetaCampaignStatus,
   updateMetaAdSetStatus,
   updateMetaAdStatus,
@@ -35,11 +37,11 @@ const field = 'w-full rounded-lg border border-border bg-background px-3 py-2 te
 
 export default function ManagerCampaigns({ onNavigate: _onNavigate, user: _user }) {
   // Tabs: 'meta-campaigns' | 'meta-adsets' | 'meta-ads'
-  const [activeTab, setActiveTab] = useState('meta-campaigns')
+  const [activeTab, setActiveTab] = usePersistedState('managerCampaigns:activeTab', 'meta-campaigns')
 
   // Search and status filter
   const [search, setSearch] = useState('')
-  const [statusFilter, setStatusFilter] = useState('ALL')
+  const [statusFilter, setStatusFilter] = usePersistedState('managerCampaigns:statusFilter', 'ALL')
 
   // Cascading Hierarchy Navigation State
   const [selectedCampaignId, setSelectedCampaignId] = useState(null)
@@ -922,17 +924,20 @@ export default function ManagerCampaigns({ onNavigate: _onNavigate, user: _user 
                               className="relative group cursor-pointer inline-block mx-auto"
                               title={isVideo ? 'Bấm để mở video Meta Ads' : 'Bấm để xem ảnh phóng to'}
                             >
-                              {ad.image_url ? (
-                                <img
-                                  src={ad.image_url}
-                                  alt={ad.ad_name}
-                                  className="w-12 h-12 rounded-lg object-cover border border-border group-hover:border-info transition-all shadow-xs"
-                                />
-                              ) : (
-                                <div className="w-12 h-12 rounded-lg bg-muted/60 border border-border flex items-center justify-center text-muted-foreground">
-                                  <ImageIcon className="h-5 w-5" />
-                                </div>
-                              )}
+                              {(() => {
+                                const adImageUrl = typeof resolveAdPreviewImage === 'function' ? resolveAdPreviewImage(ad) : ad.image_url
+                                return adImageUrl ? (
+                                  <img
+                                    src={adImageUrl}
+                                    alt={ad.ad_name}
+                                    className="w-12 h-12 rounded-lg object-cover border border-border group-hover:border-info transition-all shadow-xs"
+                                  />
+                                ) : (
+                                  <div className="w-12 h-12 rounded-lg bg-muted/60 border border-border flex items-center justify-center text-muted-foreground">
+                                    <ImageIcon className="h-5 w-5" />
+                                  </div>
+                                )
+                              })()}
                               {isVideo && (
                                 <div className="absolute inset-0 bg-black/45 rounded-lg flex items-center justify-center group-hover:bg-black/60 transition-colors">
                                   <Play className="h-4 w-4 text-white fill-white" />
@@ -1316,13 +1321,16 @@ export default function ManagerCampaigns({ onNavigate: _onNavigate, user: _user 
 
             {selectedItem.kind === 'ad' && (
               <div className="space-y-3 text-sm">
-                {selectedItem.data.image_url && (
-                  <img
-                    src={selectedItem.data.image_url}
-                    alt={selectedItem.data.ad_name}
-                    className="w-full h-44 object-cover rounded-lg border border-border"
-                  />
-                )}
+                {(() => {
+                  const detailImageUrl = typeof resolveAdPreviewImage === 'function' ? resolveAdPreviewImage(selectedItem.data) : selectedItem.data.image_url
+                  return detailImageUrl ? (
+                    <img
+                      src={detailImageUrl}
+                      alt={selectedItem.data.ad_name}
+                      className="w-full h-44 object-cover rounded-lg border border-border"
+                    />
+                  ) : null
+                })()}
                 <p><strong>Tên quảng cáo:</strong> {selectedItem.data.ad_name}</p>
                 <p><strong>ID:</strong> <span className="font-mono">{selectedItem.data.ad_id}</span></p>
                 <p><strong>Sản phẩm:</strong> <span className="text-info font-medium">{selectedItem.data.product_name}</span></p>

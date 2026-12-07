@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
+import { usePersistedState } from '@/lib/browserCache'
 import { useSubmittedSearch } from '@/hooks/useSubmittedSearch'
 import {
   Layers,
@@ -26,6 +27,7 @@ import { MetaAdsHierarchyModal } from '@/components/campaigns/MetaAdsHierarchyMo
 import { MetaCreativePreviewModal } from '@/components/campaigns/MetaCreativePreviewModal'
 import {
   getMetaHierarchy,
+  resolveAdPreviewImage,
   updateMetaCampaignStatus,
   updateMetaAdSetStatus,
   updateMetaAdStatus,
@@ -36,11 +38,12 @@ import {
 const field = 'w-full rounded-lg border border-border bg-background px-3 py-2 text-sm'
 
 export default function LeaderCampaigns({ context, revision = 0, onChanged, setPage }) {
+  const canManageCampaignsAndBudget = context?.role === 'admin'
   // Tabs: 'meta-campaigns' | 'meta-adsets' | 'meta-ads' | 'squad-internal'
-  const [activeTab, setActiveTab] = useState('meta-campaigns')
+  const [activeTab, setActiveTab] = usePersistedState('leaderCampaigns:activeTab', 'meta-campaigns')
 
   // Search and status filter
-  const [statusFilter, setStatusFilter] = useState('ALL')
+  const [statusFilter, setStatusFilter] = usePersistedState('leaderCampaigns:statusFilter', 'ALL')
   const [page, setPageNumber] = useState(0)
   const { search, searchInput, setSearchInput, onSearchKeyDown } = useSubmittedSearch('', () => setPageNumber(0))
 
@@ -388,10 +391,12 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
             <RefreshCw className={cn('h-4 w-4', metaLoading && 'animate-spin text-info')} />
             Đồng bộ Meta
           </Button>
-          <Button onClick={() => setCreating(true)} className="gap-1.5">
-            <Plus className="h-4 w-4" />
-            Tạo chiến dịch mới
-          </Button>
+          {canManageCampaignsAndBudget && (
+            <Button onClick={() => setCreating(true)} className="gap-1.5">
+              <Plus className="h-4 w-4" />
+              Tạo chiến dịch mới
+            </Button>
+          )}
         </div>
       </header>
 
@@ -617,24 +622,34 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
 
                       return (
                         <tr key={camp.campaign_id} className="hover:bg-muted/20 transition-colors">
-                          {/* Toggle Switch */}
+                          {/* Toggle Switch (Manager only) */}
                           <td className="p-3 text-center">
-                            <button
-                              type="button"
-                              onClick={() => handleToggleCampaign(camp)}
-                              className={cn(
-                                'w-10 h-5 flex items-center rounded-full p-0.5 transition-colors cursor-pointer mx-auto',
-                                isActive ? 'bg-info' : 'bg-muted-foreground/30'
-                              )}
-                              title={isActive ? 'Nhấn để tắt chiến dịch' : 'Nhấn để bật chiến dịch'}
-                            >
-                              <div
+                            {canManageCampaignsAndBudget ? (
+                              <button
+                                type="button"
+                                onClick={() => handleToggleCampaign(camp)}
                                 className={cn(
-                                  'bg-white w-4 h-4 rounded-full shadow-md transform transition-transform',
-                                  isActive ? 'translate-x-5' : 'translate-x-0'
+                                  'w-10 h-5 flex items-center rounded-full p-0.5 transition-colors cursor-pointer mx-auto',
+                                  isActive ? 'bg-info' : 'bg-muted-foreground/30'
                                 )}
+                                title={isActive ? 'Nhấn để tắt chiến dịch' : 'Nhấn để bật chiến dịch'}
+                              >
+                                <div
+                                  className={cn(
+                                    'bg-white w-4 h-4 rounded-full shadow-md transform transition-transform',
+                                    isActive ? 'translate-x-5' : 'translate-x-0'
+                                  )}
+                                />
+                              </button>
+                            ) : (
+                              <span
+                                className={cn(
+                                  'inline-block h-2.5 w-2.5 rounded-full',
+                                  isActive ? 'bg-emerald-400' : 'bg-muted-foreground/40'
+                                )}
+                                title="Chỉ Marketing Manager được quyền bật/tắt hoặc đăng chiến dịch"
                               />
-                            </button>
+                            )}
                           </td>
 
                           {/* Campaign Name & ID */}
@@ -712,15 +727,17 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
                               >
                                 Chi tiết
                               </Button>
-                              <Button
-                                size="sm"
-                                variant="ghost"
-                                className="text-destructive hover:bg-destructive/10"
-                                onClick={() => handleDeleteCampaign(camp)}
-                                title="Xóa chiến dịch"
-                              >
-                                <Trash2 className="h-3.5 w-3.5" />
-                              </Button>
+                              {canManageCampaignsAndBudget && (
+                                <Button
+                                  size="sm"
+                                  variant="ghost"
+                                  className="text-destructive hover:bg-destructive/10"
+                                  onClick={() => handleDeleteCampaign(camp)}
+                                  title="Xóa chiến dịch"
+                                >
+                                  <Trash2 className="h-3.5 w-3.5" />
+                                </Button>
+                              )}
                             </div>
                           </td>
                         </tr>
@@ -954,17 +971,20 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
                               className="relative group cursor-pointer inline-block mx-auto"
                               title={isVideo ? 'Bấm để mở video Meta Ads' : 'Bấm để xem ảnh phóng to'}
                             >
-                              {ad.image_url ? (
-                                <img
-                                  src={ad.image_url}
-                                  alt={ad.ad_name}
-                                  className="w-12 h-12 rounded-lg object-cover border border-border group-hover:border-info transition-all shadow-xs"
-                                />
-                              ) : (
-                                <div className="w-12 h-12 rounded bg-muted/60 border border-border/80 flex items-center justify-center text-muted-foreground mx-auto">
-                                  <ImageIcon className="h-4 w-4" />
-                                </div>
-                              )}
+                              {(() => {
+                                const adImageUrl = typeof resolveAdPreviewImage === 'function' ? resolveAdPreviewImage(ad) : ad.image_url
+                                return adImageUrl ? (
+                                  <img
+                                    src={adImageUrl}
+                                    alt={ad.ad_name}
+                                    className="w-12 h-12 rounded-lg object-cover border border-border group-hover:border-info transition-all shadow-xs"
+                                  />
+                                ) : (
+                                  <div className="w-12 h-12 rounded bg-muted/60 border border-border/80 flex items-center justify-center text-muted-foreground mx-auto">
+                                    <ImageIcon className="h-4 w-4" />
+                                  </div>
+                                )
+                              })()}
                               {isVideo && (
                                 <div className="absolute inset-0 bg-black/45 rounded-lg flex items-center justify-center group-hover:bg-black/60 transition-colors">
                                   <Play className="h-4 w-4 text-white fill-white" />
@@ -1224,13 +1244,16 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
             )}
             {selectedMetaItem.kind === 'ad' && (
               <div className="space-y-3 text-sm">
-                {selectedMetaItem.data.image_url && (
-                  <img
-                    src={selectedMetaItem.data.image_url}
-                    alt={selectedMetaItem.data.ad_name}
-                    className="w-full h-44 object-cover rounded-lg border border-border"
-                  />
-                )}
+                {(() => {
+                  const detailImageUrl = typeof resolveAdPreviewImage === 'function' ? resolveAdPreviewImage(selectedMetaItem.data) : selectedMetaItem.data.image_url
+                  return detailImageUrl ? (
+                    <img
+                      src={detailImageUrl}
+                      alt={selectedMetaItem.data.ad_name}
+                      className="w-full h-44 object-cover rounded-lg border border-border"
+                    />
+                  ) : null
+                })()}
                 <p><strong>Tên quảng cáo:</strong> {selectedMetaItem.data.ad_name}</p>
                 <p><strong>Sản phẩm:</strong> <span className="text-info font-medium">{selectedMetaItem.data.product_name}</span></p>
                 <p><strong>Mã SKU:</strong> <span className="font-mono">{selectedMetaItem.data.product_sku}</span></p>
@@ -1309,7 +1332,11 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
       )}
 
       {/* Comprehensive 3-Level Meta Ads Hierarchy Modal */}
-      <MetaAdsHierarchyModal isOpen={showMetaHierarchy} onClose={() => setShowMetaHierarchy(false)} />
+      <MetaAdsHierarchyModal
+        isOpen={showMetaHierarchy}
+        onClose={() => setShowMetaHierarchy(false)}
+        canManageCampaignsAndBudget={canManageCampaignsAndBudget}
+      />
       {/* Meta Creative Video & Image Preview Modal */}
       <MetaCreativePreviewModal item={previewMediaItem} onClose={() => setPreviewMediaItem(null)} />
     </div>

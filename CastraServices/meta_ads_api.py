@@ -12,10 +12,10 @@ from django.views.decorators.http import require_http_methods, require_POST
 
 from .env_settings_api import get_workspace_meta_credentials
 from .content_policy import guard_meta_text
-from .meta_client import MetaAPIError, MetaAdsClient
+from .meta_client import MetaAPIError, MetaAdsClient, MetaTokenExpiredError
 from .meta_sync_service import MetaSyncService
 from .permissions import request_auth, require_workspace_roles
-from .supabase_client import SupabaseAPIError, user_client
+from .supabase_client import SupabaseAPIError, service_client, user_client
 
 
 def _get_env_config() -> dict[str, str]:
@@ -97,6 +97,46 @@ def _build_sync_service(request) -> tuple[MetaSyncService | None, dict[str, str]
     return MetaSyncService(context=context, meta_client=client), creds, None
 
 
+def _allowed_meta_campaign_ids_for_scoped_role(context) -> set[str] | None:
+    """Trả về tập meta_campaign_id được ủy thác cho team của Leader/Employee; None nếu là Manager hoặc mock không có bảng team."""
+    if context.role == "admin":
+        return None
+    try:
+        srv = service_client()
+        member_teams = srv.request(
+            "GET",
+            "workspace_team_members",
+            params={"user_id": f"eq.{context.user_id}", "select": "team_id"},
+        )
+        if not isinstance(member_teams, list):
+            return None
+        if member_teams and "encrypted_payload" in member_teams[0]:
+            return None
+        team_ids = [str(row.get("team_id")) for row in member_teams if row.get("team_id")]
+        if not team_ids:
+            return set()
+        team_filter = ",".join(team_ids)
+        delegated = srv.request(
+            "GET",
+            "campaigns",
+            params={
+                "workspace_id": f"eq.{context.workspace_id}",
+                "team_id": f"in.({team_filter})",
+                "deleted_at": "is.null",
+                "select": "meta_campaign_id",
+            },
+        )
+        if not isinstance(delegated, list):
+            return None
+        return {
+            str(row["meta_campaign_id"])
+            for row in delegated
+            if row.get("meta_campaign_id")
+        }
+    except Exception:
+        return None
+
+
 def _meta_error_response(exc: MetaAPIError) -> JsonResponse:
     return JsonResponse(
         {
@@ -129,6 +169,33 @@ def meta_hierarchy(request):
     context = request_auth(request)
     try:
         sync_data = service.pull_sync(days_back=7, persist=context.role in ("admin", "manager"))
+    except MetaTokenExpiredError as exc:
+        return JsonResponse(
+            {
+                "status": "error",
+                "is_live": False,
+                "source_mode": "unavailable",
+                "diagnostic_message": "Meta Access Token của Workspace đã hết hạn. Vui lòng nhờ Marketing Manager cập nhật lại FB_ACCESS_TOKEN mới trong Cài đặt.",
+                "error": {
+                    "code": exc.code,
+                    "meta_code": exc.meta_code,
+                    "message": str(exc),
+                },
+                "campaigns": [],
+                "flat_adsets": [],
+                "flat_ads": [],
+                "summary": {
+                    "total_campaigns": 0,
+                    "total_adsets": 0,
+                    "total_ads": 0,
+                    "insights_count": 0,
+                    "filtered_campaigns_count": 0,
+                    "filtered_adsets_count": 0,
+                    "filtered_ads_count": 0,
+                },
+            },
+            status=200,
+        )
     except MetaAPIError as exc:
         return _meta_error_response(exc)
     except SupabaseAPIError as exc:
@@ -137,6 +204,28 @@ def meta_hierarchy(request):
     campaigns = sync_data["campaigns"]
     adsets = sync_data["adsets"]
     ads = sync_data["ads"]
+
+    allowed_meta_ids = _allowed_meta_campaign_ids_for_scoped_role(context)
+    if allowed_meta_ids is not None:
+        campaigns = [
+            c
+            for c in campaigns
+            if str(c.get("campaign_id") or c.get("id") or "") in allowed_meta_ids
+        ]
+        adsets = [
+            a
+            for a in adsets
+            if str(a.get("campaign_id") or "") in allowed_meta_ids
+        ]
+        ads = [
+            ad
+            for ad in ads
+            if str(ad.get("campaign_id") or "") in allowed_meta_ids
+        ]
+
+    scoped_campaigns_count = len(campaigns)
+    scoped_adsets_count = len(adsets)
+    scoped_ads_count = len(ads)
 
     if status_filter != "ALL":
         campaigns = [c for c in campaigns if str(c.get("status", "")).upper() == status_filter]
@@ -160,9 +249,9 @@ def meta_hierarchy(request):
             "graph_version": service.meta.graph_version,
             "account_id": creds["ad_account_id"],
             "summary": {
-                "total_campaigns": sync_data["campaigns_count"],
-                "total_adsets": sync_data["adsets_count"],
-                "total_ads": sync_data["ads_count"],
+                "total_campaigns": scoped_campaigns_count,
+                "total_adsets": scoped_adsets_count,
+                "total_ads": scoped_ads_count,
                 "insights_count": sync_data["insights_count"],
                 "filtered_campaigns_count": len(campaigns),
                 "filtered_adsets_count": len(adsets),

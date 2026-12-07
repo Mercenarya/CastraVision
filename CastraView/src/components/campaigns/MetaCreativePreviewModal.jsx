@@ -1,11 +1,14 @@
 import React from 'react'
 import { X, Play, Image as ImageIcon, ExternalLink, Film, CheckCircle2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { getSyncedCreativeMedia } from '@/services/metaAdsService'
 
 export function MetaCreativePreviewModal({ item, onClose }) {
   if (!item) return null
 
-  const isVideo = item.media_type === 'video' || !!item.video_url || !!item.embed_html
+  const fallbackMedia = !item.image_url && !item.video_url ? getSyncedCreativeMedia(item.creative_id, item.ad_id) : null
+  const displayImageUrl = item.image_url || (fallbackMedia?.previewUrl && !String(fallbackMedia?.mime || '').startsWith('video/') ? fallbackMedia.previewUrl : '')
+  const isVideo = item.media_type === 'video' || !!item.video_url || !!item.embed_html || String(fallbackMedia?.mime || '').startsWith('video/')
 
   return (
     <div
@@ -87,9 +90,9 @@ export function MetaCreativePreviewModal({ item, onClose }) {
           ) : (
             <div className="space-y-3">
               <div className="relative w-full rounded-xl overflow-hidden bg-black/40 border border-border flex items-center justify-center max-h-[420px]">
-                {item.image_url ? (
+                {displayImageUrl ? (
                   <img
-                    src={item.image_url}
+                    src={displayImageUrl}
                     alt={item.title || item.ad_name}
                     className="w-full max-h-[420px] object-contain rounded-lg"
                   />
@@ -101,19 +104,23 @@ export function MetaCreativePreviewModal({ item, onClose }) {
                 )}
               </div>
 
-              {item.image_url && (
+              {displayImageUrl && (
                 <div className="flex items-center justify-between text-xs p-3 rounded-lg bg-muted/40 border border-border">
                   <span className="text-muted-foreground truncate">
-                    Nguồn CDN chính thức: Meta / Facebook Servers
+                    {item.image_url
+                      ? 'Nguồn CDN chính thức: Meta / Facebook Servers'
+                      : `Ảnh xem trước từ đề xuất CastraVision${fallbackMedia?.filename ? ` (${fallbackMedia.filename})` : ''}`}
                   </span>
-                  <a
-                    href={item.image_url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-info hover:text-info/80 font-medium shrink-0 ml-2"
-                  >
-                    Xem ảnh gốc <ExternalLink className="h-3 w-3" />
-                  </a>
+                  {item.image_url && (
+                    <a
+                      href={item.image_url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 text-info hover:text-info/80 font-medium shrink-0 ml-2"
+                    >
+                      Xem ảnh gốc <ExternalLink className="h-3 w-3" />
+                    </a>
+                  )}
                 </div>
               )}
             </div>

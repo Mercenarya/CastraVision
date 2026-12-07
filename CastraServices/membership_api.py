@@ -1,6 +1,7 @@
 """Bearer-only onboarding and Workspace personnel endpoints."""
 
 from functools import wraps
+from uuid import uuid4
 
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
@@ -8,6 +9,7 @@ from django.views.decorators.http import require_http_methods
 
 from .authentication import AuthenticationError, WorkspaceAuthorizationError, authenticate_request
 from .identity import platform_role, verified_identity
+from .supabase_client import service_client
 from .membership_contract import (
     MembershipInputError,
     body,
@@ -63,6 +65,7 @@ def endpoint(*methods, admin=False):
                     if context.role != "admin":
                         return failure("PERMISSION_DENIED", 403)
                     request.membership_workspace = str(context.workspace_id)
+                    request.membership_user = str(context.user_id)
                     request.membership_token = context.access_token
                 else:
                     token, user = verified_identity(request)
@@ -178,6 +181,145 @@ def teams(request):
     data = body(request, ("name",))
     params["p_name"] = text(data.get("name"), 80, required=True)
     return rpc(request, "create_team", params, status=201)
+
+
+@endpoint("PATCH", "DELETE", admin=True)
+def team_detail(request, team_id):
+    ws_id = request.membership_workspace
+    tid = str(team_id)
+    srv = service_client()
+    if request.method == "PATCH":
+        data = body(request, ("name",))
+        name = text(data.get("name"), 80, required=True)
+        existing = srv.request(
+            "GET",
+            "workspace_teams",
+            params={"workspace_id": f"eq.{ws_id}", "select": "id,name"},
+        )
+        if any(
+            str(row.get("id")) != tid
+            and str(row.get("name", "")).strip().lower() == name.strip().lower()
+            for row in (existing or [])
+        ):
+            return failure("INVITATION_CONFLICT", 409, "Tên nhóm đã tồn tại trong Workspace.")
+        updated = srv.request(
+            "PATCH",
+            "workspace_teams",
+            params={"id": f"eq.{tid}", "workspace_id": f"eq.{ws_id}"},
+            json={"name": name},
+            prefer="return=representation",
+        )
+        if not updated:
+            return failure("NOT_FOUND", 404, "Không tìm thấy nhóm làm việc.")
+        return JsonResponse(updated[0] if isinstance(updated, list) else updated)
+
+    body(request, ())
+    srv.request("DELETE", "workspace_team_members", params={"team_id": f"eq.{tid}"})
+    srv.request(
+        "PATCH",
+        "campaigns",
+        params={"workspace_id": f"eq.{ws_id}", "team_id": f"eq.{tid}"},
+        json={"team_id": None},
+    )
+    deleted = srv.request(
+        "DELETE",
+        "workspace_teams",
+        params={"id": f"eq.{tid}", "workspace_id": f"eq.{ws_id}"},
+        prefer="return=representation",
+    )
+    if not deleted:
+        return failure("NOT_FOUND", 404, "Không tìm thấy nhóm làm việc.")
+    return JsonResponse({"status": "deleted", "id": tid})
+
+
+@endpoint("GET", "POST", admin=True)
+def team_campaigns(request):
+    """Liệt kê và ủy thác chiến dịch (nội bộ hoặc Meta Ads) cho nhóm làm việc (chỉ Manager/Admin)."""
+    ws_id = request.membership_workspace
+    srv = service_client()
+
+    if request.method == "GET":
+        rows = srv.request(
+            "GET",
+            "campaigns",
+            params={
+                "workspace_id": f"eq.{ws_id}",
+                "deleted_at": "is.null",
+                "select": "id,name,status,budget,currency,channels,team_id,meta_campaign_id,created_at",
+                "order": "created_at.desc",
+                "limit": 200,
+            },
+        )
+        return JsonResponse({"items": rows or []})
+
+    data = body(request, ("campaignId", "teamId", "metaCampaign"))
+    team_id = identifier(data.get("teamId"), nullable=True)
+    campaign_id = data.get("campaignId")
+    meta_campaign = data.get("metaCampaign")
+
+    if campaign_id and not str(campaign_id).startswith("meta:"):
+        cid = identifier(campaign_id)
+        updated = srv.request(
+            "PATCH",
+            "campaigns",
+            params={"id": f"eq.{cid}", "workspace_id": f"eq.{ws_id}"},
+            json={"team_id": team_id},
+            prefer="return=representation",
+        )
+        if not updated:
+            return failure("NOT_FOUND", 404, "Không tìm thấy chiến dịch để ủy thác.")
+        return JsonResponse({"item": updated[0] if isinstance(updated, list) else updated})
+
+    if isinstance(meta_campaign, dict) and meta_campaign.get("campaign_id"):
+        meta_cid = str(meta_campaign["campaign_id"]).strip()
+        existing = srv.request(
+            "GET",
+            "campaigns",
+            params={
+                "workspace_id": f"eq.{ws_id}",
+                "meta_campaign_id": f"eq.{meta_cid}",
+                "select": "id,name,team_id,meta_campaign_id",
+                "limit": 1,
+            },
+        )
+        if existing:
+            updated = srv.request(
+                "PATCH",
+                "campaigns",
+                params={"id": f"eq.{existing[0]['id']}", "workspace_id": f"eq.{ws_id}"},
+                json={"team_id": team_id},
+                prefer="return=representation",
+            )
+            return JsonResponse({"item": updated[0] if isinstance(updated, list) else updated})
+
+        created = srv.request(
+            "POST",
+            "campaigns",
+            json={
+                "id": str(uuid4()),
+                "workspace_id": ws_id,
+                "team_id": team_id,
+                "meta_campaign_id": meta_cid,
+                "name": text(
+                    meta_campaign.get("campaign_name") or meta_campaign.get("name") or f"Meta {meta_cid}",
+                    120,
+                    required=True,
+                ),
+                "budget": float(meta_campaign.get("daily_budget") or 0) or 1000000,
+                "currency": "VND",
+                "channels": ["Meta"],
+                "allocations": {"Meta": float(meta_campaign.get("daily_budget") or 0) or 1000000},
+                "status": "active" if str(meta_campaign.get("status", "")).upper() == "ACTIVE" else "draft",
+                "created_by": request.membership_user,
+                "request_id": str(uuid4()),
+                "objective": str(meta_campaign.get("objective") or "OUTCOME_SALES"),
+                "sync_status": "SYNCED",
+            },
+            prefer="return=representation",
+        )
+        return JsonResponse({"item": created[0] if isinstance(created, list) else created}, status=201)
+
+    raise MembershipInputError("Thiếu campaignId hoặc thông tin chiến dịch Meta Ads.")
 
 
 @endpoint("POST", admin=True)

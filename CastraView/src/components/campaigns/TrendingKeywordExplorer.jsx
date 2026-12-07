@@ -2,6 +2,7 @@ import { useState } from 'react'
 import PropTypes from 'prop-types'
 import { BarChart3, Bot, CheckCircle2, Search, Sparkles, TrendingUp } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { usePersistedState } from '@/lib/browserCache'
 import { searchTrendingKeywords } from '@/services/trendingService'
 
 const MONTH_OPTIONS = Array.from({ length: 12 }, (_, idx) => idx + 1)
@@ -78,12 +79,12 @@ TrendBarChart.propTypes = {
 }
 
 export function TrendingKeywordExplorer({ campaignName = '', onSelectKeyword, onApplyStrategy }) {
-  const [keywordsInput, setKeywordsInput] = useState('')
-  const [months, setMonths] = useState(12)
-  const [head, setHead] = useState(10)
+  const [keywordsInput, setKeywordsInput] = usePersistedState('trending:keywordsInput', '')
+  const [months, setMonths] = usePersistedState('trending:months', 12)
+  const [head, setHead] = usePersistedState('trending:head', 10)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
-  const [data, setData] = useState(null)
+  const [data, setData] = usePersistedState('trending:lastResult', null)
 
   async function handleSearch(e) {
     if (e) e.preventDefault()

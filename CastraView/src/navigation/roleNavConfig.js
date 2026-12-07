@@ -24,6 +24,7 @@ export const EMPLOYEE_NAV_ITEMS = [
   { key: 'content', label: 'Content Studio', icon: IconSparkles },
   { key: 'assigned-campaigns', label: 'Assigned Campaigns', icon: IconMegaphone },
   { key: 'submissions', label: 'My Submissions', icon: IconFolder },
+  { key: 'approvals', label: 'Approvals', icon: IconCheckSquare },
   { key: 'strategy', label: 'Strategy Reference', icon: IconBookOpen, translationKey: 'navigation.strategyReference' },
   { key: 'notifications', label: 'Notifications', icon: IconBell },
   { key: 'profile', label: 'My Profile', icon: IconUser },

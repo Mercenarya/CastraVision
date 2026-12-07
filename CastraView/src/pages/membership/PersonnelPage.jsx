@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { MailPlus, RefreshCw, Users, UserCheck, Clock3 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -12,6 +12,8 @@ import MembershipInviteDialog from './MembershipInviteDialog'
 import MemberAssignmentDialog from './MemberAssignmentDialog'
 import RecruitmentSettingsPanel from './RecruitmentSettingsPanel'
 import MutationDialog from './MutationDialog'
+import TeamCardsSection from './TeamCardsSection'
+import TeamManageDialog from './TeamManageDialog'
 import TaskBoard from '../../member/TaskBoard'
 import { useSubmittedSearch } from '@/hooks/useSubmittedSearch'
 
@@ -28,10 +30,28 @@ export default function PersonnelPage({ workspaceId, userId, service = membershi
   const { search, searchInput, setSearchInput, onSearchKeyDown } = useSubmittedSearch(initialSearch, () => setOffset(0))
   const [action, setAction] = useState(null)
   const [teamName, setTeamName] = useState('')
+  const [teamCampaigns, setTeamCampaigns] = useState([])
+  const [allMembers, setAllMembers] = useState([])
   const [error, setError] = useState('')
   const query = useMemo(() => ({ tab, search, role, status, teamId, sort: 'newest', limit: 20, offset }), [tab, search, role, status, teamId, offset])
   const { data, loading, error: loadError, refresh } = useMembershipWorkspace({ workspaceId, userId, service, query })
-  const saved = async message => { await refresh(); notify?.(message) }
+  const loadTeamExtras = useCallback(() => {
+    if (typeof service.listTeamCampaigns === 'function') {
+      Promise.resolve(service.listTeamCampaigns())
+        .then((res) => setTeamCampaigns(res?.items || []))
+        .catch(() => {})
+    }
+    if (typeof service.listWorkspacePersonnel === 'function') {
+      Promise.resolve(service.listWorkspacePersonnel({ tab: 'members', limit: 200, offset: 0 }))
+        .then((res) => setAllMembers(res?.items || []))
+        .catch(() => {})
+    }
+  }, [service])
+  useEffect(() => {
+    loadTeamExtras()
+  }, [loadTeamExtras, workspaceId])
+  const saved = async message => { await refresh(); loadTeamExtras(); notify?.(message) }
+  const resolvedMembers = allMembers.length > 0 ? allMembers : (tab === 'members' ? data?.personnel?.items || [] : [])
   function filter(setter, value) { setter(value); setOffset(0) }
   async function resend(id) {
     setError('')
@@ -78,12 +98,39 @@ export default function PersonnelPage({ workspaceId, userId, service = membershi
         </tbody></table>
         <footer className="flex items-center justify-between gap-3 p-4 text-sm"><span className="text-muted-foreground">{data.personnel.total} bản ghi · Trang {Math.floor(offset / 20) + 1}</span><div className="flex gap-2"><Button variant="outline" disabled={!offset} onClick={() => setOffset(x => Math.max(0, x - 20))}>Trước</Button><Button variant="outline" disabled={offset + 20 >= data.personnel.total} onClick={() => setOffset(x => x + 20)}>Sau</Button></div></footer>
       </div>}
-      <div className="grid items-start gap-5 lg:grid-cols-2"><RecruitmentSettingsPanel key={JSON.stringify(data.recruitment)} settings={data.recruitment} service={service} onSaved={saved} /><section className="min-w-0 space-y-4 rounded-xl border border-border bg-card p-5" aria-label="Nhóm làm việc"><header className="flex flex-wrap items-center justify-between gap-3"><h2 className="font-semibold">Nhóm làm việc</h2><Button variant="outline" onClick={() => { setTeamName(''); setAction({ kind: 'team' }) }}>Tạo nhóm</Button></header><p className="text-sm text-muted-foreground">Tạo nhóm trước khi phân công nhân sự và chiến dịch. {data.teams.length} nhóm trong Workspace.</p><ul className="space-y-2">{data.teams.map(team => <li key={team.id} className="break-words rounded-lg border border-border bg-background px-3 py-3 text-sm">{team.name}</li>)}</ul>{!data.teams.length && <p className="text-sm text-muted-foreground">Chưa có nhóm làm việc.</p>}</section></div>
+      <div className="space-y-5">
+        <RecruitmentSettingsPanel key={JSON.stringify(data.recruitment)} settings={data.recruitment} service={service} onSaved={saved} />
+        <TeamCardsSection
+          teams={data.teams}
+          members={resolvedMembers}
+          campaigns={teamCampaigns}
+          onCreateTeam={() => { setTeamName(''); setAction({ kind: 'team' }) }}
+          onManageTeam={(team) => setAction({ kind: 'manage-team', item: team })}
+          onDeleteTeam={async (team) => {
+            try {
+              await service.deleteTeam(team.id)
+              await saved(`Đã xóa nhóm "${team.name}".`)
+            } catch (cause) {
+              setError(cause.message || 'Không thể xóa nhóm.')
+            }
+          }}
+        />
+      </div>
       <section className="space-y-5 rounded-xl border border-border bg-card p-5" aria-label="Giao nhiệm vụ theo chiến dịch"><header className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-semibold">Giao nhiệm vụ theo chiến dịch</h2><p className="mt-1 text-sm text-muted-foreground">Chọn chiến dịch, giao việc cho nhân viên trong Team và theo dõi tiến độ.</p></div><Button variant="outline" onClick={() => setShowTasks(value => !value)} aria-expanded={showTasks}>{showTasks ? 'Đóng giao việc' : 'Mở giao việc'}</Button></header>{showTasks && <TaskBoard operator embedded />}</section>
       {(openInvite || action?.kind === 'invite') && <MembershipInviteDialog teams={data.teams} service={service} onClose={close} onSaved={saved} />}
       {action?.kind === 'review' && <JoinRequestReviewDialog request={action.item} decision={action.decision} teams={data.teams} service={service} onClose={close} onSaved={saved} />}
       {['assign', 'remove'].includes(action?.kind) && <MemberAssignmentDialog member={action.item} remove={action.kind === 'remove'} teams={data.teams} service={service} onClose={close} onSaved={saved} />}
       {action?.kind === 'revoke' && <MutationDialog title="Thu hồi lời mời" description={action.item.email} destructive onClose={close} submitLabel="Thu hồi" onSubmit={async () => { await service.revokeInvitation(action.item.id); await saved('Đã thu hồi lời mời.') }}><p className="text-sm">Liên kết này sẽ không còn cấp membership.</p></MutationDialog>}
+      {action?.kind === 'manage-team' && (
+        <TeamManageDialog
+          team={data.teams.find((t) => t.id === action.item.id) || action.item}
+          members={resolvedMembers}
+          campaigns={teamCampaigns}
+          service={service}
+          onClose={close}
+          onSaved={saved}
+        />
+      )}
       {action?.kind === 'team' && <MutationDialog title="Tạo nhóm làm việc" description="Nhóm chỉ thuộc Workspace hiện tại." submitLabel="Tạo nhóm" onClose={close} onSubmit={async () => {
         const name = teamName.trim()
         if (!name) throw new Error('Vui lòng nhập tên nhóm.')

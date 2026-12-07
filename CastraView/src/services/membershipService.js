@@ -25,6 +25,11 @@ export function createMembershipService(api) {
     saveRecruitmentSettings: ({ acceptingJoinRequests, publicDescription }, options) => write('workspace/recruitment/', { acceptingJoinRequests, publicDescription }, 'PUT', options),
     listTeams: options => read('workspace/teams/', null, options),
     createTeam: ({ name }, options) => write('workspace/teams/', { name }, 'POST', options),
+    updateTeam: (teamId, { name }, options) => write(`workspace/teams/${identifier(teamId)}/`, { name }, 'PATCH', options),
+    deleteTeam: (teamId, options) => write(`workspace/teams/${identifier(teamId)}/`, undefined, 'DELETE', options),
+    listTeamCampaigns: options => read('workspace/teams/campaigns/', null, options),
+    assignCampaignToTeam: ({ campaignId = null, teamId = null, metaCampaign = null }, options) =>
+      write('workspace/teams/campaigns/', { campaignId, teamId, metaCampaign }, 'POST', options),
     async reviewJoinRequest(id, { decision, teamId = null, reason = '' }, options) {
       if (!['approve', 'reject'].includes(decision)) throw validation('Quyết định không hợp lệ.')
       if (decision === 'reject' && !reason.trim()) throw validation('Cần nhập lý do từ chối.')

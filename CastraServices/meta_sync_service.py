@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import base64
 import json
 import logging
 from datetime import date, datetime, timedelta, timezone
 from typing import Any
+
+import requests
 
 from .meta_client import (
     MetaAPIError,
@@ -467,10 +470,23 @@ class MetaSyncService:
         link_url = str(payload.get("link_url") or "https://castravision.app").strip()
         cta_type = str(payload.get("cta_type") or "LEARN_MORE").strip()
         image_hash = payload.get("image_hash")
+        image_base64 = str(payload.get("image_base64") or "").strip()
+        image_url = str(payload.get("image_url") or "").strip()
         video_id = payload.get("video_id")
         ad_content_id = payload.get("ad_content_id")
 
         try:
+            if not image_hash and not video_id:
+                if image_base64:
+                    b64_data = image_base64.split(",", 1)[1] if "," in image_base64 else image_base64
+                    image_hash = self.meta.upload_ad_image(image_bytes_b64=b64_data)
+                elif image_url.startswith(("http://", "https://")):
+                    resp = requests.get(image_url, timeout=15)
+                    resp.raise_for_status()
+                    image_hash = self.meta.upload_ad_image(
+                        image_bytes_b64=base64.b64encode(resp.content).decode("ascii")
+                    )
+
             meta_res = self.meta.create_ad_creative(
                 name=name,
                 page_id=page_id,
@@ -511,7 +527,7 @@ class MetaSyncService:
                 request_payload={"name": name, "page_id": page_id, "title": title, "cta_type": cta_type},
                 response_payload=meta_res,
             )
-            return {"meta_creative_id": meta_creative_id, "sync_status": "SYNCED"}
+            return {"meta_creative_id": meta_creative_id, "image_hash": image_hash or "", "sync_status": "SYNCED"}
         except MetaAPIError as exc:
             self._handle_meta_error(exc, action="CREATE", entity_type="creative", entity_id=str(ad_content_id or ""))
             raise
@@ -603,7 +619,8 @@ class MetaSyncService:
         adset_id = str(payload.get("adset_id") or "").strip()
         creative_id = str(payload.get("creative_id") or "").strip()
         ad_content_id = payload.get("ad_content_id")
-        status = "PAUSED"
+        raw_status = str(payload.get("status") or "PAUSED").strip().upper()
+        status = raw_status if raw_status in ("ACTIVE", "PAUSED") else "PAUSED"
         try:
             meta_res = self.meta.create_ad(name=name, adset_id=adset_id, creative_id=creative_id, status=status)
             meta_ad_id = str(meta_res.get("id") or "")

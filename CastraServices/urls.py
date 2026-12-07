@@ -59,6 +59,8 @@ urlpatterns = [
     path("workspace/personnel/", membership_api.personnel),
     path("workspace/recruitment/", membership_api.recruitment),
     path("workspace/teams/", membership_api.teams),
+    path("workspace/teams/campaigns/", membership_api.team_campaigns),
+    path("workspace/teams/<uuid:team_id>/", membership_api.team_detail),
     path("workspace/requests/<uuid:id>/review/", membership_api.review_request),
     path("workspace/invitations/", membership_api.invite),
     path("workspace/invitations/<uuid:id>/resend/", membership_api.resend_invitation),

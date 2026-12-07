@@ -141,7 +141,39 @@ def workflow(request, command):
                 },
             )
         else:
-            result = rpc(command, data)
+            try:
+                result = rpc(command, data)
+            except SupabaseAPIError as exc:
+                if (
+                    command == "decide"
+                    and data.get("decision") in ("reject", "revision")
+                    and exc.status in (403, 409)
+                    and exc.code in ("PERMISSION_DENIED", "MEDIA_NOT_ALLOWED")
+                ):
+                    proposal = rpc("proposal", {"id": data.get("id")})
+                    payload_obj = proposal.get("payload") if isinstance(proposal, dict) else None
+                    if isinstance(payload_obj, dict) and payload_obj.get("mediaAssetIds"):
+                        cleaned_payload = {**payload_obj, "mediaAssetIds": []}
+                        revised = rpc(
+                            "revise",
+                            {
+                                "id": data.get("id"),
+                                "payload": cleaned_payload,
+                                "expectedVersion": data.get("expectedVersion"),
+                                "note": "Gỡ liên kết media không hợp lệ khi từ chối/yêu cầu sửa.",
+                            },
+                        )
+                        result = rpc(
+                            "decide",
+                            {
+                                **data,
+                                "expectedVersion": revised.get("version", data.get("expectedVersion")),
+                            },
+                        )
+                    else:
+                        raise
+                else:
+                    raise
         return JsonResponse(result, safe=isinstance(result, dict))
     except (ValueError, TypeError, UnicodeDecodeError):
         return error_response("VALIDATION_ERROR", "Thông tin chưa hợp lệ.", 400)

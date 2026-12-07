@@ -6,6 +6,7 @@ import { AgentContentAssistant } from '../../components/campaigns/AgentContentAs
 import { AgentContentValidation } from '../../components/campaigns/AgentContentValidation'
 import { TrendingKeywordExplorer } from '../../components/campaigns/TrendingKeywordExplorer'
 import { useLanguage } from '@/hooks/useLanguage'
+import { usePersistedState } from '@/lib/browserCache'
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import WorkflowPanel from '../components/WorkflowPanel'
@@ -17,17 +18,25 @@ const field = 'w-full rounded-lg border border-border bg-background p-3'
 
 export default function WorkflowComposer({ kind, onCreated, revision, context, compact = false }) {
   const { t } = useLanguage()
-  const [campaignId, setCampaignId] = useState('')
+  const draftKey = `composer:${kind || 'default'}`
+  const [campaignId, setCampaignId] = usePersistedState(`${draftKey}:campaignId`, '')
   const [selectedCampaign, setSelectedCampaign] = useState(null)
-  const [adSetId, setAdSetId] = useState('')
+  const [adSetId, setAdSetId] = usePersistedState(`${draftKey}:adSetId`, '')
   const [selectedAdSet, setSelectedAdSet] = useState(null)
-  const [title, setTitle] = useState('')
-  const [audience, setAudience] = useState('')
+  const [title, setTitle] = usePersistedState(`${draftKey}:title`, '')
+  const [audience, setAudience] = usePersistedState(`${draftKey}:audience`, '')
   const [strategyId, setStrategyId] = useState('')
   const [strategyDetail, setStrategyDetail] = useState(null)
   const strategies = useWorkflowQuery('proposals', { kind: 'strategy', status: 'approved', limit: 100 }, revision)
   const [requestId, setRequestId] = useState(() => crypto.randomUUID())
-  const [payload, setPayload] = useState({ hook: '', headline: '', body: '', cta: '', channel: 'Meta', source: 'manual' })
+  const [payload, setPayload] = usePersistedState(`${draftKey}:payload`, {
+    hook: '',
+    headline: '',
+    body: '',
+    cta: '',
+    channel: 'Meta',
+    source: 'manual',
+  })
   const action = useWorkflowAction()
   const activeStrategyItem = strategies.data?.items?.find(s => s.id === strategyId)
   const strategyContext = strategyDetail?.id === strategyId
@@ -67,16 +76,18 @@ export default function WorkflowComposer({ kind, onCreated, revision, context, c
       headline: nextHeadline && (!fillOnly || !payload.headline.trim()) ? nextHeadline : payload.headline,
       body: (!fillOnly || !payload.body.trim()) ? nextBody : payload.body,
       cta: nextCta && (!fillOnly || !payload.cta.trim()) ? nextCta : payload.cta,
+      source: 'ai',
     })
   }
   function change(setter, value) { setter(value); setRequestId(crypto.randomUUID()); action.clearError() }
   async function submit(event) {
     event.preventDefault()
-    const payloadToSend = adSetId
+    const payloadToSend = kind === 'content'
       ? {
           ...payload,
-          adset_id: adSetId,
-          adset_name: selectedAdSet?.adset_name || selectedAdSet?.name || '',
+          ...(selectedCampaign?.meta_campaign_id ? { meta_campaign_id: selectedCampaign.meta_campaign_id } : {}),
+          ...(selectedCampaign?.name ? { campaign_name: selectedCampaign.name } : {}),
+          ...(adSetId ? { adset_id: adSetId, adset_name: selectedAdSet?.adset_name || selectedAdSet?.name || '' } : {}),
         }
       : payload
     const result = await action.run(() => kind === 'strategy'
@@ -166,8 +177,22 @@ export default function WorkflowComposer({ kind, onCreated, revision, context, c
           onApplyImproved={(improved) => applyAgentContent({ sections: improved }, 'replace')}
         />
       )}
-      {kind === 'content' && context && <ContentSafetyCheck scopeKey={context.actor.id + ':' + context.workspace.id} fields={{ hook: payload.hook, headline: payload.headline, body: payload.body, cta: payload.cta }} />}
-      {kind === 'content' && <MediaUpload key={campaignId} campaignId={campaignId} purpose="creative" onPending={() => setPayload(current => ({ ...current, mediaAssetIds: [] }))} onAllowed={asset => change(setPayload, { ...payload, mediaAssetIds: [asset.id] })} />}
+      {kind === 'content' && context && <ContentSafetyCheck scopeKey={context.actor.id + ':' + context.workspace.id} fields={{ title, hook: payload.hook, headline: payload.headline, body: payload.body, cta: payload.cta }} />}
+      {kind === 'content' && <MediaUpload key={campaignId} campaignId={campaignId} teamId={context?.teams?.[0]?.id || ''} purpose="creative" onPending={() => setPayload(current => ({ ...current, mediaAssetIds: [], mediaAssets: [] }))} onAllowed={asset => change(setPayload, {
+        ...payload,
+        mediaAssetIds: asset.serverState === 'allowed' ? [asset.id] : [],
+        mediaAssets: [{
+          id: asset.id,
+          filename: asset.filename || '',
+          mime: asset.mime || '',
+          size: asset.size || 0,
+          state: 'allowed',
+          serverState: asset.serverState || asset.state || 'allowed',
+          sha256: asset.sha256 || '',
+          local_validation_only: Boolean(asset.local_validation_only),
+          ...(asset.previewDataUrl ? { previewDataUrl: asset.previewDataUrl } : {}),
+        }],
+      })} />}
       <div><Button disabled={action.busy || !campaignId}>{action.busy ? t('employeeFlow.processing') : kind === 'strategy' ? t('employeeFlow.generateStrategy') : t('employeeFlow.saveDraft')}</Button></div>
     </form>
   </WorkflowPanel></div>

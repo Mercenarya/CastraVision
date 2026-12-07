@@ -1,5 +1,5 @@
 import { useLanguage } from '@/hooks/useLanguage'
-import { useId, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { MessageSquareText } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { AgentContentValidation } from '../../components/campaigns/AgentContentValidation'
@@ -8,9 +8,28 @@ import ContentPolicyErrors from '@/components/ContentPolicyErrors'
 import { policyRulesFor } from '@/utils/contentPolicy'
 import { useWorkflowAction, useWorkflowQuery } from '../../hooks/useLeaderWorkflow'
 import { workflow } from '../../services/leaderWorkflow'
+import { getMediaAccess } from '@/services/mediaService'
+import { getMetaHierarchy, publishApprovedAdToMeta } from '@/services/metaAdsService'
 import { budgetExceedsLimit, money } from '../../services/leaderWorkflowContract'
 
 const field = 'w-full rounded-lg border border-border bg-background p-3 text-sm'
+const MEDIA_STORAGE_UNAVAILABLE_KEY = 'castravision.mediaStorageUnavailable'
+
+function isMediaStorageMarkedUnavailable() {
+  try {
+    return typeof sessionStorage !== 'undefined' && sessionStorage.getItem(MEDIA_STORAGE_UNAVAILABLE_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+function markMediaStorageUnavailable() {
+  try {
+    if (typeof sessionStorage !== 'undefined') sessionStorage.setItem(MEDIA_STORAGE_UNAVAILABLE_KEY, '1')
+  } catch {
+    // ignore storage errors
+  }
+}
 
 export default function LeaderProposalReview({ id, onBack, onChanged, context, compact = false }) {
   const { t, language } = useLanguage()
@@ -21,6 +40,13 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context, c
   const [decision, setDecision] = useState('')
   const [note, setNote] = useState('')
   const [requestId, setRequestId] = useState(() => crypto.randomUUID())
+  const [mediaPreview, setMediaPreview] = useState({})
+  const [metaHierarchy, setMetaHierarchy] = useState(null)
+  const [selectedMetaAdsetId, setSelectedMetaAdsetId] = useState('')
+  const [metaPageId, setMetaPageId] = useState(() => {
+    try { return localStorage.getItem('castravision.metaPageId') || '' } catch { return '' }
+  })
+  const [metaSyncState, setMetaSyncState] = useState({ busy: false, error: '', result: null })
   const action = useWorkflowAction(async () => { query.reload(); await onChanged?.() })
   const proposal = query.data
   const feedbackHeading = useId()
@@ -29,11 +55,72 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context, c
   const revisionTime = latestRevision?.created_at ? new Date(latestRevision.created_at) : null
   const draft = editedDraft || proposal?.payload
   const own = proposal?.created_by === context.actor.id
-  const reviewer = context.role === 'admin' || context.role === 'manager'
-  const reviewable = proposal && ['pending', 'escalated'].includes(proposal.status) && (proposal.status !== 'escalated' || context.role === 'admin')
+  const isManager = context.role === 'admin'
+  const reviewer = isManager || context.role === 'manager'
+  const reviewable = proposal && ['pending', 'escalated'].includes(proposal.status) && (proposal.status !== 'escalated' || isManager)
   const threshold = proposal?.target_type === 'budget_proposal' && budgetExceedsLimit(proposal.payload.allocations)
-  const canApprove = reviewable && reviewer && (!own || context.role === 'admin' && proposal.target_type === 'strategy') && !(threshold && context.role === 'manager')
-  const canEdit = proposal && ['draft', 'pending', 'revision_requested'].includes(proposal.status) && (own || reviewer) && (proposal.status !== 'revision_requested' || own || context.role === 'admin')
+  const isBudgetProposal = proposal?.target_type === 'budget_proposal'
+  const canApprove = reviewable && reviewer && (!own || isManager && proposal.target_type === 'strategy') && (!isBudgetProposal || isManager) && !(threshold && context.role === 'manager')
+  const canEdit = proposal && ['draft', 'pending', 'revision_requested'].includes(proposal.status) && (own || reviewer) && (!isBudgetProposal || isManager) && (proposal.status !== 'revision_requested' || own || isManager)
+
+  useEffect(() => {
+    if (!proposal || proposal.target_type !== 'ad_content' || (!reviewable && proposal.status !== 'approved')) return undefined
+    const controller = new AbortController()
+    let active = true
+    Promise.resolve(getMetaHierarchy({ status: 'ALL', signal: controller.signal }))
+      .then((res) => {
+        if (active && res?.status === 'success') setMetaHierarchy(res)
+      })
+      .catch(() => {})
+    return () => { active = false; controller.abort() }
+  }, [proposal?.id, proposal?.target_type, proposal?.status, reviewable])
+
+  const metaAdSets = metaHierarchy?.flat_adsets || []
+  const resolvedMetaCampaignId = draft?.meta_campaign_id || proposal?.campaign?.meta_campaign_id || ''
+  const matchingAdSets = resolvedMetaCampaignId
+    ? metaAdSets.filter(as => String(as.campaign_id) === String(resolvedMetaCampaignId))
+    : metaAdSets
+  const activeAdsetId = selectedMetaAdsetId || draft?.adset_id || matchingAdSets[0]?.adset_id || ''
+
+  async function syncToMetaAds(targetAdsetId = activeAdsetId) {
+    if (!proposal || proposal.target_type !== 'ad_content') return
+    setMetaSyncState({ busy: true, error: '', result: null })
+    try {
+      let mediaUrl = ''
+      const firstAsset = draft?.mediaAssets?.[0] || (draft?.mediaAssetIds?.[0] ? { id: draft.mediaAssetIds[0] } : null)
+      if (firstAsset?.url && /^https?:\/\//i.test(firstAsset.url)) {
+        mediaUrl = firstAsset.url
+      } else if (firstAsset?.id && !firstAsset?.local_validation_only && (!firstAsset?.serverState || firstAsset.serverState === 'allowed') && !isMediaStorageMarkedUnavailable()) {
+        try {
+          const accessRes = await getMediaAccess(firstAsset.id)
+          if (accessRes?.url) mediaUrl = accessRes.url
+        } catch {
+          // Tiếp tục đồng bộ nội dung nếu media chưa có URL Storage
+        }
+      }
+      const synced = await publishApprovedAdToMeta({
+        proposal,
+        draft,
+        adsetId: targetAdsetId,
+        adName: draft?.headline || proposal.title,
+        pageId: metaPageId,
+        mediaUrl,
+      })
+      setMetaSyncState({ busy: false, error: '', result: synced })
+    } catch (err) {
+      const rawMessage = err?.message || 'Không thể đồng bộ lên Meta Ads.'
+      const isDevModeError = /chế độ phát triển|development mode|1885183/i.test(rawMessage)
+      const isExpiredAdSetError = /đã hết hạn|ngày kết thúc|has ended|end_time/i.test(rawMessage)
+      const msg = err?.code === 'META_PAGE_ID_REQUIRED'
+        ? 'Thiếu Facebook Page ID (FB_PAGE_ID). Vui lòng nhập Facebook Page ID ở ô bên trên rồi bấm "Đồng bộ & Chạy quảng cáo Meta (ACTIVE)".'
+        : isDevModeError
+          ? `${rawMessage} — Gợi ý: Hãy chuyển Facebook App trên developers.facebook.com từ Development sang Live Mode và đảm bảo Fanpage (Page ID) đang ở trạng thái Công khai (Published).`
+          : isExpiredAdSetError
+            ? `${rawMessage} — Gợi ý: Chọn một Nhóm quảng cáo (Ad Set) khác còn hạn ở ô phía trên, hoặc nhờ Marketing Manager gia hạn "Ngày kết thúc" / tạo Nhóm quảng cáo mới trong trang Quản lý Chiến dịch.`
+            : rawMessage
+      setMetaSyncState({ busy: false, error: msg, result: null })
+    }
+  }
   async function save(event) {
     event.preventDefault()
     const result = await action.run(() => workflow('revise', { id, payload: draft, expectedVersion: proposal.version, note: t('employeeFlow.reviseNote') }))
@@ -41,8 +128,14 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context, c
   }
   async function decide(event) {
     event.preventDefault()
-    const result = await action.run(() => workflow('decide', { id, decision, expectedVersion: proposal.version, note, requestId }))
-    if (result) { setDecision(''); setNote(''); setDraft(null); setRequestId(crypto.randomUUID()) }
+    const currentDecision = decision
+    const result = await action.run(() => workflow('decide', { id, decision: currentDecision, expectedVersion: proposal.version, note, requestId }))
+    if (result) {
+      setDecision(''); setNote(''); setDraft(null); setRequestId(crypto.randomUUID())
+      if (currentDecision === 'approve' && proposal?.target_type === 'ad_content' && activeAdsetId) {
+        await syncToMetaAds(activeAdsetId)
+      }
+    }
   }
   function choose(value) { setDecision(value); setNote(''); setRequestId(crypto.randomUUID()); action.clearError() }
   function change(key, value) { setDraft({ ...draft, [key]: value }) }
@@ -63,7 +156,119 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context, c
         {history && <div className="space-y-3 rounded-lg border border-border p-4"><h2 className="font-bold">{t('employeeFlow.versionHistory')}</h2>{proposal.history.map(r => <article key={r.id} className="border-t border-border pt-2"><p>v{r.version} · {r.operation} · {r.actor_name} · {new Date(r.created_at).toLocaleString(language === 'vi' ? 'vi-VN' : 'en-US')}</p><p className="text-sm text-muted-foreground">{r.note}</p><details><summary>{t('employeeFlow.versionContent')}</summary><pre className="overflow-x-auto whitespace-pre-wrap text-xs">{JSON.stringify(r.payload, null, 2)}</pre></details></article>)}</div>}
         {threshold && <p role="status" className="rounded-lg bg-warning/15 p-3 text-warning">{t('employeeFlow.budgetThreshold')}</p>}
         <form onSubmit={save} className="space-y-4">
-          {proposal.target_type === 'ad_content' && <>{[['hook', t('employeeFlow.hook'), 500], ['headline', t('employeeFlow.headline'), 60], ['body', t('employeeFlow.body'), 4000], ['cta', t('employeeFlow.cta'), 80]].map(([key, label, max]) => <label className="block" key={key}>{label}{editing ? <textarea required minLength={key === 'hook' ? 10 : 1} maxLength={max} className={field} value={draft[key] || ''} aria-invalid={policyRulesFor(action.policyError,key).length>0} aria-describedby={'review-policy-'+key} onChange={e => change(key, e.target.value)} /> : <p className="mt-1 whitespace-pre-wrap rounded-lg border border-border p-3">{draft[key]}</p>}<ContentPolicyErrors error={action.policyError} field={key} id={'review-policy-'+key} /></label>)}<p>{t('employeeFlow.channels')}: {draft.channel}</p><p className="text-sm text-muted-foreground">{t('employeeFlow.contentSource')}: {draft.source === 'template' ? t('employeeFlow.templateSource') : t('employeeFlow.manualSource')}</p></>}
+          {proposal.target_type === 'ad_content' && <>{[['hook', t('employeeFlow.hook'), 500], ['headline', t('employeeFlow.headline'), 60], ['body', t('employeeFlow.body'), 4000], ['cta', t('employeeFlow.cta'), 80]].map(([key, label, max]) => <label className="block" key={key}>{label}{editing ? <textarea required minLength={key === 'hook' ? 10 : 1} maxLength={max} className={field} value={draft[key] || ''} aria-invalid={policyRulesFor(action.policyError,key).length>0} aria-describedby={'review-policy-'+key} onChange={e => change(key, e.target.value)} /> : <p className="mt-1 whitespace-pre-wrap rounded-lg border border-border p-3">{draft[key]}</p>}<ContentPolicyErrors error={action.policyError} field={key} id={'review-policy-'+key} /></label>)}<p>{t('employeeFlow.channels')}: {draft.channel}</p><p className="text-sm text-muted-foreground">{t('employeeFlow.contentSource')}: {draft.source === 'ai' ? 'AI Content Gen' : draft.source === 'template' ? t('employeeFlow.templateSource') : t('employeeFlow.manualSource')}</p>
+            {(draft.mediaAssets?.length > 0 || draft.mediaAssetIds?.length > 0) && (
+              <div className="space-y-2 rounded-xl border border-border bg-muted/20 p-4">
+                <p className="text-sm font-semibold text-foreground">Tệp Media đính kèm (Ảnh / Video)</p>
+                <div className="space-y-2">
+                  {(draft.mediaAssets?.length ? draft.mediaAssets : draft.mediaAssetIds.map(mid => ({ id: mid }))).map((asset) => {
+                    const preview = mediaPreview[asset.id]
+                    const isVideo = String(asset.mime || '').startsWith('video/') || /\.(mp4|mov|webm)$/i.test(asset.filename || '')
+                    const inlineUrl = asset.previewDataUrl || asset.url || ''
+                    const displayUrl = preview?.url || inlineUrl
+                    const storageUnavailable = isMediaStorageMarkedUnavailable()
+                    const isLocalOnlyWithoutPreview = (Boolean(asset.local_validation_only) || (asset.serverState && asset.serverState !== 'allowed') || storageUnavailable) && !inlineUrl
+                    return (
+                      <div key={asset.id} className="space-y-2 rounded-lg border border-border bg-background p-3 text-xs">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div>
+                            <p className="font-semibold text-foreground">{asset.filename || `Asset ${String(asset.id).slice(0, 8)}`}</p>
+                            <p className="text-muted-foreground">
+                              {isVideo ? 'Video' : 'Ảnh/Tệp'}
+                              {asset.size ? ` · ${(asset.size / 1024).toFixed(1)} KB` : ''}
+                              {asset.state ? ` · Trạng thái: ${asset.state}` : ''}
+                              {asset.local_validation_only ? ' · Kiểm duyệt nội bộ' : ''}
+                            </p>
+                          </div>
+                          {!inlineUrl && !isLocalOnlyWithoutPreview && !preview?.error && (
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="outline"
+                              onClick={async () => {
+                                try {
+                                  const res = await getMediaAccess(asset.id)
+                                  if (res?.url) setMediaPreview(prev => ({ ...prev, [asset.id]: { url: res.url, isVideo } }))
+                                } catch (err) {
+                                  if (err?.status === 502 || err?.status === 503) markMediaStorageUnavailable()
+                                  setMediaPreview(prev => ({ ...prev, [asset.id]: { error: 'Tệp đang dùng kiểm duyệt nội bộ hoặc Storage chưa lưu tệp gốc.' } }))
+                                }
+                              }}
+                            >
+                              Xem media
+                            </Button>
+                          )}
+                        </div>
+                        {displayUrl && ((preview?.isVideo ?? isVideo) ? <video src={displayUrl} controls className="max-h-56 w-full rounded bg-black" /> : <img src={displayUrl} alt={asset.filename || 'Media'} className="max-h-48 rounded object-contain" />)}
+                        {isLocalOnlyWithoutPreview && <p className="text-muted-foreground">Tệp đã vượt qua kiểm duyệt nội bộ (chưa bật Supabase Storage để xem lại trực tiếp).</p>}
+                        {preview?.error && <p className="text-muted-foreground">{preview.error}</p>}
+                      </div>
+                    )
+                  })}
+                </div>
+              </div>
+            )}
+            {(draft.adset_id || draft.adset_name || draft.campaign_name || (proposal.target_type === 'ad_content' && (reviewable || proposal.status === 'approved'))) && (
+              <div className="space-y-2 rounded-xl border border-info/30 bg-info/10 p-4 text-xs">
+                <p className="font-semibold text-foreground">Đích đồng bộ Meta Ads (chạy quảng cáo ACTIVE sau khi duyệt)</p>
+                <p className="text-muted-foreground">
+                  Chiến dịch: <span className="font-medium text-foreground">{draft.campaign_name || proposal.campaign?.name || resolvedMetaCampaignId || 'Theo chiến dịch đề xuất'}</span>
+                  {' · '}
+                  Nhóm quảng cáo: <span className="font-medium text-foreground">{draft.adset_name || matchingAdSets.find(a => a.adset_id === activeAdsetId)?.adset_name || activeAdsetId || 'Chưa chọn'}</span>
+                </p>
+                {reviewer && (reviewable || proposal.status === 'approved') && matchingAdSets.length > 0 && (
+                  <label className="block space-y-1">
+                    <span className="text-muted-foreground">Xác nhận nhóm quảng cáo (Ad Set) đích:</span>
+                    <select
+                      className="w-full rounded-lg border border-border bg-background p-2 text-xs text-foreground"
+                      value={activeAdsetId}
+                      onChange={e => setSelectedMetaAdsetId(e.target.value)}
+                    >
+                      {matchingAdSets.map(as => (
+                        <option key={as.adset_id} value={as.adset_id}>
+                          {as.adset_name} ({as.status || 'PAUSED'})
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                )}
+                {reviewer && (reviewable || proposal.status === 'approved') && (
+                  <label className="block space-y-1">
+                    <span className="text-muted-foreground">Facebook Page ID (bắt buộc nếu Workspace chưa cấu hình FB_PAGE_ID):</span>
+                    <input
+                      type="text"
+                      placeholder="Nhập Facebook Page ID (ví dụ: 123456789012345)"
+                      className="w-full rounded-lg border border-border bg-background p-2 text-xs text-foreground"
+                      value={metaPageId}
+                      onChange={e => {
+                        const val = e.target.value
+                        setMetaPageId(val)
+                        try { localStorage.setItem('castravision.metaPageId', val) } catch { /* ignore */ }
+                      }}
+                    />
+                  </label>
+                )}
+                {reviewer && proposal.status === 'approved' && !metaSyncState.result && (
+                  <Button
+                    type="button"
+                    size="sm"
+                    disabled={metaSyncState.busy || !activeAdsetId}
+                    onClick={() => syncToMetaAds(activeAdsetId)}
+                  >
+                    {metaSyncState.busy ? 'Đang đồng bộ Meta Ads…' : 'Đồng bộ & Chạy quảng cáo Meta (ACTIVE)'}
+                  </Button>
+                )}
+                {metaSyncState.result && (
+                  <p className="font-medium text-success">
+                    Đã đồng bộ &amp; kích hoạt quảng cáo ACTIVE trên Meta Ads · Creative: {metaSyncState.result.metaCreativeId} · Ad: {metaSyncState.result.metaAdId}
+                  </p>
+                )}
+                {metaSyncState.error && (
+                  <p className="text-destructive">{metaSyncState.error}</p>
+                )}
+              </div>
+            )}
+          </>}
           {proposal.target_type === 'ad_content' && (
             <AgentContentValidation
               proposalTitle={proposal.title}

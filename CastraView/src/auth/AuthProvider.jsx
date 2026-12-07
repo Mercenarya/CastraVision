@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AuthContext } from './AuthContext'
 import { requireSupabase, supabaseConfigurationError } from '../lib/supabase'
 import { api, onApiUnauthorized } from '../services/api'
+import { clearBrowserCache } from '../lib/browserCache'
 import { readAuthorization } from './sessionContext'
 import { getActiveWorkspaceId, setActiveWorkspaceId } from './activeWorkspace'
 import { createEmailOnboarding } from './emailOnboarding'
@@ -37,6 +38,7 @@ export function AuthProvider({ children }) {
       setReady(current => !next || (current && sameUser))
     })
     const removeHandler = onApiUnauthorized(() => {
+      clearBrowserCache()
       setAuthorization(null)
       setError('Phiên Supabase không còn hợp lệ. Vui lòng đăng nhập lại.')
       void client.auth.signOut({ scope: 'local' }).catch(() => {})
@@ -106,6 +108,7 @@ export function AuthProvider({ children }) {
     async signOut() {
       const { error: failure } = await requireSupabase().auth.signOut({ scope: 'local' })
       if (failure) throw new Error('Chưa thể đăng xuất an toàn. Vui lòng thử lại.')
+      clearBrowserCache()
       setSession(null)
       setAuthorization(null)
     },

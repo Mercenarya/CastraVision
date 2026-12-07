@@ -25,6 +25,7 @@ import { cn } from '@/lib/utils'
 import { MetaCreativePreviewModal } from './MetaCreativePreviewModal'
 import {
   getMetaHierarchy,
+  resolveAdPreviewImage,
   createMetaCampaign,
   updateMetaCampaign,
   deleteMetaCampaign,
@@ -57,7 +58,7 @@ const STATUS_FILTERS = [
   { key: 'DRAFT', label: 'Bản nháp / Lưu trữ' },
 ]
 
-export function MetaAdsHierarchyModal({ isOpen, onClose }) {
+export function MetaAdsHierarchyModal({ isOpen, onClose, canManageCampaignsAndBudget = true }) {
   const [loading, setLoading] = useState(false)
   const [actionLoading, setActionLoading] = useState(false)
   const [error, setError] = useState(null)
@@ -239,14 +240,27 @@ export function MetaAdsHierarchyModal({ isOpen, onClose }) {
     const name = form.name.value.trim()
     const targeting = form.targeting.value.trim()
     const status = form.status.value
+    const endTimeRaw = form.end_time?.value?.trim() || ''
+    const endTime = endTimeRaw ? new Date(endTimeRaw).toISOString() : undefined
 
     setActionLoading(true)
     try {
       if (adsetModal.mode === 'create') {
-        const res = await createMetaAdSet({ campaign_id: adsetModal.parentCampId, name, targeting, status })
+        const res = await createMetaAdSet({
+          campaign_id: adsetModal.parentCampId,
+          name,
+          targeting,
+          status,
+          ...(endTime ? { end_time: endTime } : {}),
+        })
         showToast(res.message || 'Đã tạo nhóm quảng cáo thành công.')
       } else {
-        const res = await updateMetaAdSet(adsetModal.data.adset_id, { name, targeting, status })
+        const res = await updateMetaAdSet(adsetModal.data.adset_id, {
+          name,
+          targeting,
+          status,
+          ...(endTime ? { end_time: endTime } : {}),
+        })
         showToast(res.message || 'Đã cập nhật nhóm quảng cáo thành công.')
       }
       setAdsetModal({ open: false, mode: 'create', parentCampId: null, data: null })
@@ -342,14 +356,16 @@ export function MetaAdsHierarchyModal({ isOpen, onClose }) {
           </div>
 
           <div className="flex items-center gap-2">
-            <Button
-              size="sm"
-              className="gap-1.5 text-xs bg-primary text-primary-foreground font-semibold"
-              onClick={() => setCampaignModal({ open: true, mode: 'create', data: null })}
-              disabled={!data?.is_live || data?.writes_enabled === false || loading || actionLoading}
-            >
-              <Plus className="h-4 w-4" /> Tạo Chiến dịch mới
-            </Button>
+            {canManageCampaignsAndBudget && (
+              <Button
+                size="sm"
+                className="gap-1.5 text-xs bg-primary text-primary-foreground font-semibold"
+                onClick={() => setCampaignModal({ open: true, mode: 'create', data: null })}
+                disabled={!data?.is_live || data?.writes_enabled === false || loading || actionLoading}
+              >
+                <Plus className="h-4 w-4" /> Tạo Chiến dịch mới
+              </Button>
+            )}
 
             <Button
               variant="outline"
@@ -622,51 +638,53 @@ export function MetaAdsHierarchyModal({ isOpen, onClose }) {
                       </span>
                     </div>
 
-                    {/* Action buttons on Campaign */}
-                    <div className="flex items-center gap-1.5 ml-2" onClick={(e) => e.stopPropagation()}>
-                      {/* Toggle status switch */}
-                      <button
-                        type="button"
-                        onClick={(e) => handleToggleCampaignStatus(e, campaign)}
-                        disabled={actionLoading}
-                        title={isCampActive ? 'Tạm dừng chiến dịch trên Meta' : 'Bật chiến dịch trên Meta'}
-                        className={cn(
-                          'p-1.5 rounded-lg border transition-colors',
-                          isCampActive
-                            ? 'bg-success/10 text-success border-success/30 hover:bg-success/20'
-                            : 'bg-muted text-muted-foreground border-border hover:bg-muted/80'
-                        )}
-                      >
-                        <Power className="h-4 w-4" />
-                      </button>
+                    {/* Action buttons on Campaign (Manager only) */}
+                    {canManageCampaignsAndBudget && (
+                      <div className="flex items-center gap-1.5 ml-2" onClick={(e) => e.stopPropagation()}>
+                        {/* Toggle status switch */}
+                        <button
+                          type="button"
+                          onClick={(e) => handleToggleCampaignStatus(e, campaign)}
+                          disabled={actionLoading}
+                          title={isCampActive ? 'Tạm dừng chiến dịch trên Meta' : 'Bật chiến dịch trên Meta'}
+                          className={cn(
+                            'p-1.5 rounded-lg border transition-colors',
+                            isCampActive
+                              ? 'bg-success/10 text-success border-success/30 hover:bg-success/20'
+                              : 'bg-muted text-muted-foreground border-border hover:bg-muted/80'
+                          )}
+                        >
+                          <Power className="h-4 w-4" />
+                        </button>
 
-                      {/* Edit campaign */}
-                      <button
-                        type="button"
-                        onClick={() => setCampaignModal({ open: true, mode: 'edit', data: campaign })}
-                        title="Chỉnh sửa chiến dịch"
-                        className="p-1.5 rounded-lg border border-border bg-background text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
-                      >
-                        <Pencil className="h-4 w-4" />
-                      </button>
+                        {/* Edit campaign */}
+                        <button
+                          type="button"
+                          onClick={() => setCampaignModal({ open: true, mode: 'edit', data: campaign })}
+                          title="Chỉnh sửa chiến dịch"
+                          className="p-1.5 rounded-lg border border-border bg-background text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                        >
+                          <Pencil className="h-4 w-4" />
+                        </button>
 
-                      {/* Delete campaign */}
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setDeleteConfirm({
-                            open: true,
-                            type: 'campaign',
-                            id: campaign.campaign_id,
-                            name: campaign.campaign_name,
-                          })
-                        }
-                        title="Xóa / Lưu trữ chiến dịch"
-                        className="p-1.5 rounded-lg border border-destructive/30 bg-destructive/10 text-destructive hover:bg-destructive/20 transition-colors"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
-                    </div>
+                        {/* Delete campaign */}
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setDeleteConfirm({
+                              open: true,
+                              type: 'campaign',
+                              id: campaign.campaign_id,
+                              name: campaign.campaign_name,
+                            })
+                          }
+                          title="Xóa / Lưu trữ chiến dịch"
+                          className="p-1.5 rounded-lg border border-destructive/30 bg-destructive/10 text-destructive hover:bg-destructive/20 transition-colors"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      </div>
+                    )}
                   </div>
                 </div>
 
@@ -766,46 +784,48 @@ export function MetaAdsHierarchyModal({ isOpen, onClose }) {
                                 </span>
                               </div>
 
-                              {/* Action buttons on AdSet */}
-                              <div className="flex items-center gap-1 ml-2" onClick={(e) => e.stopPropagation()}>
-                                <button
-                                  type="button"
-                                  onClick={(e) => handleToggleAdsetStatus(e, adset)}
-                                  disabled={actionLoading}
-                                  title={isAdsetActive ? 'Tạm dừng nhóm QC' : 'Bật nhóm QC'}
-                                  className={cn(
-                                    'p-1 rounded border transition-colors',
-                                    isAdsetActive
-                                      ? 'bg-success/10 text-success border-success/30'
-                                      : 'bg-muted text-muted-foreground border-border'
-                                  )}
-                                >
-                                  <Power className="h-3.5 w-3.5" />
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => setAdsetModal({ open: true, mode: 'edit', parentCampId: campaign.campaign_id, data: adset })}
-                                  title="Chỉnh sửa nhóm QC"
-                                  className="p-1 rounded border border-border bg-background text-muted-foreground hover:text-foreground"
-                                >
-                                  <Pencil className="h-3.5 w-3.5" />
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    setDeleteConfirm({
-                                      open: true,
-                                      type: 'adset',
-                                      id: adset.adset_id,
-                                      name: adset.adset_name,
-                                    })
-                                  }
-                                  title="Xóa nhóm QC"
-                                  className="p-1 rounded border border-destructive/30 bg-destructive/10 text-destructive"
-                                >
-                                  <Trash2 className="h-3.5 w-3.5" />
-                                </button>
-                              </div>
+                              {/* Action buttons on AdSet (Manager only for budget/edit/delete) */}
+                              {canManageCampaignsAndBudget && (
+                                <div className="flex items-center gap-1 ml-2" onClick={(e) => e.stopPropagation()}>
+                                  <button
+                                    type="button"
+                                    onClick={(e) => handleToggleAdsetStatus(e, adset)}
+                                    disabled={actionLoading}
+                                    title={isAdsetActive ? 'Tạm dừng nhóm QC' : 'Bật nhóm QC'}
+                                    className={cn(
+                                      'p-1 rounded border transition-colors',
+                                      isAdsetActive
+                                        ? 'bg-success/10 text-success border-success/30'
+                                        : 'bg-muted text-muted-foreground border-border'
+                                    )}
+                                  >
+                                    <Power className="h-3.5 w-3.5" />
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => setAdsetModal({ open: true, mode: 'edit', parentCampId: campaign.campaign_id, data: adset })}
+                                    title="Chỉnh sửa nhóm QC"
+                                    className="p-1 rounded border border-border bg-background text-muted-foreground hover:text-foreground"
+                                  >
+                                    <Pencil className="h-3.5 w-3.5" />
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      setDeleteConfirm({
+                                        open: true,
+                                        type: 'adset',
+                                        id: adset.adset_id,
+                                        name: adset.adset_name,
+                                      })
+                                    }
+                                    title="Xóa nhóm QC"
+                                    className="p-1 rounded border border-destructive/30 bg-destructive/10 text-destructive"
+                                  >
+                                    <Trash2 className="h-3.5 w-3.5" />
+                                  </button>
+                                </div>
+                              )}
                             </div>
                           </div>
 
@@ -911,26 +931,28 @@ export function MetaAdsHierarchyModal({ isOpen, onClose }) {
                                       </div>
 
                                       {/* Creative Media Preview Thumbnail */}
-                                      {ad.image_url && (
-                                        <div className="flex items-center gap-2.5 p-2 rounded-lg bg-muted/30 border border-border/50">
-                                          <div
-                                            role="button"
-                                            tabIndex={0}
-                                            onClick={() => setPreviewMediaItem(ad)}
-                                            onKeyDown={(e) => {
-                                              if (e.key === 'Enter' || e.key === ' ') {
-                                                e.preventDefault()
-                                                setPreviewMediaItem(ad)
-                                              }
-                                            }}
-                                            className="relative group cursor-pointer shrink-0"
-                                            title={ad.media_type === 'video' ? 'Xem Video Meta' : 'Xem Ảnh Meta'}
-                                          >
-                                            <img
-                                              src={ad.image_url}
-                                              alt={ad.ad_name}
-                                              className="w-10 h-10 rounded object-cover border border-border group-hover:border-info transition-all shadow-xs"
-                                            />
+                                      {(() => {
+                                        const adImageUrl = typeof resolveAdPreviewImage === 'function' ? resolveAdPreviewImage(ad) : ad.image_url
+                                        return adImageUrl ? (
+                                          <div className="flex items-center gap-2.5 p-2 rounded-lg bg-muted/30 border border-border/50">
+                                            <div
+                                              role="button"
+                                              tabIndex={0}
+                                              onClick={() => setPreviewMediaItem(ad)}
+                                              onKeyDown={(e) => {
+                                                if (e.key === 'Enter' || e.key === ' ') {
+                                                  e.preventDefault()
+                                                  setPreviewMediaItem(ad)
+                                                }
+                                              }}
+                                              className="relative group cursor-pointer shrink-0"
+                                              title={ad.media_type === 'video' ? 'Xem Video Meta' : 'Xem Ảnh Meta'}
+                                            >
+                                              <img
+                                                src={adImageUrl}
+                                                alt={ad.ad_name}
+                                                className="w-10 h-10 rounded object-cover border border-border group-hover:border-info transition-all shadow-xs"
+                                              />
                                             {ad.media_type === 'video' && (
                                               <div className="absolute inset-0 bg-black/45 rounded flex items-center justify-center">
                                                 <Play className="h-3.5 w-3.5 text-white fill-white" />
@@ -963,7 +985,8 @@ export function MetaAdsHierarchyModal({ isOpen, onClose }) {
                                             )}
                                           </div>
                                         </div>
-                                      )}
+                                        ) : null
+                                      })()}
                                       {/* Product Details Tag */}
                                       <div className="flex items-center justify-between text-xs py-1.5 px-2.5 rounded bg-muted/40 border border-border/50">
                                         <span className="font-mono text-muted-foreground">
@@ -1161,6 +1184,15 @@ export function MetaAdsHierarchyModal({ isOpen, onClose }) {
                 <option value="PAUSED">PAUSED (Tạm dừng)</option>
                 <option value="DRAFT">DRAFT (Bản nháp)</option>
               </select>
+            </label>
+            <label className="block text-xs font-medium text-foreground space-y-1">
+              <span>Ngày kết thúc (tùy chọn — gia hạn nếu nhóm đã hết hạn)</span>
+              <input
+                type="datetime-local"
+                name="end_time"
+                defaultValue={adsetModal.data?.end_time ? String(adsetModal.data.end_time).slice(0, 16) : ''}
+                className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+              />
             </label>
             <div className="flex justify-end gap-2 pt-2">
               <Button

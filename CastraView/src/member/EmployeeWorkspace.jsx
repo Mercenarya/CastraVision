@@ -24,7 +24,7 @@ export default function EmployeeWorkspace({ user, profile, page, setPage, logout
       {page === 'overview' && <EmployeeOverviewLive {...query} onRefresh={query.refresh} onOpenPage={navigate} onOpenProposal={openProposal} onOpenTask={openTask} />}
       {(page === 'tasks' || page === 'emp-tasks') && <EmployeeTasks key={selectedTask || 'tasks'} initialId={selectedTask} onOpenProposal={openProposal} onChanged={query.refresh} onBack={()=>navigate('overview')} />}
       {(page === 'assigned-campaigns' || page === 'campaigns') && <EmployeeCampaigns onBack={()=>navigate('overview')} />}
-      {(page === 'submissions' || page === 'reports') && <EmployeeSubmissions key={selectedProposal || 'list'} initialId={selectedProposal} onChanged={query.refresh} onBack={()=>navigate('overview')} />}
+      {(page === 'submissions' || page === 'reports' || page === 'approvals') && <EmployeeSubmissions key={selectedProposal || page} initialId={selectedProposal} onChanged={query.refresh} onBack={()=>navigate('overview')} />}
       {page === 'content' && <EmployeeStudio onChanged={query.refresh} onSubmissions={()=>navigate('submissions')} onBack={()=>navigate('overview')} />}
       {page === 'strategy' && <EmployeeReferences onBack={()=>navigate('overview')} />}
       {page === 'notifications' && <EmployeeNotifications onOpenProposal={openProposal} onOpenTask={openTask} onChanged={query.refresh} onBack={()=>navigate('overview')} />}

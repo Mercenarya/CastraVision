@@ -378,6 +378,16 @@ class MetaAdsClient:
         return self._request("POST", meta_adset_id, data={"status": "ARCHIVED" if archive else "DELETED"})
 
     # ── 3. Ad Creative CRUD ─────────────────────────────────────────────
+    def upload_ad_image(self, *, image_bytes_b64: str) -> str:
+        res = self._request(
+            "POST",
+            f"{self.ad_account_id}/adimages",
+            data={"bytes": image_bytes_b64},
+        )
+        images = res.get("images") or {}
+        first = next(iter(images.values()), {}) if isinstance(images, dict) else {}
+        return str(first.get("hash") or "")
+
     def create_ad_creative(
         self,
         *,

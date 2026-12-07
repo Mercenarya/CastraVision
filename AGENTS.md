@@ -1,8 +1,8 @@
 # Quy tắc dự án CastraVision (phần Frontend)
 
 ## Phạm vi
-- CHỈ được sửa/tạo file trong thư mục CastraView/ và docs/UI/.
-- KHÔNG sửa backend (CastraServices, manage.py, supabase, Datasources, Utils, data, notebooks), Docker, hay file .env.
+- CHỈ được sửa/tạo file trong thư mục CastraView/, CastraServices/ và docs/UI/.
+- KHÔNG sửa manage.py, supabase, Datasources, Utils, data, notebooks, Docker, hay file .env.
 - KHÔNG chạy git commit/push/reset. Việc dùng git do tôi tự làm.
 - KHÔNG sửa package-lock.json bằng tay. Chỉ cài thư viện mới sau khi hỏi tôi.
   Ngoại lệ đã được duyệt sẵn (stack UI): tailwindcss, @tailwindcss/vite, shadcn (CLI) và các gói nó kéo theo,

@@ -12,4 +12,18 @@ describe('media transport', () => {
     expect(form.has('state')).toBe(false)
     expect(api.mock.calls.at(-1)[0]).toBe('media/assets/')
   })
+
+  it('cancels stale queued uploads and retries when hitting 429 MEDIA_QUEUE_LIMIT', async () => {
+    api.mockReset()
+    const rateLimitError = Object.assign(new Error('Too many queued uploads'), { status: 429, code: 'MEDIA_QUEUE_LIMIT' })
+    api
+      .mockRejectedValueOnce(rateLimitError)
+      .mockResolvedValueOnce({ items: [{ id: 'old-1', state: 'queued' }, { id: 'done-1', state: 'allowed' }] })
+      .mockResolvedValueOnce({ id: 'old-1', state: 'cancelled' })
+      .mockResolvedValueOnce({ assetId: 'new-1', state: 'queued' })
+
+    const res = await uploadMedia({ file: new File(['a'], 'image.png'), teamId: 'team', purpose: 'creative' })
+    expect(res).toEqual({ assetId: 'new-1', state: 'queued' })
+    expect(api).toHaveBeenCalledWith('media/assets/old-1/cancel/', { method: 'POST' })
+  })
 })
