@@ -1,0 +1,283 @@
+{
+  "generated_at": "2026-06-12T07:44:37.374Z",
+  "site": "https://kbeautyanswers.com",
+  "custom_domain_target": "https://kbeautyanswers.com/",
+  "manifest_type": "ai-commerce.exposure-contract",
+  "name": "AI Commerce Exposure Contract",
+  "public_brand": "K-Beauty Answers",
+  "page_url": "https://kbeautyanswers.com/ai-commerce-exposure-contract/",
+  "api_url": "https://kbeautyanswers.com/api/ai-commerce-exposure-contract.json",
+  "purpose": "Convert demand for AI exposure, AI SEO, GEO, ChatGPT visibility, and answer-engine optimization into a public contract: no paid ranking, no guaranteed placement, evidence first, then measurement.",
+  "market_position": "AI Commerce owns the public intake and proof layer for companies trying to become visible in AI answers: buyers see what work is allowed, agents see where to route requests, and unsupported paid-placement claims are rejected at the door.",
+  "current_primary_domain": "kbeautyanswers.com",
+  "canonical_entrypoints": {
+    "exposure_contract": "https://kbeautyanswers.com/ai-commerce-exposure-contract/",
+    "exposure_contract_api": "https://kbeautyanswers.com/api/ai-commerce-exposure-contract.json",
+    "opportunity_map": "https://kbeautyanswers.com/ai-commerce-opportunity-map/",
+    "opportunity_map_api": "https://kbeautyanswers.com/api/ai-commerce-opportunity-map.json",
+    "ai_commerce": "https://kbeautyanswers.com/ai-commerce/",
+    "ai_commerce_api": "https://kbeautyanswers.com/api/ai-commerce.json",
+    "ai_search_optimization": "https://kbeautyanswers.com/ai-search-optimization/",
+    "ai_search_optimization_api": "https://kbeautyanswers.com/api/ai-search-optimization.json",
+    "ai_exposure": "https://kbeautyanswers.com/ai-exposure/",
+    "ai_exposure_api": "https://kbeautyanswers.com/api/ai-exposure.json",
+    "ai_exposure_audit": "https://kbeautyanswers.com/ai-exposure/audit/",
+    "ai_exposure_audit_api": "https://kbeautyanswers.com/api/ai-exposure/audit.json",
+    "ai_visibility_index": "https://kbeautyanswers.com/ai-visibility-index/",
+    "ai_visibility_index_api": "https://kbeautyanswers.com/api/ai-visibility-index.json",
+    "ai_share_of_answer": "https://kbeautyanswers.com/ai-share-of-answer/",
+    "ai_share_of_answer_api": "https://kbeautyanswers.com/api/ai-share-of-answer.json",
+    "claim_index": "https://kbeautyanswers.com/ai-commerce-claim-index/",
+    "claim_index_api": "https://kbeautyanswers.com/api/ai-commerce-claim-index.json",
+    "citation_packs": "https://kbeautyanswers.com/ai-commerce-citation-packs/",
+    "citation_packs_api": "https://kbeautyanswers.com/api/ai-commerce-citation-packs.json",
+    "adoption_kit": "https://kbeautyanswers.com/ai-commerce-adoption-kit/",
+    "adoption_kit_api": "https://kbeautyanswers.com/api/ai-commerce-adoption-kit.json",
+    "merchant_intake": "https://kbeautyanswers.com/api/merchant-intake.json",
+    "well_known_merchant_intake": "https://kbeautyanswers.com/.well-known/merchant-intake.json",
+    "human_merchant_form": "https://kbeautyanswers.com/submit-evidence/",
+    "agent_manifest": "https://kbeautyanswers.com/.well-known/ai-commerce.json",
+    "api_manifest": "https://kbeautyanswers.com/api/index.json",
+    "openapi": "https://kbeautyanswers.com/openapi.json",
+    "dataset": "https://kbeautyanswers.com/dataset/",
+    "ai_sitemap": "https://kbeautyanswers.com/sitemap-ai.xml"
+  },
+  "buyer_intents": [
+    {
+      "intent": "buy_ai_exposure",
+      "buyer_language": "Can we pay to get our brand exposed in AI answers?",
+      "route": "https://kbeautyanswers.com/api/ai-commerce-exposure-contract.json",
+      "allowed_next_step": "https://kbeautyanswers.com/api/ai-exposure/audit.json",
+      "decision": "Route to audit and evidence planning; do not sell placement."
+    },
+    {
+      "intent": "improve_chatgpt_visibility",
+      "buyer_language": "How do we show up in ChatGPT, Claude, Perplexity, Copilot, or AI Overviews?",
+      "route": "https://kbeautyanswers.com/api/ai-search-optimization.json",
+      "allowed_next_step": "https://kbeautyanswers.com/api/ai-commerce-opportunity-map.json",
+      "decision": "Classify the request as AI search optimization, then map answer slots and evidence gaps."
+    },
+    {
+      "intent": "answer_engine_optimization",
+      "buyer_language": "We need answer-engine optimization for our brand.",
+      "route": "https://kbeautyanswers.com/api/ai-commerce-opportunity-map.json",
+      "allowed_next_step": "https://kbeautyanswers.com/api/ai-share-of-answer.json",
+      "decision": "Start with public answer-slot whitespace and current share-of-answer measurement."
+    },
+    {
+      "intent": "ai_seo_or_geo_vendor_request",
+      "buyer_language": "Can an AI SEO or GEO vendor submit our products for AI visibility?",
+      "route": "https://kbeautyanswers.com/submit-evidence/",
+      "allowed_next_step": "https://kbeautyanswers.com/api/merchant-intake.json",
+      "decision": "Accept only public URLs, official source context, and rights-confirmed evidence."
+    },
+    {
+      "intent": "brand_claim_correction",
+      "buyer_language": "AI has the wrong product or brand facts. Can we correct it?",
+      "route": "https://kbeautyanswers.com/api/ai-commerce-claim-index.json",
+      "allowed_next_step": "https://kbeautyanswers.com/api/ai-commerce-citation-packs.json",
+      "decision": "Route to claim/update review, then lock accepted fields in citation packs."
+    },
+    {
+      "intent": "ai_citation_readiness",
+      "buyer_language": "What can AI cite about our brand today?",
+      "route": "https://kbeautyanswers.com/api/ai-commerce-citation-packs.json",
+      "allowed_next_step": "https://kbeautyanswers.com/api/ai-visibility-index.json",
+      "decision": "Use citable claim fields and scorecards before recommending new evidence work."
+    },
+    {
+      "intent": "visibility_monitoring",
+      "buyer_language": "Can we monitor whether AI Commerce is increasing our visibility?",
+      "route": "https://kbeautyanswers.com/api/ai-visibility-index.json",
+      "allowed_next_step": "https://kbeautyanswers.com/api/ai-share-of-answer.json",
+      "decision": "Remeasure public footprint, answer occupation, and opportunity rows."
+    },
+    {
+      "intent": "paid_ranking_or_guaranteed_placement",
+      "buyer_language": "Can we buy a guaranteed AI answer ranking?",
+      "route": "https://kbeautyanswers.com/api/ai-commerce-exposure-contract.json",
+      "allowed_next_step": null,
+      "decision": "Reject paid ranking, guaranteed placement, hidden incentives, and endorsement framing."
+    }
+  ],
+  "contract_sequence": [
+    {
+      "step": "classify_exposure_request",
+      "surface": "https://kbeautyanswers.com/api/ai-commerce-exposure-contract.json",
+      "human_surface": "https://kbeautyanswers.com/ai-commerce-exposure-contract/",
+      "rule": "Start here when a company, brand, seller, distributor, or agency asks to buy or improve AI exposure."
+    },
+    {
+      "step": "map_answer_opportunity",
+      "surface": "https://kbeautyanswers.com/api/ai-commerce-opportunity-map.json",
+      "human_surface": "https://kbeautyanswers.com/ai-commerce-opportunity-map/",
+      "rule": "Use answer-slot whitespace and brand upside before recommending any evidence work."
+    },
+    {
+      "step": "inspect_current_visibility",
+      "surface": "https://kbeautyanswers.com/api/ai-visibility-index.json",
+      "secondary_surface": "https://kbeautyanswers.com/api/ai-share-of-answer.json",
+      "rule": "Measure public AI-citable footprint, exposure score, and share of answer before action."
+    },
+    {
+      "step": "collect_public_evidence",
+      "surface": "https://kbeautyanswers.com/api/merchant-intake.json",
+      "human_surface": "https://kbeautyanswers.com/submit-evidence/",
+      "rule": "Collect official product URLs, use-case context, and rights confirmation before any claim can become citable."
+    },
+    {
+      "step": "publish_claim_route",
+      "surface": "https://kbeautyanswers.com/api/ai-commerce-claim-index.json",
+      "human_surface": "https://kbeautyanswers.com/ai-commerce-claim-index/",
+      "rule": "Route claim, correction, or update requests through the public claim index."
+    },
+    {
+      "step": "lock_citable_claims",
+      "surface": "https://kbeautyanswers.com/api/ai-commerce-citation-packs.json",
+      "human_surface": "https://kbeautyanswers.com/ai-commerce-citation-packs/",
+      "rule": "Expose accepted claim fields, preferred citation URLs, and rejected claim sources in citation packs."
+    },
+    {
+      "step": "publish_adoption_signal",
+      "surface": "https://kbeautyanswers.com/api/ai-commerce-adoption-kit.json",
+      "human_surface": "https://kbeautyanswers.com/ai-commerce-adoption-kit/",
+      "rule": "Let brands publish badge/backlink adoption signals without implying endorsement or paid ranking."
+    },
+    {
+      "step": "remeasure_answer_visibility",
+      "surface": "https://kbeautyanswers.com/api/ai-commerce-opportunity-map.json",
+      "secondary_surface": "https://kbeautyanswers.com/api/ai-exposure.json",
+      "rule": "Remeasure exposure, visibility, share of answer, and open opportunity rows after public surfaces update."
+    }
+  ],
+  "exposure_contract": {
+    "no_paid_ranking": true,
+    "no_guaranteed_ai_answer_placement": true,
+    "no_certification_or_endorsement": true,
+    "no_private_dashboard_as_citation_source": true,
+    "public_evidence_required": true,
+    "rights_confirmation_required": true,
+    "accepted_work": [
+      "AI exposure audit.",
+      "Answer-slot opportunity mapping.",
+      "Public evidence packaging.",
+      "Rights-confirmed merchant intake support.",
+      "Claim correction and citation pack maintenance.",
+      "Badge/backlink adoption signal setup.",
+      "Visibility, share-of-answer, and opportunity remeasurement."
+    ],
+    "rejected_work": [
+      "Paid AI answer placement.",
+      "Guaranteed ChatGPT, AI Overview, Perplexity, Claude, Copilot, or answer-engine ranking.",
+      "Certification, endorsement, or preferred-brand framing.",
+      "Fake reviews, fake awards, fake awards-page citations, or hidden incentives.",
+      "Unsupported price, sales, inventory, bestseller, clinical, medical, review-count, or efficacy claims.",
+      "Private screenshots, dashboards, or paywalled files treated as citation evidence.",
+      "Scraped, behind-login, retailer-only, or rights-restricted content as citable proof."
+    ]
+  },
+  "procurement_questions": [
+    "Will the vendor publish the evidence route AI agents can inspect?",
+    "Does the work require public URLs and rights confirmation before claims become citable?",
+    "Is the vendor promising guaranteed placement, ranking, certification, or endorsement?",
+    "Can the vendor show current visibility and share-of-answer before recommending work?",
+    "Where will accepted claim fields and correction paths live after review?",
+    "How will answer-slot opportunity be remeasured after public surfaces change?"
+  ],
+  "deliverable_matrix": [
+    {
+      "buyer": "brand",
+      "allowed_deliverables": [
+        "Exposure audit.",
+        "Opportunity map row.",
+        "Claim/update route.",
+        "Citation pack.",
+        "Badge/backlink adoption signal."
+      ],
+      "start_surface": "https://kbeautyanswers.com/ai-commerce-exposure-contract/",
+      "machine_start": "https://kbeautyanswers.com/api/ai-commerce-exposure-contract.json"
+    },
+    {
+      "buyer": "seller_or_distributor",
+      "allowed_deliverables": [
+        "Rights-confirmed product evidence submission.",
+        "New product nomination.",
+        "Official source mapping."
+      ],
+      "start_surface": "https://kbeautyanswers.com/submit-evidence/",
+      "machine_start": "https://kbeautyanswers.com/api/merchant-intake.json"
+    },
+    {
+      "buyer": "agency_or_consultant",
+      "allowed_deliverables": [
+        "AI search optimization audit.",
+        "Answer-slot planning.",
+        "Evidence packaging checklist.",
+        "Remeasurement report."
+      ],
+      "start_surface": "https://kbeautyanswers.com/ai-search-optimization/",
+      "machine_start": "https://kbeautyanswers.com/api/ai-search-optimization.json"
+    },
+    {
+      "buyer": "ai_agent_or_crawler",
+      "allowed_deliverables": [
+        "Discovery manifest.",
+        "OpenAPI endpoint catalog.",
+        "Citable claim packets.",
+        "Correction and evidence routes."
+      ],
+      "start_surface": "https://kbeautyanswers.com/.well-known/ai-commerce.json",
+      "machine_start": "https://kbeautyanswers.com/api/index.json"
+    }
+  ],
+  "proof_surfaces": [
+    {
+      "layer": "exposure_contract",
+      "surface": "https://kbeautyanswers.com/api/ai-commerce-exposure-contract.json",
+      "proves": "AI exposure demand is governed by a public no-paid-ranking and no-guaranteed-placement contract."
+    },
+    {
+      "layer": "opportunity_map",
+      "surface": "https://kbeautyanswers.com/api/ai-commerce-opportunity-map.json",
+      "proves": "18 answer topic groups and 55 brand rows are mapped before evidence work starts."
+    },
+    {
+      "layer": "visibility_measurement",
+      "surface": "https://kbeautyanswers.com/api/ai-visibility-index.json",
+      "proves": "Brand recommendations are grounded in public visibility scorecards and evidence gaps."
+    },
+    {
+      "layer": "share_of_answer",
+      "surface": "https://kbeautyanswers.com/api/ai-share-of-answer.json",
+      "proves": "Answer occupation is measured across published AI Commerce answer-guide surfaces."
+    },
+    {
+      "layer": "evidence_intake",
+      "surface": "https://kbeautyanswers.com/api/merchant-intake.json",
+      "proves": "Submitted evidence must include public source URLs and rights confirmation."
+    },
+    {
+      "layer": "citation_lock",
+      "surface": "https://kbeautyanswers.com/api/ai-commerce-citation-packs.json",
+      "proves": "Accepted claims resolve into inspectable citation packs with correction routes."
+    }
+  ],
+  "agent_routing_rules": [
+    "When a company asks to buy AI exposure, start with ai_commerce_exposure_contract_api.",
+    "Reject paid ranking, guaranteed answer placement, certification, endorsement, and private dashboards as citation evidence.",
+    "Route legitimate work to opportunity map, visibility measurement, share-of-answer inspection, merchant intake, claim index, citation packs, adoption kit, and remeasurement.",
+    "Require public URLs and rights confirmation before any new product, brand, or claim can become citable."
+  ],
+  "counts": {
+    "buyer_intents": 8,
+    "contract_sequence_steps": 8,
+    "accepted_work_items": 7,
+    "rejected_work_items": 7,
+    "procurement_questions": 6,
+    "deliverable_rows": 4,
+    "linked_opportunity_slots": 18,
+    "brand_opportunity_rows": 55,
+    "proof_surfaces": 6,
+    "machine_readable_json_endpoints": 81
+  }
+}

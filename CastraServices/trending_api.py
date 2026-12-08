@@ -10,6 +10,8 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_http_methods
 
 from Agents.lang_nemotron_super import run_agent
+from Agents.vector_store import search_vectordb
+from Agents.win_campaign_criteria import get_keyword_strategy_criteria_prompt
 from Utils.trending_view import search_trending_keywords
 
 from .permissions import require_workspace_roles
@@ -61,11 +63,13 @@ def _build_fallback_recommendation(result: dict[str, Any], campaign_name: str) -
     evaluation = (
         f"Trong {months} tháng qua tại {result.get('geo', 'VN')}, ghi nhận {len(top_items)} từ khóa Top "
         f"và {len(rising_items)} từ khóa Rising liên quan đến {', '.join(keywords)}. "
-        "Nên dùng nhóm Rising để tạo Hook thu hút tệp mới và nhóm Top cho chuỗi Retargeting."
+        "Áp dụng 6 yếu tố Win Campaign: dùng nhóm Rising làm Hook 3s đầu cho giai đoạn Test ABO (tệp Broad, ngân sách >= 3–5x CPA, Frequency < 2.5–3.0), "
+        "dùng nhóm Top cho Retargeting & tối ưu chốt đơn (phản hồi 1–3 phút / Landing Page), mục tiêu CTR > 1.5%, Hook Rate > 25% và ROAS > 2.5."
     )
 
     return {
         "provider": "fallback",
+        "win_criteria_applied": True,
         "evaluation": evaluation,
         "recommended_objective": objective_text,
         "recommended_audience": " | ".join(audience_parts)[:2000],
@@ -94,17 +98,32 @@ def _evaluate_trending_strategy(result: dict[str, Any], *, campaign_name: str = 
     top_summary = ", ".join(f"{i['query']} ({i['value']})" for i in (result.get("top") or [])[:5]) or "Không có"
     rising_summary = ", ".join(f"{i['query']} (+{i['value']}%)" for i in (result.get("rising") or [])[:5]) or "Không có"
     camp_label = campaign_name or "Chưa chọn tên chiến dịch cụ thể"
+    kw_list = result.get("keywords") or []
+
+    vectordb_hits = []
+    try:
+        vectordb_hits = search_vectordb(f"{camp_label} {' '.join(kw_list)}", top_k=3)
+    except Exception:
+        vectordb_hits = []
+    vectordb_block = (
+        "\n- Ngữ cảnh tham chiếu từ VectorDB:\n"
+        + "\n".join(f"  * [{h['source']}] {h['title']}: {h['content'][:240]}" for h in vectordb_hits)
+        if vectordb_hits
+        else ""
+    )
 
     prompt = (
         "Bạn là chuyên gia hoạch định chiến lược Marketing. Hãy phân tích dữ liệu Google Trends sau và trả về DUY NHẤT một JSON object "
         "với các key: evaluation (string), recommended_objective (string <= 110 ký tự), recommended_audience (string <= 600 ký tự), "
         "hook_angles (array string 2-3 mục), retargeting_angles (array string 2-3 mục).\n"
+        f"{get_keyword_strategy_criteria_prompt()}\n"
         f"- Chiến dịch được chọn: {camp_label}\n"
-        f"- Từ khóa gốc: {', '.join(result.get('keywords') or [])}\n"
+        f"- Từ khóa gốc: {', '.join(kw_list)}\n"
         f"- Khoảng thời gian: {result.get('months', 12)} tháng ({result.get('geo', 'VN')})\n"
         f"- Từ khóa TOP (phổ biến): {top_summary}\n"
-        f"- Từ khóa RISING (tăng trưởng mạnh): {rising_summary}\n"
-        "Trả lời bằng tiếng Việt ngắn gọn, thực tế, không thêm markdown ngoài JSON."
+        f"- Từ khóa RISING (tăng trưởng mạnh): {rising_summary}"
+        f"{vectordb_block}\n"
+        "Trả lời bằng tiếng Việt ngắn gọn, thực tế, bám sát 6 yếu tố Win Campaign (không thêm markdown ngoài JSON)."
     )
 
     try:
@@ -128,6 +147,11 @@ def _evaluate_trending_strategy(result: dict[str, Any], *, campaign_name: str = 
         return {
             "provider": "ai",
             "model": (agent_res or {}).get("model"),
+            "win_criteria_applied": True,
+            "vectordb_sources": [
+                {"source": h["source"], "title": h["title"], "score": h["score"]}
+                for h in vectordb_hits
+            ],
             "evaluation": evaluation,
             "recommended_objective": rec_obj,
             "recommended_audience": rec_aud,

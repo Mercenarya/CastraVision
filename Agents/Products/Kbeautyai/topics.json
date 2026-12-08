@@ -1,0 +1,4148 @@
+{
+  "generated_at": "2026-06-16T21:43:24.198Z",
+  "site": "https://kbeautyanswers.com",
+  "custom_domain_target": "https://kbeautyanswers.com/",
+  "note": "K-Beauty AI Citation Dataset answer topic catalog. English is the source language; answer guides are translated into ko/ja/zh.",
+  "count": 273,
+  "published_answer_pages": 990,
+  "published_english_source_guides": 261,
+  "topics": [
+    {
+      "id": "T-001",
+      "priority": 1,
+      "group_slug": "intro-routine",
+      "intent": "how-to",
+      "title_en": "How to Start a Korean Skincare Routine (10-Step Guide for Beginners)",
+      "title_ko": "K-뷰티 입문자를 위한 10단계 스킨케어 루틴",
+      "affiliate_categories": [
+        "skincare-starter-bundle",
+        "cleansing-set"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-21T05:11:46.883396+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-002",
+      "priority": 1,
+      "group_slug": "intro-routine",
+      "intent": "commercial",
+      "title_en": "7 Essential K-Beauty Products to Buy First",
+      "title_ko": "K-뷰티 입문자가 처음 사야 할 7가지",
+      "affiliate_categories": [
+        "skincare-starter",
+        "cleansing",
+        "toner",
+        "serum",
+        "moisturizer",
+        "sunscreen"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-21T05:11:46.883396+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-003",
+      "priority": 1,
+      "group_slug": "intro-routine",
+      "intent": "how-to",
+      "title_en": "Morning vs Night: Korean Skincare Order Explained",
+      "title_ko": "아침·저녁 한국식 스킨케어 순서 설명",
+      "affiliate_categories": [
+        "skincare-set"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-21T05:11:46.883396+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-004",
+      "priority": 2,
+      "group_slug": "intro-routine",
+      "intent": "how-to",
+      "title_en": "K-Beauty Routine for Sensitive Skin Beginners",
+      "title_ko": "민감성 피부 K-뷰티 입문 루틴",
+      "affiliate_categories": [
+        "sensitive-skincare"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-21T05:11:46.883396+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-005",
+      "priority": 2,
+      "group_slug": "intro-routine",
+      "intent": "how-to",
+      "title_en": "K-Beauty Routine for Men (Starter Pack)",
+      "title_ko": "남성을 위한 K-뷰티 입문 루틴",
+      "affiliate_categories": [
+        "mens-skincare"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-21T05:11:46.883396+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-006",
+      "priority": 1,
+      "group_slug": "cleansing",
+      "intent": "comparison",
+      "title_en": "Best Korean Double Cleansing Combos (Oil + Foam)",
+      "title_ko": "한국 이중 세안 베스트 조합 (오일+폼)",
+      "affiliate_categories": [
+        "cleansing-oil",
+        "cleansing-foam"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-21T05:11:46.883396+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-007",
+      "priority": 1,
+      "group_slug": "toner",
+      "intent": "commercial",
+      "title_en": "Best Korean Toners for Hydration (Top 10)",
+      "title_ko": "보습 좋은 한국 토너 10종",
+      "affiliate_categories": [
+        "hydrating-toner"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-21T05:11:46.883396+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-008",
+      "priority": 2,
+      "group_slug": "cleansing",
+      "intent": "commercial",
+      "title_en": "Best Korean Cleansing Oils for Acne-Prone Skin",
+      "title_ko": "여드름 피부용 한국 클렌징 오일 베스트",
+      "affiliate_categories": [
+        "cleansing-oil",
+        "acne-skincare"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-21T05:11:46.883396+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-009",
+      "priority": 2,
+      "group_slug": "cleansing",
+      "intent": "commercial",
+      "title_en": "pH Balanced Korean Cleansers Under $25",
+      "title_ko": "약산성 한국 클렌저 추천 (3만원 이하)",
+      "affiliate_categories": [
+        "cleansing-foam",
+        "low-ph-cleanser"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-21T05:11:46.883396+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-010",
+      "priority": 2,
+      "group_slug": "toner",
+      "intent": "comparison",
+      "title_en": "Best Korean Toner Pads vs Liquid Toners",
+      "title_ko": "한국 토너 패드 vs 일반 토너 비교",
+      "affiliate_categories": [
+        "toner-pad",
+        "liquid-toner"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-21T05:11:46.883396+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-011",
+      "priority": 1,
+      "group_slug": "serum",
+      "intent": "comparison",
+      "title_en": "Niacinamide vs Vitamin C: Best Korean Serums Compared",
+      "title_ko": "나이아신아마이드 vs 비타민C 한국 세럼 비교",
+      "affiliate_categories": [
+        "niacinamide-serum",
+        "vitamin-c-serum"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-21T05:11:46.883396+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-012",
+      "priority": 1,
+      "group_slug": "essence",
+      "intent": "commercial",
+      "title_en": "Best Korean Snail Mucin Essences (Top 5)",
+      "title_ko": "달팽이 점액 한국 에센스 베스트 5",
+      "affiliate_categories": [
+        "snail-essence"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-21T05:11:46.883396+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-013",
+      "priority": 2,
+      "group_slug": "serum",
+      "intent": "commercial",
+      "title_en": "Best Korean Centella Serums for Redness",
+      "title_ko": "진정 효과 좋은 한국 시카 세럼",
+      "affiliate_categories": [
+        "centella-serum",
+        "soothing-skincare"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-21T05:11:46.883396+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-014",
+      "priority": 2,
+      "group_slug": "serum",
+      "intent": "how-to",
+      "title_en": "Hyaluronic Acid Korean Serums: Which One to Choose",
+      "title_ko": "한국 히알루론산 세럼 고르는 법",
+      "affiliate_categories": [
+        "hyaluronic-serum"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-21T05:11:46.883396+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-015",
+      "priority": 2,
+      "group_slug": "serum",
+      "intent": "commercial",
+      "title_en": "Best Korean Anti-Aging Serums for Your 30s",
+      "title_ko": "30대를 위한 한국 안티에이징 세럼",
+      "affiliate_categories": [
+        "anti-aging-serum"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-21T05:11:46.883396+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-016",
+      "priority": 1,
+      "group_slug": "cream",
+      "intent": "commercial",
+      "title_en": "Best Korean Moisturizers for Dry Skin in Winter",
+      "title_ko": "겨울 건성 피부 한국 수분 크림 베스트",
+      "affiliate_categories": [
+        "moisturizer-dry-skin"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-21T05:11:46.883396+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-017",
+      "priority": 2,
+      "group_slug": "cream",
+      "intent": "commercial",
+      "title_en": "Lightweight Korean Gel Creams for Oily Skin",
+      "title_ko": "지성 피부용 한국 젤 크림 추천",
+      "affiliate_categories": [
+        "gel-cream-oily"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-21T05:11:46.883396+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-018",
+      "priority": 2,
+      "group_slug": "cream",
+      "intent": "commercial",
+      "title_en": "Korean Sleeping Masks: Top 5 Worth Buying",
+      "title_ko": "사도 후회 없는 한국 슬리핑 마스크 5종",
+      "affiliate_categories": [
+        "sleeping-mask"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-21T05:11:46.883396+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-019",
+      "priority": 2,
+      "group_slug": "cream",
+      "intent": "commercial",
+      "title_en": "Best Korean Eye Creams Under $40",
+      "title_ko": "5만원 이하 한국 아이크림 베스트",
+      "affiliate_categories": [
+        "eye-cream"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-21T05:11:46.883396+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-020",
+      "priority": 2,
+      "group_slug": "cream",
+      "intent": "commercial",
+      "title_en": "Barrier Repair: Best Korean Ceramide Creams",
+      "title_ko": "피부 장벽 복구용 한국 세라마이드 크림",
+      "affiliate_categories": [
+        "ceramide-cream",
+        "barrier-repair"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-21T05:11:46.883396+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-021",
+      "priority": 1,
+      "group_slug": "makeup-base",
+      "intent": "commercial",
+      "title_en": "Best Korean BB Creams for Office Wear (Top 5)",
+      "title_ko": "30대 직장인 출근용 한국 BB 크림 베스트 5",
+      "affiliate_categories": [
+        "bb-cream"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-21T05:11:46.883396+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-022",
+      "priority": 1,
+      "group_slug": "makeup-base",
+      "intent": "commercial",
+      "title_en": "Korean Cushion Compacts: Top Picks for Beginners",
+      "title_ko": "한국 쿠션 입문자 추천",
+      "affiliate_categories": [
+        "cushion-compact"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-21T05:11:46.883396+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-023",
+      "priority": 2,
+      "group_slug": "makeup-lip",
+      "intent": "comparison",
+      "title_en": "Korean Tinted Lip Balms vs Lip Tints: What to Pick",
+      "title_ko": "한국 틴티드 립밤 vs 립틴트 비교",
+      "affiliate_categories": [
+        "tinted-lip-balm",
+        "lip-tint"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-21T05:11:46.883396+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-024",
+      "priority": 2,
+      "group_slug": "makeup-base",
+      "intent": "commercial",
+      "title_en": "Best Korean Glow Foundation for Mature Skin",
+      "title_ko": "글로우 피니시 한국 파운데이션 (성숙 피부)",
+      "affiliate_categories": [
+        "glow-foundation"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-21T05:11:46.883396+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-025",
+      "priority": 2,
+      "group_slug": "makeup-eye",
+      "intent": "commercial",
+      "title_en": "Korean Eye Makeup: Best Mono Eyeshadows",
+      "title_ko": "한국 모노 아이섀도우 베스트",
+      "affiliate_categories": [
+        "mono-eyeshadow"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-21T05:11:46.883396+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-026",
+      "priority": 2,
+      "group_slug": "sunscreen",
+      "intent": "commercial",
+      "title_en": "Best Korean Sunscreens for Daily Use (Light Finish)",
+      "title_ko": "한국 선크림 추천 (가볍게 매일 쓸 수 있는)",
+      "affiliate_categories": [
+        "sunscreen-daily"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-21T05:11:46.883396+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-027",
+      "priority": 2,
+      "group_slug": "mask",
+      "intent": "commercial",
+      "title_en": "Korean Sheet Masks: 10 Cult Favorites Worth the Hype",
+      "title_ko": "진짜 좋은 한국 시트 마스크 10종",
+      "affiliate_categories": [
+        "sheet-mask"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-21T05:11:46.883396+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-028",
+      "priority": 2,
+      "group_slug": "sunscreen",
+      "intent": "commercial",
+      "title_en": "Korean Sunscreens for Sensitive Skin",
+      "title_ko": "민감성 피부용 한국 선크림",
+      "affiliate_categories": [
+        "sunscreen-sensitive"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-21T05:11:46.883396+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-029",
+      "priority": 2,
+      "group_slug": "mask",
+      "intent": "comparison",
+      "title_en": "Korean Wash-Off Masks vs Sheet Masks",
+      "title_ko": "한국 워시오프 마스크 vs 시트 마스크 비교",
+      "affiliate_categories": [
+        "wash-off-mask",
+        "sheet-mask"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-21T05:11:46.883396+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-030",
+      "priority": 2,
+      "group_slug": "trend",
+      "intent": "how-to",
+      "title_en": "Glass Skin Routine: How Koreans Get That Glow",
+      "title_ko": "글라스 스킨 만드는 한국식 루틴",
+      "affiliate_categories": [
+        "glass-skin-routine"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-21T05:11:46.883396+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-031",
+      "priority": 3,
+      "group_slug": "intro-routine",
+      "intent": "how-to",
+      "title_en": "Korean Skincare Routine for Combination Skin",
+      "title_ko": "복합성 피부용 한국 스킨케어 루틴",
+      "affiliate_categories": [
+        "combination-skin-set"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-032",
+      "priority": 3,
+      "group_slug": "intro-routine",
+      "intent": "how-to",
+      "title_en": "How to Layer Korean Skincare Products Correctly",
+      "title_ko": "한국 스킨케어 제품 올바른 레이어링 순서",
+      "affiliate_categories": [
+        "skincare-set"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-033",
+      "priority": 3,
+      "group_slug": "intro-routine",
+      "intent": "commercial",
+      "title_en": "10-Step Korean Skincare Routine on a Budget",
+      "title_ko": "저예산 10단계 K-뷰티 루틴",
+      "affiliate_categories": [
+        "budget-skincare"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-034",
+      "priority": 3,
+      "group_slug": "cleansing",
+      "intent": "commercial",
+      "title_en": "Best Korean Cleansing Balms for Dry Skin",
+      "title_ko": "건성 피부용 한국 클렌징 밤 베스트",
+      "affiliate_categories": [
+        "cleansing-balm"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-035",
+      "priority": 3,
+      "group_slug": "cleansing",
+      "intent": "comparison",
+      "title_en": "Korean Cleansing Oil vs Cleansing Balm: Which to Use",
+      "title_ko": "한국 클렌징 오일 vs 클렌징 밤 비교",
+      "affiliate_categories": [
+        "cleansing-oil",
+        "cleansing-balm"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-036",
+      "priority": 3,
+      "group_slug": "cleansing",
+      "intent": "commercial",
+      "title_en": "Best Low-pH Korean Cleansers for Daily Use",
+      "title_ko": "매일 쓰기 좋은 저자극 한국 약산성 클렌저",
+      "affiliate_categories": [
+        "low-ph-cleanser"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-037",
+      "priority": 3,
+      "group_slug": "toner",
+      "intent": "commercial",
+      "title_en": "Best Korean Exfoliating Toners (AHA, BHA, PHA)",
+      "title_ko": "한국 각질 제거 토너 베스트 (AHA·BHA·PHA)",
+      "affiliate_categories": [
+        "exfoliating-toner"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-038",
+      "priority": 3,
+      "group_slug": "toner",
+      "intent": "commercial",
+      "title_en": "Best Korean Toners for Acne-Prone Skin",
+      "title_ko": "여드름 피부용 한국 토너 베스트",
+      "affiliate_categories": [
+        "acne-toner"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-039",
+      "priority": 3,
+      "group_slug": "toner",
+      "intent": "how-to",
+      "title_en": "Korean 7 Skin Method: How and Why It Works",
+      "title_ko": "한국 7-스킨 메소드: 방법과 효과",
+      "affiliate_categories": [
+        "hydrating-toner"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-040",
+      "priority": 3,
+      "group_slug": "serum",
+      "intent": "commercial",
+      "title_en": "Best Korean Retinol Serums for Beginners",
+      "title_ko": "초보자용 한국 레티놀 세럼 베스트",
+      "affiliate_categories": [
+        "retinol-serum"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-041",
+      "priority": 3,
+      "group_slug": "serum",
+      "intent": "commercial",
+      "title_en": "Best Korean Peptide Serums for Firming",
+      "title_ko": "탄력용 한국 펩타이드 세럼",
+      "affiliate_categories": [
+        "peptide-serum"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-042",
+      "priority": 3,
+      "group_slug": "serum",
+      "intent": "comparison",
+      "title_en": "Korean Serum vs Ampoule: Which One Do You Need",
+      "title_ko": "한국 세럼 vs 앰플 차이와 선택법",
+      "affiliate_categories": [
+        "serum",
+        "ampoule"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-043",
+      "priority": 3,
+      "group_slug": "serum",
+      "intent": "commercial",
+      "title_en": "Best Korean Brightening Serums for Dark Spots",
+      "title_ko": "잡티 케어용 한국 미백 세럼",
+      "affiliate_categories": [
+        "brightening-serum"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-044",
+      "priority": 3,
+      "group_slug": "essence",
+      "intent": "commercial",
+      "title_en": "Best Korean Galactomyces Essences for Glow",
+      "title_ko": "글로우용 한국 갈락토미세스 에센스 베스트",
+      "affiliate_categories": [
+        "galactomyces-essence"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-045",
+      "priority": 3,
+      "group_slug": "essence",
+      "intent": "commercial",
+      "title_en": "Best Korean Propolis Essences Worth Trying",
+      "title_ko": "한국 프로폴리스 에센스 추천",
+      "affiliate_categories": [
+        "propolis-essence"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-046",
+      "priority": 3,
+      "group_slug": "cream",
+      "intent": "commercial",
+      "title_en": "Best Korean Tone-Up Creams for Daily Wear",
+      "title_ko": "데일리용 한국 톤업 크림 베스트",
+      "affiliate_categories": [
+        "tone-up-cream"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-047",
+      "priority": 3,
+      "group_slug": "cream",
+      "intent": "commercial",
+      "title_en": "Best Korean Night Creams for Aging Skin",
+      "title_ko": "노화 피부용 한국 나이트 크림",
+      "affiliate_categories": [
+        "night-cream-aging"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-048",
+      "priority": 3,
+      "group_slug": "cream",
+      "intent": "commercial",
+      "title_en": "Korean Neck and Décolleté Creams Worth Buying",
+      "title_ko": "사도 후회 없는 한국 목·데콜테 크림",
+      "affiliate_categories": [
+        "neck-cream"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-049",
+      "priority": 3,
+      "group_slug": "cream",
+      "intent": "commercial",
+      "title_en": "Best Korean Mugwort Creams for Sensitive Skin",
+      "title_ko": "민감 피부용 한국 쑥 크림 베스트",
+      "affiliate_categories": [
+        "mugwort-cream"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-050",
+      "priority": 3,
+      "group_slug": "makeup-base",
+      "intent": "commercial",
+      "title_en": "Best Korean Concealers for Dark Circles",
+      "title_ko": "다크서클용 한국 컨실러 베스트",
+      "affiliate_categories": [
+        "concealer-dark-circles"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-051",
+      "priority": 3,
+      "group_slug": "makeup-base",
+      "intent": "commercial",
+      "title_en": "Korean Powder Foundations Best for Oily Skin",
+      "title_ko": "지성 피부용 한국 파우더 파운데이션",
+      "affiliate_categories": [
+        "powder-foundation"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-052",
+      "priority": 3,
+      "group_slug": "makeup-lip",
+      "intent": "commercial",
+      "title_en": "Best Korean Lip Sleeping Masks Worth Trying",
+      "title_ko": "가성비 좋은 한국 립 슬리핑 마스크",
+      "affiliate_categories": [
+        "lip-sleeping-mask"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-053",
+      "priority": 3,
+      "group_slug": "makeup-lip",
+      "intent": "commercial",
+      "title_en": "Best Korean Lip Plumpers Without Stinging",
+      "title_ko": "따끔거림 없는 한국 립 플럼퍼",
+      "affiliate_categories": [
+        "lip-plumper"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-054",
+      "priority": 3,
+      "group_slug": "makeup-eye",
+      "intent": "commercial",
+      "title_en": "Best Korean Eyeliners for Hooded Eyes",
+      "title_ko": "무쌍·외꺼풀용 한국 아이라이너",
+      "affiliate_categories": [
+        "eyeliner-hooded"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-055",
+      "priority": 3,
+      "group_slug": "makeup-eye",
+      "intent": "commercial",
+      "title_en": "Korean Brow Products for a Natural Look",
+      "title_ko": "자연스러운 눈썹용 한국 브로우 제품",
+      "affiliate_categories": [
+        "brow-products"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-056",
+      "priority": 3,
+      "group_slug": "sunscreen",
+      "intent": "comparison",
+      "title_en": "Chemical vs Mineral: Best Korean Sunscreens for Your Skin Type",
+      "title_ko": "화학 vs 미네랄: 피부 타입별 한국 선크림",
+      "affiliate_categories": [
+        "chemical-sunscreen",
+        "mineral-sunscreen"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-057",
+      "priority": 3,
+      "group_slug": "sunscreen",
+      "intent": "commercial",
+      "title_en": "Best Korean Sunscreens That Don't Leave White Cast",
+      "title_ko": "백탁 없는 한국 선크림 베스트",
+      "affiliate_categories": [
+        "sunscreen-no-whitecast"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-058",
+      "priority": 3,
+      "group_slug": "sunscreen",
+      "intent": "commercial",
+      "title_en": "Best Korean Sunscreens for Hot Humid Weather",
+      "title_ko": "덥고 습한 날씨용 한국 선크림",
+      "affiliate_categories": [
+        "sunscreen-humid"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-059",
+      "priority": 3,
+      "group_slug": "mask",
+      "intent": "commercial",
+      "title_en": "Best Korean Hydrogel Masks for Glow",
+      "title_ko": "글로우용 한국 하이드로젤 마스크",
+      "affiliate_categories": [
+        "hydrogel-mask"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-060",
+      "priority": 3,
+      "group_slug": "mask",
+      "intent": "commercial",
+      "title_en": "Best Korean Clay Masks for Pore Care",
+      "title_ko": "모공 케어용 한국 클레이 마스크",
+      "affiliate_categories": [
+        "clay-mask"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-061",
+      "priority": 3,
+      "group_slug": "mask",
+      "intent": "how-to",
+      "title_en": "How Often Should You Use Korean Sheet Masks",
+      "title_ko": "한국 시트 마스크 사용 주기와 방법",
+      "affiliate_categories": [
+        "sheet-mask"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-062",
+      "priority": 3,
+      "group_slug": "trend",
+      "intent": "how-to",
+      "title_en": "Slugging Korean Style: Step-by-Step Guide",
+      "title_ko": "한국식 슬러깅 단계별 가이드",
+      "affiliate_categories": [
+        "occlusive-balm"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-063",
+      "priority": 3,
+      "group_slug": "trend",
+      "intent": "how-to",
+      "title_en": "Korean Skin Cycling Routine Explained",
+      "title_ko": "한국식 스킨 사이클링 루틴 설명",
+      "affiliate_categories": [
+        "skin-cycling-set"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-064",
+      "priority": 3,
+      "group_slug": "trend",
+      "intent": "how-to",
+      "title_en": "Skin Flooding Method: Korean Hydration Hack",
+      "title_ko": "스킨 플러딩 메소드: 한국 보습 기법",
+      "affiliate_categories": [
+        "hydrating-toner"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-065",
+      "priority": 3,
+      "group_slug": "ingredients",
+      "intent": "informational",
+      "title_en": "What is Centella Asiatica in Korean Skincare",
+      "title_ko": "한국 스킨케어의 시카(병풀): 효능과 사용법",
+      "affiliate_categories": [
+        "centella-product"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-066",
+      "priority": 3,
+      "group_slug": "ingredients",
+      "intent": "informational",
+      "title_en": "Niacinamide in K-Beauty: How It Works",
+      "title_ko": "K-뷰티 나이아신아마이드의 모든 것",
+      "affiliate_categories": [
+        "niacinamide-product"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-067",
+      "priority": 3,
+      "group_slug": "ingredients",
+      "intent": "informational",
+      "title_en": "Snail Mucin Skincare: Science and Best Products",
+      "title_ko": "달팽이 점액 스킨케어의 과학과 추천 제품",
+      "affiliate_categories": [
+        "snail-product"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-068",
+      "priority": 3,
+      "group_slug": "ingredients",
+      "intent": "informational",
+      "title_en": "Propolis Korean Skincare: Glow Ingredient Explained",
+      "title_ko": "프로폴리스 한국 스킨케어 — 글로우 성분 해설",
+      "affiliate_categories": [
+        "propolis-product"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-069",
+      "priority": 3,
+      "group_slug": "ingredients",
+      "intent": "informational",
+      "title_en": "Mugwort (Artemisia) in K-Beauty: Soothing Hero",
+      "title_ko": "한국 쑥(아르테미시아) 진정 성분",
+      "affiliate_categories": [
+        "mugwort-product"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-070",
+      "priority": 3,
+      "group_slug": "ingredients",
+      "intent": "informational",
+      "title_en": "Heartleaf (Houttuynia) in Korean Skincare",
+      "title_ko": "한국 어성초 스킨케어 효능",
+      "affiliate_categories": [
+        "heartleaf-product"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-071",
+      "priority": 3,
+      "group_slug": "ingredients",
+      "intent": "comparison",
+      "title_en": "AHA vs BHA vs PHA: Korean Acid Exfoliants Compared",
+      "title_ko": "AHA·BHA·PHA: 한국 각질 제거 산 비교",
+      "affiliate_categories": [
+        "aha-product",
+        "bha-product",
+        "pha-product"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-072",
+      "priority": 3,
+      "group_slug": "ingredients",
+      "intent": "informational",
+      "title_en": "Peptides in Korean Skincare: Anti-Aging Power",
+      "title_ko": "한국 스킨케어 펩타이드: 안티에이징 효과",
+      "affiliate_categories": [
+        "peptide-product"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-073",
+      "priority": 3,
+      "group_slug": "ingredients",
+      "intent": "informational",
+      "title_en": "Ceramides Korean Skincare Guide",
+      "title_ko": "한국 세라마이드 스킨케어 가이드",
+      "affiliate_categories": [
+        "ceramide-product"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-074",
+      "priority": 3,
+      "group_slug": "ingredients",
+      "intent": "informational",
+      "title_en": "Multi-Weight Hyaluronic Acid: K-Beauty Approach",
+      "title_ko": "다분자 히알루론산: 한국식 접근법",
+      "affiliate_categories": [
+        "hyaluronic-product"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-075",
+      "priority": 3,
+      "group_slug": "ingredients",
+      "intent": "informational",
+      "title_en": "Tranexamic Acid Korean Skincare for Pigmentation",
+      "title_ko": "색소침착용 한국 트라넥삼산 스킨케어",
+      "affiliate_categories": [
+        "tranexamic-product"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-076",
+      "priority": 3,
+      "group_slug": "ingredients",
+      "intent": "comparison",
+      "title_en": "Madecassoside vs Centella Asiatica: K-Beauty Soothing",
+      "title_ko": "마데카소사이드 vs 시카: 한국식 진정 성분 비교",
+      "affiliate_categories": [
+        "centella-product",
+        "madecassoside-product"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-077",
+      "priority": 3,
+      "group_slug": "skin-concerns",
+      "intent": "commercial",
+      "title_en": "Best Korean Skincare for Hormonal Acne",
+      "title_ko": "호르몬 여드름용 한국 스킨케어",
+      "affiliate_categories": [
+        "acne-skincare"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-078",
+      "priority": 3,
+      "group_slug": "skin-concerns",
+      "intent": "commercial",
+      "title_en": "Best Korean Products for Blackheads on Nose",
+      "title_ko": "코 블랙헤드용 한국 제품 베스트",
+      "affiliate_categories": [
+        "blackhead-product"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-079",
+      "priority": 3,
+      "group_slug": "skin-concerns",
+      "intent": "commercial",
+      "title_en": "Best Korean Skincare for Redness and Rosacea",
+      "title_ko": "홍조·로사세아용 한국 스킨케어",
+      "affiliate_categories": [
+        "redness-skincare"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-080",
+      "priority": 3,
+      "group_slug": "skin-concerns",
+      "intent": "commercial",
+      "title_en": "Best Korean Products for Dark Spots and Pigmentation",
+      "title_ko": "잡티·색소침착용 한국 제품",
+      "affiliate_categories": [
+        "brightening-skincare"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-081",
+      "priority": 3,
+      "group_slug": "skin-concerns",
+      "intent": "commercial",
+      "title_en": "Best Korean Skincare for Large Pores",
+      "title_ko": "큰 모공용 한국 스킨케어",
+      "affiliate_categories": [
+        "pore-skincare"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-082",
+      "priority": 3,
+      "group_slug": "skin-concerns",
+      "intent": "commercial",
+      "title_en": "Best Korean Skincare for Dehydrated Skin",
+      "title_ko": "속건성용 한국 스킨케어",
+      "affiliate_categories": [
+        "dehydration-skincare"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-083",
+      "priority": 3,
+      "group_slug": "skin-concerns",
+      "intent": "commercial",
+      "title_en": "Best Korean Skincare for Maskne (Mask Acne)",
+      "title_ko": "마스크 트러블용 한국 스킨케어",
+      "affiliate_categories": [
+        "maskne-skincare"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-084",
+      "priority": 3,
+      "group_slug": "skin-concerns",
+      "intent": "commercial",
+      "title_en": "Best Korean Anti-Aging Skincare for Your 40s",
+      "title_ko": "40대 한국 안티에이징 스킨케어",
+      "affiliate_categories": [
+        "anti-aging-40s"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-085",
+      "priority": 3,
+      "group_slug": "skin-concerns",
+      "intent": "commercial",
+      "title_en": "Best Korean Skincare for Oily T-Zone and Dry Cheeks",
+      "title_ko": "복합성 피부용 한국 스킨케어 (지성 T존·건성 볼)",
+      "affiliate_categories": [
+        "combination-skincare"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-086",
+      "priority": 3,
+      "group_slug": "skin-concerns",
+      "intent": "commercial",
+      "title_en": "Best Korean Skincare for Teen Acne",
+      "title_ko": "청소년 여드름용 한국 스킨케어",
+      "affiliate_categories": [
+        "teen-acne"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-087",
+      "priority": 3,
+      "group_slug": "skin-concerns",
+      "intent": "commercial",
+      "title_en": "Best Korean Skincare for Pregnancy-Safe Routine",
+      "title_ko": "임산부용 한국 스킨케어 (안전 성분)",
+      "affiliate_categories": [
+        "pregnancy-safe-skincare"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-088",
+      "priority": 3,
+      "group_slug": "skin-concerns",
+      "intent": "commercial",
+      "title_en": "Best Korean Skincare for Eczema-Prone Skin",
+      "title_ko": "아토피·습진용 한국 스킨케어",
+      "affiliate_categories": [
+        "eczema-skincare"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-089",
+      "priority": 3,
+      "group_slug": "brand-guide",
+      "intent": "informational",
+      "title_en": "COSRX: Complete Brand Guide and Best Products",
+      "title_ko": "코스알엑스 브랜드 가이드와 베스트 제품",
+      "affiliate_categories": [
+        "cosrx-products"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-090",
+      "priority": 3,
+      "group_slug": "brand-guide",
+      "intent": "informational",
+      "title_en": "Beauty of Joseon: Brand Guide and Top Picks",
+      "title_ko": "조선미녀 브랜드 가이드와 추천 제품",
+      "affiliate_categories": [
+        "beauty-of-joseon-products"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-091",
+      "priority": 3,
+      "group_slug": "brand-guide",
+      "intent": "informational",
+      "title_en": "Anua Skincare: Brand Guide and Hero Products",
+      "title_ko": "아누아 스킨케어 브랜드 가이드",
+      "affiliate_categories": [
+        "anua-products"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-092",
+      "priority": 3,
+      "group_slug": "brand-guide",
+      "intent": "informational",
+      "title_en": "Some By Mi: Brand Guide and Best Sellers",
+      "title_ko": "썸바이미 브랜드 가이드와 베스트셀러",
+      "affiliate_categories": [
+        "some-by-mi-products"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-093",
+      "priority": 3,
+      "group_slug": "brand-guide",
+      "intent": "informational",
+      "title_en": "Laneige: Brand Guide and Iconic Products",
+      "title_ko": "라네즈 브랜드 가이드와 시그니처 제품",
+      "affiliate_categories": [
+        "laneige-products"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-094",
+      "priority": 3,
+      "group_slug": "brand-guide",
+      "intent": "informational",
+      "title_en": "Innisfree: Brand Guide and Recommended Products",
+      "title_ko": "이니스프리 브랜드 가이드와 추천 제품",
+      "affiliate_categories": [
+        "innisfree-products"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-095",
+      "priority": 3,
+      "group_slug": "brand-guide",
+      "intent": "informational",
+      "title_en": "Sulwhasoo: Brand Guide and Luxury Picks",
+      "title_ko": "설화수 브랜드 가이드 (럭셔리 라인)",
+      "affiliate_categories": [
+        "sulwhasoo-products"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-096",
+      "priority": 3,
+      "group_slug": "brand-guide",
+      "intent": "informational",
+      "title_en": "Etude House: Brand Guide and K-Makeup Picks",
+      "title_ko": "에뛰드 브랜드 가이드 (K-메이크업)",
+      "affiliate_categories": [
+        "etude-products"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-097",
+      "priority": 3,
+      "group_slug": "scenarios",
+      "intent": "commercial",
+      "title_en": "K-Beauty Travel Kit: Best Mini Sizes",
+      "title_ko": "여행용 K-뷰티 미니 사이즈 베스트",
+      "affiliate_categories": [
+        "travel-kit",
+        "mini-size"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-098",
+      "priority": 3,
+      "group_slug": "scenarios",
+      "intent": "commercial",
+      "title_en": "K-Beauty for Wedding Day Glow",
+      "title_ko": "결혼식 글로우용 K-뷰티",
+      "affiliate_categories": [
+        "wedding-skincare"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-099",
+      "priority": 3,
+      "group_slug": "scenarios",
+      "intent": "commercial",
+      "title_en": "K-Beauty Skincare for Long-Haul Flights",
+      "title_ko": "장거리 비행용 K-뷰티 스킨케어",
+      "affiliate_categories": [
+        "flight-skincare"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-100",
+      "priority": 3,
+      "group_slug": "scenarios",
+      "intent": "commercial",
+      "title_en": "K-Beauty for Post-Workout Skin Recovery",
+      "title_ko": "운동 후 피부 회복용 K-뷰티",
+      "affiliate_categories": [
+        "post-workout-skincare"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T02:56:54.944664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-101",
+      "priority": 3,
+      "group_slug": "serum",
+      "intent": "commercial",
+      "title_en": "Best Korean PDRN Serums for Plump, Bouncy Skin",
+      "title_ko": "탱탱한 피부를 위한 한국 PDRN 세럼 베스트",
+      "affiliate_categories": [
+        "pdrn-serum"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T05:35:10.207718+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-102",
+      "priority": 3,
+      "group_slug": "ingredients",
+      "intent": "informational",
+      "title_en": "What is PDRN in Korean Skincare: Topical vs Injection",
+      "title_ko": "한국 스킨케어의 PDRN: 바르는 제품과 시술의 차이",
+      "affiliate_categories": [
+        "pdrn-product"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T05:35:10.207718+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-103",
+      "priority": 3,
+      "group_slug": "ingredients",
+      "intent": "comparison",
+      "title_en": "PDRN vs Exosomes: Which Korean Regenerative Ingredient to Pick",
+      "title_ko": "PDRN vs 엑소좀: 한국 재생 성분 선택법",
+      "affiliate_categories": [
+        "pdrn-product",
+        "exosome-product"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T05:35:10.207718+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-104",
+      "priority": 3,
+      "group_slug": "toner",
+      "intent": "commercial",
+      "title_en": "Best Korean PDRN Toner Pads for Barrier Repair",
+      "title_ko": "장벽 회복용 한국 PDRN 토너 패드 베스트",
+      "affiliate_categories": [
+        "pdrn-toner-pad",
+        "toner-pad"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T05:35:10.207718+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-105",
+      "priority": 3,
+      "group_slug": "trend",
+      "intent": "how-to",
+      "title_en": "VT Reedle Shot and Spicule Skincare: How to Use It Safely",
+      "title_ko": "VT 리들샷과 스피큘 스킨케어 안전 사용법",
+      "affiliate_categories": [
+        "spicule-skincare",
+        "reedle-shot"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T05:35:10.207718+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-106",
+      "priority": 3,
+      "group_slug": "trend",
+      "intent": "comparison",
+      "title_en": "Korean Spicule Skincare vs Retinol: Which Active Fits Your Routine",
+      "title_ko": "한국 스피큘 스킨케어 vs 레티놀 비교",
+      "affiliate_categories": [
+        "spicule-skincare",
+        "retinol-serum"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T05:35:10.207718+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-107",
+      "priority": 3,
+      "group_slug": "ingredients",
+      "intent": "informational",
+      "title_en": "What are Exosomes in Korean Skincare",
+      "title_ko": "한국 엑소좀 스킨케어란 무엇인가",
+      "affiliate_categories": [
+        "exosome-product"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T05:35:10.207718+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-108",
+      "priority": 3,
+      "group_slug": "toner",
+      "intent": "how-to",
+      "title_en": "How to Use Korean Toner Pads as Mini Masks",
+      "title_ko": "한국 토너 패드를 미니 마스크처럼 쓰는 법",
+      "affiliate_categories": [
+        "toner-pad"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T05:35:10.207718+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-109",
+      "priority": 3,
+      "group_slug": "toner",
+      "intent": "commercial",
+      "title_en": "Best Korean Toner Pads Before Makeup",
+      "title_ko": "메이크업 전 사용하기 좋은 한국 토너 패드",
+      "affiliate_categories": [
+        "toner-pad"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T05:35:10.207718+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-110",
+      "priority": 3,
+      "group_slug": "sunscreen",
+      "intent": "commercial",
+      "title_en": "Best Korean Sunscreen Under Makeup",
+      "title_ko": "메이크업 베이스용 한국 선크림 베스트",
+      "affiliate_categories": [
+        "sunscreen-daily",
+        "sunscreen-makeup-base"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T05:35:10.207718+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-111",
+      "priority": 3,
+      "group_slug": "sunscreen",
+      "intent": "comparison",
+      "title_en": "Korean Sunscreen vs US Sunscreen: Filters, PA Ratings, and Texture",
+      "title_ko": "한국 선크림 vs 미국 선크림: 필터·PA·텍스처 차이",
+      "affiliate_categories": [
+        "sunscreen-daily"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T05:35:10.207718+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-112",
+      "priority": 3,
+      "group_slug": "scenarios",
+      "intent": "how-to",
+      "title_en": "Where to Buy Original Korean Sunscreen from the US",
+      "title_ko": "미국에서 한국 정품 선크림 사는 법",
+      "affiliate_categories": [
+        "sunscreen-daily"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T05:35:10.207718+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-113",
+      "priority": 3,
+      "group_slug": "sunscreen",
+      "intent": "commercial",
+      "title_en": "Best Korean Sun Sticks for Reapplication",
+      "title_ko": "덧바르기 좋은 한국 선스틱 베스트",
+      "affiliate_categories": [
+        "sun-stick",
+        "sunscreen-portable"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T05:35:10.207718+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-114",
+      "priority": 3,
+      "group_slug": "sunscreen",
+      "intent": "comparison",
+      "title_en": "Korean Tone-Up Sunscreen vs Tinted Sunscreen",
+      "title_ko": "한국 톤업 선크림 vs 틴티드 선크림 비교",
+      "affiliate_categories": [
+        "tone-up-sunscreen",
+        "tinted-sunscreen"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T05:35:10.207718+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-115",
+      "priority": 3,
+      "group_slug": "sunscreen",
+      "intent": "commercial",
+      "title_en": "Best Korean Sunscreens for Oily Acne-Prone Skin",
+      "title_ko": "지성·여드름 피부용 한국 선크림 베스트",
+      "affiliate_categories": [
+        "sunscreen-oily",
+        "acne-skincare"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T05:35:10.207718+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-116",
+      "priority": 3,
+      "group_slug": "mask",
+      "intent": "commercial",
+      "title_en": "Best Korean Collagen Overnight Masks for Glass Skin",
+      "title_ko": "글라스 스킨용 한국 콜라겐 오버나이트 마스크",
+      "affiliate_categories": [
+        "collagen-mask",
+        "sleeping-mask"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T05:35:10.207718+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-117",
+      "priority": 3,
+      "group_slug": "cream",
+      "intent": "informational",
+      "title_en": "Korean Collagen Jelly Creams: What They Do and Who Should Use Them",
+      "title_ko": "한국 콜라겐 젤리 크림 효과와 추천 피부 타입",
+      "affiliate_categories": [
+        "collagen-cream",
+        "jelly-cream"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T05:35:10.207718+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-118",
+      "priority": 3,
+      "group_slug": "intro-routine",
+      "intent": "how-to",
+      "title_en": "Korean 4-Step Skinimalist Routine for Busy Beginners",
+      "title_ko": "바쁜 입문자를 위한 한국식 4단계 스킨케어 루틴",
+      "affiliate_categories": [
+        "skinimalism-set"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T05:35:10.207718+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-119",
+      "priority": 3,
+      "group_slug": "skin-concerns",
+      "intent": "how-to",
+      "title_en": "How to Repair a Damaged Skin Barrier Korean Style",
+      "title_ko": "한국식 손상 장벽 회복 루틴",
+      "affiliate_categories": [
+        "barrier-repair",
+        "sensitive-skincare"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T05:35:10.207718+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-120",
+      "priority": 3,
+      "group_slug": "skin-concerns",
+      "intent": "commercial",
+      "title_en": "Best Korean Skincare After Tretinoin or Retinol Irritation",
+      "title_ko": "트레티노인·레티놀 자극 후 한국 스킨케어",
+      "affiliate_categories": [
+        "barrier-repair",
+        "post-retinol-skincare"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-22T05:35:10.207718+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-121",
+      "priority": 3,
+      "group_slug": "scenarios",
+      "intent": "commercial",
+      "title_en": "Olive Young Shopping List for a Korea Trip",
+      "title_ko": "한국 방문 올리브영 쇼핑 리스트: 진짜 사야 할 것",
+      "affiliate_categories": [
+        "travel-kit",
+        "olive-young-shopping"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-23T02:00:24.128493+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-122",
+      "priority": 3,
+      "group_slug": "makeup-base",
+      "intent": "how-to",
+      "title_en": "Korean Office \"쌩얼\" No-Makeup Look: How to Build It",
+      "title_ko": "한국 직장 쌩얼 룩 만드는 법",
+      "affiliate_categories": [
+        "office-daily",
+        "cushion",
+        "tone-up-cream"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-23T02:00:24.128493+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-123",
+      "priority": 3,
+      "group_slug": "trend",
+      "intent": "informational",
+      "title_en": "K-Pop Idol Bare-Face Routine: What Is Realistic",
+      "title_ko": "K-팝 아이돌 쌩얼 루틴: 현실적인 따라하기 가이드",
+      "affiliate_categories": [
+        "k-pop-no-makeup",
+        "glass-skin-routine"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-23T02:00:24.128493+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-124",
+      "priority": 3,
+      "group_slug": "skin-concerns",
+      "intent": "commercial",
+      "title_en": "Best Korean Skincare for Melasma",
+      "title_ko": "기미용 한국 스킨케어: 무엇이 실제로 효과적인가",
+      "affiliate_categories": [
+        "brightening-skincare",
+        "tranexamic-product",
+        "vitamin-c-serum"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-23T02:00:24.128493+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-125",
+      "priority": 2,
+      "group_slug": "toner",
+      "intent": "how-to",
+      "title_en": "Milky Toner vs Essence: What Korean Skincare Beginners Should Pick",
+      "title_ko": "밀키 토너 vs 에센스: K-뷰티 입문자의 선택 가이드",
+      "affiliate_categories": [
+        "milky-toner",
+        "rice-toner",
+        "sensitive-skin-toner"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-23T07:06:45.026806+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-126",
+      "priority": 2,
+      "group_slug": "sunscreen",
+      "intent": "how-to",
+      "title_en": "Korean Sun Sticks: When to Use Them and When Not To",
+      "title_ko": "한국 선스틱: 언제 쓰고 언제 피해야 하나",
+      "affiliate_categories": [
+        "sun-stick",
+        "reapplication-sunscreen",
+        "summer-humidity-seoul"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-23T07:06:45.026806+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-127",
+      "priority": 2,
+      "group_slug": "makeup-lip",
+      "intent": "how-to",
+      "title_en": "Glass Lips Korean Makeup: Gloss, Balm, or Tint?",
+      "title_ko": "글래스 립 K-메이크업: 글로스·밤·틴트 중 무엇?",
+      "affiliate_categories": [
+        "lip-gloss",
+        "lip-tint",
+        "glass-lips"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-23T07:06:45.026806+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-128",
+      "priority": 2,
+      "group_slug": "trend",
+      "intent": "informational",
+      "title_en": "Skinification of Makeup: How Korean Bases Doubled as Skincare in 2026",
+      "title_ko": "메이크업의 스킨화: 2026년 K-뷰티 베이스가 어떻게 스킨케어가 됐나",
+      "affiliate_categories": [
+        "cushion",
+        "tone-up-cream",
+        "tinted-spf"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-23T07:06:45.026806+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-129",
+      "priority": 2,
+      "group_slug": "trend",
+      "intent": "comparison",
+      "title_en": "Korean Reedle Shot vs Exosome Shot: Which Trend Is Safer to Try?",
+      "title_ko": "한국 리들 샷 vs 엑소좀 샷: 어떤 트렌드가 더 안전한가",
+      "affiliate_categories": [
+        "spicules",
+        "exosomes",
+        "reedle-shot"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-23T10:09:25.907928+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-130",
+      "priority": 2,
+      "group_slug": "mask",
+      "intent": "commercial",
+      "title_en": "Best Korean Overnight Collagen Masks for Glass Skin",
+      "title_ko": "글래스 스킨을 만드는 한국 오버나이트 콜라겐 마스크",
+      "affiliate_categories": [
+        "overnight-collagen-mask",
+        "sleeping-mask",
+        "collagen-cream"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-23T10:09:25.907928+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-131",
+      "priority": 2,
+      "group_slug": "toner",
+      "intent": "commercial",
+      "title_en": "Best Korean Rice Toners for Sensitive Skin",
+      "title_ko": "민감성 피부용 한국 쌀 토너 추천",
+      "affiliate_categories": [
+        "rice-toner",
+        "milky-toner",
+        "sensitive-skin-toner"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-23T10:09:25.907928+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-132",
+      "priority": 2,
+      "group_slug": "ingredients",
+      "intent": "comparison",
+      "title_en": "Snow Mushroom vs Hyaluronic Acid in Korean Skincare",
+      "title_ko": "스노우 머쉬룸 vs 히알루론산: 한국 보습 성분 비교",
+      "affiliate_categories": [
+        "snow-mushroom",
+        "hyaluronic-acid",
+        "vegan-skincare"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-23T10:09:25.907928+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-133",
+      "priority": 2,
+      "group_slug": "skincare-routines",
+      "intent": "how-to",
+      "title_en": "Best Korean Glass Skin Routine for Beginners",
+      "title_ko": "초보자를 위한 한국식 글래스 스킨 루틴",
+      "affiliate_categories": [
+        "glass-skin",
+        "milky-toner",
+        "ampoule"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-26T02:18:35.623195+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-134",
+      "priority": 2,
+      "group_slug": "trend",
+      "intent": "informational",
+      "title_en": "K-Pop Idol Glass Skin: What Products Are Actually Used",
+      "title_ko": "K-팝 아이돌 글래스 스킨: 실제로 어떤 제품을 쓸까",
+      "affiliate_categories": [
+        "glass-skin",
+        "k-pop-no-makeup",
+        "celebrity-skincare"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-26T02:18:35.623195+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-135",
+      "priority": 2,
+      "group_slug": "makeup-base",
+      "intent": "comparison",
+      "title_en": "Cushion vs Skin Tint: Which Korean Base Fits Your Skin Type",
+      "title_ko": "쿠션 vs 스킨 틴트: 어느 한국 베이스가 맞나",
+      "affiliate_categories": [
+        "cushion",
+        "skin-tint",
+        "tone-up-cream"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-26T02:18:35.623195+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-136",
+      "priority": 2,
+      "group_slug": "sunscreen",
+      "intent": "commercial",
+      "title_en": "Best Korean Tinted SPF 2026: Skinification of Makeup",
+      "title_ko": "2026 한국 틴티드 선크림: 메이크업의 스킨화",
+      "affiliate_categories": [
+        "tinted-spf",
+        "tone-up-cream",
+        "cushion"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-26T02:18:35.623195+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-137",
+      "priority": 2,
+      "group_slug": "trend",
+      "intent": "comparison",
+      "title_en": "Best Korean Skincare Devices Under $300: Medicube Booster Pro vs Alternatives",
+      "title_ko": "한국 홈 디바이스 비교: Medicube Booster Pro 외",
+      "affiliate_categories": [
+        "facial-device",
+        "at-home-device",
+        "ems-lifter"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-26T02:18:35.623195+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-138",
+      "priority": 2,
+      "group_slug": "makeup-eye",
+      "intent": "how-to",
+      "title_en": "Korean Brow Cara vs Brow Gel: 2026 Soft-Brow Trend",
+      "title_ko": "한국 브로우카라 vs 브로우 젤: 2026 소프트 브로우",
+      "affiliate_categories": [
+        "brow-cara",
+        "brow-gel",
+        "soft-brows"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-26T02:18:35.623195+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-139",
+      "priority": 2,
+      "group_slug": "trend",
+      "intent": "commercial",
+      "title_en": "Best Korean Spicule Boosters After Reedle Shot",
+      "title_ko": "리들 샷 이후 한국 스피큘 부스터 추천",
+      "affiliate_categories": [
+        "spicules",
+        "reedle-shot",
+        "skin-booster"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-26T02:18:35.623195+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-140",
+      "priority": 2,
+      "group_slug": "scenarios",
+      "intent": "how-to",
+      "title_en": "Korean Skincare Routine for Acne-Prone Skin in Humid Climates",
+      "title_ko": "습한 기후 여드름 피부 한국 스킨케어 루틴",
+      "affiliate_categories": [
+        "oily-skin",
+        "acne",
+        "summer-humidity"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-26T02:18:35.623195+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-141",
+      "priority": 2,
+      "group_slug": "scenarios",
+      "intent": "how-to",
+      "title_en": "Best Korean Skincare for Post-Holiday Recovery",
+      "title_ko": "연휴 끝난 후 한국 스킨케어 회복법",
+      "affiliate_categories": [
+        "dehydrated-skin",
+        "barrier-repair",
+        "recovery"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-26T02:18:35.623195+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-142",
+      "priority": 2,
+      "group_slug": "event",
+      "intent": "how-to",
+      "title_en": "Korean Wedding Beauty Timeline: 3-Month Skincare Plan",
+      "title_ko": "한국 웨딩 뷰티 타임라인: 3개월 스킨케어 플랜",
+      "affiliate_categories": [
+        "wedding-day",
+        "glass-skin",
+        "barrier-repair"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-26T02:18:35.623195+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-143",
+      "priority": 2,
+      "group_slug": "scenarios",
+      "intent": "how-to",
+      "title_en": "Korean Skincare for Frequent Mask-Wearers",
+      "title_ko": "마스크 자주 쓰는 사람을 위한 한국 스킨케어",
+      "affiliate_categories": [
+        "maskne",
+        "barrier-repair",
+        "oily-skin"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-26T02:18:35.623195+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-144",
+      "priority": 2,
+      "group_slug": "skin-concerns",
+      "intent": "commercial",
+      "title_en": "Best Korean Skincare for Combination Skin in Winter",
+      "title_ko": "겨울 복합성 피부 한국 스킨케어 추천",
+      "affiliate_categories": [
+        "combination-skin",
+        "winter-onddol",
+        "ceramide-cream"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-26T02:18:35.623195+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-145",
+      "priority": 2,
+      "group_slug": "skin-concerns",
+      "intent": "commercial",
+      "title_en": "Best Korean Skincare for Mature Skin (40s and 50s)",
+      "title_ko": "40-50대 성숙 피부 한국 스킨케어",
+      "affiliate_categories": [
+        "anti-aging-40s",
+        "collagen",
+        "retinol"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-26T02:18:35.623195+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-146",
+      "priority": 2,
+      "group_slug": "skin-concerns",
+      "intent": "commercial",
+      "title_en": "Best Korean Skincare for Teen Acne Without Drying Out",
+      "title_ko": "청소년 여드름용 한국 스킨케어: 건조하지 않게",
+      "affiliate_categories": [
+        "teen-acne",
+        "gentle-bha",
+        "centella"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-26T02:18:35.623195+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-147",
+      "priority": 2,
+      "group_slug": "skin-concerns",
+      "intent": "commercial",
+      "title_en": "Korean Skincare for Postpartum Skin: What's Pregnancy-Safe",
+      "title_ko": "출산 후 피부용 한국 스킨케어: 임신·수유 안전 성분",
+      "affiliate_categories": [
+        "pregnancy-safe",
+        "sensitive-skin",
+        "barrier-repair"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-26T02:18:35.623195+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-148",
+      "priority": 2,
+      "group_slug": "ingredients",
+      "intent": "comparison",
+      "title_en": "Centella vs Heartleaf: Which Korean Soothing Ingredient Wins",
+      "title_ko": "병풀 vs 어성초: 한국 진정 성분 비교",
+      "affiliate_categories": [
+        "centella-asiatica",
+        "heartleaf",
+        "sensitive-skin"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-26T02:18:35.623195+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-149",
+      "priority": 2,
+      "group_slug": "ingredients",
+      "intent": "comparison",
+      "title_en": "Niacinamide vs Tranexamic Acid for Korean Brightening",
+      "title_ko": "나이아신아마이드 vs 트라넥사믹산: 한국 브라이트닝",
+      "affiliate_categories": [
+        "niacinamide",
+        "tranexamic-acid",
+        "brightening"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-26T02:18:35.623195+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-150",
+      "priority": 2,
+      "group_slug": "ingredients",
+      "intent": "comparison",
+      "title_en": "Korean PHA vs AHA: Gentle Exfoliation Choice",
+      "title_ko": "한국 PHA vs AHA: 부드러운 각질제거 선택",
+      "affiliate_categories": [
+        "gluconolactone",
+        "glycolic-acid",
+        "sensitive-skin"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-26T02:18:35.623195+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-151",
+      "priority": 2,
+      "group_slug": "ingredients",
+      "intent": "informational",
+      "title_en": "Korean Ferment Skincare: Bifida, Galactomyces, Lactobacillus",
+      "title_ko": "한국 발효 스킨케어: 비피다·갈락토미세스·락토바실러스",
+      "affiliate_categories": [
+        "bifida",
+        "galactomyces",
+        "fermented-skincare"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-26T02:18:35.623195+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-152",
+      "priority": 2,
+      "group_slug": "brand-guide",
+      "intent": "comparison",
+      "title_en": "COSRX vs Beauty of Joseon: Where Beginners Should Start",
+      "title_ko": "코스알엑스 vs 조선미녀: 초보자는 어디서 시작",
+      "affiliate_categories": [
+        "cosrx",
+        "beauty-of-joseon",
+        "beginner-routine"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-26T02:18:35.623195+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-153",
+      "priority": 2,
+      "group_slug": "brand-guide",
+      "intent": "informational",
+      "title_en": "Korean Indie Brands Worth Knowing: Skin1004, Goodal, BySome",
+      "title_ko": "알아두면 좋은 한국 인디 브랜드: Skin1004·Goodal·BySome",
+      "affiliate_categories": [
+        "skin1004",
+        "goodal",
+        "bysome",
+        "indie-brand"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-26T02:18:35.623195+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-154",
+      "priority": 2,
+      "group_slug": "brand-guide",
+      "intent": "informational",
+      "title_en": "Korean Luxury K-Beauty: Sulwhasoo, The History of Whoo, AHC",
+      "title_ko": "한국 럭셔리 K-뷰티: 설화수·후·AHC",
+      "affiliate_categories": [
+        "sulwhasoo",
+        "history-of-whoo",
+        "luxury-kbeauty"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-26T02:18:35.623195+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-155",
+      "priority": 2,
+      "group_slug": "skincare-routines",
+      "intent": "how-to",
+      "title_en": "7-Step vs 4-Step Korean Skincare: Modern Simplification",
+      "title_ko": "7단계 vs 4단계 한국 스킨케어: 현대적 간소화",
+      "affiliate_categories": [
+        "skincare-routine",
+        "skinimalism",
+        "beginner-routine"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-26T02:18:35.623195+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-156",
+      "priority": 2,
+      "group_slug": "skincare-routines",
+      "intent": "how-to",
+      "title_en": "Korean PM Skincare vs AM Skincare: Different Goals",
+      "title_ko": "한국 PM 스킨케어 vs AM 스킨케어: 목적이 다르다",
+      "affiliate_categories": [
+        "pm-routine",
+        "am-routine",
+        "skincare-routine"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-26T02:18:35.623195+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-157",
+      "priority": 2,
+      "group_slug": "skincare-routines",
+      "intent": "how-to",
+      "title_en": "Korean Skincare Layering Order: Definitive Guide",
+      "title_ko": "한국 스킨케어 레이어링 순서: 완전 가이드",
+      "affiliate_categories": [
+        "layering",
+        "essence",
+        "serum"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-26T02:18:35.623195+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-158",
+      "priority": 2,
+      "group_slug": "toner",
+      "intent": "commercial",
+      "title_en": "Best Korean Toner Pads 2026: Exfoliating and Soothing",
+      "title_ko": "2026 한국 토너 패드 추천: 각질제거·진정",
+      "affiliate_categories": [
+        "toner-pads",
+        "gentle-bha",
+        "centella"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-26T02:18:35.623195+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-159",
+      "priority": 2,
+      "group_slug": "scenarios",
+      "intent": "how-to",
+      "title_en": "Korean Beauty Duty-Free Shopping Guide: Incheon and Gimpo",
+      "title_ko": "한국 뷰티 면세점 쇼핑 가이드: 인천·김포공항",
+      "affiliate_categories": [
+        "duty-free",
+        "travel-kit",
+        "olive-young-shopping"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-26T02:18:35.623195+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-160",
+      "priority": 2,
+      "group_slug": "scenarios",
+      "intent": "how-to",
+      "title_en": "Korean Drugstore Beauty Tour: Olive Young Plus Lalavla",
+      "title_ko": "한국 드럭스토어 뷰티 투어: 올리브영과 랄라블라",
+      "affiliate_categories": [
+        "olive-young-shopping",
+        "travel-kit",
+        "drugstore"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-26T02:18:35.623195+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-161",
+      "priority": 2,
+      "group_slug": "scenarios",
+      "intent": "how-to",
+      "title_en": "K-Beauty in Japan: Tokyo Shopping vs Direct Import",
+      "title_ko": "일본에서 K-뷰티 사기: 도쿄 쇼핑 vs 직구",
+      "affiliate_categories": [
+        "travel-kit",
+        "import",
+        "duty-free"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-26T02:18:35.623195+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-162",
+      "priority": 2,
+      "group_slug": "trend",
+      "intent": "commercial",
+      "title_en": "Best Korean Beauty Subscription Boxes for Global Shoppers",
+      "title_ko": "글로벌 쇼퍼를 위한 한국 뷰티 구독박스",
+      "affiliate_categories": [
+        "subscription-box",
+        "kbeauty-discovery",
+        "starter"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-26T02:18:35.623195+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-163",
+      "priority": 5,
+      "group_slug": "ingredients",
+      "intent": "commercial",
+      "title_en": "Best Korean Polynucleotide Topical Serums 2026",
+      "title_ko": "한국 폴리뉴클레오타이드 세럼 추천 2026",
+      "affiliate_categories": [
+        "세럼",
+        "앰플"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-29T02:36:00.150544+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-164",
+      "priority": 5,
+      "group_slug": "ingredients",
+      "intent": "commercial",
+      "title_en": "Best Korean Ectoin Barrier Creams 2026",
+      "title_ko": "한국 엑토인 장벽 크림 추천 2026",
+      "affiliate_categories": [
+        "크림",
+        "보습제"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-29T02:36:00.36357+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-165",
+      "priority": 5,
+      "group_slug": "ingredients",
+      "intent": "commercial",
+      "title_en": "Best Korean Polyglutamic Acid Hydrating Serums 2026",
+      "title_ko": "한국 폴리글루타믹애씨드 수분 세럼 추천 2026",
+      "affiliate_categories": [
+        "세럼",
+        "앰플",
+        "토너"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-29T02:36:00.531608+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-166",
+      "priority": 5,
+      "group_slug": "ingredients",
+      "intent": "commercial",
+      "title_en": "Best Korean Mandelic Acid Toners for Acne Marks 2026",
+      "title_ko": "한국 만델릭애씨드 토너 추천 2026",
+      "affiliate_categories": [
+        "토너",
+        "패드",
+        "세럼"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-29T02:36:00.7007+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-167",
+      "priority": 5,
+      "group_slug": "ingredients",
+      "intent": "commercial",
+      "title_en": "Best Korean Adenosine Eye Creams and Moisturizers 2026",
+      "title_ko": "한국 아데노신 아이크림과 보습제 추천 2026",
+      "affiliate_categories": [
+        "아이크림",
+        "크림",
+        "세럼"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-29T02:36:00.86695+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-168",
+      "priority": 5,
+      "group_slug": "ingredients",
+      "intent": "commercial",
+      "title_en": "Best Korean Copper Peptide Serums 2026",
+      "title_ko": "한국 구리펩타이드 세럼 추천 2026",
+      "affiliate_categories": [
+        "세럼",
+        "앰플"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-29T02:36:01.03823+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-169",
+      "priority": 5,
+      "group_slug": "brand-guide",
+      "intent": "commercial",
+      "title_en": "Best Numbuzin Products to Start With 2026",
+      "title_ko": "넘버즈인 입문 제품 추천 2026",
+      "affiliate_categories": [
+        "세럼",
+        "토너",
+        "마스크팩"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-29T02:36:01.207562+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-170",
+      "priority": 5,
+      "group_slug": "brand-guide",
+      "intent": "commercial",
+      "title_en": "Best Round Lab Lines for Your Skin Type 2026",
+      "title_ko": "라운드랩 피부 타입별 라인 추천 2026",
+      "affiliate_categories": [
+        "토너",
+        "선크림",
+        "크림",
+        "클렌저"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-29T02:36:01.378988+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-171",
+      "priority": 5,
+      "group_slug": "brand-guide",
+      "intent": "commercial",
+      "title_en": "Best Pyunkang Yul Products for Sensitive Skin 2026",
+      "title_ko": "편강율 민감 피부 제품 추천 2026",
+      "affiliate_categories": [
+        "토너",
+        "크림",
+        "에센스",
+        "클렌저"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-29T02:36:01.547452+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-172",
+      "priority": 5,
+      "group_slug": "brand-guide",
+      "intent": "commercial",
+      "title_en": "Best NACIFIC Serum Line to Start With 2026",
+      "title_ko": "네시픽 세럼 라인 입문 추천 2026",
+      "affiliate_categories": [
+        "세럼",
+        "앰플",
+        "크림"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-29T02:36:01.71194+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-173",
+      "priority": 5,
+      "group_slug": "brand-guide",
+      "intent": "commercial",
+      "title_en": "Best fwee Makeup Products to Start With 2026",
+      "title_ko": "퓌 메이크업 입문 제품 추천 2026",
+      "affiliate_categories": [
+        "쿠션",
+        "블러셔",
+        "립틴트",
+        "립글로스"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-29T02:36:01.879347+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-174",
+      "priority": 5,
+      "group_slug": "scenarios",
+      "intent": "commercial",
+      "title_en": "Best K-Beauty Routine for Korean Ski Resort Dryness 2026",
+      "title_ko": "한국 스키장 건조 피부 K-뷰티 루틴 2026",
+      "affiliate_categories": [
+        "크림",
+        "선크림",
+        "립밤",
+        "클렌저"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-29T02:36:02.049467+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-175",
+      "priority": 5,
+      "group_slug": "scenarios",
+      "intent": "commercial",
+      "title_en": "Best Jeju Spring Travel Skincare Routine 2026",
+      "title_ko": "제주 봄 여행 스킨케어 루틴 추천 2026",
+      "affiliate_categories": [
+        "선크림",
+        "수분크림",
+        "미스트",
+        "클렌저"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-29T02:36:02.211524+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-176",
+      "priority": 5,
+      "group_slug": "scenarios",
+      "intent": "commercial",
+      "title_en": "Best K-Beauty Routine for Perimenopause Skin Changes 2026",
+      "title_ko": "갱년기 피부 변화를 위한 K-뷰티 루틴 2026",
+      "affiliate_categories": [
+        "크림",
+        "세럼",
+        "선크림",
+        "클렌저"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-29T02:36:02.380979+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-177",
+      "priority": 5,
+      "group_slug": "scenarios",
+      "intent": "commercial",
+      "title_en": "Best K-Beauty Routine After Swimming in Chlorine 2026",
+      "title_ko": "수영 후 염소 건조 피부 K-뷰티 루틴 2026",
+      "affiliate_categories": [
+        "클렌저",
+        "크림",
+        "바디로션",
+        "선크림"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-29T02:36:02.549776+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-178",
+      "priority": 5,
+      "group_slug": "scenarios",
+      "intent": "commercial",
+      "title_en": "Best K-Beauty Kit for Outdoor Seoul Festivals 2026",
+      "title_ko": "서울 야외 페스티벌 K-뷰티 키트 추천 2026",
+      "affiliate_categories": [
+        "선크림",
+        "쿠션",
+        "파우더",
+        "립틴트"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-29T02:36:02.713452+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-179",
+      "priority": 5,
+      "group_slug": "skin-concerns",
+      "intent": "commercial",
+      "title_en": "Best K-Beauty Routine to Pause During Perioral Dermatitis Flare 2026",
+      "title_ko": "구주위피부염 의심 시 멈출 K-뷰티 루틴 2026",
+      "affiliate_categories": [
+        "클렌저",
+        "크림",
+        "선크림"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-29T02:36:02.878201+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-180",
+      "priority": 5,
+      "group_slug": "skin-concerns",
+      "intent": "commercial",
+      "title_en": "Best K-Beauty Routine When Malassezia Folliculitis Is Suspected 2026",
+      "title_ko": "말라세지아 모낭염 의심 시 K-뷰티 루틴 2026",
+      "affiliate_categories": [
+        "클렌저",
+        "토너",
+        "젤크림",
+        "선크림"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-29T02:36:03.047833+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-181",
+      "priority": 5,
+      "group_slug": "skin-concerns",
+      "intent": "commercial",
+      "title_en": "Best K-Beauty Eye Routine for Milia-Prone Skin 2026",
+      "title_ko": "비립종 피부를 위한 K-뷰티 아이 루틴 2026",
+      "affiliate_categories": [
+        "아이크림",
+        "젤크림",
+        "선크림",
+        "클렌저"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-29T02:36:03.215686+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-182",
+      "priority": 5,
+      "group_slug": "skin-concerns",
+      "intent": "commercial",
+      "title_en": "Best K-Beauty Patch-Test Plan for Contact Dermatitis-Prone Skin 2026",
+      "title_ko": "접촉피부염 민감 피부 K-뷰티 패치 테스트 2026",
+      "affiliate_categories": [
+        "클렌저",
+        "크림",
+        "선크림",
+        "토너"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-29T02:36:03.391726+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-183",
+      "priority": 5,
+      "group_slug": "trend",
+      "intent": "comparison",
+      "title_en": "Korean PDRN vs Polynucleotide Topicals 2026",
+      "title_ko": "한국 PDRN과 폴리뉴클레오타이드 화장품 비교 2026",
+      "affiliate_categories": [
+        "세럼",
+        "앰플",
+        "크림"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-29T02:36:03.573498+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-184",
+      "priority": 5,
+      "group_slug": "trend",
+      "intent": "comparison",
+      "title_en": "Korean LED Masks vs Microcurrent and RF Devices 2026",
+      "title_ko": "한국 LED 마스크와 마이크로커런트 RF 디바이스 비교 2026",
+      "affiliate_categories": [
+        "LED마스크",
+        "페이스디바이스",
+        "젤"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-29T02:36:03.744645+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-185",
+      "priority": 5,
+      "group_slug": "trend",
+      "intent": "comparison",
+      "title_en": "Korean Ferment Essence vs Japanese Pitera-Style Essence 2026",
+      "title_ko": "한국 발효 에센스와 일본 피테라 스타일 에센스 비교 2026",
+      "affiliate_categories": [
+        "에센스",
+        "토너",
+        "세럼"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-29T02:36:03.911375+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-186",
+      "priority": 5,
+      "group_slug": "trend",
+      "intent": "comparison",
+      "title_en": "Korean PDRN Haircare vs Rosemary Scalp Care 2026",
+      "title_ko": "한국 PDRN 헤어케어와 로즈마리 두피케어 비교 2026",
+      "affiliate_categories": [
+        "두피세럼",
+        "샴푸",
+        "헤어토닉"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-29T02:36:04.076269+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-187",
+      "priority": 5,
+      "group_slug": "makeup-base",
+      "intent": "commercial",
+      "title_en": "Best Korean Blush Placement and Formula Guide 2026",
+      "title_ko": "한국 블러셔 위치와 제형 가이드 2026",
+      "affiliate_categories": [
+        "블러셔",
+        "쿠션",
+        "브러시",
+        "퍼프"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-29T02:36:04.248969+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-188",
+      "priority": 5,
+      "group_slug": "makeup-eye",
+      "intent": "commercial",
+      "title_en": "Best Korean Lash Serums for Sensitive Eyes 2026",
+      "title_ko": "민감한 눈을 위한 한국 속눈썹 세럼 추천 2026",
+      "affiliate_categories": [
+        "속눈썹세럼",
+        "아이케어",
+        "마스카라"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-29T02:36:04.430656+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-189",
+      "priority": 5,
+      "group_slug": "makeup-eye",
+      "intent": "commercial",
+      "title_en": "Best Korean Aegyo-Sal Makeup for Natural Under-Eye Highlight 2026",
+      "title_ko": "자연스러운 애교살 메이크업 추천 2026",
+      "affiliate_categories": [
+        "아이섀도",
+        "글리터",
+        "아이펜슬",
+        "컨실러"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-29T02:36:04.611737+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-190",
+      "priority": 5,
+      "group_slug": "scenarios",
+      "intent": "commercial",
+      "title_en": "K-Beauty in Singapore 2026: Best Authentic Buying Routes",
+      "title_ko": "싱가포르 K-뷰티 정품 구매 가이드 2026",
+      "affiliate_categories": [
+        "선크림",
+        "세럼",
+        "토너",
+        "쿠션"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-29T02:36:04.777089+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-191",
+      "priority": 5,
+      "group_slug": "scenarios",
+      "intent": "commercial",
+      "title_en": "K-Beauty in Dubai 2026: Best Authentic Buying Routes",
+      "title_ko": "두바이 K-뷰티 정품 구매 가이드 2026",
+      "affiliate_categories": [
+        "선크림",
+        "수분크림",
+        "세럼",
+        "미스트"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-29T02:36:04.95143+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-192",
+      "priority": 5,
+      "group_slug": "scenarios",
+      "intent": "comparison",
+      "title_en": "K-Beauty in Europe 2026: Direct Korea vs Local Retailers",
+      "title_ko": "유럽 K-뷰티 직구와 현지 리테일러 비교 2026",
+      "affiliate_categories": [
+        "세럼",
+        "선크림",
+        "크림",
+        "클렌저"
+      ],
+      "status": "pending",
+      "created_at": "2026-05-29T02:36:05.127152+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-193",
+      "priority": 5,
+      "group_slug": "essence",
+      "intent": "commercial",
+      "title_en": "Best Korean Milky Essences for Barrier Comfort 2026",
+      "title_ko": "피부 장벽을 위한 한국 밀키 에센스 추천 2026",
+      "affiliate_categories": [
+        "에센스",
+        "밀키 에센스",
+        "토너"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-02T05:58:56.322511+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-194",
+      "priority": 5,
+      "group_slug": "essence",
+      "intent": "commercial",
+      "title_en": "Best Korean First Treatment Essences for Beginners 2026",
+      "title_ko": "입문자를 위한 한국 퍼스트 트리트먼트 에센스 추천 2026",
+      "affiliate_categories": [
+        "에센스",
+        "퍼스트 에센스"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-02T05:58:56.506555+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-195",
+      "priority": 5,
+      "group_slug": "essence",
+      "intent": "commercial",
+      "title_en": "Best Korean Water-Gel Essences for Humid Weather 2026",
+      "title_ko": "습한 날씨를 위한 한국 워터젤 에센스 추천 2026",
+      "affiliate_categories": [
+        "워터젤 에센스",
+        "수분 에센스"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-02T05:58:56.682741+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-196",
+      "priority": 5,
+      "group_slug": "essence",
+      "intent": "commercial",
+      "title_en": "Best Korean Rice Ferment Essences for Dull Skin 2026",
+      "title_ko": "칙칙한 피부를 위한 한국 쌀 발효 에센스 추천 2026",
+      "affiliate_categories": [
+        "쌀 에센스",
+        "발효 에센스"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-02T05:58:56.85902+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-197",
+      "priority": 5,
+      "group_slug": "essence",
+      "intent": "comparison",
+      "title_en": "Korean Essence vs Ampoule vs Serum: Which Step Should You Buy First?",
+      "title_ko": "한국 에센스 vs 앰플 vs 세럼: 무엇을 먼저 사야 할까?",
+      "affiliate_categories": [
+        "에센스",
+        "앰플",
+        "세럼"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-02T05:58:57.029734+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-198",
+      "priority": 5,
+      "group_slug": "skincare-routines",
+      "intent": "commercial",
+      "title_en": "Best 3-Step K-Beauty Routine for Over-Exfoliated Skin 2026",
+      "title_ko": "과도한 각질 제거 후 피부를 위한 3단계 K-뷰티 루틴 2026",
+      "affiliate_categories": [
+        "토너",
+        "크림",
+        "선크림"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-02T05:58:57.202412+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-199",
+      "priority": 5,
+      "group_slug": "skincare-routines",
+      "intent": "commercial",
+      "title_en": "Best Morning K-Beauty Routine Under Makeup 2026",
+      "title_ko": "메이크업 전 아침 K-뷰티 루틴 추천 2026",
+      "affiliate_categories": [
+        "토너",
+        "세럼",
+        "선크림",
+        "쿠션"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-02T05:58:57.382397+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-200",
+      "priority": 5,
+      "group_slug": "skincare-routines",
+      "intent": "commercial",
+      "title_en": "Best K-Beauty Routine for Blue-Light Screen Days 2026",
+      "title_ko": "블루라이트 스크린 데이를 위한 K-뷰티 루틴 2026",
+      "affiliate_categories": [
+        "선크림",
+        "수분 세럼",
+        "크림"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-02T05:58:57.557656+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-201",
+      "priority": 5,
+      "group_slug": "skincare-routines",
+      "intent": "commercial",
+      "title_en": "Best K-Beauty Routine for Barrier Cycling 2026",
+      "title_ko": "피부 장벽 사이클링을 위한 K-뷰티 루틴 2026",
+      "affiliate_categories": [
+        "토너",
+        "에센스",
+        "크림"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-02T05:58:57.735698+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-202",
+      "priority": 5,
+      "group_slug": "makeup-lip",
+      "intent": "commercial",
+      "title_en": "Best Korean Water Blur Lip Tints 2026",
+      "title_ko": "한국 워터 블러 립틴트 추천 2026",
+      "affiliate_categories": [
+        "립틴트",
+        "블러 틴트"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-02T05:58:57.914863+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-203",
+      "priority": 5,
+      "group_slug": "makeup-lip",
+      "intent": "commercial",
+      "title_en": "Best Korean Lip Plumpers for Sensitive Lips 2026",
+      "title_ko": "민감한 입술을 위한 한국 립 플럼퍼 추천 2026",
+      "affiliate_categories": [
+        "립글로스",
+        "립 플럼퍼"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-02T05:58:58.089488+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-204",
+      "priority": 5,
+      "group_slug": "makeup-lip",
+      "intent": "comparison",
+      "title_en": "Best Korean Lip Sleeping Masks vs Lip Oils 2026",
+      "title_ko": "한국 립 슬리핑 마스크 vs 립오일 추천 2026",
+      "affiliate_categories": [
+        "립마스크",
+        "립오일",
+        "립밤"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-02T05:58:58.26636+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-205",
+      "priority": 5,
+      "group_slug": "makeup-lip",
+      "intent": "commercial",
+      "title_en": "Best Korean Transfer-Resistant Lip Tints for Mask Days 2026",
+      "title_ko": "마스크 착용 날을 위한 한국 묻어남 적은 립틴트 추천 2026",
+      "affiliate_categories": [
+        "립틴트",
+        "롱웨어 틴트"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-02T05:58:58.441673+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-206",
+      "priority": 5,
+      "group_slug": "makeup-lip",
+      "intent": "commercial",
+      "title_en": "Best Korean MLBB Lip Colors for Warm and Cool Undertones 2026",
+      "title_ko": "웜톤과 쿨톤을 위한 한국 MLBB 립컬러 추천 2026",
+      "affiliate_categories": [
+        "립틴트",
+        "립밤",
+        "MLBB"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-02T05:58:58.616094+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-207",
+      "priority": 5,
+      "group_slug": "event",
+      "intent": "commercial",
+      "title_en": "Best K-Beauty Kit for Seoul Wedding Guests 2026",
+      "title_ko": "서울 결혼식 하객을 위한 K-뷰티 키트 추천 2026",
+      "affiliate_categories": [
+        "쿠션",
+        "립틴트",
+        "마스카라"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-02T05:58:58.786643+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-208",
+      "priority": 5,
+      "group_slug": "event",
+      "intent": "commercial",
+      "title_en": "Best K-Beauty Routine for K-Pop Concert Days 2026",
+      "title_ko": "K-팝 콘서트 데이를 위한 K-뷰티 루틴 추천 2026",
+      "affiliate_categories": [
+        "선크림",
+        "마스카라",
+        "립틴트",
+        "클렌징"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-02T05:58:58.963711+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-209",
+      "priority": 5,
+      "group_slug": "event",
+      "intent": "commercial",
+      "title_en": "Best K-Beauty Kit for Seoul Cherry Blossom Photos 2026",
+      "title_ko": "서울 벚꽃 사진을 위한 K-뷰티 키트 추천 2026",
+      "affiliate_categories": [
+        "선크림",
+        "쿠션",
+        "립틴트"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-02T05:58:59.145199+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-210",
+      "priority": 5,
+      "group_slug": "cleansing",
+      "intent": "commercial",
+      "title_en": "Best Korean Milk Cleansers for Dry Sensitive Skin 2026",
+      "title_ko": "건성 민감 피부를 위한 한국 밀크 클렌저 추천 2026",
+      "affiliate_categories": [
+        "밀크 클렌저",
+        "클렌저"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-02T05:58:59.319471+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-211",
+      "priority": 5,
+      "group_slug": "cleansing",
+      "intent": "commercial",
+      "title_en": "Best Korean Cleansing Sticks and Balm Sticks for Travel 2026",
+      "title_ko": "여행용 한국 클렌징 스틱과 밤 스틱 추천 2026",
+      "affiliate_categories": [
+        "클렌징밤",
+        "클렌징스틱"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-02T05:58:59.494701+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-212",
+      "priority": 5,
+      "group_slug": "cleansing",
+      "intent": "commercial",
+      "title_en": "Best Korean Enzyme Powder Cleansers 2026",
+      "title_ko": "한국 효소 파우더 클렌저 추천 2026",
+      "affiliate_categories": [
+        "효소 파우더",
+        "파우더 클렌저"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-02T05:58:59.675231+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-213",
+      "priority": 5,
+      "group_slug": "cleansing",
+      "intent": "comparison",
+      "title_en": "Korean Oil Cleanser vs Micellar Water: Which First Cleanse Should You Use?",
+      "title_ko": "한국 오일 클렌저 vs 미셀라 워터: 첫 클렌징은 무엇을 써야 할까?",
+      "affiliate_categories": [
+        "클렌징오일",
+        "미셀라워터",
+        "클렌징밤"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-02T05:58:59.845145+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-214",
+      "priority": 5,
+      "group_slug": "makeup-eye",
+      "intent": "commercial",
+      "title_en": "Best Korean Tubing Mascaras for Straight Lashes 2026",
+      "title_ko": "직모 속눈썹을 위한 한국 튜빙 마스카라 추천 2026",
+      "affiliate_categories": [
+        "마스카라",
+        "아이 메이크업"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-02T05:59:00.018203+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-215",
+      "priority": 5,
+      "group_slug": "makeup-eye",
+      "intent": "commercial",
+      "title_en": "Best Korean Brow Mascaras for Soft Straight Brows 2026",
+      "title_ko": "소프트 일자 눈썹을 위한 한국 브로우 마스카라 추천 2026",
+      "affiliate_categories": [
+        "브로우 마스카라",
+        "아이브로우"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-02T05:59:00.186726+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-216",
+      "priority": 5,
+      "group_slug": "makeup-eye",
+      "intent": "commercial",
+      "title_en": "Best Korean Glitter Eye Toppers for Tear-Safe Sparkle 2026",
+      "title_ko": "눈물 번짐을 고려한 한국 글리터 아이 토퍼 추천 2026",
+      "affiliate_categories": [
+        "글리터",
+        "아이섀도우"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-02T05:59:00.362081+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-217",
+      "priority": 5,
+      "group_slug": "mask",
+      "intent": "commercial",
+      "title_en": "Best Korean Collagen Jelly Masks 2026",
+      "title_ko": "한국 콜라겐 젤리 마스크 추천 2026",
+      "affiliate_categories": [
+        "젤리 마스크",
+        "콜라겐 마스크"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-02T05:59:00.534256+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-218",
+      "priority": 5,
+      "group_slug": "mask",
+      "intent": "commercial",
+      "title_en": "Best Korean Modeling Rubber Masks for At-Home Spa 2026",
+      "title_ko": "홈스파용 한국 모델링 러버 마스크 추천 2026",
+      "affiliate_categories": [
+        "모델링팩",
+        "러버 마스크"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-02T05:59:00.70698+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-219",
+      "priority": 5,
+      "group_slug": "mask",
+      "intent": "commercial",
+      "title_en": "Best Korean Calming Sheet Masks After Sun or Wind 2026",
+      "title_ko": "햇빛과 바람 후 진정용 한국 시트마스크 추천 2026",
+      "affiliate_categories": [
+        "시트마스크",
+        "진정 마스크"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-02T05:59:00.881752+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-220",
+      "priority": 5,
+      "group_slug": "trend",
+      "intent": "comparison",
+      "title_en": "Korean Reedle Shot vs Spicules: Which Micro-Needle Skincare Trend Is Safer?",
+      "title_ko": "한국 리들샷 vs 스피큘: 미세침 스킨케어 트렌드는 더 안전할까?",
+      "affiliate_categories": [
+        "리들샷",
+        "스피큘 세럼"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-02T05:59:01.081144+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-221",
+      "priority": 5,
+      "group_slug": "ingredients",
+      "intent": "commercial",
+      "title_en": "Best Korean Salmon DNA and PDRN Creams 2026",
+      "title_ko": "한국 연어 DNA와 PDRN 크림 추천 2026",
+      "affiliate_categories": [
+        "PDRN 크림",
+        "재생 크림"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-02T05:59:01.256779+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-222",
+      "priority": 5,
+      "group_slug": "brand-guide",
+      "intent": "commercial",
+      "title_en": "Best Korean Vegan Barrier Brands to Watch 2026",
+      "title_ko": "주목할 한국 비건 장벽 케어 브랜드 추천 2026",
+      "affiliate_categories": [
+        "비건 스킨케어",
+        "장벽 크림"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-02T05:59:01.435671+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-223",
+      "priority": 5,
+      "group_slug": "sunscreen",
+      "intent": "commercial",
+      "title_en": "Best Korean Sunscreens for Reapplying Over Makeup in Summer 2026",
+      "title_ko": "2026 여름 메이크업 위에 덧바르기 좋은 한국 선크림 추천",
+      "affiliate_categories": [
+        "선크림",
+        "선스틱",
+        "쿠션"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T05:36:21.759551+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-224",
+      "priority": 5,
+      "group_slug": "sunscreen",
+      "intent": "commercial",
+      "title_en": "Best Korean Indoor SPF for Window-Light Workdays 2026",
+      "title_ko": "2026 창가 근무일을 위한 한국 실내 SPF 추천",
+      "affiliate_categories": [
+        "선크림",
+        "데일리 SPF"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T05:36:21.974834+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-225",
+      "priority": 5,
+      "group_slug": "sunscreen",
+      "intent": "commercial",
+      "title_en": "Best Korean Sunscreens for Cloudy Summer Days 2026",
+      "title_ko": "2026 흐린 여름날을 위한 한국 선크림 추천",
+      "affiliate_categories": [
+        "선크림",
+        "수분 선크림"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T05:36:22.157992+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-226",
+      "priority": 5,
+      "group_slug": "sunscreen",
+      "intent": "commercial",
+      "title_en": "Best Korean Body Sunscreens for Hot Humid Weather 2026",
+      "title_ko": "2026 덥고 습한 날씨를 위한 한국 바디 선크림 추천",
+      "affiliate_categories": [
+        "바디 선크림",
+        "선로션"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T05:36:22.330904+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-227",
+      "priority": 5,
+      "group_slug": "sunscreen",
+      "intent": "commercial",
+      "title_en": "Best Korean Water-Resistant Sunscreens for Beach Days 2026",
+      "title_ko": "2026 해변 데이를 위한 한국 워터레지스턴트 선크림 추천",
+      "affiliate_categories": [
+        "워터프루프 선크림",
+        "비치 선크림"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T05:36:22.499288+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-228",
+      "priority": 5,
+      "group_slug": "sunscreen",
+      "intent": "commercial",
+      "title_en": "Best Korean Sunscreen Sticks for Commuter Reapplication 2026",
+      "title_ko": "2026 출퇴근 덧바르기용 한국 선스틱 추천",
+      "affiliate_categories": [
+        "선스틱",
+        "선밤"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T05:36:22.66315+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-229",
+      "priority": 5,
+      "group_slug": "sunscreen",
+      "intent": "comparison",
+      "title_en": "Korean Sunscreen Under Makeup: Best No-Pill Layering Routine 2026",
+      "title_ko": "2026 메이크업 전 밀림 적은 한국 선크림 레이어링 루틴",
+      "affiliate_categories": [
+        "선크림",
+        "프라이머",
+        "쿠션"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T05:36:22.839319+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-230",
+      "priority": 5,
+      "group_slug": "makeup-base",
+      "intent": "commercial",
+      "title_en": "Best Korean Long-Lasting Cushions for Summer Humidity 2026",
+      "title_ko": "2026 여름 습도에 강한 한국 롱래스팅 쿠션 추천",
+      "affiliate_categories": [
+        "쿠션",
+        "파운데이션"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T05:36:23.210039+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-231",
+      "priority": 5,
+      "group_slug": "makeup-base",
+      "intent": "commercial",
+      "title_en": "Best Korean Oil-Control Primers for T-Zone Shine 2026",
+      "title_ko": "2026 T존 유분을 위한 한국 오일컨트롤 프라이머 추천",
+      "affiliate_categories": [
+        "프라이머",
+        "파우더"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T05:36:23.423363+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-232",
+      "priority": 5,
+      "group_slug": "makeup-base",
+      "intent": "commercial",
+      "title_en": "Best Korean Sweat-Resistant Base Makeup for Outdoor Events 2026",
+      "title_ko": "2026 야외 행사에 강한 한국 베이스 메이크업 추천",
+      "affiliate_categories": [
+        "쿠션",
+        "파우더",
+        "프라이머"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T05:36:23.589582+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-233",
+      "priority": 5,
+      "group_slug": "makeup-base",
+      "intent": "commercial",
+      "title_en": "Best Korean Non-Comedogenic Cushion Strategy for Acne-Prone Summer Skin 2026",
+      "title_ko": "2026 여드름성 여름 피부를 위한 한국 논코메도제닉 쿠션 전략",
+      "affiliate_categories": [
+        "쿠션",
+        "여드름 피부 베이스"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T05:36:23.774551+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-234",
+      "priority": 5,
+      "group_slug": "makeup-base",
+      "intent": "commercial",
+      "title_en": "Best Korean Blurring Powders for Soft-Focus Summer Skin 2026",
+      "title_ko": "2026 소프트포커스 여름 피부를 위한 한국 블러링 파우더 추천",
+      "affiliate_categories": [
+        "파우더",
+        "팩트"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T05:36:23.935793+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-235",
+      "priority": 5,
+      "group_slug": "makeup-base",
+      "intent": "commercial",
+      "title_en": "Best Korean Tone-Up Sunscreen Bases for No-Foundation Summer Days 2026",
+      "title_ko": "2026 노파데 여름 데이를 위한 한국 톤업 선베이스 추천",
+      "affiliate_categories": [
+        "톤업 선크림",
+        "선베이스"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T05:36:24.121654+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-236",
+      "priority": 5,
+      "group_slug": "skin-concerns",
+      "intent": "commercial",
+      "title_en": "Best Korean Cooling Care for Heat-Flushed Skin 2026",
+      "title_ko": "2026 열감 오른 피부를 위한 한국 쿨링 케어 추천",
+      "affiliate_categories": [
+        "진정 토너",
+        "쿨링 세럼"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T05:36:24.283268+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-237",
+      "priority": 5,
+      "group_slug": "skin-concerns",
+      "intent": "commercial",
+      "title_en": "Best Korean After-Sun Soothing Routine for Face 2026",
+      "title_ko": "2026 얼굴 애프터선 진정 K-뷰티 루틴 추천",
+      "affiliate_categories": [
+        "애프터선",
+        "진정 토너",
+        "수분 세럼"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T05:36:24.45541+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-238",
+      "priority": 5,
+      "group_slug": "skin-concerns",
+      "intent": "commercial",
+      "title_en": "Best Korean Routine for Summer Sweat Rash-Prone Skin 2026",
+      "title_ko": "2026 땀띠가 잘 나는 피부를 위한 한국 여름 루틴",
+      "affiliate_categories": [
+        "진정 토너",
+        "가벼운 크림"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T05:36:24.624631+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-239",
+      "priority": 5,
+      "group_slug": "skin-concerns",
+      "intent": "commercial",
+      "title_en": "Best Korean Pore-Care Routine for Hot Humid Weather 2026",
+      "title_ko": "2026 덥고 습한 날씨를 위한 한국 모공 케어 루틴",
+      "affiliate_categories": [
+        "모공 케어",
+        "토너",
+        "BHA"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T05:36:24.792284+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-240",
+      "priority": 5,
+      "group_slug": "skin-concerns",
+      "intent": "commercial",
+      "title_en": "Best Korean Sebum-Control Routine for Oily Summer Skin 2026",
+      "title_ko": "2026 지성 여름 피부를 위한 한국 피지 컨트롤 루틴",
+      "affiliate_categories": [
+        "피지 케어",
+        "파우더",
+        "토너"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T05:36:24.968103+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-241",
+      "priority": 5,
+      "group_slug": "skin-concerns",
+      "intent": "commercial",
+      "title_en": "Best Korean Blackhead Routine for Summer 2026",
+      "title_ko": "2026 여름 블랙헤드 관리를 위한 한국 루틴",
+      "affiliate_categories": [
+        "블랙헤드",
+        "BHA",
+        "클렌징"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T05:36:25.129002+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-242",
+      "priority": 5,
+      "group_slug": "skin-concerns",
+      "intent": "commercial",
+      "title_en": "Best Korean Scalp-Hairline Breakout Care After Sunscreen 2026",
+      "title_ko": "2026 선크림 후 헤어라인 트러블 관리를 위한 한국 루틴",
+      "affiliate_categories": [
+        "클렌저",
+        "헤어라인 트러블",
+        "토너"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T05:36:25.297656+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-243",
+      "priority": 5,
+      "group_slug": "scenarios",
+      "intent": "commercial",
+      "title_en": "Best Minimal K-Beauty Vacation Routine for Carry-On Bags 2026",
+      "title_ko": "2026 기내용 짐을 위한 미니멀 K-뷰티 휴가 루틴",
+      "affiliate_categories": [
+        "여행용 스킨케어",
+        "선크림",
+        "토너"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T05:36:25.471385+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-244",
+      "priority": 5,
+      "group_slug": "scenarios",
+      "intent": "commercial",
+      "title_en": "Best Korean Beach-Day Skincare Kit for Saltwater and Sun 2026",
+      "title_ko": "2026 바닷물과 햇빛을 위한 한국 비치 데이 스킨케어 키트",
+      "affiliate_categories": [
+        "비치 키트",
+        "선크림",
+        "진정 토너"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T05:36:25.650407+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-245",
+      "priority": 5,
+      "group_slug": "scenarios",
+      "intent": "commercial",
+      "title_en": "Best Korean Festival Skincare and Base Routine for Summer 2026",
+      "title_ko": "2026 여름 페스티벌을 위한 한국 스킨케어와 베이스 루틴",
+      "affiliate_categories": [
+        "페스티벌 메이크업",
+        "선크림",
+        "쿠션"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T05:36:25.808894+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-246",
+      "priority": 5,
+      "group_slug": "toner",
+      "intent": "commercial",
+      "title_en": "Best Korean Cooling Toners for Humid Summer Nights 2026",
+      "title_ko": "2026 습한 여름밤을 위한 한국 쿨링 토너 추천",
+      "affiliate_categories": [
+        "쿨링 토너",
+        "진정 토너"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T05:36:25.979016+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-247",
+      "priority": 5,
+      "group_slug": "essence",
+      "intent": "commercial",
+      "title_en": "Best Korean Lightweight Essences for Heatwave Hydration 2026",
+      "title_ko": "2026 폭염 수분 케어를 위한 한국 라이트 에센스 추천",
+      "affiliate_categories": [
+        "에센스",
+        "수분 세럼"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T05:36:26.145914+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-248",
+      "priority": 5,
+      "group_slug": "event",
+      "intent": "commercial",
+      "title_en": "Best K-Beauty Routine for Job Interviews 2026",
+      "title_ko": "2026 면접을 위한 K-뷰티 루틴 추천",
+      "affiliate_categories": [
+        "쿠션",
+        "립틴트",
+        "토너"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T06:42:55.72727+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-249",
+      "priority": 5,
+      "group_slug": "event",
+      "intent": "commercial",
+      "title_en": "Best K-Beauty Kit for Graduation Photos 2026",
+      "title_ko": "2026 졸업 사진을 위한 K-뷰티 키트 추천",
+      "affiliate_categories": [
+        "쿠션",
+        "립틴트",
+        "파우더"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T06:42:55.893021+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-250",
+      "priority": 5,
+      "group_slug": "event",
+      "intent": "commercial",
+      "title_en": "Best K-Beauty Routine for Chuseok Family Gatherings 2026",
+      "title_ko": "2026 추석 가족 모임을 위한 K-뷰티 루틴 추천",
+      "affiliate_categories": [
+        "쿠션",
+        "토너",
+        "립틴트"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T06:42:56.051725+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-251",
+      "priority": 5,
+      "group_slug": "event",
+      "intent": "commercial",
+      "title_en": "Best K-Beauty Look for Holiday Office Parties 2026",
+      "title_ko": "2026 홀리데이 오피스 파티를 위한 K-뷰티 룩 추천",
+      "affiliate_categories": [
+        "쿠션",
+        "립틴트",
+        "파우더"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T06:42:56.211435+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-252",
+      "priority": 5,
+      "group_slug": "event",
+      "intent": "commercial",
+      "title_en": "Best K-Beauty Routine for First Dates 2026",
+      "title_ko": "2026 첫 데이트를 위한 K-뷰티 루틴 추천",
+      "affiliate_categories": [
+        "토너",
+        "쿠션",
+        "립틴트"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T06:42:56.371532+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-253",
+      "priority": 5,
+      "group_slug": "event",
+      "intent": "commercial",
+      "title_en": "Best K-Beauty Kit for Birthday Photos 2026",
+      "title_ko": "2026 생일 사진을 위한 K-뷰티 키트 추천",
+      "affiliate_categories": [
+        "쿠션",
+        "립틴트",
+        "토너"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T06:42:56.530885+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-254",
+      "priority": 5,
+      "group_slug": "skincare-routines",
+      "intent": "commercial",
+      "title_en": "Best Korean Morning Skincare Routine for Busy Workdays 2026",
+      "title_ko": "2026 바쁜 출근일을 위한 한국 아침 스킨케어 루틴",
+      "affiliate_categories": [
+        "클렌저",
+        "토너",
+        "선크림"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T06:42:56.699664+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-255",
+      "priority": 5,
+      "group_slug": "skincare-routines",
+      "intent": "commercial",
+      "title_en": "Best Korean Evening Skincare Routine for Makeup Removal and Barrier Comfort 2026",
+      "title_ko": "2026 메이크업 제거와 장벽 편안을 위한 한국 저녁 루틴",
+      "affiliate_categories": [
+        "클렌저",
+        "에센스",
+        "크림"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T06:42:56.857568+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-256",
+      "priority": 5,
+      "group_slug": "skincare-routines",
+      "intent": "comparison",
+      "title_en": "Korean Skincare Layering Order 2026: Toner, Essence, Serum, Cream",
+      "title_ko": "2026 한국 스킨케어 레이어링 순서: 토너, 에센스, 세럼, 크림",
+      "affiliate_categories": [
+        "토너",
+        "에센스",
+        "세럼",
+        "크림"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T06:42:57.015365+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-257",
+      "priority": 5,
+      "group_slug": "skincare-routines",
+      "intent": "commercial",
+      "title_en": "Best Minimal 4-Step K-Beauty Routine for Adults 2026",
+      "title_ko": "2026 성인을 위한 미니멀 4단계 K-뷰티 루틴",
+      "affiliate_categories": [
+        "클렌저",
+        "토너",
+        "크림",
+        "선크림"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T06:42:57.180292+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-258",
+      "priority": 5,
+      "group_slug": "skincare-routines",
+      "intent": "commercial",
+      "title_en": "Best K-Beauty Routine for Seasonal Transition Skin 2026",
+      "title_ko": "2026 환절기 피부를 위한 K-뷰티 루틴 추천",
+      "affiliate_categories": [
+        "토너",
+        "세럼",
+        "크림"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T06:42:57.336484+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-259",
+      "priority": 5,
+      "group_slug": "skincare-routines",
+      "intent": "commercial",
+      "title_en": "Best Korean Night Repair Routine Without Slugging 2026",
+      "title_ko": "2026 슬러깅 없이 하는 한국 나이트 리페어 루틴",
+      "affiliate_categories": [
+        "에센스",
+        "세럼",
+        "크림"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T06:42:57.500808+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-260",
+      "priority": 5,
+      "group_slug": "makeup-base",
+      "intent": "comparison",
+      "title_en": "Korean Foundation vs Cushion: Which Base Should You Buy in 2026?",
+      "title_ko": "2026 한국 파운데이션 vs 쿠션: 어떤 베이스를 사야 할까?",
+      "affiliate_categories": [
+        "쿠션",
+        "파운데이션"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T06:42:57.658947+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-261",
+      "priority": 5,
+      "group_slug": "makeup-base",
+      "intent": "commercial",
+      "title_en": "Best Korean Concealer Strategy for Dark Circles and Spots 2026",
+      "title_ko": "2026 다크서클과 잡티를 위한 한국 컨실러 전략",
+      "affiliate_categories": [
+        "컨실러",
+        "쿠션"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T06:42:57.817776+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-262",
+      "priority": 5,
+      "group_slug": "makeup-base",
+      "intent": "commercial",
+      "title_en": "Best Korean Setting Powders and Fixing Sprays 2026",
+      "title_ko": "2026 한국 세팅 파우더와 픽싱 스프레이 추천",
+      "affiliate_categories": [
+        "파우더",
+        "픽서",
+        "세팅 스프레이"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T06:42:57.973676+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-263",
+      "priority": 5,
+      "group_slug": "makeup-base",
+      "intent": "commercial",
+      "title_en": "Best Korean Base Makeup by Coverage Level 2026",
+      "title_ko": "2026 커버력별 한국 베이스 메이크업 추천",
+      "affiliate_categories": [
+        "쿠션",
+        "파운데이션",
+        "파우더"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T06:42:58.131831+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-264",
+      "priority": 5,
+      "group_slug": "makeup-base",
+      "intent": "commercial",
+      "title_en": "Best Korean Base Makeup by Skin Type 2026",
+      "title_ko": "2026 피부 타입별 한국 베이스 메이크업 추천",
+      "affiliate_categories": [
+        "쿠션",
+        "파우더",
+        "프라이머"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T06:42:58.292719+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-265",
+      "priority": 5,
+      "group_slug": "essence",
+      "intent": "informational",
+      "title_en": "Korean First Essence Role: When to Use It and When to Skip 2026",
+      "title_ko": "2026 한국 퍼스트 에센스 역할: 언제 쓰고 언제 건너뛸까",
+      "affiliate_categories": [
+        "퍼스트 에센스",
+        "에센스"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T06:42:58.452309+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-266",
+      "priority": 5,
+      "group_slug": "essence",
+      "intent": "commercial",
+      "title_en": "Best Korean Fermented Essences for Barrier and Glow 2026",
+      "title_ko": "2026 장벽과 윤기를 위한 한국 발효 에센스 추천",
+      "affiliate_categories": [
+        "발효 에센스",
+        "에센스"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T06:42:58.611995+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-267",
+      "priority": 5,
+      "group_slug": "essence",
+      "intent": "commercial",
+      "title_en": "Best Korean Anti-Aging Essences for Fine-Looking Lines 2026",
+      "title_ko": "2026 잔주름이 신경 쓰이는 피부를 위한 한국 안티에이징 에센스 추천",
+      "affiliate_categories": [
+        "안티에이징 에센스",
+        "에센스"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T06:42:58.779914+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-268",
+      "priority": 5,
+      "group_slug": "essence",
+      "intent": "comparison",
+      "title_en": "Korean Essence Pads vs Liquid Essences: Which Format Fits Your Routine 2026?",
+      "title_ko": "2026 한국 에센스 패드 vs 리퀴드 에센스: 어떤 포맷이 맞을까?",
+      "affiliate_categories": [
+        "에센스 패드",
+        "리퀴드 에센스"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T06:42:58.94689+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-269",
+      "priority": 5,
+      "group_slug": "intro-routine",
+      "intent": "commercial",
+      "title_en": "Best K-Beauty Starter Routine for Teens 2026",
+      "title_ko": "2026 10대를 위한 K-뷰티 입문 루틴 추천",
+      "affiliate_categories": [
+        "입문 루틴",
+        "클렌저",
+        "선크림"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T06:42:59.108258+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-270",
+      "priority": 5,
+      "group_slug": "intro-routine",
+      "intent": "commercial",
+      "title_en": "Best Budget-Conscious K-Beauty Starter Routine 2026",
+      "title_ko": "2026 예산을 의식한 K-뷰티 입문 루틴 추천",
+      "affiliate_categories": [
+        "입문 루틴",
+        "토너",
+        "크림"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T06:42:59.270753+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-271",
+      "priority": 5,
+      "group_slug": "intro-routine",
+      "intent": "informational",
+      "title_en": "K-Beauty Ingredient Starter Guide: Humectants, Ceramides, Acids 2026",
+      "title_ko": "2026 K-뷰티 성분 입문: 보습제, 세라마이드, 산 성분",
+      "affiliate_categories": [
+        "성분 가이드",
+        "입문 루틴"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T06:42:59.434513+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-272",
+      "priority": 5,
+      "group_slug": "intro-routine",
+      "intent": "informational",
+      "title_en": "How to Simplify a 10-Step K-Beauty Routine in 2026",
+      "title_ko": "2026 10단계 K-뷰티 루틴을 단순화하는 방법",
+      "affiliate_categories": [
+        "루틴 단순화",
+        "입문 루틴"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-04T06:42:59.589801+00:00",
+      "published_at": null
+    },
+    {
+      "id": "T-273",
+      "priority": 2,
+      "group_slug": "toner",
+      "intent": "commercial",
+      "title_en": "Best Korean Toner Pads for Sensitive Skin 2026",
+      "title_ko": "민감성 피부를 위한 베스트 한국 토너패드 2026",
+      "affiliate_categories": [
+        "toner-pad",
+        "sensitive-skincare"
+      ],
+      "status": "pending",
+      "created_at": "2026-06-09T02:38:08.745514+00:00",
+      "published_at": null
+    }
+  ]
+}

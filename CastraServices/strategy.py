@@ -4,6 +4,8 @@ from django.conf import settings
 from openai import OpenAI
 from tenacity import retry, stop_after_attempt, wait_exponential
 
+from Agents.vector_store import search_vectordb
+
 from .prompts import SYSTEM_PROMPT, build_strategy_prompt
 from .rag import SearchResult, search_knowledge
 from .schemas import (
@@ -84,9 +86,9 @@ def _fallback_strategy(profile: BusinessProfile) -> StrategyRecommendation:
             for index, (channel, percentage) in enumerate(zip(channels, allocations, strict=True))
         ],
         actions=[
-            "Thiết lập một nhóm quảng cáo thử nghiệm với tối thiểu hai biến thể thông điệp.",
-            "Theo dõi CTR, CPA và ROAS theo ngày trong 7 ngày đầu.",
-            "Chỉ tăng ngân sách cho biến thể đạt ngưỡng hiệu quả đã thống nhất.",
+            "Data & Tracking: Gắn Pixel + CAPI đồng bộ sự kiện chuyển đổi, đảm bảo tối thiểu ~50 chuyển đổi/tuần/nhóm để thoát Learning Phase.",
+            "Structure & Budget: Tách riêng ABO để test 2–3 biến thể Hook 3s đầu (ngân sách >= 3–5x CPA mục tiêu), sau đó gom mẫu win sang CBO/ASC+ để scale 20–30%/48h.",
+            "Audience & KPIs: Nhắm Broad/Lookalike giữ Frequency < 2.5–3.0; tối ưu phản hồi Tin nhắn 1–3 phút / Landing Page và theo dõi CTR (> 1.5%), Hook Rate (> 25%), ROAS (> 2.5).",
         ],
         confidence=70 if profile.historical_data else 55,
     )
@@ -103,6 +105,18 @@ def generate_strategy(profile: BusinessProfile) -> StrategyResponse:
         ]
     )
     context: list[SearchResult] = search_knowledge(query)
+    try:
+        for hit in search_vectordb(query, top_k=4):
+            context.append(
+                SearchResult(
+                    source=hit["source"],
+                    title=hit["title"],
+                    content=hit["content"],
+                    score=float(hit["score"]),
+                )
+            )
+    except Exception:
+        pass
     prompt = build_strategy_prompt(profile, context)
     warning: str | None = None
 

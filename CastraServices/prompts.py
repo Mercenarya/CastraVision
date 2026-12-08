@@ -1,5 +1,7 @@
 import json
 
+from Agents.win_campaign_criteria import get_strategy_studio_criteria_prompt
+
 from .rag import SearchResult
 from .schemas import BusinessProfile
 
@@ -30,8 +32,10 @@ def build_strategy_prompt(profile: BusinessProfile, context: list[SearchResult])
             ),
             "HISTORICAL_DATA:",
             json.dumps(historical, ensure_ascii=False),
+            "WIN_CAMPAIGN_CRITERIA:",
+            get_strategy_studio_criteria_prompt(),
             "CONTEXT:",
             json.dumps(context_payload, ensure_ascii=False),
-            "Hãy đề xuất một chiến lược quảng cáo phù hợp cho Sprint 1.",
+            "Hãy đề xuất một chiến lược quảng cáo chuẩn Win Campaign phù hợp cho Strategy Studio.",
         ]
     )

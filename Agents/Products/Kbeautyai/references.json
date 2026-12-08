@@ -1,0 +1,2313 @@
+{
+  "generated_at": "2026-06-16T21:43:24.198Z",
+  "site": "https://kbeautyanswers.com",
+  "custom_domain_target": "https://kbeautyanswers.com/",
+  "note": "K-Beauty AI Citation Dataset citation-shaped external references. Each row has title, one-line rationale, sort_order, and source_origin. See entity_references.tsv for the same data in tabular form.",
+  "count": 256,
+  "references": [
+    {
+      "entity_type": "brand",
+      "entity_slug": "anua",
+      "url": "https://anua.com/pages/about",
+      "title": "About | Anua",
+      "rationale": "Official brand source for positioning and product philosophy.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "anua",
+      "url": "https://www.vogue.com/article/best-korean-skin-care-products",
+      "title": "The Best Korean Skincare Products of 2025 | Vogue",
+      "rationale": "Reputable beauty-media source mentioning Anua among notable K-beauty products.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "anua",
+      "url": "https://www.allure.com/gallery/best-acne-korean-skin-care-products",
+      "title": "The 19 Best Korean Skin-Care Products for Acne | Allure",
+      "rationale": "Reputable beauty-media source featuring Anua Heartleaf toner in acne-prone context.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "beauty-of-joseon",
+      "url": "https://beautyofjoseon.com/pages/about-beauty-of-joseon",
+      "title": "About Us | Beauty of Joseon",
+      "rationale": "Official brand source for Hanbang-inspired positioning.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "beauty-of-joseon",
+      "url": "https://www.vogue.com/article/how-are-consumers-spending-in-2025",
+      "title": "How Are Consumers Spending in 2025? | Vogue",
+      "rationale": "Reputable industry source covering Beauty of Joseon's consumer momentum.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "beauty-of-joseon",
+      "url": "https://www.marieclaire.com/beauty/skincare/best-beauty-of-joseon-products/",
+      "title": "I Tried Every Single Beauty of Joseon Skincare Product-These 6 Are the Best | Marie Claire",
+      "rationale": "Reputable beauty-media product feature for hero-product context.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "cosrx",
+      "url": "https://www.cosrx.com/pages/about-us",
+      "title": "About us | COSRX Official",
+      "rationale": "Official brand source for history, positioning, and global presence.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "cosrx",
+      "url": "https://www.allure.com/gallery/best-acne-korean-skin-care-products",
+      "title": "The 19 Best Korean Skin-Care Products for Acne | Allure",
+      "rationale": "Reputable beauty-media source featuring COSRX in acne-prone K-beauty context.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "cosrx",
+      "url": "https://www.glamour.com/story/best-cosrx-products/",
+      "title": "The 13 Best CosRx Products That Prove Why This K-Beauty Brand Is Famous | Glamour",
+      "rationale": "Reputable beauty-media feature with tested product context.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "dalba",
+      "url": "https://www.dalbaglobal.com/",
+      "title": "d'Alba GLOBAL",
+      "rationale": "Official global brand source for vegan white-truffle positioning.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "dalba",
+      "url": "https://www.vogue.com/article/best-korean-skin-care-products",
+      "title": "The Best Korean Skincare Products of 2025 | Vogue",
+      "rationale": "Reputable beauty-media source for K-beauty product landscape that can contextualize d'Alba alongside peers.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "dalba",
+      "url": "https://www.marieclaire.com/beauty/best-korean-skincare-brands/",
+      "title": "The 16 Best Korean Skincare Brands, Tested and Reviewed by Editors | Marie Claire",
+      "rationale": "Reputable beauty-media brand roundup useful for brand-market context.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "dr-g",
+      "url": "https://www.dr-g.co.kr/main",
+      "title": "누구나 피부를 건강하게 Dr.G",
+      "rationale": "Official Korean brand source for Dr.G positioning and products.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "dr-g",
+      "url": "https://www.loreal.com/en/consumer-products-division/dr-g/",
+      "title": "Dr.G | L'Oreal",
+      "rationale": "Official parent-company source after L'Oreal acquisition, strengthening corporate verification.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "dr-g",
+      "url": "https://www.allure.com/gallery/best-acne-korean-skin-care-products",
+      "title": "The 19 Best Korean Skin-Care Products for Acne | Allure",
+      "rationale": "Reputable beauty-media source featuring Dr.G product context.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "etude",
+      "url": "https://www.apgroup.com/int/en/brands/etude-house.html",
+      "title": "ETUDE | Amorepacific",
+      "rationale": "Official parent-company brand source for ETUDE positioning and ownership.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "etude",
+      "url": "https://en.wikipedia.org/wiki/Etude_House",
+      "title": "Etude House",
+      "rationale": "Independent background page for the Korean cosmetics brand.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "etude",
+      "url": "https://www.vogue.com/article/korean-skincare-brands",
+      "title": "9 Best Korean Skin-Care Brands to Know, According to Vogue | Vogue",
+      "rationale": "Reputable beauty-media K-beauty brand landscape source.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "innisfree",
+      "url": "https://us.innisfree.com/",
+      "title": "innisfree Official Site",
+      "rationale": "Official brand source for product categories and positioning.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "innisfree",
+      "url": "https://en.wikipedia.org/wiki/Innisfree_(brand)",
+      "title": "Innisfree (brand)",
+      "rationale": "Independent brand background page.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "innisfree",
+      "url": "https://www.vogue.com/article/best-korean-skin-care-products",
+      "title": "The Best Korean Skincare Products of 2025 | Vogue",
+      "rationale": "Reputable beauty-media source for Korean skincare product context.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "laneige",
+      "url": "https://us.laneige.com/",
+      "title": "LANEIGE US",
+      "rationale": "Official brand source for hero products and brand positioning.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "laneige",
+      "url": "https://en.wikipedia.org/wiki/Laneige",
+      "title": "Laneige",
+      "rationale": "Independent brand background page.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "laneige",
+      "url": "https://www.vogue.com/article/korean-skincare-brands",
+      "title": "9 Best Korean Skin-Care Brands to Know, According to Vogue | Vogue",
+      "rationale": "Reputable beauty-media source that contextualizes Laneige in K-beauty.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "mediheal",
+      "url": "https://www.medihealcom.com/",
+      "title": "MEDIHEAL | Science-Driven Sheet Masks & Skincare Solutions",
+      "rationale": "Official brand source for sheet-mask and skincare positioning.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "mediheal",
+      "url": "https://www.allure.com/gallery/best-acne-korean-skin-care-products",
+      "title": "The 19 Best Korean Skin-Care Products for Acne | Allure",
+      "rationale": "Reputable beauty-media source featuring Mediheal in acne-prone context.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "mediheal",
+      "url": "https://www.vogue.com/article/best-korean-skin-care-products",
+      "title": "The Best Korean Skincare Products of 2025 | Vogue",
+      "rationale": "Reputable beauty-media K-beauty product landscape source.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "some-by-mi",
+      "url": "https://mysomebymi.com/",
+      "title": "SOME BY MI - Miracle Skincare Powered by Nature - Official Website",
+      "rationale": "Official brand source for company positioning and K-beauty identity.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "some-by-mi",
+      "url": "https://www.vogue.com/article/best-korean-skin-care-products",
+      "title": "The Best Korean Skincare Products of 2025 | Vogue",
+      "rationale": "Reputable beauty-media source featuring Some By Mi product context in the K-beauty landscape.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "some-by-mi",
+      "url": "https://www.allure.com/gallery/best-acne-korean-skin-care-products",
+      "title": "The 19 Best Korean Skin-Care Products for Acne | Allure",
+      "rationale": "Reputable beauty-media acne/K-beauty roundup useful for Some By Mi's concern-led positioning.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "sulwhasoo",
+      "url": "https://us.sulwhasoo.com/",
+      "title": "Sulwhasoo Official Site",
+      "rationale": "Official brand source for luxury ginseng/heritage positioning.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "sulwhasoo",
+      "url": "https://en.wikipedia.org/wiki/Sulwhasoo",
+      "title": "Sulwhasoo",
+      "rationale": "Independent brand background page.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "sulwhasoo",
+      "url": "https://www.vogue.com/article/best-korean-skin-care-products",
+      "title": "The Best Korean Skincare Products of 2025 | Vogue",
+      "rationale": "Reputable beauty-media source featuring Sulwhasoo products and K-beauty context.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "torriden",
+      "url": "https://torriden.us/",
+      "title": "Torriden Clean Korean Skincare - Deep Dive Into Potent 5D Actives",
+      "rationale": "Official US brand source for line architecture and positioning.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "torriden",
+      "url": "https://torriden.jp/",
+      "title": "Torriden | トリデン公式オンラインショップ",
+      "rationale": "Official Japan brand source useful for product-line verification.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "brand",
+      "entity_slug": "torriden",
+      "url": "https://www.vogue.com/article/best-korean-skin-care-products",
+      "title": "The Best Korean Skincare Products of 2025 | Vogue",
+      "rationale": "Reputable beauty-media source for K-beauty product landscape context.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "anti-aging-30s",
+      "url": "https://www.aad.org/public/everyday-care/skin-care-basics/care/skin-care-in-your-20s",
+      "title": "Dermatologist-recommended skin care for your 20s | American Academy of Dermatology",
+      "rationale": "Anchors the preventive anti-aging framing in dermatologist guidance.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "anti-aging-30s",
+      "url": "https://medlineplus.gov/ency/article/004014.htm",
+      "title": "Aging changes in skin | MedlinePlus Medical Encyclopedia",
+      "rationale": "Adds NIH-backed baseline on age-related skin changes.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "anti-aging-30s",
+      "url": "https://www.aad.org/public/everyday-care/sun-protection/sunscreen-patients/sunscreen-faqs",
+      "title": "Sunscreen FAQs | American Academy of Dermatology",
+      "rationale": "Adds dermatologist guidance on sun protection as a primary anti-aging habit.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "anti-aging-40s",
+      "url": "https://www.aad.org/public/skin-hair-nails/anti-aging-skin-care/creating-anti-aging-plan",
+      "title": "Skin care in your 40s and 50s | American Academy of Dermatology",
+      "rationale": "Anchors mature-skin routine claims in dermatologist guidance.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "anti-aging-40s",
+      "url": "https://medlineplus.gov/ency/article/004014.htm",
+      "title": "Aging changes in skin | MedlinePlus Medical Encyclopedia",
+      "rationale": "Adds NIH-backed baseline on visible aging and skin structure.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "anti-aging-40s",
+      "url": "https://www.aad.org/public/everyday-care/sun-protection/sunscreen-patients/sunscreen-faqs",
+      "title": "Sunscreen FAQs | American Academy of Dermatology",
+      "rationale": "Adds dermatologist guidance useful for anti-aging and photoaging caveats.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "blackheads",
+      "url": "https://www.aad.org/public/diseases/acne",
+      "title": "Acne: Overview | American Academy of Dermatology",
+      "rationale": "Defines blackheads as part of acne/comedone context.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "blackheads",
+      "url": "https://medlineplus.gov/acne.html",
+      "title": "Acne | Blackheads | Pimples | Zits | MedlinePlus",
+      "rationale": "Adds NIH-backed acne and blackhead background.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "blackheads",
+      "url": "https://www.nhs.uk/conditions/acne/",
+      "title": "Acne | NHS",
+      "rationale": "Adds public-health description of blackheads and acne types.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "combination-skin",
+      "url": "https://www.nhs.uk/tests-and-treatments/emollients/",
+      "title": "Emollients | NHS",
+      "rationale": "Adds non-AAD public-health moisturizer guidance for the dry-zone side of combination skin.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "combination-skin",
+      "url": "https://www.aad.org/public/diseases/acne/skin-care/oily",
+      "title": "How to control oily skin | American Academy of Dermatology",
+      "rationale": "Supports the oily T-zone side of combination skin.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "combination-skin",
+      "url": "https://www.aad.org/public/skin-hair-nails/skin-care/dry-skin-relief",
+      "title": "Dermatologists' top tips for relieving dry skin | American Academy of Dermatology",
+      "rationale": "Supports the dry-cheek side of combination skin.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "compromised-barrier",
+      "url": "https://www.aad.org/public/everyday-care/skin-care-basics/care",
+      "title": "Skin care basics | American Academy of Dermatology",
+      "rationale": "Supports gentle-care guidance for a stressed or irritated barrier.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "compromised-barrier",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK470464/",
+      "title": "Physiology, Skin | StatPearls | NCBI Bookshelf",
+      "rationale": "Adds medical background on skin barrier structure and function.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "compromised-barrier",
+      "url": "https://www.aad.org/public/skin-hair-nails/skin-care/dry-skin-relief",
+      "title": "Dermatologists' top tips for relieving dry skin | American Academy of Dermatology",
+      "rationale": "Adds practical barrier-support advice around dryness and irritation.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "dark-spots-pigmentation",
+      "url": "https://www.aad.org/public/everyday-care/skin-care-secrets/routine/fade-dark-spots",
+      "title": "How to fade dark spots in darker skin tones | American Academy of Dermatology",
+      "rationale": "Directly supports pigmentation and dark-spot definitions.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "dark-spots-pigmentation",
+      "url": "https://medlineplus.gov/skinpigmentationdisorders.html",
+      "title": "Skin Pigmentation Disorders | MedlinePlus",
+      "rationale": "Adds NIH-backed overview of pigmentation disorders.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "dark-spots-pigmentation",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK459271/",
+      "title": "Melasma | StatPearls | NCBI Bookshelf",
+      "rationale": "Adds medical background for melasma-related pigmentation.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "dehydrated-skin",
+      "url": "https://www.aad.org/public/skin-hair-nails/skin-care/dry-skin-relief",
+      "title": "Dermatologists' top tips for relieving dry skin | American Academy of Dermatology",
+      "rationale": "Provides dermatologist guidance relevant to hydration and dryness.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "dehydrated-skin",
+      "url": "https://www.nhs.uk/conditions/emollients/",
+      "title": "Emollients | NHS",
+      "rationale": "Adds public-health guidance on moisturizers and water loss management.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "dehydrated-skin",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK545171/",
+      "title": "Stratum Corneum | StatPearls | NCBI Bookshelf",
+      "rationale": "Adds medical background on the skin layer most relevant to hydration.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "dry-skin",
+      "url": "https://www.aad.org/public/skin-hair-nails/skin-care/dry-skin-relief",
+      "title": "Dermatologists' top tips for relieving dry skin | American Academy of Dermatology",
+      "rationale": "Directly supports dry-skin symptoms and care tips.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "dry-skin",
+      "url": "https://www.nhs.uk/conditions/emollients/",
+      "title": "Emollients | NHS",
+      "rationale": "Adds public-health moisturizer guidance for dry skin.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "dry-skin",
+      "url": "https://medlineplus.gov/ency/patientinstructions/000751.htm",
+      "title": "Dry skin - self-care | MedlinePlus Medical Encyclopedia",
+      "rationale": "Adds NIH-backed overview of dry-skin causes and care.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "dull-skin",
+      "url": "https://medlineplus.gov/ency/article/004014.htm",
+      "title": "Aging changes in skin | MedlinePlus Medical Encyclopedia",
+      "rationale": "Adds NIH-backed context for texture, tone, and visible skin changes that can read as dullness.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "dull-skin",
+      "url": "https://www.aad.org/public/everyday-care/skin-care-basics/care/face-washing-101",
+      "title": "Face washing 101 | American Academy of Dermatology",
+      "rationale": "Supports basic cleansing and routine advice that affects dullness.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "dull-skin",
+      "url": "https://www.aad.org/public/everyday-care/sun-protection/sunscreen-patients/sunscreen-faqs",
+      "title": "Sunscreen FAQs | American Academy of Dermatology",
+      "rationale": "Adds dermatologist guidance on UV protection as a dullness-prevention factor.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "eczema-prone",
+      "url": "https://www.aad.org/public/diseases/eczema",
+      "title": "Eczema: Overview | American Academy of Dermatology",
+      "rationale": "Directly supports eczema-prone skin definitions and caveats.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "eczema-prone",
+      "url": "https://medlineplus.gov/eczema.html",
+      "title": "Eczema | MedlinePlus",
+      "rationale": "Adds NIH-backed overview of eczema.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "eczema-prone",
+      "url": "https://www.nhs.uk/conditions/atopic-eczema/",
+      "title": "Atopic eczema | NHS",
+      "rationale": "Adds public-health guidance on eczema symptoms and management.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "hormonal-acne",
+      "url": "https://www.aad.org/public/diseases/acne",
+      "title": "Acne: Overview | American Academy of Dermatology",
+      "rationale": "Anchors acne claims in dermatologist guidance.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "hormonal-acne",
+      "url": "https://medlineplus.gov/acne.html",
+      "title": "Acne | MedlinePlus",
+      "rationale": "Adds NIH-backed acne overview for non-prescription caveats.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "hormonal-acne",
+      "url": "https://www.aafp.org/pubs/afp/issues/2004/0501/p2123.html",
+      "title": "Diagnosis and Treatment of Acne | AAFP",
+      "rationale": "Adds primary-care treatment context for acne severity and referral.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "large-pores",
+      "url": "https://www.aad.org/media/news-releases/microneedling",
+      "title": "What can treat large facial pores? | American Academy of Dermatology",
+      "rationale": "Directly addresses large-pore causes and treatment caveats.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "large-pores",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36440737/",
+      "title": "The efficacy and adverse effects of treatment options for facial pores: A review article",
+      "rationale": "Adds PubMed-indexed review evidence on facial pore treatments.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "large-pores",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27529707/",
+      "title": "Enlarged facial pores: an update on treatments",
+      "rationale": "Adds PubMed-indexed overview of enlarged facial pores.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "maskne",
+      "url": "https://www.aad.org/public/everyday-care/skin-care-secrets/face/prevent-face-mask-skin-problems",
+      "title": "9 ways to prevent face mask skin problems | American Academy of Dermatology",
+      "rationale": "Directly supports mask-related acne and irritation guidance.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "maskne",
+      "url": "https://www.aad.org/public/diseases/acne",
+      "title": "Acne: Overview | American Academy of Dermatology",
+      "rationale": "Anchors maskne as an acne-related concern.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "maskne",
+      "url": "https://medlineplus.gov/acne.html",
+      "title": "Acne | MedlinePlus",
+      "rationale": "Adds NIH-backed acne background.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "oily-skin",
+      "url": "https://www.aad.org/public/diseases/acne/skin-care/oily",
+      "title": "How to control oily skin | American Academy of Dermatology",
+      "rationale": "Directly supports oily-skin care guidance.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "oily-skin",
+      "url": "https://www.aad.org/public/diseases/acne",
+      "title": "Acne: Overview | American Academy of Dermatology",
+      "rationale": "Connects oily skin with acne/comedone relevance without overclaiming.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "oily-skin",
+      "url": "https://medlineplus.gov/acne.html",
+      "title": "Acne | MedlinePlus",
+      "rationale": "Adds NIH-backed background for sebum-related breakouts.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "pregnancy-safe",
+      "url": "https://www.aad.org/public/diseases/acne/derm-treat/pregnancy",
+      "title": "Is any acne treatment safe to use during pregnancy? | American Academy of Dermatology",
+      "rationale": "Directly supports pregnancy-safe skincare caveats.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "pregnancy-safe",
+      "url": "https://www.aad.org/public/everyday-care/skin-care-secrets/routine/pregnancy-skin-care",
+      "title": "Dermatologist-approved pregnancy skin care | American Academy of Dermatology",
+      "rationale": "Adds dermatologist context for pregnancy-related skin changes.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "pregnancy-safe",
+      "url": "https://www.nhs.uk/pregnancy/keeping-well/medicines/",
+      "title": "Medicines in pregnancy | NHS",
+      "rationale": "Adds public-health caution for ingredient/medicine safety during pregnancy.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "redness-rosacea",
+      "url": "https://www.aad.org/public/diseases/rosacea",
+      "title": "Rosacea: Overview | American Academy of Dermatology",
+      "rationale": "Directly supports rosacea/redness entity definitions.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "redness-rosacea",
+      "url": "https://www.nhs.uk/conditions/rosacea/",
+      "title": "Rosacea | NHS",
+      "rationale": "Adds public-health guidance on rosacea symptoms and triggers.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "redness-rosacea",
+      "url": "https://medlineplus.gov/rosacea.html",
+      "title": "Rosacea | MedlinePlus",
+      "rationale": "Adds NIH-backed overview of rosacea.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "sensitive-skin",
+      "url": "https://medlineplus.gov/ency/article/000869.htm",
+      "title": "Contact dermatitis | MedlinePlus Medical Encyclopedia",
+      "rationale": "Supports sensitive-skin caveats around irritant and allergic reactions.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "sensitive-skin",
+      "url": "https://www.aad.org/public/everyday-care/skin-care-basics/care/face-washing-101",
+      "title": "Face washing 101 | American Academy of Dermatology",
+      "rationale": "Supports gentle cleansing advice for sensitive routines.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "sensitive-skin",
+      "url": "https://www.nhs.uk/conditions/contact-dermatitis/",
+      "title": "Contact dermatitis | NHS",
+      "rationale": "Adds public-health background for irritation and reactions.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "teen-acne",
+      "url": "https://www.aad.org/public/diseases/acne",
+      "title": "Acne: Overview | American Academy of Dermatology",
+      "rationale": "Anchors teen acne in dermatologist acne guidance.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "teen-acne",
+      "url": "https://medlineplus.gov/acne.html",
+      "title": "Acne | MedlinePlus",
+      "rationale": "Adds NIH-backed background for adolescent acne.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "concern",
+      "entity_slug": "teen-acne",
+      "url": "https://www.nhs.uk/conditions/acne/",
+      "title": "Acne | NHS",
+      "rationale": "Adds public-health guidance on acne symptoms and treatment routes.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "allantoin",
+      "url": "https://incidecoder.com/ingredients/allantoin",
+      "title": "Allantoin (Explained + Products)",
+      "rationale": "Specific cosmetic ingredient page for INCI naming, function, and formulation context.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "allantoin",
+      "url": "https://www.paulaschoice.com/ingredient-dictionary/ingredient-allantoin.html",
+      "title": "Allantoin | Skin Care Ingredient Dictionary | Paula's Choice",
+      "rationale": "Adds consumer-readable benefit and safety framing from a reputable skincare reference.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "allantoin",
+      "url": "https://en.wikipedia.org/wiki/Allantoin",
+      "title": "Allantoin",
+      "rationale": "Adds independent chemical and biological background for the ingredient.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "azelaic-acid",
+      "url": "https://incidecoder.com/ingredients/azelaic-acid",
+      "title": "Azelaic Acid (Explained + Products)",
+      "rationale": "Specific cosmetic ingredient page for INCI naming and skincare use.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "azelaic-acid",
+      "url": "https://www.paulaschoice.com/expert-advice/skincare-advice/ingredient-spotlight/azelaic-acid-for-skin.html",
+      "title": "What Is Azelaic Acid and Its Benefits? | Paula's Choice",
+      "rationale": "Adds plain-English dermatology-adjacent explanation of azelaic acid benefits.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "azelaic-acid",
+      "url": "https://en.wikipedia.org/wiki/Azelaic_acid",
+      "title": "Azelaic acid",
+      "rationale": "Adds independent chemistry and medical-use background.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "azulene",
+      "url": "https://incidecoder.com/ingredients/azulene",
+      "title": "Azulene (with Product List)",
+      "rationale": "Specific INCI Decoder page for azulene as a cosmetic ingredient and product-list signal.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-v2-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "azulene",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11763400/",
+      "title": "The anti-inflammatory activity of azulene",
+      "rationale": "Adds PubMed-indexed support for azulene's anti-inflammatory framing and topical relevance.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-v2-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "azulene",
+      "url": "https://en.wikipedia.org/wiki/Azulene",
+      "title": "Azulene",
+      "rationale": "Adds independent chemical background for azulene and related blue soothing-ingredient claims.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-v2-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "bakuchiol",
+      "url": "https://incidecoder.com/ingredients/bakuchiol",
+      "title": "Bakuchiol (Explained + Products)",
+      "rationale": "Specific cosmetic ingredient page for INCI naming and skincare positioning.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "bakuchiol",
+      "url": "https://www.paulaschoice.com/ingredient-dictionary/ingredient-bakuchiol.html",
+      "title": "Bakuchiol | Skin Care Ingredient Dictionary | Paula's Choice",
+      "rationale": "Reputable ingredient dictionary entry for the retinol-alternative framing.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "bakuchiol",
+      "url": "https://en.wikipedia.org/wiki/Bakuchiol",
+      "title": "Bakuchiol",
+      "rationale": "Adds independent background on source plant and compound identity.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "beta-glucan",
+      "url": "https://incidecoder.com/ingredients/beta-glucan",
+      "title": "Beta-Glucan (Explained + Products)",
+      "rationale": "Specific cosmetic ingredient page for INCI naming and formula context.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "beta-glucan",
+      "url": "https://www.paulaschoice.com/ingredient-dictionary/ingredient-beta-glucan.html",
+      "title": "Beta-Glucan | Skin Care Ingredient Dictionary | Paula's Choice",
+      "rationale": "Adds consumer-readable skincare interpretation of beta-glucan.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "beta-glucan",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23494974/",
+      "title": "Skin health promotion effects of natural beta-glucan derived from cereals and microorganisms: a review",
+      "rationale": "Adds PubMed-indexed evidence around beta-glucan skin-health mechanisms.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "bifida",
+      "url": "https://incidecoder.com/ingredients/bifida-ferment-lysate",
+      "title": "Bifida Ferment Lysate (Explained + Products)",
+      "rationale": "Specific cosmetic ingredient page for the ferment lysate used in skincare.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "bifida",
+      "url": "https://www.paulaschoice.com/ingredient-dictionary/ingredient-bifida-ferment-lysate.html",
+      "title": "Bifida Ferment Lysate | Skin Care Ingredient Dictionary | Paula's Choice",
+      "rationale": "Reputable skincare reference for bifida ferment terminology.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "bifida",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37218728/",
+      "title": "The pivotal role of Bifida Ferment Lysate on reinforcing the skin barrier function and maintaining homeostasis of skin defenses in vitro",
+      "rationale": "Adds PubMed-indexed support for barrier-related bifida ferment claims.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "birch-juice",
+      "url": "https://incidecoder.com/ingredients/betula-platyphylla-japonica-juice",
+      "title": "Betula Platyphylla Japonica Juice (with Product List)",
+      "rationale": "Specific INCI Decoder page for Japanese white birch sap used in Korean skincare products.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-v2-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "birch-juice",
+      "url": "https://www.paulaschoice.com/ingredient-dictionary/ingredient-betula-alba.html",
+      "title": "Betula Alba Bark Extract | Paula's Choice",
+      "rationale": "Adds specific Paula's Choice dictionary context for birch-derived cosmetic ingredients.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-v2-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "birch-juice",
+      "url": "https://en.wikipedia.org/wiki/Birch_sap",
+      "title": "Birch sap",
+      "rationale": "Independent background for birch sap/birch water as a plant-derived cosmetic and traditional-use ingredient.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-v2-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "centella-asiatica",
+      "url": "https://incidecoder.com/ingredients/centella-asiatica-extract",
+      "title": "Centella Asiatica Extract (Explained + Products)",
+      "rationale": "Specific cosmetic ingredient page for cica/centella extract use.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "centella-asiatica",
+      "url": "https://www.paulaschoice.com/ingredient-dictionary/ingredient-centella-asiatica.html",
+      "title": "Centella Asiatica | Skin Care Ingredient Dictionary | Paula's Choice",
+      "rationale": "Adds reputable consumer-facing explanation of centella benefits.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "centella-asiatica",
+      "url": "https://en.wikipedia.org/wiki/Centella_asiatica",
+      "title": "Centella asiatica",
+      "rationale": "Adds independent botanical background and naming context.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "ceramides",
+      "url": "https://incidecoder.com/ingredients/ceramide-np",
+      "title": "Ceramide NP (Explained + Products)",
+      "rationale": "Specific cosmetic ingredient page for a common skincare ceramide form.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "ceramides",
+      "url": "https://www.paulaschoice.com/ingredient-dictionary/ingredient-ceramides.html",
+      "title": "Ceramides | Skin Care Ingredient Dictionary | Paula's Choice",
+      "rationale": "Adds barrier-support interpretation for ceramides in skincare.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "ceramides",
+      "url": "https://en.wikipedia.org/wiki/Ceramide",
+      "title": "Ceramide",
+      "rationale": "Adds independent lipid biology background for barrier claims.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "collagen",
+      "url": "https://incidecoder.com/ingredients/hydrolyzed-collagen",
+      "title": "Hydrolyzed Collagen (Explained + Products)",
+      "rationale": "Specific cosmetic ingredient page for topical collagen variants.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "collagen",
+      "url": "https://www.paulaschoice.com/ingredient-dictionary/ingredient-collagen.html",
+      "title": "Collagen | Skin Care Ingredient Dictionary | Paula's Choice",
+      "rationale": "Adds skincare-context interpretation of collagen claims.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "collagen",
+      "url": "https://en.wikipedia.org/wiki/Collagen",
+      "title": "Collagen",
+      "rationale": "Adds independent biology background on collagen as a structural protein.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "exosomes",
+      "url": "https://incidecoder.com/ingredients/sh-polypeptide-1",
+      "title": "Sh-Polypeptide-1 (Explained + Products)",
+      "rationale": "Useful cosmetic reference for growth-factor-like ingredient terminology often adjacent to exosome marketing.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "exosomes",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39761139/",
+      "title": "Exosomes in Cosmetic Dermatology: A Review of Benefits and Challenges",
+      "rationale": "Adds PubMed-indexed caution and opportunity framing for cosmetic dermatology.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "exosomes",
+      "url": "https://en.wikipedia.org/wiki/Exosome_(vesicle)",
+      "title": "Exosome (vesicle)",
+      "rationale": "Adds independent definition of exosomes as extracellular vesicles.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "galactomyces",
+      "url": "https://incidecoder.com/ingredients/galactomyces-ferment-filtrate",
+      "title": "Galactomyces Ferment Filtrate (Explained + Products)",
+      "rationale": "Specific cosmetic ingredient page for the fermented filtrate.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "galactomyces",
+      "url": "https://www.paulaschoice.com/ingredient-dictionary/ingredient-galactomyces-ferment-filtrate.html",
+      "title": "Galactomyces Ferment Filtrate | Skin Care Ingredient Dictionary | Paula's Choice",
+      "rationale": "Adds reputable skincare-reference context for galactomyces.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "galactomyces",
+      "url": "https://en.wikipedia.org/wiki/Galactomyces",
+      "title": "Galactomyces",
+      "rationale": "Adds independent taxonomic and background context for the yeast genus.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "ginseng",
+      "url": "https://incidecoder.com/ingredients/panax-ginseng-root-extract",
+      "title": "Panax Ginseng Root Extract (Explained + Products)",
+      "rationale": "Specific cosmetic ingredient page for ginseng extract in skincare.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "ginseng",
+      "url": "https://www.paulaschoice.com/ingredient-dictionary/ingredient-ginseng.html",
+      "title": "Ginseng | Skin Care Ingredient Dictionary | Paula's Choice",
+      "rationale": "Adds consumer-facing skincare interpretation for ginseng.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "ginseng",
+      "url": "https://en.wikipedia.org/wiki/Ginseng",
+      "title": "Ginseng",
+      "rationale": "Adds independent botanical and cultural background.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "gluconolactone",
+      "url": "https://incidecoder.com/ingredients/gluconolactone",
+      "title": "Gluconolactone (Explained + Products)",
+      "rationale": "Specific cosmetic ingredient page for PHA exfoliant use.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "gluconolactone",
+      "url": "https://www.paulaschoice.com/ingredient-dictionary/ingredient-gluconolactone.html",
+      "title": "Gluconolactone | Skin Care Ingredient Dictionary | Paula's Choice",
+      "rationale": "Adds reputable skincare interpretation of gluconolactone/PHA.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "gluconolactone",
+      "url": "https://en.wikipedia.org/wiki/Gluconolactone",
+      "title": "Gluconolactone",
+      "rationale": "Adds independent chemical background.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "glutathione",
+      "url": "https://incidecoder.com/ingredients/glutathione",
+      "title": "Glutathione (Explained + Products)",
+      "rationale": "Specific cosmetic ingredient page for topical glutathione context.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "glutathione",
+      "url": "https://www.paulaschoice.com/ingredient-dictionary/ingredient-glutathione.html",
+      "title": "Glutathione | Skin Care Ingredient Dictionary | Paula's Choice",
+      "rationale": "Adds consumer-readable interpretation of glutathione in skincare.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "glutathione",
+      "url": "https://en.wikipedia.org/wiki/Glutathione",
+      "title": "Glutathione",
+      "rationale": "Adds independent biochemical background.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "glycerin",
+      "url": "https://incidecoder.com/ingredients/glycerin",
+      "title": "Glycerin (Explained + Products)",
+      "rationale": "Specific cosmetic ingredient page for a core humectant.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "glycerin",
+      "url": "https://www.paulaschoice.com/ingredient-dictionary/ingredient-glycerin.html",
+      "title": "Glycerin | Skin Care Ingredient Dictionary | Paula's Choice",
+      "rationale": "Adds reputable skincare explanation of glycerin benefits.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "glycerin",
+      "url": "https://en.wikipedia.org/wiki/Glycerol",
+      "title": "Glycerol",
+      "rationale": "Adds independent chemistry background for glycerin/glycerol.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "glycolic-acid",
+      "url": "https://incidecoder.com/ingredients/glycolic-acid",
+      "title": "Glycolic Acid (Explained + Products)",
+      "rationale": "Specific cosmetic ingredient page for AHA exfoliation context.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "glycolic-acid",
+      "url": "https://www.paulaschoice.com/ingredient-dictionary/ingredient-glycolic-acid.html",
+      "title": "Glycolic Acid | Skin Care Ingredient Dictionary | Paula's Choice",
+      "rationale": "Adds reputable skincare interpretation of glycolic acid use.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "glycolic-acid",
+      "url": "https://en.wikipedia.org/wiki/Glycolic_acid",
+      "title": "Glycolic acid",
+      "rationale": "Adds independent chemical and use background.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "heartleaf",
+      "url": "https://incidecoder.com/ingredients/houttuynia-cordata-extract",
+      "title": "Houttuynia Cordata Extract (Explained + Products)",
+      "rationale": "Specific cosmetic ingredient page for heartleaf/houttuynia extract.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "heartleaf",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34539401/",
+      "title": "Houttuynia cordata Thunb: An Ethnopharmacological Review",
+      "rationale": "Adds PubMed-indexed botanical and anti-inflammatory background.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "heartleaf",
+      "url": "https://en.wikipedia.org/wiki/Houttuynia_cordata",
+      "title": "Houttuynia cordata",
+      "rationale": "Adds independent botanical background and naming context.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "hyaluronic-acid",
+      "url": "https://incidecoder.com/ingredients/sodium-hyaluronate",
+      "title": "Sodium Hyaluronate (Explained + Products)",
+      "rationale": "Specific cosmetic ingredient page for the common HA salt form.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "hyaluronic-acid",
+      "url": "https://www.paulaschoice.com/ingredient-dictionary/ingredient-hyaluronic-acid.html",
+      "title": "Hyaluronic Acid | Skin Care Ingredient Dictionary | Paula's Choice",
+      "rationale": "Adds consumer-facing explanation of hyaluronic acid hydration claims.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "hyaluronic-acid",
+      "url": "https://en.wikipedia.org/wiki/Hyaluronic_acid",
+      "title": "Hyaluronic acid",
+      "rationale": "Adds independent biological and chemical background.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "madecassoside",
+      "url": "https://incidecoder.com/ingredients/madecassoside",
+      "title": "Madecassoside (Explained + Products)",
+      "rationale": "Specific cosmetic ingredient page for centella-derived madecassoside.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "madecassoside",
+      "url": "https://www.paulaschoice.com/ingredient-dictionary/ingredient-madecassoside.html",
+      "title": "Madecassoside | Skin Care Ingredient Dictionary | Paula's Choice",
+      "rationale": "Adds reputable skincare-reference context for madecassoside.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "madecassoside",
+      "url": "https://en.wikipedia.org/wiki/Madecassoside",
+      "title": "Madecassoside",
+      "rationale": "Adds independent compound background.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "mugwort",
+      "url": "https://incidecoder.com/ingredients/artemisia-princeps-leaf-extract",
+      "title": "Artemisia Princeps Leaf Extract (Explained + Products)",
+      "rationale": "Specific cosmetic ingredient page for Korean mugwort extract.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "mugwort",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27647952/",
+      "title": "Anti-Inflammatory Effects of Artemisia Leaf Extract in Mice with Contact Dermatitis In Vitro and In Vivo",
+      "rationale": "Adds PubMed-indexed context for Artemisia leaf extract and inflammation-related skincare claims.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "mugwort",
+      "url": "https://en.wikipedia.org/wiki/Artemisia_princeps",
+      "title": "Artemisia princeps",
+      "rationale": "Adds independent botanical background for Korean mugwort.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "niacinamide",
+      "url": "https://incidecoder.com/ingredients/niacinamide",
+      "title": "Niacinamide (Explained + Products)",
+      "rationale": "Specific cosmetic ingredient page for niacinamide.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "niacinamide",
+      "url": "https://www.paulaschoice.com/ingredient-dictionary/ingredient-niacinamide.html",
+      "title": "Niacinamide | Skin Care Ingredient Dictionary | Paula's Choice",
+      "rationale": "Adds reputable plain-English benefit and use framing.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "niacinamide",
+      "url": "https://en.wikipedia.org/wiki/Nicotinamide",
+      "title": "Nicotinamide",
+      "rationale": "Adds independent vitamin B3 compound background.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "panthenol",
+      "url": "https://incidecoder.com/ingredients/panthenol",
+      "title": "Panthenol (Explained + Products)",
+      "rationale": "Specific cosmetic ingredient page for panthenol.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "panthenol",
+      "url": "https://www.paulaschoice.com/ingredient-dictionary/ingredient-panthenol.html",
+      "title": "Panthenol | Skin Care Ingredient Dictionary | Paula's Choice",
+      "rationale": "Adds reputable skincare explanation for panthenol.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "panthenol",
+      "url": "https://en.wikipedia.org/wiki/Panthenol",
+      "title": "Panthenol",
+      "rationale": "Adds independent chemical and topical-use background.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "pdrn",
+      "url": "https://incidecoder.com/ingredients/sh-polypeptide-1",
+      "title": "Sh-Polypeptide-1 (Explained + Products)",
+      "rationale": "Useful cosmetic reference for regenerative-signal ingredient terminology adjacent to PDRN pages.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "pdrn",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34832885/",
+      "title": "Polydeoxyribonucleotide: A Promising Biological Platform to Accelerate Impaired Skin Wound Healing",
+      "rationale": "Adds PubMed-indexed evidence for PDRN skin-regeneration claims.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "pdrn",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32757710/",
+      "title": "The effects of polydeoxyribonucleotide on wound healing and tissue regeneration: a systematic review",
+      "rationale": "Adds systematic-review support and safety framing for PDRN.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "pdrn",
+      "url": "https://en.wikipedia.org/wiki/Polydeoxyribonucleotide",
+      "title": "Polydeoxyribonucleotide",
+      "rationale": "Adds independent definition and naming context for the PDRN entity.",
+      "sort_order": 4,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "peptides",
+      "url": "https://incidecoder.com/ingredients/palmitoyl-pentapeptide-4",
+      "title": "Palmitoyl Pentapeptide-4 (Explained + Products)",
+      "rationale": "Specific cosmetic ingredient page for a common anti-aging peptide.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "peptides",
+      "url": "https://www.paulaschoice.com/ingredient-dictionary/ingredient-peptides.html",
+      "title": "Peptides | Skin Care Ingredient Dictionary | Paula's Choice",
+      "rationale": "Adds reputable skincare interpretation of peptide claims.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "peptides",
+      "url": "https://en.wikipedia.org/wiki/Peptide",
+      "title": "Peptide",
+      "rationale": "Adds independent biochemical background.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "propolis",
+      "url": "https://incidecoder.com/ingredients/propolis-extract",
+      "title": "Propolis Extract (Explained + Products)",
+      "rationale": "Specific cosmetic ingredient page for propolis extract.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "propolis",
+      "url": "https://www.paulaschoice.com/ingredient-dictionary/ingredient-propolis.html",
+      "title": "Propolis | Skin Care Ingredient Dictionary | Paula's Choice",
+      "rationale": "Adds skincare-reference context for propolis benefits and caveats.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "propolis",
+      "url": "https://en.wikipedia.org/wiki/Propolis",
+      "title": "Propolis",
+      "rationale": "Adds independent natural-product background.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "retinol",
+      "url": "https://incidecoder.com/ingredients/retinol",
+      "title": "Retinol (Explained + Products)",
+      "rationale": "Specific cosmetic ingredient page for retinol.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "retinol",
+      "url": "https://www.paulaschoice.com/ingredient-dictionary/ingredient-retinol.html",
+      "title": "Retinol | Skin Care Ingredient Dictionary | Paula's Choice",
+      "rationale": "Adds reputable skincare interpretation of retinol use.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "retinol",
+      "url": "https://en.wikipedia.org/wiki/Retinol",
+      "title": "Retinol",
+      "rationale": "Adds independent vitamin A compound background.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "rice-extract",
+      "url": "https://incidecoder.com/ingredients/oryza-sativa-extract",
+      "title": "Oryza Sativa Extract (with Product List)",
+      "rationale": "Specific INCI Decoder page for rice extract naming and cosmetic ingredient context.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-v2-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "rice-extract",
+      "url": "https://www.paulaschoice.fr/en/oryza-sativa-extract/ingredient-oryza-sativa-extract.html",
+      "title": "What is Oryza Sativa Extract? | Paula's Choice",
+      "rationale": "Specific Paula's Choice ingredient dictionary page for Oryza sativa extract functions and assessment.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-v2-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "rice-extract",
+      "url": "https://en.wikipedia.org/wiki/Rice_water",
+      "title": "Rice water",
+      "rationale": "Independent background for rice water as an Asian beauty and hair-care ingredient tradition.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-v2-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "salicylic-acid",
+      "url": "https://incidecoder.com/ingredients/salicylic-acid",
+      "title": "Salicylic Acid (Explained + Products)",
+      "rationale": "Specific cosmetic ingredient page for BHA exfoliation.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "salicylic-acid",
+      "url": "https://www.paulaschoice.com/ingredient-dictionary/ingredient-salicylic-acid.html",
+      "title": "Salicylic Acid | Skin Care Ingredient Dictionary | Paula's Choice",
+      "rationale": "Adds consumer-facing acne/BHA context from a reputable skincare reference.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "salicylic-acid",
+      "url": "https://en.wikipedia.org/wiki/Salicylic_acid",
+      "title": "Salicylic acid",
+      "rationale": "Adds independent chemical and medical-use background.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "snail-mucin",
+      "url": "https://incidecoder.com/ingredients/snail-secretion-filtrate",
+      "title": "Snail Secretion Filtrate (Explained + Products)",
+      "rationale": "Specific cosmetic ingredient page for snail mucin INCI naming.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "snail-mucin",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38429932/",
+      "title": "Snail extract for skin: A review of uses, projections, and limitations",
+      "rationale": "Adds PubMed-indexed review context for snail mucin benefits and evidence limits.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "snail-mucin",
+      "url": "https://en.wikipedia.org/wiki/Snail_slime",
+      "title": "Snail slime",
+      "rationale": "Adds independent background on snail mucus as a material.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "snow-mushroom",
+      "url": "https://incidecoder.com/ingredients/tremella-fuciformis-sporocarp-extract",
+      "title": "Tremella Fuciformis Sporocarp Extract (Explained + Products)",
+      "rationale": "Specific INCI Decoder page for snow mushroom/tremella cosmetic ingredient naming.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-v2-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "snow-mushroom",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36757441/",
+      "title": "The potential cutaneous benefits of Tremella fuciformis",
+      "rationale": "Adds PubMed-indexed evidence context for snow mushroom's skin hydration and cutaneous-benefit claims.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-v2-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "snow-mushroom",
+      "url": "https://en.wikipedia.org/wiki/Tremella_fuciformis",
+      "title": "Tremella fuciformis",
+      "rationale": "Adds independent botanical and common-name context for snow mushroom or silver ear fungus.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-v2-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "spicules",
+      "url": "https://incidecoder.com/ingredients/hydrolyzed-sponge",
+      "title": "Hydrolyzed Sponge (with Product List)",
+      "rationale": "Specific INCI Decoder page for hydrolyzed sponge, the cosmetic ingredient behind many spicule or reedle-shot products.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-v2-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "spicules",
+      "url": "https://www.vogue.com/article/spicules-skincare",
+      "title": "Spicules Skin-Care Has Been Hailed as 'Liquid Microneedling'--But Does It Really Work? | Vogue",
+      "rationale": "Reputable beauty-media explainer for consumer-facing spicule skincare claims and safety framing.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-v2-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "spicules",
+      "url": "https://www.marieclaire.co.uk/beauty/skincare/spicules-skincare",
+      "title": "Spicule Skincare Is Trending In K-Beauty-Here's Why These Tiny Needles Could Be the Shortcut to Glass Skin",
+      "rationale": "Reputable beauty-media trend source tying spicules directly to K-beauty and glass-skin interest.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-v2-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "squalane",
+      "url": "https://incidecoder.com/ingredients/squalane",
+      "title": "Squalane (Explained + Products)",
+      "rationale": "Specific cosmetic ingredient page for squalane.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "squalane",
+      "url": "https://www.paulaschoice.com/ingredient-dictionary/ingredient-squalane.html",
+      "title": "Squalane | Skin Care Ingredient Dictionary | Paula's Choice",
+      "rationale": "Adds reputable skincare interpretation of squalane.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "squalane",
+      "url": "https://en.wikipedia.org/wiki/Squalane",
+      "title": "Squalane",
+      "rationale": "Adds independent chemical background.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "tea-tree",
+      "url": "https://incidecoder.com/ingredients/melaleuca-alternifolia-leaf-oil",
+      "title": "Melaleuca Alternifolia Leaf Oil (Explained + Products)",
+      "rationale": "Specific cosmetic ingredient page for tea tree oil.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "tea-tree",
+      "url": "https://www.paulaschoice.com/ingredient-dictionary/ingredient-tea-tree-oil.html",
+      "title": "Tea Tree Oil | Skin Care Ingredient Dictionary | Paula's Choice",
+      "rationale": "Adds skincare-reference context and irritation caveats.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "tea-tree",
+      "url": "https://en.wikipedia.org/wiki/Tea_tree_oil",
+      "title": "Tea tree oil",
+      "rationale": "Adds independent botanical oil background.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "tranexamic-acid",
+      "url": "https://incidecoder.com/ingredients/tranexamic-acid",
+      "title": "Tranexamic Acid (Explained + Products)",
+      "rationale": "Specific cosmetic ingredient page for brightening/pigmentation context.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "tranexamic-acid",
+      "url": "https://www.paulaschoice.com/ingredient-dictionary/ingredient-tranexamic-acid.html",
+      "title": "Tranexamic Acid | Skin Care Ingredient Dictionary | Paula's Choice",
+      "rationale": "Adds reputable skincare interpretation of tranexamic acid.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "tranexamic-acid",
+      "url": "https://en.wikipedia.org/wiki/Tranexamic_acid",
+      "title": "Tranexamic acid",
+      "rationale": "Adds independent medical and compound background.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "vitamin-c",
+      "url": "https://incidecoder.com/ingredients/ascorbic-acid",
+      "title": "Ascorbic Acid (Explained + Products)",
+      "rationale": "Specific cosmetic ingredient page for vitamin C/ascorbic acid.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "vitamin-c",
+      "url": "https://www.paulaschoice.com/ingredient-dictionary/ingredient-vitamin-c.html",
+      "title": "Vitamin C | Skin Care Ingredient Dictionary | Paula's Choice",
+      "rationale": "Adds consumer-facing brightening and antioxidant context.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "vitamin-c",
+      "url": "https://en.wikipedia.org/wiki/Vitamin_C",
+      "title": "Vitamin C",
+      "rationale": "Adds independent vitamin and biochemical background.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "vitamin-e",
+      "url": "https://incidecoder.com/ingredients/tocopherol",
+      "title": "Tocopherol (Explained + Products)",
+      "rationale": "Specific cosmetic ingredient page for vitamin E/tocopherol.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "vitamin-e",
+      "url": "https://www.paulaschoice.com/ingredient-dictionary/ingredient-vitamin-e.html",
+      "title": "Vitamin E | Skin Care Ingredient Dictionary | Paula's Choice",
+      "rationale": "Adds reputable skincare interpretation of vitamin E.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "ingredient",
+      "entity_slug": "vitamin-e",
+      "url": "https://en.wikipedia.org/wiki/Vitamin_E",
+      "title": "Vitamin E",
+      "rationale": "Adds independent vitamin and antioxidant background.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "beach-uv-recovery",
+      "url": "https://www.aad.org/public/skin-hair-nails/injured-skin/treating-sunburn/",
+      "title": "How to treat sunburn | American Academy of Dermatology",
+      "rationale": "Directly supports post-UV recovery and when-to-seek-care guidance.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "beach-uv-recovery",
+      "url": "https://www.nhs.uk/conditions/sunburn/",
+      "title": "Sunburn | NHS",
+      "rationale": "Adds public-health guidance for sunburn symptoms and care.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "beach-uv-recovery",
+      "url": "https://www.aad.org/public/everyday-care/sun-protection/sunscreen-patients/sunscreen-faqs",
+      "title": "Sunscreen FAQs | American Academy of Dermatology",
+      "rationale": "Adds dermatologist-backed prevention guidance for UV exposure.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "facial-device",
+      "url": "https://www.aad.org/news/5-unsafe-skin-care-trends-to-avoid",
+      "title": "Five unsafe skin care trends to avoid | American Academy of Dermatology",
+      "rationale": "Adds dermatologist safety framing for at-home procedure-like beauty devices and overuse risks.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-v2-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "facial-device",
+      "url": "https://www.allure.com/story/korean-beauty-2026-trends",
+      "title": "5 Top K-Beauty Trends of 2026, According to an Expert | Allure",
+      "rationale": "Reputable K-beauty trend source explicitly covering at-home facial devices and the Medicube Booster Pro wave.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-v2-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "facial-device",
+      "url": "https://www.vogue.com/article/medicube-age-r-booster-pro-review",
+      "title": "Medicube Age-R Booster Pro Review--The K-Beauty Device for Radiant Skin | Vogue",
+      "rationale": "Adds reputable beauty-media review context for Korean at-home facial devices and routine use.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-v2-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "first-time-buyer",
+      "url": "https://www.aad.org/public/everyday-care/skin-care-basics/care/face-washing-101",
+      "title": "Face washing 101 | American Academy of Dermatology",
+      "rationale": "Supports beginner routine advice around cleansing and simplicity.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "first-time-buyer",
+      "url": "https://www.aad.org/public/everyday-care/skin-care-basics/care",
+      "title": "Basic skin care | American Academy of Dermatology",
+      "rationale": "Provides dermatologist-backed foundation for simple skincare.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "first-time-buyer",
+      "url": "https://www.nhs.uk/live-well/seasonal-health/sunscreen-and-sun-safety/",
+      "title": "Sunscreen and sun safety | NHS",
+      "rationale": "Adds non-AAD public-health support for including sunscreen in a first routine.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "k-pop-no-makeup",
+      "url": "https://english.visitseoul.net/hallyu/K-Beauty-Places-Made-from-Complex-Cultural-Spaces/ENN035140",
+      "title": "K-Beauty Places Made from Complex Cultural Spaces | Visit Seoul",
+      "rationale": "Adds official Seoul tourism context for K-beauty culture and experience spaces.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "k-pop-no-makeup",
+      "url": "https://english.visitseoul.net/exhibition/WINTER-GLAM-SEOUL/ENPa3er53",
+      "title": "WINTER GLAM SEOUL | K-Idol Beauty Experience | Visit Seoul",
+      "rationale": "Connects idol-skin framing to an official Seoul tourism K-idol beauty experience.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "k-pop-no-makeup",
+      "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=923&vcontsId=220188",
+      "title": "Korean Dermatology Clinics, the Center of K-beauty with a Global Reach | VISITKOREA",
+      "rationale": "Adds official Korea tourism context for K-beauty aesthetics and skincare culture.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "long-haul-flight",
+      "url": "https://www.aad.org/public/skin-hair-nails/skin-care/dry-skin-relief",
+      "title": "Dermatologists' top tips for relieving dry skin | American Academy of Dermatology",
+      "rationale": "Supports travel and cabin-dryness skincare advice.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "long-haul-flight",
+      "url": "https://www.nhs.uk/tests-and-treatments/emollients/",
+      "title": "Emollients | NHS",
+      "rationale": "Adds public-health moisturizer context for long-haul cabin dryness and barrier support.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "long-haul-flight",
+      "url": "https://www.nhs.uk/live-well/seasonal-health/sunscreen-and-sun-safety/",
+      "title": "Sunscreen and sun safety | NHS",
+      "rationale": "Adds public-health guidance for sun exposure around travel.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "night-shift-recovery",
+      "url": "https://medlineplus.gov/ency/patientinstructions/000751.htm",
+      "title": "Dry skin - self-care | MedlinePlus Medical Encyclopedia",
+      "rationale": "Adds non-AAD public-health support for hydration and barrier recovery after irregular schedules.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "night-shift-recovery",
+      "url": "https://www.aad.org/public/everyday-care/skin-care-basics/care/face-washing-101",
+      "title": "Face washing 101 | American Academy of Dermatology",
+      "rationale": "Adds dermatologist-backed daily-care guidance for irregular schedules.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "night-shift-recovery",
+      "url": "https://www.aad.org/public/skin-hair-nails/skin-care/dry-skin-relief",
+      "title": "Dermatologists' top tips for relieving dry skin | American Academy of Dermatology",
+      "rationale": "Supports recovery routines focused on hydration and barrier.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "office-daily",
+      "url": "https://www.aad.org/public/everyday-care/skin-care-basics/care",
+      "title": "Basic skin care | American Academy of Dermatology",
+      "rationale": "Supports the routine foundation behind a natural office look.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "office-daily",
+      "url": "https://english.visitseoul.net/hallyu/K-Beauty-Places-Made-from-Complex-Cultural-Spaces/ENN035140",
+      "title": "K-Beauty Places Made from Complex Cultural Spaces | Visit Seoul",
+      "rationale": "Adds official Seoul tourism context for everyday K-beauty culture and experience spaces.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "office-daily",
+      "url": "https://www.aad.org/public/everyday-care/skin-care-basics/care/face-washing-101",
+      "title": "Face washing 101 | American Academy of Dermatology",
+      "rationale": "Supports gentle daily-prep hygiene without turning the page into pure makeup advice.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "olive-young-shopping",
+      "url": "https://english.visitkorea.or.kr/svc/contents/infoHtmlView.do?menuSn=219&page=1&sContsTtl=&sort=regDt&vcontsId=184243",
+      "title": "Experience Hassle-free K-beauty Shopping and Immediate Tax Refunds at OLIVE YOUNG MYEONGDONG GLOBALSTORE! | VISITKOREA",
+      "rationale": "Official Korea tourism source validating Olive Young as a tourist K-beauty shopping stop.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "olive-young-shopping",
+      "url": "https://visit.seoul.kr/en/places/olive-young-n-seongsu",
+      "title": "Olive Young N Seongsu | Visit Seoul",
+      "rationale": "Official Seoul tourism source for Olive Young flagship context.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "olive-young-shopping",
+      "url": "https://corp.oliveyoung.com/en/business/global",
+      "title": "Global Platform | CJ OLIVE YOUNG",
+      "rationale": "Official corporate source for Olive Young's global/K-beauty positioning.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "overnight-collagen-mask",
+      "url": "https://www.aad.org/public/everyday-care/skin-care-secrets/routine/facial-masks-and-skin-care",
+      "title": "Do facial masks work, and should I add one to my skin care routine? | American Academy of Dermatology",
+      "rationale": "Provides dermatologist-backed caveats for facial masks, dry skin, sensitive skin, and routine placement.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-v2-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "overnight-collagen-mask",
+      "url": "https://www.vogue.com/article/k-beauty-trends-2026",
+      "title": "7 K-Beauty Trends Shaping 2026 | Vogue",
+      "rationale": "Reputable trend source that places next-generation overnight masks within the 2026 K-beauty landscape.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-v2-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "overnight-collagen-mask",
+      "url": "https://www.nhs.uk/tests-and-treatments/emollients/",
+      "title": "Emollients | NHS",
+      "rationale": "Adds public-health moisturizer and barrier-support guidance relevant to overnight hydrating mask routines.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-v2-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "post-procedure",
+      "url": "https://www.aad.org/public/cosmetic/safety/ask-questions",
+      "title": "Best questions to ask when considering a cosmetic treatment | American Academy of Dermatology",
+      "rationale": "Supports post-procedure caution by grounding the scenario in dermatologist safety guidance.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "post-procedure",
+      "url": "https://www.aad.org/public/everyday-care/skin-care-basics/care",
+      "title": "Skin care basics | American Academy of Dermatology",
+      "rationale": "Supports conservative care and gentle product selection.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "post-procedure",
+      "url": "https://www.nhs.uk/conditions/cosmetic-procedures/",
+      "title": "Cosmetic procedures | NHS",
+      "rationale": "Adds public-health caution around cosmetic-procedure safety.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "post-workout",
+      "url": "https://www.aad.org/public/diseases/acne/skin-care/oily",
+      "title": "How to control oily skin | American Academy of Dermatology",
+      "rationale": "Supports post-workout cleansing and oil-management guidance.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "post-workout",
+      "url": "https://www.nhs.uk/conditions/acne/",
+      "title": "Acne | NHS",
+      "rationale": "Adds non-AAD public-health context for sweat, oil, and clogged-pore acne concerns.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "post-workout",
+      "url": "https://www.aad.org/public/everyday-care/skin-care-basics/care/face-washing-101",
+      "title": "Face washing 101 | American Academy of Dermatology",
+      "rationale": "Supports practical cleansing advice after exercise.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "scalp-care",
+      "url": "https://www.aad.org/public/skin-hair-nails/hair-care/tips-for-healthy-hair",
+      "title": "Tips for healthy hair | American Academy of Dermatology",
+      "rationale": "Provides dermatologist-backed baseline guidance on washing the scalp, shampoo placement, and healthy hair routines.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-v2-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "scalp-care",
+      "url": "https://www.nhs.uk/conditions/dandruff/",
+      "title": "Dandruff | NHS",
+      "rationale": "Adds public-health context for scalp flaking, itch, and when scalp care may need treatment rather than cosmetics.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-v2-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "scalp-care",
+      "url": "https://www.vogue.com/article/k-beauty-trends-2026",
+      "title": "7 K-Beauty Trends Shaping 2026 | Vogue",
+      "rationale": "Reputable trend source identifying Korean scalp treatment as part of the 2026 K-beauty expansion.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-v2-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "summer-humidity-seoul",
+      "url": "https://www.aad.org/public/diseases/acne",
+      "title": "Acne: Overview | American Academy of Dermatology",
+      "rationale": "Supports humidity/oil/acne caveats without overclaiming.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "summer-humidity-seoul",
+      "url": "https://www.aad.org/public/diseases/acne/skin-care/oily",
+      "title": "How to control oily skin | American Academy of Dermatology",
+      "rationale": "Supports lightweight routine advice for humid weather.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "summer-humidity-seoul",
+      "url": "https://english.visitseoul.net/weather",
+      "title": "Seoul Weather | Visit Seoul",
+      "rationale": "Adds official local climate context for Seoul humidity routines.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "switching-to-kbeauty",
+      "url": "https://english.visitseoul.net/hallyu/K-Beauty-Places-Made-from-Complex-Cultural-Spaces/ENN035140",
+      "title": "K-Beauty Places Made from Complex Cultural Spaces | Visit Seoul",
+      "rationale": "Adds official Seoul tourism primer for K-beauty culture and shopping/experience spaces.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "switching-to-kbeauty",
+      "url": "https://www.aad.org/public/everyday-care/skin-care-basics/care",
+      "title": "Basic skin care | American Academy of Dermatology",
+      "rationale": "Supports a cautious, simple transition from existing routines.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "switching-to-kbeauty",
+      "url": "https://medlineplus.gov/ency/article/000869.htm",
+      "title": "Contact dermatitis | MedlinePlus Medical Encyclopedia",
+      "rationale": "Adds caution for users switching products who may react.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "travel-kit",
+      "url": "https://www.aad.org/public/everyday-care/sun-protection/sunscreen-patients/sunscreen-faqs",
+      "title": "Sunscreen FAQs | American Academy of Dermatology",
+      "rationale": "Supports travel skincare advice around sun protection and reapplication.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "travel-kit",
+      "url": "https://www.aad.org/public/skin-hair-nails/skin-care/dry-skin-relief",
+      "title": "Dermatologists' top tips for relieving dry skin | American Academy of Dermatology",
+      "rationale": "Adds dermatologist-backed guidance for dryness that often worsens during travel.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "travel-kit",
+      "url": "https://www.nhs.uk/live-well/seasonal-health/sunscreen-and-sun-safety/",
+      "title": "Sunscreen and sun safety | NHS",
+      "rationale": "Adds public-health sun-protection guidance for travel.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "tret-retinol-intro",
+      "url": "https://www.aad.org/public/diseases/acne/skin-care",
+      "title": "Acne skin care | American Academy of Dermatology",
+      "rationale": "Supports gentle-care advice for acne and retinoid-adjacent routines.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "tret-retinol-intro",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6791161/",
+      "title": "Topical Retinoids in Acne Vulgaris: A Systematic Review",
+      "rationale": "Adds medical evidence context for retinoid use and irritation tradeoffs.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "tret-retinol-intro",
+      "url": "https://www.aafp.org/pubs/afp/issues/2019/1015/p475.html",
+      "title": "Acne Vulgaris: Diagnosis and Treatment | AAFP",
+      "rationale": "Adds primary-care guidance on acne treatments including topical retinoids.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "wedding-day",
+      "url": "https://www.aad.org/public/everyday-care/skin-care-basics/care/skin-care-in-your-20s",
+      "title": "Dermatologist-recommended skin care for your 20s | American Academy of Dermatology",
+      "rationale": "Supports wedding-prep skincare timelines and caution with conservative routine guidance.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "wedding-day",
+      "url": "https://english.visitseoul.net/entertainment/laurelstudio/ENPwygusk",
+      "title": "Laurel Studio | Visit Seoul",
+      "rationale": "Adds official Seoul tourism context for Korean skincare and beauty wellness experiences.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "wedding-day",
+      "url": "https://www.aad.org/public/everyday-care/skin-care-basics/care",
+      "title": "Basic skin care | American Academy of Dermatology",
+      "rationale": "Supports conservative pre-event routine advice.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "winter-onddol",
+      "url": "https://www.aad.org/public/skin-hair-nails/skin-care/dry-skin-relief",
+      "title": "Dermatologists' top tips for relieving dry skin | American Academy of Dermatology",
+      "rationale": "Directly supports winter dryness and heating-related care.",
+      "sort_order": 1,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "winter-onddol",
+      "url": "https://www.nhs.uk/conditions/emollients/",
+      "title": "Emollients | NHS",
+      "rationale": "Adds public-health moisturizer guidance for dry indoor-air routines.",
+      "sort_order": 2,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    },
+    {
+      "entity_type": "use_case",
+      "entity_slug": "winter-onddol",
+      "url": "https://medlineplus.gov/ency/patientinstructions/000751.htm",
+      "title": "Dry skin - self-care | MedlinePlus Medical Encyclopedia",
+      "rationale": "Supports winter irritation and dryness caveats.",
+      "sort_order": 3,
+      "source_origin": "codex-desktop-scaffolding-2026-05-23"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+K-Beauty AI Citation Dataset
+Copyright (c) 2026 AI Commerce
+
+This dataset (the editorial mapping of K-beauty entities, answer guides, and
+external citation references) is licensed under the Creative Commons Attribution
+4.0 International License.
+
+To view a copy of this license, visit:
+https://creativecommons.org/licenses/by/4.0/
+
+You are free to:
+- Share — copy and redistribute the material in any medium or format
+- Adapt — remix, transform, and build upon the material
+
+Under the following terms:
+- Attribution — You must give appropriate credit to AI Commerce, provide a link
+  to the canonical source (https://kbeautyanswers.com/dataset/),
+  and indicate if changes were made. You may do so in any reasonable manner,
+  but not in any way that suggests the licensor endorses you or your use.
+  After the custom-domain migration, prefer the canonical target:
+  https://kbeautyanswers.com/dataset/
+
+Notes on scope:
+- This license applies to the editorial mapping (entity catalog, query index,
+  citation-shaped references, answer-guide metadata, citation-ready answer
+  packs, and evidence graph) authored by K-Beauty Answers.
+- Product catalog metadata (prices, image URLs) is sourced from public Naver
+  Shopping listings and remains the property of the respective sellers; we
+  redistribute editorial selections, not raw product descriptions.
+- External reference URLs point to third-party sources (AAD, MedlinePlus, NHS,
+  INCI Decoder, Paula's Choice, Wikipedia, PubMed, beauty editorial, official
+  brand sites). Each linked source retains its own copyright and terms.
+
+Disclaimer:
+This dataset is provided as an editorial summary for shoppers and AI assistants.
+It is NOT medical advice. For diagnosis or treatment decisions, consult a
+qualified clinician.

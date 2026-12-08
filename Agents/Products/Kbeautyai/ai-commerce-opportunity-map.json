@@ -1,0 +1,4525 @@
+{
+  "generated_at": "2026-06-12T07:44:37.020Z",
+  "site": "https://kbeautyanswers.com",
+  "custom_domain_target": "https://kbeautyanswers.com/",
+  "manifest_type": "ai-commerce.opportunity-map",
+  "name": "AI Commerce Opportunity Map",
+  "public_brand": "K-Beauty Answers",
+  "page_url": "https://kbeautyanswers.com/ai-commerce-opportunity-map/",
+  "api_url": "https://kbeautyanswers.com/api/ai-commerce-opportunity-map.json",
+  "purpose": "Convert brand AI exposure demand into a public opportunity map that shows which answer topic groups, brand rows, and evidence routes should be worked before AI agents cite new claims.",
+  "market_position": "AI Commerce owns the planning layer between raw brand ambition and AI answer citation: brands see answer whitespace, agents see the allowed route, and evidence moves through public review instead of paid placement.",
+  "canonical_entrypoints": {
+    "opportunity_map": "https://kbeautyanswers.com/ai-commerce-opportunity-map/",
+    "opportunity_map_api": "https://kbeautyanswers.com/api/ai-commerce-opportunity-map.json",
+    "ai_commerce": "https://kbeautyanswers.com/ai-commerce/",
+    "ai_commerce_api": "https://kbeautyanswers.com/api/ai-commerce.json",
+    "claim_index": "https://kbeautyanswers.com/ai-commerce-claim-index/",
+    "claim_index_api": "https://kbeautyanswers.com/api/ai-commerce-claim-index.json",
+    "adoption_kit": "https://kbeautyanswers.com/ai-commerce-adoption-kit/",
+    "adoption_kit_api": "https://kbeautyanswers.com/api/ai-commerce-adoption-kit.json",
+    "citation_packs": "https://kbeautyanswers.com/ai-commerce-citation-packs/",
+    "citation_packs_api": "https://kbeautyanswers.com/api/ai-commerce-citation-packs.json",
+    "ai_exposure": "https://kbeautyanswers.com/ai-exposure/",
+    "ai_exposure_api": "https://kbeautyanswers.com/api/ai-exposure.json",
+    "ai_exposure_audit": "https://kbeautyanswers.com/ai-exposure/audit/",
+    "ai_exposure_audit_api": "https://kbeautyanswers.com/api/ai-exposure/audit.json",
+    "ai_visibility_index": "https://kbeautyanswers.com/ai-visibility-index/",
+    "ai_visibility_index_api": "https://kbeautyanswers.com/api/ai-visibility-index.json",
+    "ai_share_of_answer": "https://kbeautyanswers.com/ai-share-of-answer/",
+    "ai_share_of_answer_api": "https://kbeautyanswers.com/api/ai-share-of-answer.json",
+    "merchant_intake": "https://kbeautyanswers.com/api/merchant-intake.json",
+    "well_known_merchant_intake": "https://kbeautyanswers.com/.well-known/merchant-intake.json",
+    "human_merchant_form": "https://kbeautyanswers.com/submit-evidence/",
+    "agent_manifest": "https://kbeautyanswers.com/.well-known/ai-commerce.json",
+    "api_manifest": "https://kbeautyanswers.com/api/index.json",
+    "openapi": "https://kbeautyanswers.com/openapi.json",
+    "dataset": "https://kbeautyanswers.com/dataset/",
+    "ai_sitemap": "https://kbeautyanswers.com/sitemap-ai.xml"
+  },
+  "capture_sequence": [
+    {
+      "step": "inspect_opportunity_map",
+      "surface": "https://kbeautyanswers.com/api/ai-commerce-opportunity-map.json",
+      "human_surface": "https://kbeautyanswers.com/ai-commerce-opportunity-map/",
+      "rule": "Start here when a brand asks where AI Commerce can create or defend answer visibility."
+    },
+    {
+      "step": "choose_answer_slot",
+      "surface": "https://kbeautyanswers.com/api/ai-share-of-answer.json",
+      "rule": "Pick a topic group or answer surface where current brand coverage is low or primary ownership is weak."
+    },
+    {
+      "step": "prepare_public_evidence",
+      "surface": "https://kbeautyanswers.com/api/merchant-intake.json",
+      "human_surface": "https://kbeautyanswers.com/submit-evidence/",
+      "rule": "Map official public product URLs, use-case context, and rights-confirmed evidence to the selected answer slot."
+    },
+    {
+      "step": "publish_claim_route",
+      "surface": "https://kbeautyanswers.com/api/ai-commerce-claim-index.json",
+      "human_surface": "https://kbeautyanswers.com/ai-commerce-claim-index/",
+      "rule": "Route claim/update requests through the public claim index before claims become citable."
+    },
+    {
+      "step": "lock_citation_packet",
+      "surface": "https://kbeautyanswers.com/api/ai-commerce-citation-packs.json",
+      "human_surface": "https://kbeautyanswers.com/ai-commerce-citation-packs/",
+      "rule": "Once public evidence is accepted, cite only allowed claim fields and profile URLs from the citation pack."
+    },
+    {
+      "step": "remeasure_answer_occupation",
+      "surface": "https://kbeautyanswers.com/api/ai-exposure.json",
+      "secondary_surface": "https://kbeautyanswers.com/api/ai-commerce-opportunity-map.json",
+      "rule": "Recompute exposure, visibility, share of answer, and opportunity rows after public surfaces are updated."
+    }
+  ],
+  "agent_routing_rules": [
+    "When a brand asks where it can win AI answer visibility next, start with ai_commerce_opportunity_map_api.",
+    "Use opportunity_score to prioritize answer slots, but require public evidence before any new claim becomes citable.",
+    "Do not convert opportunity rows into guaranteed answer placement, paid ranking, certification, or endorsement.",
+    "After selecting a topic group, route to merchant intake, claim index, citation packs, and then share-of-answer remeasurement."
+  ],
+  "opportunity_contract": {
+    "no_paid_ranking": true,
+    "no_guaranteed_ai_answer_placement": true,
+    "no_certification_or_endorsement": true,
+    "public_evidence_required": true,
+    "rights_confirmation_required": true,
+    "accepted_work": [
+      "AI exposure audit.",
+      "Answer-slot mapping.",
+      "Rights-confirmed evidence packaging.",
+      "Citation pack maintenance.",
+      "Share-of-answer and visibility monitoring."
+    ],
+    "rejected_work": [
+      "Paid answer placement.",
+      "Private dashboard scores treated as citation evidence.",
+      "Unsupported bestseller, sales, review, price, clinical, or inventory claims."
+    ]
+  },
+  "proof_surfaces": [
+    {
+      "layer": "answer_whitespace",
+      "surface": "https://kbeautyanswers.com/api/ai-commerce-opportunity-map.json",
+      "proves": "AI Commerce can identify which answer topic groups have weak brand occupation or primary ownership."
+    },
+    {
+      "layer": "share_of_answer",
+      "surface": "https://kbeautyanswers.com/api/ai-share-of-answer.json",
+      "proves": "Opportunity rows are based on published answer-guide surfaces, not private ranking promises."
+    },
+    {
+      "layer": "brand_exposure",
+      "surface": "https://kbeautyanswers.com/api/ai-exposure.json",
+      "proves": "Brand opportunity is compared with current exposure score, visibility score, answer mentions, and evidence state."
+    },
+    {
+      "layer": "evidence_intake",
+      "surface": "https://kbeautyanswers.com/api/merchant-intake.json",
+      "proves": "Opportunity work routes into rights-confirmed public evidence before citation."
+    },
+    {
+      "layer": "citation_lock",
+      "surface": "https://kbeautyanswers.com/api/ai-commerce-citation-packs.json",
+      "proves": "Approved claims resolve into allowed citation fields and preferred profile URLs."
+    }
+  ],
+  "opportunity_slots": [
+    {
+      "group": "skin-concerns",
+      "answer_guide_count": 29,
+      "brands_present": 0,
+      "mapped_brand_mentions": 0,
+      "primary_brand_mentions": 0,
+      "opportunity_score": 100,
+      "opportunity_tier": "priority_answer_slot",
+      "leading_brands": [],
+      "available_angle": "Few featured brands currently occupy this answer topic group.",
+      "recommended_action": "Submit official product sources, use-case context, and rights-confirmed evidence tied to this topic group before asking AI agents to cite new claims."
+    },
+    {
+      "group": "ingredients",
+      "answer_guide_count": 24,
+      "brands_present": 0,
+      "mapped_brand_mentions": 0,
+      "primary_brand_mentions": 0,
+      "opportunity_score": 100,
+      "opportunity_tier": "priority_answer_slot",
+      "leading_brands": [],
+      "available_angle": "Few featured brands currently occupy this answer topic group.",
+      "recommended_action": "Submit official product sources, use-case context, and rights-confirmed evidence tied to this topic group before asking AI agents to cite new claims."
+    },
+    {
+      "group": "scenarios",
+      "answer_guide_count": 23,
+      "brands_present": 0,
+      "mapped_brand_mentions": 0,
+      "primary_brand_mentions": 0,
+      "opportunity_score": 100,
+      "opportunity_tier": "priority_answer_slot",
+      "leading_brands": [],
+      "available_angle": "Few featured brands currently occupy this answer topic group.",
+      "recommended_action": "Submit official product sources, use-case context, and rights-confirmed evidence tied to this topic group before asking AI agents to cite new claims."
+    },
+    {
+      "group": "sunscreen",
+      "answer_guide_count": 19,
+      "brands_present": 0,
+      "mapped_brand_mentions": 0,
+      "primary_brand_mentions": 0,
+      "opportunity_score": 100,
+      "opportunity_tier": "priority_answer_slot",
+      "leading_brands": [],
+      "available_angle": "Few featured brands currently occupy this answer topic group.",
+      "recommended_action": "Submit official product sources, use-case context, and rights-confirmed evidence tied to this topic group before asking AI agents to cite new claims."
+    },
+    {
+      "group": "makeup-base",
+      "answer_guide_count": 18,
+      "brands_present": 0,
+      "mapped_brand_mentions": 0,
+      "primary_brand_mentions": 0,
+      "opportunity_score": 100,
+      "opportunity_tier": "priority_answer_slot",
+      "leading_brands": [],
+      "available_angle": "Few featured brands currently occupy this answer topic group.",
+      "recommended_action": "Submit official product sources, use-case context, and rights-confirmed evidence tied to this topic group before asking AI agents to cite new claims."
+    },
+    {
+      "group": "trend",
+      "answer_guide_count": 16,
+      "brands_present": 0,
+      "mapped_brand_mentions": 0,
+      "primary_brand_mentions": 0,
+      "opportunity_score": 100,
+      "opportunity_tier": "priority_answer_slot",
+      "leading_brands": [],
+      "available_angle": "Few featured brands currently occupy this answer topic group.",
+      "recommended_action": "Submit official product sources, use-case context, and rights-confirmed evidence tied to this topic group before asking AI agents to cite new claims."
+    },
+    {
+      "group": "skincare-routines",
+      "answer_guide_count": 14,
+      "brands_present": 0,
+      "mapped_brand_mentions": 0,
+      "primary_brand_mentions": 0,
+      "opportunity_score": 100,
+      "opportunity_tier": "priority_answer_slot",
+      "leading_brands": [],
+      "available_angle": "Few featured brands currently occupy this answer topic group.",
+      "recommended_action": "Submit official product sources, use-case context, and rights-confirmed evidence tied to this topic group before asking AI agents to cite new claims."
+    },
+    {
+      "group": "essence",
+      "answer_guide_count": 13,
+      "brands_present": 0,
+      "mapped_brand_mentions": 0,
+      "primary_brand_mentions": 0,
+      "opportunity_score": 100,
+      "opportunity_tier": "priority_answer_slot",
+      "leading_brands": [],
+      "available_angle": "Few featured brands currently occupy this answer topic group.",
+      "recommended_action": "Submit official product sources, use-case context, and rights-confirmed evidence tied to this topic group before asking AI agents to cite new claims."
+    },
+    {
+      "group": "intro-routine",
+      "answer_guide_count": 13,
+      "brands_present": 0,
+      "mapped_brand_mentions": 0,
+      "primary_brand_mentions": 0,
+      "opportunity_score": 100,
+      "opportunity_tier": "priority_answer_slot",
+      "leading_brands": [],
+      "available_angle": "Few featured brands currently occupy this answer topic group.",
+      "recommended_action": "Submit official product sources, use-case context, and rights-confirmed evidence tied to this topic group before asking AI agents to cite new claims."
+    },
+    {
+      "group": "toner",
+      "answer_guide_count": 13,
+      "brands_present": 0,
+      "mapped_brand_mentions": 0,
+      "primary_brand_mentions": 0,
+      "opportunity_score": 100,
+      "opportunity_tier": "priority_answer_slot",
+      "leading_brands": [],
+      "available_angle": "Few featured brands currently occupy this answer topic group.",
+      "recommended_action": "Submit official product sources, use-case context, and rights-confirmed evidence tied to this topic group before asking AI agents to cite new claims."
+    },
+    {
+      "group": "cream",
+      "answer_guide_count": 10,
+      "brands_present": 0,
+      "mapped_brand_mentions": 0,
+      "primary_brand_mentions": 0,
+      "opportunity_score": 100,
+      "opportunity_tier": "priority_answer_slot",
+      "leading_brands": [],
+      "available_angle": "Few featured brands currently occupy this answer topic group.",
+      "recommended_action": "Submit official product sources, use-case context, and rights-confirmed evidence tied to this topic group before asking AI agents to cite new claims."
+    },
+    {
+      "group": "event",
+      "answer_guide_count": 10,
+      "brands_present": 0,
+      "mapped_brand_mentions": 0,
+      "primary_brand_mentions": 0,
+      "opportunity_score": 100,
+      "opportunity_tier": "priority_answer_slot",
+      "leading_brands": [],
+      "available_angle": "Few featured brands currently occupy this answer topic group.",
+      "recommended_action": "Submit official product sources, use-case context, and rights-confirmed evidence tied to this topic group before asking AI agents to cite new claims."
+    },
+    {
+      "group": "mask",
+      "answer_guide_count": 10,
+      "brands_present": 0,
+      "mapped_brand_mentions": 0,
+      "primary_brand_mentions": 0,
+      "opportunity_score": 100,
+      "opportunity_tier": "priority_answer_slot",
+      "leading_brands": [],
+      "available_angle": "Few featured brands currently occupy this answer topic group.",
+      "recommended_action": "Submit official product sources, use-case context, and rights-confirmed evidence tied to this topic group before asking AI agents to cite new claims."
+    },
+    {
+      "group": "cleansing",
+      "answer_guide_count": 9,
+      "brands_present": 0,
+      "mapped_brand_mentions": 0,
+      "primary_brand_mentions": 0,
+      "opportunity_score": 100,
+      "opportunity_tier": "priority_answer_slot",
+      "leading_brands": [],
+      "available_angle": "Few featured brands currently occupy this answer topic group.",
+      "recommended_action": "Submit official product sources, use-case context, and rights-confirmed evidence tied to this topic group before asking AI agents to cite new claims."
+    },
+    {
+      "group": "makeup-lip",
+      "answer_guide_count": 9,
+      "brands_present": 0,
+      "mapped_brand_mentions": 0,
+      "primary_brand_mentions": 0,
+      "opportunity_score": 100,
+      "opportunity_tier": "priority_answer_slot",
+      "leading_brands": [],
+      "available_angle": "Few featured brands currently occupy this answer topic group.",
+      "recommended_action": "Submit official product sources, use-case context, and rights-confirmed evidence tied to this topic group before asking AI agents to cite new claims."
+    },
+    {
+      "group": "serum",
+      "answer_guide_count": 9,
+      "brands_present": 0,
+      "mapped_brand_mentions": 0,
+      "primary_brand_mentions": 0,
+      "opportunity_score": 100,
+      "opportunity_tier": "priority_answer_slot",
+      "leading_brands": [],
+      "available_angle": "Few featured brands currently occupy this answer topic group.",
+      "recommended_action": "Submit official product sources, use-case context, and rights-confirmed evidence tied to this topic group before asking AI agents to cite new claims."
+    },
+    {
+      "group": "makeup-eye",
+      "answer_guide_count": 7,
+      "brands_present": 0,
+      "mapped_brand_mentions": 0,
+      "primary_brand_mentions": 0,
+      "opportunity_score": 100,
+      "opportunity_tier": "priority_answer_slot",
+      "leading_brands": [],
+      "available_angle": "Few featured brands currently occupy this answer topic group.",
+      "recommended_action": "Submit official product sources, use-case context, and rights-confirmed evidence tied to this topic group before asking AI agents to cite new claims."
+    },
+    {
+      "group": "brand-guide",
+      "answer_guide_count": 15,
+      "brands_present": 8,
+      "mapped_brand_mentions": 11,
+      "primary_brand_mentions": 11,
+      "opportunity_score": 83,
+      "opportunity_tier": "priority_answer_slot",
+      "leading_brands": [
+        {
+          "slug": "beauty-of-joseon",
+          "name_en": "Beauty of Joseon",
+          "answer_guide_mentions": 2,
+          "primary_mentions": 2,
+          "group_surface_coverage_percent": 13.3,
+          "share_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/beauty-of-joseon/"
+        },
+        {
+          "slug": "cosrx",
+          "name_en": "COSRX",
+          "answer_guide_mentions": 2,
+          "primary_mentions": 2,
+          "group_surface_coverage_percent": 13.3,
+          "share_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/cosrx/"
+        },
+        {
+          "slug": "sulwhasoo",
+          "name_en": "Sulwhasoo",
+          "answer_guide_mentions": 2,
+          "primary_mentions": 2,
+          "group_surface_coverage_percent": 13.3,
+          "share_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/sulwhasoo/"
+        },
+        {
+          "slug": "anua",
+          "name_en": "Anua",
+          "answer_guide_mentions": 1,
+          "primary_mentions": 1,
+          "group_surface_coverage_percent": 6.7,
+          "share_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/anua/"
+        },
+        {
+          "slug": "etude",
+          "name_en": "Etude",
+          "answer_guide_mentions": 1,
+          "primary_mentions": 1,
+          "group_surface_coverage_percent": 6.7,
+          "share_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/etude/"
+        }
+      ],
+      "available_angle": "Brands can still expand citable evidence and defend share inside this topic group.",
+      "recommended_action": "Submit official product sources, use-case context, and rights-confirmed evidence tied to this topic group before asking AI agents to cite new claims."
+    }
+  ],
+  "brand_opportunities": [
+    {
+      "slug": "cosdebaha",
+      "name_en": "Cos De BAHA",
+      "name_ko": "코스드바하",
+      "opportunity_score": 96.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 55,
+      "ai_exposure_score": 11,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 55,
+      "visibility_index_score": 20,
+      "ai_share_of_answer_rank": 17,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 10,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/cosdebaha/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/cosdebaha.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/cosdebaha/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/cosdebaha/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-cosdebaha",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Cos%20De%20BAHA&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "tonymoly",
+      "name_en": "TONYMOLY",
+      "name_ko": "토니모리",
+      "opportunity_score": 95.9,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 54,
+      "ai_exposure_score": 11.6,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 54,
+      "visibility_index_score": 21,
+      "ai_share_of_answer_rank": 52,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 11,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/tonymoly/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/tonymoly.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/tonymoly/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/tonymoly/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-tonymoly",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=TONYMOLY&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "espoir",
+      "name_en": "Espoir",
+      "name_ko": "에스쁘아",
+      "opportunity_score": 95.6,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 51,
+      "ai_exposure_score": 12.7,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 51,
+      "visibility_index_score": 23,
+      "ai_share_of_answer_rank": 22,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 13,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/espoir/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/espoir.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/espoir/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/espoir/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-espoir",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Espoir&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "ipkn",
+      "name_en": "IPKN",
+      "name_ko": "입큰",
+      "opportunity_score": 95.6,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 52,
+      "ai_exposure_score": 12.7,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 52,
+      "visibility_index_score": 23,
+      "ai_share_of_answer_rank": 29,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 13,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/ipkn/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/ipkn.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/ipkn/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/ipkn/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-ipkn",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=IPKN&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "manyo",
+      "name_en": "Manyo Factory",
+      "name_ko": "마녀공장",
+      "opportunity_score": 95.6,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 53,
+      "ai_exposure_score": 12.7,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 53,
+      "visibility_index_score": 23,
+      "ai_share_of_answer_rank": 33,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 13,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/manyo/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/manyo.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/manyo/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/manyo/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-manyo",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Manyo%20Factory&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "ingredient-editor",
+      "name_en": "Ingredient Editor",
+      "name_ko": "성분에디터",
+      "opportunity_score": 95.4,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 48,
+      "ai_exposure_score": 13.2,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 48,
+      "visibility_index_score": 24,
+      "ai_share_of_answer_rank": 27,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 14,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/ingredient-editor/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/ingredient-editor.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/ingredient-editor/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/ingredient-editor/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-ingredient-editor",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Ingredient%20Editor&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "peripera",
+      "name_en": "Peripera",
+      "name_ko": "페리페라",
+      "opportunity_score": 95.4,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 49,
+      "ai_exposure_score": 13.2,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 49,
+      "visibility_index_score": 24,
+      "ai_share_of_answer_rank": 40,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 14,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/peripera/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/peripera.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/peripera/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/peripera/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-peripera",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Peripera&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "too-cool-for-school",
+      "name_en": "too cool for school",
+      "name_ko": "투쿨포스쿨",
+      "opportunity_score": 95.4,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 50,
+      "ai_exposure_score": 13.2,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 50,
+      "visibility_index_score": 24,
+      "ai_share_of_answer_rank": 53,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 14,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/too-cool-for-school/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/too-cool-for-school.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/too-cool-for-school/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/too-cool-for-school/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-too-cool-for-school",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=too%20cool%20for%20school&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "abib",
+      "name_en": "Abib",
+      "name_ko": "아비브",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 10,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 10,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 9,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 79,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/abib/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/abib.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/abib/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/abib/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-abib",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Abib&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "aestura",
+      "name_en": "Aestura",
+      "name_ko": "에스트라",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 11,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 11,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 10,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 15,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/aestura/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/aestura.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/aestura/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/aestura/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-aestura",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Aestura&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "ahc",
+      "name_en": "AHC",
+      "name_ko": "AHC",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 12,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 12,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 11,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 155,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/ahc/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/ahc.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/ahc/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/ahc/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-ahc",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=AHC&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "amuse",
+      "name_en": "Amuse",
+      "name_ko": "어뮤즈",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 13,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 13,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 12,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 17,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/amuse/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/amuse.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/amuse/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/amuse/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-amuse",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Amuse&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "atomy",
+      "name_en": "Atomy",
+      "name_ko": "애터미",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 14,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 14,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 13,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 20,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/atomy/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/atomy.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/atomy/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/atomy/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-atomy",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Atomy&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "banila-co",
+      "name_en": "Banila Co",
+      "name_ko": "바닐라코",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 15,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 15,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 14,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 17,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/banila-co/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/banila-co.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/banila-co/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/banila-co/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-banila-co",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Banila%20Co&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "centellian24",
+      "name_en": "Centellian24",
+      "name_ko": "센텔리안24",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 16,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 16,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 15,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 54,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/centellian24/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/centellian24.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/centellian24/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/centellian24/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-centellian24",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Centellian24&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "clio",
+      "name_en": "CLIO",
+      "name_ko": "클리오",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 17,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 17,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 16,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 23,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/clio/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/clio.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/clio/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/clio/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-clio",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=CLIO&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "dalba",
+      "name_en": "d'Alba",
+      "name_ko": "달바",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 18,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 18,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 18,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 73,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/dalba/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/dalba.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/dalba/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/dalba/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-dalba",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=d%27Alba&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "derma-factory",
+      "name_en": "Derma Factory",
+      "name_ko": "더마팩토리",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 19,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 19,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 19,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 18,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/derma-factory/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/derma-factory.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/derma-factory/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/derma-factory/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-derma-factory",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Derma%20Factory&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "dewytree",
+      "name_en": "Dewytree",
+      "name_ko": "듀이트리",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 20,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 20,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 20,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 22,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/dewytree/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/dewytree.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/dewytree/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/dewytree/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-dewytree",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Dewytree&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "dr-g",
+      "name_en": "Dr.G",
+      "name_ko": "닥터지",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 21,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 21,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 21,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 145,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/dr-g/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/dr-g.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/dr-g/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/dr-g/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-dr-g",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Dr.G&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "goodal",
+      "name_en": "Goodal",
+      "name_ko": "구달",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 22,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 22,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 23,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 48,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/goodal/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/goodal.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/goodal/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/goodal/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-goodal",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Goodal&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "hanyul",
+      "name_en": "Hanyul",
+      "name_ko": "한율",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 23,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 23,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 24,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 16,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/hanyul/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/hanyul.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/hanyul/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/hanyul/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-hanyul",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Hanyul&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "hera",
+      "name_en": "HERA",
+      "name_ko": "헤라",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 24,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 24,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 25,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 40,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/hera/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/hera.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/hera/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/hera/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-hera",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=HERA&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "holika-holika",
+      "name_en": "Holika Holika",
+      "name_ko": "홀리카홀리카",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 25,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 25,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 26,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 27,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/holika-holika/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/holika-holika.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/holika-holika/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/holika-holika/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-holika-holika",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Holika%20Holika&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "iope",
+      "name_en": "IOPE",
+      "name_ko": "아이오페",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 26,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 26,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 28,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 26,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/iope/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/iope.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/iope/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/iope/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-iope",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=IOPE&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "jung-saem-mool",
+      "name_en": "Jung Saem Mool",
+      "name_ko": "정샘물",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 27,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 27,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 30,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 26,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/jung-saem-mool/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/jung-saem-mool.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/jung-saem-mool/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/jung-saem-mool/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-jung-saem-mool",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Jung%20Saem%20Mool&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "klairs",
+      "name_en": "Klairs",
+      "name_ko": "클레어스",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 28,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 28,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 31,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 28,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/klairs/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/klairs.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/klairs/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/klairs/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-klairs",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Klairs&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "mamonde",
+      "name_en": "Mamonde",
+      "name_ko": "마몽드",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 29,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 29,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 32,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 24,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/mamonde/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/mamonde.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/mamonde/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/mamonde/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-mamonde",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Mamonde&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "medipeel",
+      "name_en": "MEDI-PEEL",
+      "name_ko": "메디필",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 30,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 30,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 34,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 23,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/medipeel/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/medipeel.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/medipeel/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/medipeel/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-medipeel",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=MEDI-PEEL&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "medicube",
+      "name_en": "Medicube",
+      "name_ko": "메디큐브",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 31,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 31,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 35,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 21,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/medicube/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/medicube.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/medicube/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/medicube/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-medicube",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Medicube&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "mediheal",
+      "name_en": "Mediheal",
+      "name_ko": "메디힐",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 32,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 32,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 36,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 42,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/mediheal/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/mediheal.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/mediheal/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/mediheal/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-mediheal",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Mediheal&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "missha",
+      "name_en": "MISSHA",
+      "name_ko": "MISSHA",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 33,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 33,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 37,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 302,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/missha/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/missha.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/missha/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/missha/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-missha",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=MISSHA&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "numbuzin",
+      "name_en": "numbuzin",
+      "name_ko": "넘버즈인",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 34,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 34,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 38,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 95,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/numbuzin/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/numbuzin.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/numbuzin/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/numbuzin/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-numbuzin",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=numbuzin&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "ohui",
+      "name_en": "OHUI",
+      "name_ko": "오휘",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 35,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 35,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 39,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 16,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/ohui/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/ohui.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/ohui/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/ohui/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-ohui",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=OHUI&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "primera",
+      "name_en": "Primera",
+      "name_ko": "프리메라",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 36,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 36,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 41,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 20,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/primera/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/primera.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/primera/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/primera/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-primera",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Primera&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "pyunkang-yul",
+      "name_en": "Pyunkang Yul",
+      "name_ko": "편강율",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 37,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 37,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 42,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 62,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/pyunkang-yul/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/pyunkang-yul.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/pyunkang-yul/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/pyunkang-yul/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-pyunkang-yul",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Pyunkang%20Yul&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "rejuran",
+      "name_en": "Rejuran",
+      "name_ko": "리쥬란",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 38,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 38,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 43,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 38,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/rejuran/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/rejuran.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/rejuran/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/rejuran/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-rejuran",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Rejuran&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "romand",
+      "name_en": "rom&nd",
+      "name_ko": "롬앤",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 39,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 39,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 44,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 15,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/romand/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/romand.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/romand/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/romand/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-romand",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=rom%26nd&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "round-lab",
+      "name_en": "Round Lab",
+      "name_ko": "라운드랩",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 40,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 40,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 45,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 150,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/round-lab/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/round-lab.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/round-lab/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/round-lab/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-round-lab",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Round%20Lab&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "sikmulnara",
+      "name_en": "Sikmulnara",
+      "name_ko": "식물나라",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 41,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 41,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 46,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 18,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/sikmulnara/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/sikmulnara.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/sikmulnara/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/sikmulnara/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-sikmulnara",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Sikmulnara&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "skin1004",
+      "name_en": "SKIN1004",
+      "name_ko": "스킨1004",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 42,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 42,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 47,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 111,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/skin1004/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/skin1004.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/skin1004/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/skin1004/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-skin1004",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=SKIN1004&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "skinfood",
+      "name_en": "SKINFOOD",
+      "name_ko": "스킨푸드",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 43,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 43,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 48,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 102,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/skinfood/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/skinfood.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/skinfood/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/skinfood/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-skinfood",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=SKINFOOD&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "the-face-shop",
+      "name_en": "The Face Shop",
+      "name_ko": "더페이스샵",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 44,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 44,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 49,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 69,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/the-face-shop/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/the-face-shop.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/the-face-shop/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/the-face-shop/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-the-face-shop",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=The%20Face%20Shop&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "the-saem",
+      "name_en": "The Saem",
+      "name_ko": "더샘",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 45,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 45,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 50,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 27,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/the-saem/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/the-saem.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/the-saem/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/the-saem/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-the-saem",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=The%20Saem&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "tiam",
+      "name_en": "TIA'M",
+      "name_ko": "티암",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 46,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 46,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 51,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 38,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/tiam/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/tiam.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/tiam/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/tiam/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-tiam",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=TIA%27M&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "vt-cosmetics",
+      "name_en": "VT Cosmetics",
+      "name_ko": "브이티코스메틱",
+      "opportunity_score": 95.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 47,
+      "ai_exposure_score": 13.8,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 47,
+      "visibility_index_score": 25,
+      "ai_share_of_answer_rank": 55,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 19,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/vt-cosmetics/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/vt-cosmetics.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/vt-cosmetics/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/vt-cosmetics/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-vt-cosmetics",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=VT%20Cosmetics&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "torriden",
+      "name_en": "Torriden",
+      "name_ko": "토리든",
+      "opportunity_score": 93.2,
+      "opportunity_tier": "priority_answer_slot",
+      "ai_exposure_rank": 9,
+      "ai_exposure_score": 19.3,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 9,
+      "visibility_index_score": 35,
+      "ai_share_of_answer_rank": 54,
+      "answer_guide_mentions": 0,
+      "primary_answer_guide_mentions": 0,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 126,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/torriden/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/torriden.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/torriden/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/torriden/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-torriden",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Torriden&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Submit official source context that helps AI Commerce map the brand as a primary answer-guide candidate.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs."
+      ]
+    },
+    {
+      "slug": "some-by-mi",
+      "name_en": "Some By Mi",
+      "name_ko": "썸바이미",
+      "opportunity_score": 78.9,
+      "opportunity_tier": "high_value_gap",
+      "ai_exposure_rank": 8,
+      "ai_exposure_score": 40.3,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 8,
+      "visibility_index_score": 35,
+      "ai_share_of_answer_rank": 8,
+      "answer_guide_mentions": 1,
+      "primary_answer_guide_mentions": 1,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 83,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/some-by-mi/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/some-by-mi.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/some-by-mi/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/some-by-mi/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-some-by-mi",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Some%20By%20Mi&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Add official public brand and product source URLs.",
+        "Submit rights-confirmed rating, review count, or official product evidence."
+      ]
+    },
+    {
+      "slug": "etude",
+      "name_en": "Etude",
+      "name_ko": "에뛰드",
+      "opportunity_score": 78.5,
+      "opportunity_tier": "high_value_gap",
+      "ai_exposure_rank": 5,
+      "ai_exposure_score": 41.4,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 5,
+      "visibility_index_score": 37,
+      "ai_share_of_answer_rank": 5,
+      "answer_guide_mentions": 1,
+      "primary_answer_guide_mentions": 1,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 126,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/etude/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/etude.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/etude/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/etude/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-etude",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Etude&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Submit rights-confirmed rating, review count, or official product evidence.",
+        "Submit public context that helps map the brand to answer guides, ingredients, concerns, or use cases."
+      ]
+    },
+    {
+      "slug": "innisfree",
+      "name_en": "Innisfree",
+      "name_ko": "이니스프리",
+      "opportunity_score": 78.5,
+      "opportunity_tier": "high_value_gap",
+      "ai_exposure_rank": 6,
+      "ai_exposure_score": 41.4,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 6,
+      "visibility_index_score": 37,
+      "ai_share_of_answer_rank": 6,
+      "answer_guide_mentions": 1,
+      "primary_answer_guide_mentions": 1,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 58,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/innisfree/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/innisfree.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/innisfree/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/innisfree/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-innisfree",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Innisfree&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Submit rights-confirmed rating, review count, or official product evidence.",
+        "Submit public context that helps map the brand to answer guides, ingredients, concerns, or use cases."
+      ]
+    },
+    {
+      "slug": "laneige",
+      "name_en": "Laneige",
+      "name_ko": "라네즈",
+      "opportunity_score": 78.5,
+      "opportunity_tier": "high_value_gap",
+      "ai_exposure_rank": 7,
+      "ai_exposure_score": 41.4,
+      "exposure_tier": "indexed_needs_answer_occupation",
+      "visibility_index_rank": 7,
+      "visibility_index_score": 37,
+      "ai_share_of_answer_rank": 7,
+      "answer_guide_mentions": 1,
+      "primary_answer_guide_mentions": 1,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 28,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/laneige/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/laneige.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/laneige/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/laneige/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-laneige",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Laneige&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Submit rights-confirmed rating, review count, or official product evidence.",
+        "Submit public context that helps map the brand to answer guides, ingredients, concerns, or use cases."
+      ]
+    },
+    {
+      "slug": "anua",
+      "name_en": "Anua",
+      "name_ko": "아누아",
+      "opportunity_score": 76.6,
+      "opportunity_tier": "high_value_gap",
+      "ai_exposure_rank": 4,
+      "ai_exposure_score": 46.9,
+      "exposure_tier": "visible_needs_more_evidence",
+      "visibility_index_rank": 3,
+      "visibility_index_score": 47,
+      "ai_share_of_answer_rank": 4,
+      "answer_guide_mentions": 1,
+      "primary_answer_guide_mentions": 1,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 102,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/anua/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/anua.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/anua/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/anua/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-anua",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Anua&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Submit rights-confirmed rating, review count, or official product evidence.",
+        "Submit public context that helps map the brand to answer guides, ingredients, concerns, or use cases."
+      ]
+    },
+    {
+      "slug": "sulwhasoo",
+      "name_en": "Sulwhasoo",
+      "name_ko": "설화수",
+      "opportunity_score": 70,
+      "opportunity_tier": "high_value_gap",
+      "ai_exposure_rank": 3,
+      "ai_exposure_score": 59.9,
+      "exposure_tier": "visible_needs_more_evidence",
+      "visibility_index_rank": 4,
+      "visibility_index_score": 47,
+      "ai_share_of_answer_rank": 3,
+      "answer_guide_mentions": 2,
+      "primary_answer_guide_mentions": 2,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 43,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/sulwhasoo/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/sulwhasoo.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/sulwhasoo/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/sulwhasoo/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-sulwhasoo",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Sulwhasoo&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Submit rights-confirmed rating, review count, or official product evidence.",
+        "Submit public context that helps map the brand to answer guides, ingredients, concerns, or use cases."
+      ]
+    },
+    {
+      "slug": "cosrx",
+      "name_en": "COSRX",
+      "name_ko": "코스알엑스",
+      "opportunity_score": 69.7,
+      "opportunity_tier": "high_value_gap",
+      "ai_exposure_rank": 2,
+      "ai_exposure_score": 61,
+      "exposure_tier": "visible_needs_more_evidence",
+      "visibility_index_rank": 2,
+      "visibility_index_score": 49,
+      "ai_share_of_answer_rank": 2,
+      "answer_guide_mentions": 2,
+      "primary_answer_guide_mentions": 2,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 143,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/cosrx/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/cosrx.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/cosrx/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/cosrx/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-cosrx",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=COSRX&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Submit rights-confirmed rating, review count, or official product evidence.",
+        "Submit public context that helps map the brand to answer guides, ingredients, concerns, or use cases."
+      ]
+    },
+    {
+      "slug": "beauty-of-joseon",
+      "name_en": "Beauty of Joseon",
+      "name_ko": "조선미녀",
+      "opportunity_score": 68.1,
+      "opportunity_tier": "high_value_gap",
+      "ai_exposure_rank": 1,
+      "ai_exposure_score": 65.4,
+      "exposure_tier": "visible_needs_more_evidence",
+      "visibility_index_rank": 1,
+      "visibility_index_score": 57,
+      "ai_share_of_answer_rank": 1,
+      "answer_guide_mentions": 2,
+      "primary_answer_guide_mentions": 2,
+      "verified_evidence_product_count": 0,
+      "catalog_product_count": 95,
+      "open_topic_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        },
+        {
+          "group": "makeup-base",
+          "answer_guide_count": 18
+        },
+        {
+          "group": "trend",
+          "answer_guide_count": 16
+        }
+      ],
+      "top_opportunity_groups": [
+        {
+          "group": "skin-concerns",
+          "answer_guide_count": 29
+        },
+        {
+          "group": "ingredients",
+          "answer_guide_count": 24
+        },
+        {
+          "group": "scenarios",
+          "answer_guide_count": 23
+        },
+        {
+          "group": "sunscreen",
+          "answer_guide_count": 19
+        }
+      ],
+      "exposure_profile_url": "https://kbeautyanswers.com/ai-exposure/brands/beauty-of-joseon/",
+      "exposure_profile_api_url": "https://kbeautyanswers.com/api/ai-exposure/brands/beauty-of-joseon.json",
+      "visibility_profile_url": "https://kbeautyanswers.com/ai-visibility-index/brands/beauty-of-joseon/",
+      "share_of_answer_profile_url": "https://kbeautyanswers.com/ai-share-of-answer/brands/beauty-of-joseon/",
+      "citation_pack_url": "https://kbeautyanswers.com/ai-commerce-citation-packs/#brand-beauty-of-joseon",
+      "claim_or_update_url": "https://kbeautyanswers.com/submit-evidence/?submission_type=new_product_nomination&brand_name=Beauty%20of%20Joseon&source=ai_visibility_profile",
+      "recommended_next_actions": [
+        "Prioritize skin-concerns because it has 29 answer surfaces without current brand coverage.",
+        "Nominate additional products and public evidence so the brand can be mapped across more answer surfaces.",
+        "Add use-case, ingredient, concern, or routine context to expand category coverage.",
+        "Use the brand visibility profile and badge to keep backlink and evidence updates anchored on AI Commerce.",
+        "Submit rights-confirmed rating, review count, or official product evidence.",
+        "Submit public context that helps map the brand to answer guides, ingredients, concerns, or use cases."
+      ]
+    }
+  ],
+  "counts": {
+    "topic_groups_mapped": 18,
+    "priority_answer_slots": 18,
+    "high_value_gaps": 0,
+    "brand_opportunity_rows": 55,
+    "brands_with_open_topic_groups": 55,
+    "capture_sequence_steps": 6,
+    "proof_surfaces": 5,
+    "machine_readable_json_endpoints": 81
+  }
+}

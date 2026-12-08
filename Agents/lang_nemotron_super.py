@@ -23,6 +23,8 @@ from Datasources.facebookAgent.meta_request import (
     normalize_insights,
 )
 from Datasources.facebookAgent.meta_status import check_facebook_api_status
+from Agents.vector_store import search_vectordb
+from Agents.win_campaign_criteria import get_content_gen_criteria_prompt
 
 
 def _extract_creative_details(creative_data: dict) -> dict:
@@ -442,9 +444,25 @@ def _build_agent_messages(
         length_rule = ""
         system_prompt = SYSTEM_INSTRUCTION
 
+    kb_hits = []
+    try:
+        kb_hits = search_vectordb(message, top_k=4)
+    except Exception:
+        kb_hits = []
+    kb_block = (
+        "\n\nKNOWLEDGE BASE (VectorDB):\n"
+        + json.dumps(
+            [{"source": h["source"], "title": h["title"], "content": h["content"][:500], "score": h["score"]} for h in kb_hits],
+            ensure_ascii=False,
+        )
+        if kb_hits
+        else ""
+    )
+
     user_prompt = (
         f"YÊU CẦU NGƯỜI DÙNG:\n{message}{length_rule}\n\n"
-        f"CONTEXT META ADS:\n{context.get('context', '{}')}"
+        f"{get_content_gen_criteria_prompt()}\n\n"
+        f"CONTEXT META ADS:\n{context.get('context', '{}')}{kb_block}"
     )
     return [
         {"role": "system", "content": system_prompt},

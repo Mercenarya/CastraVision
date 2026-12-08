@@ -1,0 +1,22 @@
+{
+  "total_documents": 3230,
+  "embedding_dim": 256,
+  "by_source": {
+    "win_campaign_docs": 20,
+    "analytics_global_ads": 100,
+    "products_beauty": 1000,
+    "products_kbeauty": 316,
+    "strategy_performance_marketing": 5,
+    "strategy_social_media": 689,
+    "creative_ad_copy": 1100
+  },
+  "by_domain": {
+    "win_criteria": 20,
+    "analytics": 100,
+    "products": 1316,
+    "strategy": 694,
+    "creative": 1100
+  },
+  "built_at": "2026-12-07T19:32:41.185206+00:00",
+  "db_path": "E:\\CastraVision\\CastraVision\\Agents\\vectordb\\castravision_vectordb.sqlite"
+}

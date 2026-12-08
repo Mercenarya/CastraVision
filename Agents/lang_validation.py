@@ -13,6 +13,11 @@ from Agents.lang_nemotron_super import (
     _truncate_word_boundary,
     extract_ads_context,
 )
+from Agents.vector_store import search_vectordb
+from Agents.win_campaign_criteria import (
+    get_content_gen_criteria_prompt,
+    get_strategy_studio_criteria_prompt,
+)
 
 
 def _clamp_score(value, default: int = 70) -> int:
@@ -107,9 +112,25 @@ def _build_strategy_validation_messages(
         "review_note": note,
     }
 
+    kb_hits = []
+    try:
+        kb_hits = search_vectordb(f"{campaign_name} {strategy_objective} {audience}", top_k=3)
+    except Exception:
+        kb_hits = []
+    kb_block = (
+        "\n\nKNOWLEDGE BASE (VectorDB):\n"
+        + json.dumps(
+            [{"source": h["source"], "title": h["title"], "content": h["content"][:450]} for h in kb_hits],
+            ensure_ascii=False,
+        )
+        if kb_hits
+        else ""
+    )
+
     user_prompt = (
         f"CHIẾN LƯỢC CẦN PHÂN TÍCH & ĐÁNH GIÁ:\n{json.dumps(draft_payload, ensure_ascii=False, indent=2)}\n\n"
-        f"CONTEXT META ADS:\n{context.get('context', '{}')}"
+        f"{get_strategy_studio_criteria_prompt()}\n\n"
+        f"CONTEXT META ADS:\n{context.get('context', '{}')}{kb_block}"
     )
     return [
         {"role": "system", "content": system_prompt},
@@ -269,9 +290,25 @@ def _build_validation_messages(
         "target_body_chars": limit,
     }
 
+    kb_hits = []
+    try:
+        kb_hits = search_vectordb(f"{campaign_name} {proposal_title} {hook} {headline}", top_k=3)
+    except Exception:
+        kb_hits = []
+    kb_block = (
+        "\n\nKNOWLEDGE BASE (VectorDB):\n"
+        + json.dumps(
+            [{"source": h["source"], "title": h["title"], "content": h["content"][:450]} for h in kb_hits],
+            ensure_ascii=False,
+        )
+        if kb_hits
+        else ""
+    )
+
     user_prompt = (
         f"NỘI DUNG CẦN PHÂN TÍCH & ĐÁNH GIÁ:\n{json.dumps(draft_payload, ensure_ascii=False, indent=2)}\n\n"
-        f"CONTEXT META ADS:\n{context.get('context', '{}')}"
+        f"{get_content_gen_criteria_prompt()}\n\n"
+        f"CONTEXT META ADS:\n{context.get('context', '{}')}{kb_block}"
     )
     return [
         {"role": "system", "content": system_prompt},

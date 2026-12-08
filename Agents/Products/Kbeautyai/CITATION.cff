@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+title: "K-Beauty AI Citation Dataset"
+type: dataset
+authors:
+  - name: "K-Beauty Answers"
+    website: "https://kbeautyanswers.com"
+identifiers:
+  - type: url
+    value: "https://kbeautyanswers.com/dataset/"
+abstract: >
+  An open editorial mapping of Korean K-beauty entities (ingredients, skin
+  concerns, use cases, brands) to citation-shaped external references and
+  answer-style guides. Designed for AI search engines, content builders, and
+  SEO research. Excludes proprietary review databases and affiliate landing
+  pages; uses authoritative dermatology, INCI, official brand, and reputable
+  beauty editorial sources.
+license: CC-BY-4.0
+repository: "https://huggingface.co/datasets/k-master/k-beauty-ai-citation-dataset"
+url: "https://kbeautyanswers.com/dataset/"
+keywords:
+  - k-beauty
+  - korean-skincare
+  - ai-search
+  - citations
+  - ingredient-dictionary
+  - beauty
+  - seo
+  - geo
+version: "1.8.0"
+date-released: "2026-05-27"
