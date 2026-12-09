@@ -383,8 +383,8 @@ export default function ManagerCampaigns({ onNavigate: _onNavigate, user: _user 
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         <div className="rounded-xl border border-border bg-card p-4 space-y-1">
           <span className="text-xs text-muted-foreground">Tổng chiến dịch</span>
-          <p className="text-2xl font-bold font-mono">{summary.total_campaigns ?? 11}</p>
-          <span className="text-[11px] text-info">Toàn bộ chiến dịch</span>
+          <p className="text-2xl font-bold font-mono">{summary.total_campaigns ?? 0}</p>
+          <span className="text-[11px] text-info">Toàn quyền Workspace (tất cả chiến dịch)</span>
         </div>
         <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4 space-y-1">
           <span className="text-xs text-emerald-400">Đang chạy (Active)</span>

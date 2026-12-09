@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { AlertTriangle, Info } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { useLanguage } from '@/hooks/useLanguage'
 import { uploadMedia } from '@/services/mediaService'
 import MediaStatus from './MediaStatus'
 
@@ -19,64 +20,99 @@ const MEDIA_RULES = {
       mov: 20_000_000,
       webm: 20_000_000,
     },
-    summary: 'Ảnh (.jpg, .jpeg, .png, .webp, .gif) hoặc PDF tối đa 10 MB; Video (.mp4, .mov, .webm) tối đa 20 MB.',
   },
   campaign_import: {
     exts: ['csv', 'xlsx'],
     accept: '.csv,.xlsx',
     limits: { csv: 5_000_000, xlsx: 5_000_000 },
-    summary: 'Bảng dữ liệu (.csv, .xlsx) tối đa 5 MB.',
   },
 }
 
-function validateFileClient(nextFile, purpose) {
+function getRuleSummary(purpose, tx) {
+  return purpose === 'campaign_import'
+    ? tx('Bảng dữ liệu (.csv, .xlsx) tối đa 5 MB.', 'Spreadsheet files (.csv, .xlsx) up to 5 MB.')
+    : tx(
+        'Ảnh (.jpg, .jpeg, .png, .webp, .gif) hoặc PDF tối đa 10 MB; Video (.mp4, .mov, .webm) tối đa 20 MB.',
+        'Images (.jpg, .jpeg, .png, .webp, .gif) or PDF up to 10 MB; Videos (.mp4, .mov, .webm) up to 20 MB.'
+      )
+}
+
+function validateFileClient(nextFile, purpose, tx) {
   const rule = purpose === 'campaign_import' ? MEDIA_RULES.campaign_import : MEDIA_RULES.creative
   const fileName = String(nextFile.name || '')
   const ext = fileName.includes('.') ? fileName.split('.').pop().toLowerCase() : ''
 
   if (!ext || !rule.exts.includes(ext)) {
+    const extLabel = ext || tx('không rõ', 'unknown')
     return {
-      message: `Định dạng ".${ext || 'không rõ'}" không được hỗ trợ cho mục này.`,
+      message: tx(
+        `Định dạng ".${extLabel}" không được hỗ trợ cho mục này.`,
+        `Format ".${extLabel}" is not supported for this purpose.`
+      ),
       hint:
         purpose === 'campaign_import'
-          ? 'Gợi ý: Hãy xuất lại dữ liệu dưới dạng .csv hoặc .xlsx (tối đa 5 MB).'
-          : 'Gợi ý: Hãy dùng ảnh .jpg/.jpeg/.png/.webp/.gif (≤ 10 MB), tài liệu .pdf (≤ 10 MB) hoặc video .mp4/.mov/.webm (≤ 20 MB).',
+          ? tx(
+              'Gợi ý: Hãy xuất lại dữ liệu dưới dạng .csv hoặc .xlsx (tối đa 5 MB).',
+              'Hint: Export your data as .csv or .xlsx (up to 5 MB).'
+            )
+          : tx(
+              'Gợi ý: Hãy dùng ảnh .jpg/.jpeg/.png/.webp/.gif (≤ 10 MB), tài liệu .pdf (≤ 10 MB) hoặc video .mp4/.mov/.webm (≤ 20 MB).',
+              'Hint: Use images .jpg/.jpeg/.png/.webp/.gif (≤ 10 MB), .pdf documents (≤ 10 MB), or videos .mp4/.mov/.webm (≤ 20 MB).'
+            ),
     }
   }
 
   const maxBytes = rule.limits[ext]
   if (nextFile.size === 0) {
     return {
-      message: 'Tệp đang rỗng (0 byte).',
-      hint: 'Gợi ý: Kiểm tra lại tệp nguồn trước khi tải lên.',
+      message: tx('Tệp đang rỗng (0 byte).', 'File is empty (0 bytes).'),
+      hint: tx('Gợi ý: Kiểm tra lại tệp nguồn trước khi tải lên.', 'Hint: Check the source file before uploading.'),
     }
   }
   if (nextFile.size > maxBytes) {
     const maxMb = Math.round(maxBytes / 1_000_000)
     return {
-      message: `Tệp "${fileName}" vượt quá giới hạn ${maxMb} MB cho định dạng .${ext}.`,
+      message: tx(
+        `Tệp "${fileName}" vượt quá giới hạn ${maxMb} MB cho định dạng .${ext}.`,
+        `File "${fileName}" exceeds the ${maxMb} MB limit for .${ext} format.`
+      ),
       hint:
         ext === 'mp4'
-          ? 'Gợi ý: Hãy nén video MP4 (giảm bitrate hoặc độ phân giải 720p) xuống dưới 20 MB rồi tải lại.'
-          : `Gợi ý: Hãy nén hoặc thu gọn tệp .${ext} xuống dưới ${maxMb} MB trước khi tải lên.`,
+          ? tx(
+              'Gợi ý: Hãy nén video MP4 (giảm bitrate hoặc độ phân giải 720p) xuống dưới 20 MB rồi tải lại.',
+              'Hint: Compress the MP4 video (reduce bitrate or 720p resolution) under 20 MB and upload again.'
+            )
+          : tx(
+              `Gợi ý: Hãy nén hoặc thu gọn tệp .${ext} xuống dưới ${maxMb} MB trước khi tải lên.`,
+              `Hint: Compress or shrink the .${ext} file under ${maxMb} MB before uploading.`
+            ),
     }
   }
 
   return null
 }
 
-function resolveUploadErrorHint(cause, purpose) {
+function resolveUploadErrorHint(cause, purpose, tx) {
   const code = cause?.code || ''
   if (code === 'MEDIA_TYPE_MISMATCH') {
-    return 'Gợi ý: Nội dung thực tế (magic bytes) bên trong tệp không khớp với phần mở rộng. Hãy xuất lại tệp đúng định dạng gốc thay vì đổi tên đuôi file.'
+    return tx(
+      'Gợi ý: Nội dung thực tế (magic bytes) bên trong tệp không khớp với phần mở rộng. Hãy xuất lại tệp đúng định dạng gốc thay vì đổi tên đuôi file.',
+      'Hint: The actual file signature (magic bytes) does not match its extension. Re-export the file in the proper format instead of renaming the extension.'
+    )
   }
   if (code === 'MEDIA_LIMIT') {
     return purpose === 'campaign_import'
-      ? 'Gợi ý: Chỉ nhận .csv / .xlsx ≤ 5 MB.'
-      : 'Gợi ý: Chỉ nhận .jpg/.jpeg/.png/.pdf ≤ 10 MB hoặc .mp4 ≤ 20 MB.'
+      ? tx('Gợi ý: Chỉ nhận .csv / .xlsx ≤ 5 MB.', 'Hint: Only .csv / .xlsx ≤ 5 MB are accepted.')
+      : tx(
+          'Gợi ý: Chỉ nhận .jpg/.jpeg/.png/.pdf ≤ 10 MB hoặc .mp4 ≤ 20 MB.',
+          'Hint: Only .jpg/.jpeg/.png/.pdf ≤ 10 MB or .mp4 ≤ 20 MB are accepted.'
+        )
   }
   if (cause?.status === 429 || code === 'MEDIA_QUEUE_LIMIT') {
-    return 'Gợi ý: Hàng đợi tệp chưa xử lý trên hệ thống đã đạt giới hạn (5 tệp/người hoặc 50 tệp/workspace). Hãy thử lại sau vài giây.'
+    return tx(
+      'Gợi ý: Hàng đợi tệp chưa xử lý trên hệ thống đã đạt giới hạn (5 tệp/người hoặc 50 tệp/workspace). Hãy thử lại sau vài giây.',
+      'Hint: Unprocessed media queue limit reached (5 files/user or 50 files/workspace). Please try again in a few seconds.'
+    )
   }
   return ''
 }
@@ -119,6 +155,7 @@ function createImagePreviewDataUrl(file) {
 }
 
 export default function MediaUpload({ campaignId, teamId, purpose, onAllowed, onPending }) {
+  const { tx } = useLanguage()
   const [file, setFile] = useState(null)
   const [previewUrl, setPreviewUrl] = useState('')
   const [asset, setAsset] = useState(null)
@@ -130,6 +167,7 @@ export default function MediaUpload({ campaignId, teamId, purpose, onAllowed, on
   const activeScope = useRef(scope)
   const callbacks = useRef({ onAllowed, onPending })
   const activeRule = purpose === 'campaign_import' ? MEDIA_RULES.campaign_import : MEDIA_RULES.creative
+  const activeSummary = getRuleSummary(purpose, tx)
 
   useEffect(() => {
     activeScope.current = scope
@@ -170,11 +208,11 @@ export default function MediaUpload({ campaignId, teamId, purpose, onAllowed, on
     } catch (cause) {
       if (!controller.signal.aborted) {
         if (cause?.status === 502 || cause?.status === 503) {
-          setError('Hệ thống lưu trữ/quét Media chưa được kích hoạt trên Supabase (thiếu bảng media_assets hoặc bucket media-quarantine).')
-          setHint('Gợi ý: Quản trị viên cần chạy migration Media Safety và tạo bucket media-quarantine trên Supabase.')
+          setError(tx('Hệ thống lưu trữ/quét Media chưa được kích hoạt trên Supabase (thiếu bảng media_assets hoặc bucket media-quarantine).', 'Media storage/scanning is not enabled on Supabase (missing media_assets table or media-quarantine bucket).'))
+          setHint(tx('Gợi ý: Quản trị viên cần chạy migration Media Safety và tạo bucket media-quarantine trên Supabase.', 'Hint: An administrator needs to run the Media Safety migration and create the media-quarantine bucket on Supabase.'))
         } else {
           setError(cause.message)
-          setHint(resolveUploadErrorHint(cause, purpose))
+          setHint(resolveUploadErrorHint(cause, purpose, tx))
         }
       }
     } finally { setBusy(false) }
@@ -193,7 +231,7 @@ export default function MediaUpload({ campaignId, teamId, purpose, onAllowed, on
       return
     }
 
-    const validationError = validateFileClient(nextFile, purpose)
+    const validationError = validateFileClient(nextFile, purpose, tx)
     if (validationError) {
       setError(validationError.message)
       setHint(validationError.hint)
@@ -213,17 +251,17 @@ export default function MediaUpload({ campaignId, teamId, purpose, onAllowed, on
 
   return (
     <section className="space-y-3 rounded-lg border border-border p-3">
-      <p className="font-medium">Tải lên Media (Ảnh / Video) &amp; Kiểm duyệt quy tắc</p>
+      <p className="font-medium">{tx('Tải lên Media (Ảnh / Video) & Kiểm duyệt quy tắc', 'Upload Media (Image / Video) & Policy Verification')}</p>
       <div className="flex items-start gap-2 rounded-md border border-info/30 bg-info/10 px-3 py-2 text-xs text-foreground">
         <Info className="mt-0.5 size-3.5 shrink-0 text-info" />
         <div>
-          <p className="font-medium text-info">Quy tắc tệp hợp lệ</p>
-          <p className="text-muted-foreground">{activeRule.summary} Hệ thống kiểm tra định dạng, dung lượng, chữ ký nhị phân (magic bytes) và duyệt trực tiếp ngay khi tải lên.</p>
+          <p className="font-medium text-info">{tx('Quy tắc tệp hợp lệ', 'Valid File Rules')}</p>
+          <p className="text-muted-foreground">{activeSummary} {tx('Hệ thống kiểm tra định dạng, dung lượng, chữ ký nhị phân (magic bytes) và duyệt trực tiếp ngay khi tải lên.', 'The system verifies file format, size, binary signature (magic bytes), and scans immediately on upload.')}</p>
         </div>
       </div>
 
       <label className="block text-sm">
-        Tệp cần kiểm tra
+        {tx('Tệp cần kiểm tra', 'File to inspect')}
         <input
           type="file"
           className="mt-2 block w-full rounded-lg border border-border p-3"
@@ -240,7 +278,7 @@ export default function MediaUpload({ campaignId, teamId, purpose, onAllowed, on
       )}
 
       <Button type="button" disabled={!file || busy || (!campaignId && !teamId)} onClick={upload}>
-        {busy ? 'Đang tải…' : 'Tải lên và kiểm tra'}
+        {busy ? tx('Đang tải…', 'Uploading…') : tx('Tải lên và kiểm tra', 'Upload and inspect')}
       </Button>
 
       {asset?.scope === scope && <MediaStatus asset={asset} />}

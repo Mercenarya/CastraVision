@@ -10,23 +10,8 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { useLanguage } from '@/hooks/useLanguage'
 import { validateContentWithAgent } from '@/services/agentService'
-
-const CONTENT_CRITERIA_LABELS = {
-  hook_strength: 'Sức hút Hook (0–3s)',
-  strategy_alignment: 'Bám sát Chiến lược',
-  clarity_persuasion: 'Rõ ràng & Thuyết phục',
-  cta_effectiveness: 'Hiệu quả CTA',
-  channel_fit: 'Phù hợp Kênh',
-}
-
-const STRATEGY_CRITERIA_LABELS = {
-  objective_clarity: 'Độ rõ Mục tiêu',
-  audience_targeting: 'Nhắm Đối tượng',
-  message_alignment: 'Thông điệp & Lập luận',
-  market_fit: 'Phù hợp Meta Ads',
-  channel_readiness: 'Sẵn sàng Đa kênh',
-}
 
 export function AgentContentValidation({
   mode = 'content',
@@ -42,12 +27,29 @@ export function AgentContentValidation({
   strategyContext = null,
   onApplyImproved,
 }) {
+  const { tx } = useLanguage()
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
   const [report, setReport] = useState(null)
 
+  const contentCriteriaLabels = {
+    hook_strength: tx('Sức hút Hook (0–3s)', 'Hook Strength (0–3s)'),
+    strategy_alignment: tx('Bám sát Chiến lược', 'Strategy Alignment'),
+    clarity_persuasion: tx('Rõ ràng & Thuyết phục', 'Clarity & Persuasion'),
+    cta_effectiveness: tx('Hiệu quả CTA', 'CTA Effectiveness'),
+    channel_fit: tx('Phù hợp Kênh', 'Channel Fit'),
+  }
+
+  const strategyCriteriaLabels = {
+    objective_clarity: tx('Độ rõ Mục tiêu', 'Objective Clarity'),
+    audience_targeting: tx('Nhắm Đối tượng', 'Audience Targeting'),
+    message_alignment: tx('Thông điệp & Lập luận', 'Message & Rationale'),
+    market_fit: tx('Phù hợp Meta Ads', 'Meta Ads Fit'),
+    channel_readiness: tx('Sẵn sàng Đa kênh', 'Omnichannel Readiness'),
+  }
+
   const isStrategy = mode === 'strategy'
-  const criteriaLabels = isStrategy ? STRATEGY_CRITERIA_LABELS : CONTENT_CRITERIA_LABELS
+  const criteriaLabels = isStrategy ? strategyCriteriaLabels : contentCriteriaLabels
 
   const hasContent = isStrategy
     ? Boolean(
@@ -82,7 +84,7 @@ export function AgentContentValidation({
       })
       setReport(res)
     } catch (err) {
-      setError(err?.message || 'Không thể kết nối AI Validation Agent lúc này.')
+      setError(err?.message || tx('Không thể kết nối AI Validation Agent lúc này.', 'Unable to connect to AI Validation Agent right now.'))
     } finally {
       setLoading(false)
     }
@@ -105,14 +107,14 @@ export function AgentContentValidation({
           <div>
             <h3 className="text-sm font-bold text-foreground flex items-center gap-1.5">
               {isStrategy
-                ? 'AI Validation & Đề xuất tối ưu Chiến lược'
-                : 'AI Validation & Đề xuất tối ưu nội dung'}
+                ? tx('AI Validation & Đề xuất tối ưu Chiến lược', 'AI Validation & Strategy Optimization')
+                : tx('AI Validation & Đề xuất tối ưu nội dung', 'AI Validation & Content Optimization')}
               <Sparkles className="h-3.5 w-3.5 text-violet" />
             </h3>
             <p className="text-xs text-muted-foreground">
               {isStrategy
-                ? 'Phân tích Mục tiêu, Đối tượng mục tiêu & định hướng thông điệp dựa trên dữ liệu Meta Ads thực tế.'
-                : 'Phân tích Hook, Headline, Body, CTA theo Chiến lược & dữ liệu Meta Ads thực tế.'}
+                ? tx('Phân tích Mục tiêu, Đối tượng mục tiêu & định hướng thông điệp dựa trên dữ liệu Meta Ads thực tế.', 'Analyze Objective, Target Audience & messaging direction based on live Meta Ads data.')
+                : tx('Phân tích Hook, Headline, Body, CTA theo Chiến lược & dữ liệu Meta Ads thực tế.', 'Analyze Hook, Headline, Body, and CTA against Strategy & live Meta Ads data.')}
             </p>
           </div>
         </div>
@@ -126,7 +128,7 @@ export function AgentContentValidation({
           className="gap-1.5 text-xs"
         >
           <ShieldCheck className="h-3.5 w-3.5" />
-          {loading ? 'Đang phân tích...' : 'Phân tích & Đánh giá AI'}
+          {loading ? tx('Đang phân tích...', 'Analyzing...') : tx('Phân tích & Đánh giá AI', 'AI Analyze & Evaluate')}
         </Button>
       </div>
 
@@ -153,7 +155,7 @@ export function AgentContentValidation({
             </div>
             {report.meta_context && (
               <span className="font-mono text-[11px] text-muted-foreground">
-                QC: {report.meta_context.ads_count ?? 0} · Chỉ số: {report.meta_context.metrics_count ?? 0}
+                {tx('QC', 'Ads')}: {report.meta_context.ads_count ?? 0} · {tx('Chỉ số', 'Metrics')}: {report.meta_context.metrics_count ?? 0}
               </span>
             )}
           </div>
@@ -182,7 +184,7 @@ export function AgentContentValidation({
             <div className="rounded-md border border-border/60 bg-background/60 p-2.5 space-y-1">
               <div className="flex items-center gap-1 font-semibold text-success">
                 <CheckCircle2 className="h-3.5 w-3.5" />
-                Điểm mạnh
+                {tx('Điểm mạnh', 'Strengths')}
               </div>
               <ul className="list-disc pl-4 space-y-1 text-muted-foreground">
                 {(report.strengths || []).map((item) => (
@@ -194,13 +196,13 @@ export function AgentContentValidation({
             <div className="rounded-md border border-border/60 bg-background/60 p-2.5 space-y-1">
               <div className="flex items-center gap-1 font-semibold text-warning">
                 <AlertTriangle className="h-3.5 w-3.5" />
-                Vấn đề cần sửa
+                {tx('Vấn đề cần sửa', 'Issues to Fix')}
               </div>
               <ul className="list-disc pl-4 space-y-1 text-muted-foreground">
                 {(report.issues || []).length ? (
                   report.issues.map((item) => <li key={item}>{item}</li>)
                 ) : (
-                  <li>Không phát hiện lỗi cấu trúc nghiêm trọng.</li>
+                  <li>{tx('Không phát hiện lỗi cấu trúc nghiêm trọng.', 'No major structural issues detected.')}</li>
                 )}
               </ul>
             </div>
@@ -208,7 +210,7 @@ export function AgentContentValidation({
             <div className="rounded-md border border-border/60 bg-background/60 p-2.5 space-y-1">
               <div className="flex items-center gap-1 font-semibold text-info">
                 <Sparkles className="h-3.5 w-3.5" />
-                Đề xuất cải thiện
+                {tx('Đề xuất cải thiện', 'Suggestions')}
               </div>
               <ul className="list-disc pl-4 space-y-1 text-muted-foreground">
                 {(report.suggestions || []).map((item) => (
@@ -222,7 +224,7 @@ export function AgentContentValidation({
             <div className="space-y-2 rounded-md border border-info/30 bg-info/5 p-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-semibold text-info">
-                  Phiên bản đề xuất tối ưu từ AI
+                  {tx('Phiên bản đề xuất tối ưu từ AI', 'AI-Optimized Version')}
                 </span>
                 {onApplyImproved && (
                   <Button
@@ -232,28 +234,28 @@ export function AgentContentValidation({
                     className="gap-1.5 text-xs"
                   >
                     <ArrowDownToLine className="h-3.5 w-3.5" />
-                    Áp dụng đề xuất cải thiện
+                    {tx('Áp dụng đề xuất cải thiện', 'Apply improvements')}
                   </Button>
                 )}
               </div>
               {isStrategy ? (
                 <div className="grid gap-1.5 text-foreground">
-                  <div><strong>Mục tiêu chiến lược:</strong> {report.improved_sections.strategy_objective}</div>
-                  <div className="whitespace-pre-wrap"><strong>Đối tượng mục tiêu:</strong> {report.improved_sections.audience}</div>
+                  <div><strong>{tx('Mục tiêu chiến lược:', 'Strategic Objective:')}</strong> {report.improved_sections.strategy_objective}</div>
+                  <div className="whitespace-pre-wrap"><strong>{tx('Đối tượng mục tiêu:', 'Target Audience:')}</strong> {report.improved_sections.audience}</div>
                   {report.improved_sections.strategy_message && (
-                    <div><strong>Thông điệp đề xuất:</strong> {report.improved_sections.strategy_message}</div>
+                    <div><strong>{tx('Thông điệp đề xuất:', 'Proposed Message:')}</strong> {report.improved_sections.strategy_message}</div>
                   )}
                   {report.improved_sections.strategy_rationale && (
-                    <div className="whitespace-pre-wrap"><strong>Cơ sở chiến lược:</strong> {report.improved_sections.strategy_rationale}</div>
+                    <div className="whitespace-pre-wrap"><strong>{tx('Cơ sở chiến lược:', 'Strategic Rationale:')}</strong> {report.improved_sections.strategy_rationale}</div>
                   )}
                 </div>
               ) : (
                 <div className="grid gap-1.5 text-foreground">
-                  <div><strong>Proposal Title:</strong> {report.improved_sections.proposal_title}</div>
+                  <div><strong>{tx('Proposal Title:', 'Proposal Title:')}</strong> {report.improved_sections.proposal_title}</div>
                   <div><strong>Hook (0–3s):</strong> {report.improved_sections.hook}</div>
-                  <div><strong>Headline:</strong> {report.improved_sections.headline}</div>
-                  <div className="whitespace-pre-wrap"><strong>Body copy:</strong> {report.improved_sections.body}</div>
-                  <div><strong>Call to action:</strong> {report.improved_sections.cta}</div>
+                  <div><strong>{tx('Headline:', 'Headline:')}</strong> {report.improved_sections.headline}</div>
+                  <div className="whitespace-pre-wrap"><strong>{tx('Body copy:', 'Body copy:')}</strong> {report.improved_sections.body}</div>
+                  <div><strong>{tx('Call to action:', 'Call to action:')}</strong> {report.improved_sections.cta}</div>
                 </div>
               )}
             </div>

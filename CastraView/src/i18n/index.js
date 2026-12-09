@@ -110,3 +110,19 @@ export function translate(currentLang, key, params = {}, fallbackLang = DEFAULT_
 
   return interpolate(result, params)
 }
+
+/**
+ * Inline bilingual helper for reactive UI & service messages without requiring a dictionary lookup.
+ * Preserves exact Vietnamese copy when currentLang === 'vi' and switches immediately to English when 'en'.
+ */
+export function translateInline(currentLang, viText, enText, params = {}) {
+  const active = currentLang === 'en' ? (enText ?? viText) : (viText ?? enText)
+  return interpolate(String(active ?? ''), params)
+}
+
+/**
+ * Runtime translation helper for non-React service modules reading the active stored language at call time.
+ */
+export function trService(viText, enText, params = {}) {
+  return translateInline(getStoredLanguage(), viText, enText, params)
+}

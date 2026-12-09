@@ -108,8 +108,21 @@ export default function EmployeeMetaCampaigns() {
     setMediaFilter('ALL')
   }
 
+  // Strict client-side cascading scope: Employee only views allocated campaigns, adsets, and ads
+  const scopedCampaigns = metaData?.campaigns || []
+  const allowedCampaignIds = new Set(scopedCampaigns.map((c) => String(c.campaign_id || c.id || '')))
+  const scopedAdSets = (metaData?.flat_adsets || []).filter((as) =>
+    allowedCampaignIds.has(String(as.campaign_id || ''))
+  )
+  const allowedAdSetIds = new Set(scopedAdSets.map((as) => String(as.adset_id || as.id || '')))
+  const scopedAds = (metaData?.flat_ads || []).filter(
+    (ad) =>
+      allowedCampaignIds.has(String(ad.campaign_id || '')) &&
+      (!ad.adset_id || allowedAdSetIds.has(String(ad.adset_id)))
+  )
+
   // Filtered campaigns
-  const filteredCampaigns = (metaData?.campaigns || []).filter((c) => {
+  const filteredCampaigns = scopedCampaigns.filter((c) => {
     const matchSearch =
       !search || c.campaign_name.toLowerCase().includes(search.toLowerCase())
     const matchStatus =
@@ -123,7 +136,7 @@ export default function EmployeeMetaCampaigns() {
   })
 
   // Filtered adsets with cascading filter
-  const filteredAdSets = (metaData?.flat_adsets || []).filter((as) => {
+  const filteredAdSets = scopedAdSets.filter((as) => {
     const matchSearch =
       !search ||
       as.adset_name.toLowerCase().includes(search.toLowerCase()) ||
@@ -140,7 +153,7 @@ export default function EmployeeMetaCampaigns() {
   })
 
   // Filtered ads with cascading and media filter
-  const filteredAds = (metaData?.flat_ads || []).filter((ad) => {
+  const filteredAds = scopedAds.filter((ad) => {
     const matchSearch =
       !search ||
       ad.ad_name.toLowerCase().includes(search.toLowerCase()) ||
@@ -162,13 +175,23 @@ export default function EmployeeMetaCampaigns() {
     return matchSearch && matchStatus && matchCamp && matchAdSet && matchMedia
   })
 
-  const summary = metaData?.summary || {
-    total_campaigns: 11,
-    active_campaigns: 3,
-    paused_campaigns: 5,
-    draft_campaigns: 1,
-    archived_campaigns: 1,
-    completed_campaigns: 1,
+  const summary = {
+    total_campaigns: metaData?.summary?.total_campaigns ?? scopedCampaigns.length,
+    active_campaigns:
+      metaData?.summary?.active_campaigns ??
+      scopedCampaigns.filter((c) => c.status === 'ACTIVE').length,
+    paused_campaigns:
+      metaData?.summary?.paused_campaigns ??
+      scopedCampaigns.filter((c) => c.status === 'PAUSED').length,
+    draft_campaigns:
+      metaData?.summary?.draft_campaigns ??
+      scopedCampaigns.filter((c) => c.status === 'DRAFT' || c.delivery_status === 'Bản nháp').length,
+    archived_campaigns:
+      metaData?.summary?.archived_campaigns ??
+      scopedCampaigns.filter((c) => c.status === 'ARCHIVED' || c.delivery_status === 'Đã lưu trữ').length,
+    completed_campaigns:
+      metaData?.summary?.completed_campaigns ??
+      scopedCampaigns.filter((c) => c.status === 'COMPLETED' || c.delivery_status === 'Hoàn thành').length,
   }
 
   return (
@@ -183,7 +206,7 @@ export default function EmployeeMetaCampaigns() {
             </span>
           </h1>
           <p className="text-sm text-muted-foreground mt-0.5">
-            Theo dõi chi tiết sản phẩm, nhóm đối tượng và trạng thái phân phối từ tài khoản quảng cáo.
+            Phạm vi được phân bổ: Chỉ hiển thị Chiến dịch, Nhóm quảng cáo &amp; Quảng cáo thuộc nhóm của bạn.
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -225,7 +248,7 @@ export default function EmployeeMetaCampaigns() {
           )}
         >
           <div className="text-xs text-muted-foreground font-medium">Tất cả chiến dịch</div>
-          <div className="text-xl font-bold mt-1 text-foreground">{summary.total_campaigns || 11}</div>
+          <div className="text-xl font-bold mt-1 text-foreground">{summary.total_campaigns ?? 0}</div>
         </button>
 
         <button

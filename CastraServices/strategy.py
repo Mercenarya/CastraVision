@@ -1,9 +1,13 @@
+import json
+import os
+import re
 import uuid
 
 from django.conf import settings
 from openai import OpenAI
 from tenacity import retry, stop_after_attempt, wait_exponential
 
+from Agents.lang_nemotron_super import _get_nvidia_api_key, _invoke_llm
 from Agents.vector_store import search_vectordb
 
 from .prompts import SYSTEM_PROMPT, build_strategy_prompt
@@ -42,6 +46,37 @@ class OpenAIStrategyProvider:
         if response.output_parsed is None:
             raise ValueError("The LLM response did not contain structured output")
         recommendation = response.output_parsed
+        total = sum(item.percentage for item in recommendation.budget_allocation)
+        if total != 100:
+            raise ValueError("LLM budget allocation must total 100 percent")
+        return recommendation
+
+
+class NemotronStrategyProvider:
+    name = "nemotron"
+
+    def generate(self, prompt: str) -> StrategyRecommendation:
+        schema_hint = (
+            "\n\nTrả về DUY NHẤT một JSON object hợp lệ (không markdown) theo đúng schema:\n"
+            '{"recommended_channel": "Meta"|"Google Ads"|"TikTok", "segment": "...", '
+            '"message": "...", "rationale": "...", '
+            '"budget_allocation": [{"channel": "Meta", "percentage": 60, "rationale": "..."}], '
+            '"actions": ["...", "..."], "confidence": 80}\n'
+            "Tổng percentage trong budget_allocation BẮT BUỘC bằng 100."
+        )
+        raw = _invoke_llm(
+            [
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": prompt + schema_hint},
+            ],
+            max_tokens=1600,
+            endpoint="strategy_studio",
+        )
+        match = re.search(r"\{[\s\S]*\}", raw or "")
+        if not match:
+            raise ValueError("Nemotron strategy response did not contain JSON")
+        parsed = json.loads(match.group(0))
+        recommendation = StrategyRecommendation.model_validate(parsed)
         total = sum(item.percentage for item in recommendation.budget_allocation)
         if total != 100:
             raise ValueError("LLM budget allocation must total 100 percent")
@@ -120,7 +155,36 @@ def generate_strategy(profile: BusinessProfile) -> StrategyResponse:
     prompt = build_strategy_prompt(profile, context)
     warning: str | None = None
 
-    if settings.OPENAI_API_KEY:
+    llm_provider = os.getenv("LLM_PROVIDER", "nemotron").strip().lower()
+    is_test_without_keys = (
+        os.getenv("DJANGO_SETTINGS_MODULE") == "CastraVision.test_settings"
+        and not os.getenv("NVIDIA_API_KEY")
+        and not settings.OPENAI_API_KEY
+    )
+    if not is_test_without_keys and llm_provider != "openai" and _get_nvidia_api_key():
+        try:
+            provider = NemotronStrategyProvider()
+            strategy = provider.generate(prompt)
+            provider_name = provider.name
+        except Exception as exc:
+            if settings.OPENAI_API_KEY:
+                try:
+                    provider = OpenAIStrategyProvider()
+                    strategy = provider.generate(prompt)
+                    provider_name = provider.name
+                except Exception as openai_exc:
+                    if not settings.ALLOW_LLM_FALLBACK:
+                        raise
+                    strategy = _fallback_strategy(profile)
+                    provider_name = "deterministic-fallback"
+                    warning = f"LLM tạm thời không khả dụng; đã dùng chiến lược dự phòng ({type(openai_exc).__name__})."
+            else:
+                if not settings.ALLOW_LLM_FALLBACK:
+                    raise
+                strategy = _fallback_strategy(profile)
+                provider_name = "deterministic-fallback"
+                warning = f"LLM tạm thời không khả dụng; đã dùng chiến lược dự phòng ({type(exc).__name__})."
+    elif settings.OPENAI_API_KEY:
         try:
             provider = OpenAIStrategyProvider()
             strategy = provider.generate(prompt)
@@ -136,7 +200,7 @@ def generate_strategy(profile: BusinessProfile) -> StrategyResponse:
     else:
         strategy = _fallback_strategy(profile)
         provider_name = "deterministic-fallback"
-        warning = "OPENAI_API_KEY chưa được cấu hình; kết quả dùng chế độ Sprint 1 ngoại tuyến."
+        warning = "Chưa cấu hình API Key cho Nemotron/LLM; kết quả dùng chế độ dự phòng."
 
     return StrategyResponse(
         request_id=str(uuid.uuid4()),

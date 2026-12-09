@@ -1,9 +1,11 @@
 import React from 'react'
 import { X, Play, Image as ImageIcon, ExternalLink, Film, CheckCircle2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { useLanguage } from '@/hooks/useLanguage'
 import { getSyncedCreativeMedia } from '@/services/metaAdsService'
 
 export function MetaCreativePreviewModal({ item, onClose }) {
+  const { tx } = useLanguage()
   if (!item) return null
 
   const fallbackMedia = !item.image_url && !item.video_url ? getSyncedCreativeMedia(item.creative_id, item.ad_id) : null
@@ -28,7 +30,7 @@ export function MetaCreativePreviewModal({ item, onClose }) {
                 <span className={`text-[10px] font-mono px-2 py-0.5 rounded font-bold uppercase tracking-wider ${
                   isVideo ? 'bg-indigo-500/20 text-indigo-400 border border-indigo-500/30' : 'bg-info/20 text-info border border-info/30'
                 }`}>
-                  {isVideo ? 'Meta Video Creative' : 'Meta Image Creative'}
+                  {isVideo ? tx('Meta Video Creative', 'Meta Video Creative') : tx('Meta Image Creative', 'Meta Image Creative')}
                 </span>
                 <span className="text-xs text-muted-foreground font-mono">
                   ID: {item.creative_id || item.ad_id}
@@ -66,7 +68,7 @@ export function MetaCreativePreviewModal({ item, onClose }) {
                 ) : (
                   <div className="text-center p-6 space-y-2">
                     <Play className="h-12 w-12 text-indigo-400 mx-auto" />
-                    <p className="text-xs text-muted-foreground">Video Meta Ads ID: {item.video_id}</p>
+                    <p className="text-xs text-muted-foreground">{tx(`Video Meta Ads ID: ${item.video_id}`, `Meta Ads Video ID: ${item.video_id}`)}</p>
                   </div>
                 )}
               </div>
@@ -74,7 +76,7 @@ export function MetaCreativePreviewModal({ item, onClose }) {
               {item.video_url && (
                 <div className="flex items-center justify-between text-xs p-3 rounded-lg bg-muted/40 border border-border">
                   <span className="text-muted-foreground truncate">
-                    Đường dẫn Facebook Video chính thức
+                    {tx('Đường dẫn Facebook Video chính thức', 'Official Facebook Video URL')}
                   </span>
                   <a
                     href={item.video_url}
@@ -82,7 +84,7 @@ export function MetaCreativePreviewModal({ item, onClose }) {
                     rel="noreferrer"
                     className="inline-flex items-center gap-1.5 text-indigo-400 hover:text-indigo-300 font-medium shrink-0 ml-2"
                   >
-                    Xem trên Facebook <ExternalLink className="h-3 w-3" />
+                    {tx('Xem trên Facebook', 'View on Facebook')} <ExternalLink className="h-3 w-3" />
                   </a>
                 </div>
               )}
@@ -99,7 +101,7 @@ export function MetaCreativePreviewModal({ item, onClose }) {
                 ) : (
                   <div className="p-12 text-center text-muted-foreground">
                     <ImageIcon className="h-12 w-12 mx-auto mb-2 opacity-50" />
-                    <p className="text-xs">Không có hình ảnh</p>
+                    <p className="text-xs">{tx('Không có hình ảnh', 'No image available')}</p>
                   </div>
                 )}
               </div>
@@ -108,8 +110,11 @@ export function MetaCreativePreviewModal({ item, onClose }) {
                 <div className="flex items-center justify-between text-xs p-3 rounded-lg bg-muted/40 border border-border">
                   <span className="text-muted-foreground truncate">
                     {item.image_url
-                      ? 'Nguồn CDN chính thức: Meta / Facebook Servers'
-                      : `Ảnh xem trước từ đề xuất CastraVision${fallbackMedia?.filename ? ` (${fallbackMedia.filename})` : ''}`}
+                      ? tx('Nguồn CDN chính thức: Meta / Facebook Servers', 'Official CDN source: Meta / Facebook Servers')
+                      : tx(
+                          `Ảnh xem trước từ đề xuất CastraVision${fallbackMedia?.filename ? ` (${fallbackMedia.filename})` : ''}`,
+                          `Preview image from CastraVision proposal${fallbackMedia?.filename ? ` (${fallbackMedia.filename})` : ''}`
+                        )}
                   </span>
                   {item.image_url && (
                     <a
@@ -118,7 +123,7 @@ export function MetaCreativePreviewModal({ item, onClose }) {
                       rel="noreferrer"
                       className="inline-flex items-center gap-1.5 text-info hover:text-info/80 font-medium shrink-0 ml-2"
                     >
-                      Xem ảnh gốc <ExternalLink className="h-3 w-3" />
+                      {tx('Xem ảnh gốc', 'View original image')} <ExternalLink className="h-3 w-3" />
                     </a>
                   )}
                 </div>
@@ -129,22 +134,22 @@ export function MetaCreativePreviewModal({ item, onClose }) {
           {/* Creative Copy & Ad Text */}
           <div className="rounded-xl border border-border bg-muted/20 p-4 space-y-2">
             <span className="text-[11px] font-mono text-muted-foreground uppercase font-semibold block">
-              Nội dung thông điệp quảng cáo (Meta Ad Copy)
+              {tx('Nội dung thông điệp quảng cáo (Meta Ad Copy)', 'Meta Ad Copy')}
             </span>
             <p className="text-sm text-foreground leading-relaxed whitespace-pre-wrap">
-              {item.body || 'Không có mô tả bổ sung cho quảng cáo này.'}
+              {item.body || tx('Không có mô tả bổ sung cho quảng cáo này.', 'No additional description for this ad.')}
             </p>
           </div>
 
           {/* Ad Hierarchy Info */}
           <div className="grid grid-cols-2 gap-3 text-xs">
             <div className="rounded-lg border border-border p-3 bg-card space-y-1">
-              <span className="text-muted-foreground block text-[11px]">Chiến dịch liên kết</span>
-              <span className="font-semibold text-foreground truncate block">{item.campaign_name || 'Chiến dịch Meta'}</span>
+              <span className="text-muted-foreground block text-[11px]">{tx('Chiến dịch liên kết', 'Linked Campaign')}</span>
+              <span className="font-semibold text-foreground truncate block">{item.campaign_name || tx('Chiến dịch Meta', 'Meta Campaign')}</span>
             </div>
             <div className="rounded-lg border border-border p-3 bg-card space-y-1">
-              <span className="text-muted-foreground block text-[11px]">Nhóm quảng cáo</span>
-              <span className="font-semibold text-foreground truncate block">{item.adset_name || 'Nhóm quảng cáo Meta'}</span>
+              <span className="text-muted-foreground block text-[11px]">{tx('Nhóm quảng cáo', 'Ad Set')}</span>
+              <span className="font-semibold text-foreground truncate block">{item.adset_name || tx('Nhóm quảng cáo Meta', 'Meta Ad Set')}</span>
             </div>
           </div>
         </div>
@@ -153,10 +158,10 @@ export function MetaCreativePreviewModal({ item, onClose }) {
         <div className="p-4 border-t border-border bg-card/90 flex items-center justify-between text-xs">
           <div className="flex items-center gap-1.5 text-emerald-400">
             <CheckCircle2 className="h-4 w-4" />
-            <span>Xác thực từ Meta Ads API</span>
+            <span>{tx('Xác thực từ Meta Ads API', 'Verified via Meta Ads API')}</span>
           </div>
           <Button variant="outline" size="sm" onClick={onClose}>
-            Đóng
+            {tx('Đóng', 'Close')}
           </Button>
         </div>
       </div>

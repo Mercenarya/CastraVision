@@ -23,6 +23,7 @@ from Datasources.facebookAgent.meta_request import (
     normalize_insights,
 )
 from Datasources.facebookAgent.meta_status import check_facebook_api_status
+from Agents.nemotron_quota import record_nemotron_usage
 from Agents.vector_store import search_vectordb
 from Agents.win_campaign_criteria import get_content_gen_criteria_prompt
 
@@ -501,11 +502,24 @@ def _get_openai_fallback_client():
     )
 
 
-def _invoke_llm(messages: list, max_tokens: int) -> str:
+def _invoke_llm(messages: list, max_tokens: int, *, endpoint: str = "nemotron_agent") -> str:
+    prompt_text = json.dumps(messages, ensure_ascii=False)
     client = _get_nvidia_client(max_tokens=max_tokens)
     if client is not None:
         response = client.invoke(messages)
-        return response.content if isinstance(response.content, str) else str(response.content)
+        output_text = response.content if isinstance(response.content, str) else str(response.content)
+        usage_meta = getattr(response, "usage_metadata", None) or (getattr(response, "response_metadata", {}) or {}).get("token_usage") or {}
+        try:
+            record_nemotron_usage(
+                prompt_text=prompt_text,
+                completion_text=output_text,
+                prompt_tokens=usage_meta.get("input_tokens") or usage_meta.get("prompt_tokens"),
+                completion_tokens=usage_meta.get("output_tokens") or usage_meta.get("completion_tokens"),
+                endpoint=endpoint,
+            )
+        except Exception:
+            pass
+        return output_text
 
     openai_client = _get_openai_fallback_client()
     completion = openai_client.chat.completions.create(
@@ -517,7 +531,19 @@ def _invoke_llm(messages: list, max_tokens: int) -> str:
         seed=42,
         extra_body={"chat_template_kwargs": {"enable_thinking": False}},
     )
-    return (completion.choices[0].message.content or "") if completion.choices else ""
+    output_text = (completion.choices[0].message.content or "") if completion.choices else ""
+    usage = getattr(completion, "usage", None)
+    try:
+        record_nemotron_usage(
+            prompt_text=prompt_text,
+            completion_text=output_text,
+            prompt_tokens=getattr(usage, "prompt_tokens", None) if usage else None,
+            completion_tokens=getattr(usage, "completion_tokens", None) if usage else None,
+            endpoint=endpoint,
+        )
+    except Exception:
+        pass
+    return output_text
 
 
 def run_agent(

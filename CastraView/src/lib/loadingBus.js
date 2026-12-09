@@ -1,3 +1,5 @@
+import { trService } from '@/i18n'
+
 const activeTasks = new Map()
 const listeners = new Set()
 let nextId = 1
@@ -63,50 +65,50 @@ export async function withGlobalLoading(label, fn) {
 export function resolveLoadingLabel(path = '', method = 'GET') {
   const cleanPath = String(path).toLowerCase()
   if (cleanPath.includes('agent/content-gen')) {
-    return 'AI Agent đang tạo nội dung...'
+    return trService('AI Agent đang tạo nội dung...', 'AI Agent is generating content...')
   }
   if (cleanPath.includes('agent/content-validation')) {
-    return 'AI Agent đang phân tích & đánh giá...'
+    return trService('AI Agent đang phân tích & đánh giá...', 'AI Agent is analyzing & validating...')
   }
   if (cleanPath.includes('strategies/generate') || cleanPath.includes('leader/generate')) {
-    return 'Đang tạo đề xuất chiến lược...'
+    return trService('Đang tạo đề xuất chiến lược...', 'Generating strategy proposal...')
   }
   if (cleanPath.includes('campaign-imports/upload')) {
-    return 'Đang nhập dữ liệu chiến dịch...'
+    return trService('Đang nhập dữ liệu chiến dịch...', 'Importing campaign data...')
   }
   if (cleanPath.includes('marketing/meta-hierarchy')) {
-    return 'Đang đồng bộ dữ liệu Meta Ads...'
+    return trService('Đang đồng bộ dữ liệu Meta Ads...', 'Syncing Meta Ads data...')
   }
   if (cleanPath.includes('marketing/trending-keywords')) {
-    return 'Đang tìm kiếm từ khóa xu hướng...'
+    return trService('Đang tìm kiếm từ khóa xu hướng...', 'Searching trending keywords...')
   }
   if (cleanPath.includes('brand-safety')) {
-    return 'Đang kiểm tra an toàn nội dung...'
+    return trService('Đang kiểm tra an toàn nội dung...', 'Checking content brand safety...')
   }
   if (cleanPath.includes('leader/decide')) {
-    return 'Đang cập nhật quyết định phê duyệt...'
+    return trService('Đang cập nhật quyết định phê duyệt...', 'Updating approval decision...')
   }
   if (cleanPath.includes('invitations') || cleanPath.includes('members')) {
-    return 'Đang cập nhật nhân sự Workspace...'
+    return trService('Đang cập nhật nhân sự Workspace...', 'Updating workspace personnel...')
   }
   if (cleanPath.includes('workspace/env-settings')) {
-    return 'Đang lưu cấu hình tích hợp Workspace...'
+    return trService('Đang lưu cấu hình tích hợp Workspace...', 'Saving workspace integration settings...')
   }
   if (cleanPath.includes('business-profile')) {
-    return 'Đang lưu hồ sơ doanh nghiệp...'
+    return trService('Đang lưu hồ sơ doanh nghiệp...', 'Saving business profile...')
   }
   if (cleanPath.includes('leader/submit') || cleanPath.includes('leader/revise')) {
-    return 'Đang gửi yêu cầu xét duyệt...'
+    return trService('Đang gửi yêu cầu xét duyệt...', 'Submitting approval request...')
   }
   if (cleanPath.includes('leader/campaigns')) {
-    return 'Đang tải dữ liệu chiến dịch Team...'
+    return trService('Đang tải dữ liệu chiến dịch Team...', 'Loading team campaign data...')
   }
   if (cleanPath.includes('manager/reports') || cleanPath.includes('manager/competitors')) {
-    return 'Đang tổng hợp dữ liệu báo cáo & đối thủ...'
+    return trService('Đang tổng hợp dữ liệu báo cáo & đối thủ...', 'Aggregating reports & competitor insights...')
   }
   const upperMethod = String(method || 'GET').toUpperCase()
-  if (upperMethod === 'DELETE') return 'Đang xóa dữ liệu...'
-  if (['POST', 'PUT', 'PATCH'].includes(upperMethod)) return 'Đang xử lý yêu cầu...'
-  return 'Đang tải dữ liệu...'
+  if (upperMethod === 'DELETE') return trService('Đang xóa dữ liệu...', 'Deleting data...')
+  if (['POST', 'PUT', 'PATCH'].includes(upperMethod)) return trService('Đang xử lý yêu cầu...', 'Processing request...')
+  return trService('Đang tải dữ liệu...', 'Loading data...')
 }
 

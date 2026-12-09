@@ -1,5 +1,7 @@
+import { useEffect, useState } from 'react'
 import { ArrowRight, ClipboardCheck, Download, RefreshCw, Settings2, Sparkles, Users } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { api } from '@/services/api'
 import LeaderDailyChart from './LeaderDailyChart'
 import LeaderMetricCard from './LeaderMetricCard'
 
@@ -11,13 +13,110 @@ export default function LeaderOverviewReference({ data, campaigns, tasks, contex
   const scoped = text('Toàn bộ Team được giao','All assigned Teams')
   const people = [...new Map((tasks.data?.tasks.items || []).map(t => [t.assignee_id,{id:t.assignee_id,name:t.assignee_name,team:t.team_name}])).values()]
   const primaryButton = 'h-9 rounded-lg px-4 text-[13px]! font-bold'
+  const [quota, setQuota] = useState(null)
+  const [adjustingQuota, setAdjustingQuota] = useState(false)
+  const [quotaDraft, setQuotaDraft] = useState('')
+  const [quotaBusy, setQuotaBusy] = useState(false)
+
+  useEffect(() => {
+    let active = true
+    Promise.resolve(api('agent/nemotron-quota/'))
+      .then((res) => {
+        if (active && res && typeof res.limit_tokens === 'number') setQuota(res)
+      })
+      .catch(() => {})
+    return () => { active = false }
+  }, [])
+
+  async function saveQuotaLimit(event) {
+    event.preventDefault()
+    const nextLimit = Number(quotaDraft)
+    if (!Number.isFinite(nextLimit) || nextLimit < 1000) return
+    setQuotaBusy(true)
+    try {
+      const updated = await api('agent/nemotron-quota/', {
+        method: 'POST',
+        body: JSON.stringify({ limit_tokens: Math.round(nextLimit) }),
+      })
+      if (updated && typeof updated.limit_tokens === 'number') setQuota(updated)
+      setAdjustingQuota(false)
+    } catch {
+      // ignore error
+    } finally {
+      setQuotaBusy(false)
+    }
+  }
+
+  const quotaPct = quota ? Math.min(100, Math.max(0, Number(quota.usage_percent || 0))) : 0
   return <div className="mx-auto max-w-[1600px] space-y-5">
     <p className="flex w-fit max-w-full flex-wrap items-center gap-2 rounded-md border border-info/20 bg-info/10 px-2.5 py-1.5 text-xs font-bold tracking-wide text-info"><span className="size-1.5 rounded-full bg-success" />{text('DỮ LIỆU TRONG PHẠM VI ĐƯỢC CẤP','SCOPED WORKSPACE DATA')}<span className="text-muted-foreground">/</span><span>{teamNames}</span></p>
     <header className="flex flex-col items-stretch gap-4 md:flex-row md:items-start md:justify-between">
       <div className="min-w-0 flex-1"><h1 className="text-[clamp(26px,3.5vw,40px)] font-extrabold leading-[1.5] tracking-[-.04em]">{text('Tổng quan hiệu suất chiến dịch & Team','Campaign & Team Performance Overview')}</h1><p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{text('Theo dõi chiến dịch được giao, phối hợp Team và xét duyệt nội dung.','Monitor assigned campaigns, coordinate your team, and review marketing deliverables.')} · {context?.workspace?.name}</p></div>
       <div className="mt-1 flex flex-wrap gap-2.5"><Button variant="outline" className={primaryButton} disabled={loading} onClick={refresh}><RefreshCw className="size-3.5" />{text('Đồng bộ dữ liệu','Sync Squad Data')}</Button><Button className={primaryButton} onClick={() => setPage('approvals')}><ClipboardCheck className="size-3.5" />{text('Xét duyệt nội dung','Review Pending Content')} ({count(data?.pendingCount)})</Button></div>
     </header>
-    <section className="flex min-h-[94px] items-center gap-4 rounded-xl border border-border bg-card px-[18px] py-3.5" aria-label="Squad Copilot Quota"><Settings2 className="size-6 shrink-0 text-primary" /><div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-2"><h2 className="text-[13px] font-bold">{text('Hạn mức Squad Copilot','Squad Copilot Quota')}</h2><span className="rounded-full border border-border bg-muted px-2 py-0.5 text-[10px] text-muted-foreground">{text('Chưa cấu hình','Not configured')}</span></div><p className="mb-1.5 mt-1 text-xs text-muted-foreground">{text('Chưa có nguồn hạn mức; không suy ra số lượt sử dụng.','Usage provider unavailable; no usage total is inferred.')}</p><div className="h-1.5 rounded-full bg-muted" /></div><span className="hidden text-[11px] text-muted-foreground sm:block">— / —</span><Button disabled variant="outline" className="hidden h-7 px-3 text-[11px] sm:inline-flex">{text('Điều chỉnh','Adjust Limit')}</Button></section>
+    <section className="flex min-h-[94px] flex-wrap items-center gap-4 rounded-xl border border-border bg-card px-[18px] py-3.5" aria-label="Nemotron Copilot Quota">
+      <Settings2 className="size-6 shrink-0 text-primary" />
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 className="text-[13px] font-bold">{text('Hạn mức Nemotron Copilot', 'Nemotron Copilot Quota')}</h2>
+          {quota ? (
+            <span className="rounded-full border border-success/30 bg-success/10 px-2 py-0.5 text-[10px] font-semibold text-success">
+              {quotaPct.toFixed(1)}% {text('Đã dùng', 'Used')} · {quota.model}
+            </span>
+          ) : (
+            <span className="rounded-full border border-border bg-muted px-2 py-0.5 text-[10px] text-muted-foreground">
+              {text('Đang đồng bộ', 'Syncing')}
+            </span>
+          )}
+        </div>
+        <p className="mb-1.5 mt-1 text-xs text-muted-foreground">
+          {quota
+            ? text(
+                `Mô hình Nemotron: ${Number(quota.used_tokens).toLocaleString(locale)} / ${Number(quota.limit_tokens).toLocaleString(locale)} tokens (${quota.requests_count} lượt gọi · Hôm nay: ${Number(quota.today_tokens).toLocaleString(locale)} tokens).`,
+                `Nemotron Engine: ${Number(quota.used_tokens).toLocaleString(locale)} / ${Number(quota.limit_tokens).toLocaleString(locale)} tokens (${quota.requests_count} calls · Today: ${Number(quota.today_tokens).toLocaleString(locale)} tokens).`
+              )
+            : text('Đang tải dữ liệu hạn mức sử dụng Nemotron…', 'Loading Nemotron token quota telemetry…')}
+        </p>
+        <div className="h-1.5 overflow-hidden rounded-full bg-muted">
+          <div className="h-full rounded-full bg-gradient-to-r from-primary to-info transition-all" style={{ width: `${quotaPct}%` }} />
+        </div>
+        {adjustingQuota && (
+          <form onSubmit={saveQuotaLimit} className="mt-2 flex flex-wrap items-center gap-2">
+            <input
+              type="number"
+              min={1000}
+              step={1000}
+              required
+              value={quotaDraft}
+              onChange={(e) => setQuotaDraft(e.target.value)}
+              className="w-40 rounded-md border border-border bg-background px-2.5 py-1 text-xs"
+              placeholder="100000"
+            />
+            <Button type="submit" size="sm" className="h-7 px-2.5 text-[11px]" disabled={quotaBusy}>
+              {text('Lưu hạn mức', 'Save Limit')}
+            </Button>
+            <Button type="button" size="sm" variant="outline" className="h-7 px-2.5 text-[11px]" onClick={() => setAdjustingQuota(false)}>
+              {text('Hủy', 'Cancel')}
+            </Button>
+          </form>
+        )}
+      </div>
+      <span className="hidden font-mono text-[11px] text-muted-foreground sm:block">
+        {quota ? `${Number(quota.used_tokens).toLocaleString(locale)} / ${Number(quota.limit_tokens).toLocaleString(locale)} tkn` : '— / —'}
+      </span>
+      <Button
+        type="button"
+        variant="outline"
+        className="hidden h-7 px-3 text-[11px] sm:inline-flex"
+        disabled={!quota}
+        onClick={() => {
+          setQuotaDraft(String(quota?.limit_tokens || 100000))
+          setAdjustingQuota((v) => !v)
+        }}
+      >
+        {text('Điều chỉnh', 'Adjust Limit')}
+      </Button>
+    </section>
     {error && <div role="alert" className="rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">{error}<Button variant="outline" className="ml-2" onClick={refresh}>{text('Thử lại','Retry')}</Button></div>}
     {loading && <p role="status" className="text-xs text-muted-foreground">{text('Đang tải dữ liệu trong phạm vi được cấp…','Loading your scoped data…')}</p>}
     <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">

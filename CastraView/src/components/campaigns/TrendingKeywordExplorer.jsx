@@ -2,6 +2,7 @@ import { useState } from 'react'
 import PropTypes from 'prop-types'
 import { BarChart3, Bot, CheckCircle2, Search, Sparkles, TrendingUp } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { useLanguage } from '@/hooks/useLanguage'
 import { usePersistedState } from '@/lib/browserCache'
 import { searchTrendingKeywords } from '@/services/trendingService'
 
@@ -9,6 +10,7 @@ const MONTH_OPTIONS = Array.from({ length: 12 }, (_, idx) => idx + 1)
 const HEAD_OPTIONS = Array.from({ length: 10 }, (_, idx) => idx + 1)
 
 function TrendBarChart({ title, subtitle, items, barClass, valueFormatter, emptyText, onSelectKeyword }) {
+  const { tx } = useLanguage()
   const maxVal = Math.max(1, ...items.map((item) => Number(item.value) || 0))
 
   return (
@@ -21,7 +23,7 @@ function TrendBarChart({ title, subtitle, items, barClass, valueFormatter, empty
           <p className="text-xs text-muted-foreground">{subtitle}</p>
         </div>
         <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-mono text-muted-foreground">
-          {items.length} từ khóa
+          {tx(`${items.length} từ khóa`, `${items.length} keywords`)}
         </span>
       </div>
 
@@ -39,7 +41,7 @@ function TrendBarChart({ title, subtitle, items, barClass, valueFormatter, empty
                     type="button"
                     onClick={() => onSelectKeyword?.(item.query)}
                     className="truncate text-left font-medium text-foreground hover:text-info hover:underline cursor-pointer"
-                    title="Nhấn để chèn từ khóa vào chiến lược"
+                    title={tx('Nhấn để chèn từ khóa vào chiến lược', 'Click to insert keyword into strategy')}
                   >
                     {idx + 1}. {item.query}
                   </button>
@@ -79,6 +81,7 @@ TrendBarChart.propTypes = {
 }
 
 export function TrendingKeywordExplorer({ campaignName = '', onSelectKeyword, onApplyStrategy }) {
+  const { tx } = useLanguage()
   const [keywordsInput, setKeywordsInput] = usePersistedState('trending:keywordsInput', '')
   const [months, setMonths] = usePersistedState('trending:months', 12)
   const [head, setHead] = usePersistedState('trending:head', 10)
@@ -90,7 +93,7 @@ export function TrendingKeywordExplorer({ campaignName = '', onSelectKeyword, on
     if (e) e.preventDefault()
     const raw = keywordsInput.trim() || campaignName.trim()
     if (!raw) {
-      setError('Vui lòng nhập ít nhất 1 từ khóa để tìm kiếm xu hướng.')
+      setError(tx('Vui lòng nhập ít nhất 1 từ khóa để tìm kiếm xu hướng.', 'Please enter at least 1 keyword to search trends.'))
       return
     }
     setLoading(true)
@@ -106,7 +109,7 @@ export function TrendingKeywordExplorer({ campaignName = '', onSelectKeyword, on
       })
       setData(res)
     } catch (err) {
-      setError(err.message || 'Không thể tìm kiếm từ khóa xu hướng.')
+      setError(err.message || tx('Không thể tìm kiếm từ khóa xu hướng.', 'Unable to search trending keywords.'))
     } finally {
       setLoading(false)
     }
@@ -118,10 +121,10 @@ export function TrendingKeywordExplorer({ campaignName = '', onSelectKeyword, on
         <div>
           <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
             <TrendingUp className="h-4 w-4 text-info" />
-            Tìm kiếm từ khóa xu hướng cho Chiến dịch (Google Trends)
+            {tx('Tìm kiếm từ khóa xu hướng cho Chiến dịch (Google Trends)', 'Campaign Trending Keyword Explorer (Google Trends)')}
           </h3>
           <p className="text-xs text-muted-foreground mt-0.5">
-            Phân tích từ khóa Top &amp; Rising theo khoảng thời gian (1–12 tháng) và số lượng Head (1–10).
+            {tx('Phân tích từ khóa Top & Rising theo khoảng thời gian (1–12 tháng) và số lượng Head (1–10).', 'Analyze Top & Rising keywords by time window (1–12 months) and Head count (1–10).')}
           </p>
         </div>
         {campaignName && (
@@ -133,14 +136,14 @@ export function TrendingKeywordExplorer({ campaignName = '', onSelectKeyword, on
             onClick={() => setKeywordsInput(campaignName)}
           >
             <Sparkles className="h-3 w-3" />
-            Dùng tên chiến dịch
+            {tx('Dùng tên chiến dịch', 'Use campaign name')}
           </Button>
         )}
       </div>
 
       <div className="grid gap-3 md:grid-cols-[1fr_140px_140px_auto] items-end">
         <label className="block space-y-1 text-xs font-medium text-muted-foreground">
-          <span>Từ khóa tìm kiếm (phân tách bằng dấu phẩy)</span>
+          <span>{tx('Từ khóa tìm kiếm (phân tách bằng dấu phẩy)', 'Search keywords (comma-separated)')}</span>
           <input
             type="text"
             value={keywordsInput}
@@ -151,31 +154,31 @@ export function TrendingKeywordExplorer({ campaignName = '', onSelectKeyword, on
                 void handleSearch()
               }
             }}
-            placeholder="Ví dụ: giày chạy bộ, sneaker"
+            placeholder={tx('Ví dụ: giày chạy bộ, sneaker', 'e.g., running shoes, sneaker')}
             className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground"
           />
         </label>
 
         <label className="block space-y-1 text-xs font-medium text-muted-foreground">
-          <span>Số tháng (1–12)</span>
+          <span>{tx('Số tháng (1–12)', 'Months (1–12)')}</span>
           <select
-            aria-label="Số tháng lọc xu hướng"
+            aria-label={tx('Số tháng lọc xu hướng', 'Months to filter trends')}
             value={months}
             onChange={(e) => setMonths(Number(e.target.value))}
             className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground"
           >
             {MONTH_OPTIONS.map((m) => (
               <option key={m} value={m}>
-                {m} tháng
+                {tx(`${m} tháng`, `${m} ${m === 1 ? 'month' : 'months'}`)}
               </option>
             ))}
           </select>
         </label>
 
         <label className="block space-y-1 text-xs font-medium text-muted-foreground">
-          <span>Số lượng Head (1–10)</span>
+          <span>{tx('Số lượng Head (1–10)', 'Head count (1–10)')}</span>
           <select
-            aria-label="Số lượng Head"
+            aria-label={tx('Số lượng Head', 'Head count')}
             value={head}
             onChange={(e) => setHead(Number(e.target.value))}
             className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground"
@@ -195,7 +198,7 @@ export function TrendingKeywordExplorer({ campaignName = '', onSelectKeyword, on
           className="gap-1.5"
         >
           <Search className="h-4 w-4" />
-          {loading ? 'Đang tìm...' : 'Tìm xu hướng'}
+          {loading ? tx('Đang tìm...', 'Searching...') : tx('Tìm xu hướng', 'Search trends')}
         </Button>
       </div>
 
@@ -210,27 +213,27 @@ export function TrendingKeywordExplorer({ campaignName = '', onSelectKeyword, on
           <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
             <BarChart3 className="h-3.5 w-3.5 text-info" />
             <span>
-              Kết quả cho <strong className="text-foreground">{data.keywords?.join(', ')}</strong> ·{' '}
-              {data.months} tháng · Head {data.head} ({data.geo})
+              {tx('Kết quả cho', 'Results for')} <strong className="text-foreground">{data.keywords?.join(', ')}</strong> ·{' '}
+              {tx(`${data.months} tháng`, `${data.months} months`)} · Head {data.head} ({data.geo})
             </span>
           </div>
           <div className="grid gap-4 lg:grid-cols-2">
             <TrendBarChart
-              title="Top — Tìm kiếm nhiều nhất"
-              subtitle="Điểm mức độ phổ biến (0–100), phù hợp nội dung Retargeting"
+              title={tx('Top — Tìm kiếm nhiều nhất', 'Top — Most Searched')}
+              subtitle={tx('Điểm mức độ phổ biến (0–100), phù hợp nội dung Retargeting', 'Popularity score (0–100), suitable for Retargeting content')}
               items={data.top || []}
               barClass="bg-info"
               valueFormatter={(v) => `${v}/100`}
-              emptyText="Không có dữ liệu từ khóa Top cho truy vấn này."
+              emptyText={tx('Không có dữ liệu từ khóa Top cho truy vấn này.', 'No Top keyword data for this query.')}
               onSelectKeyword={onSelectKeyword}
             />
             <TrendBarChart
-              title="Rising — Tăng trưởng đột biến"
-              subtitle="Tốc độ tăng trưởng tìm kiếm (%), phù hợp Hook 3s đầu"
+              title={tx('Rising — Tăng trưởng đột biến', 'Rising — Breakout Growth')}
+              subtitle={tx('Tốc độ tăng trưởng tìm kiếm (%), phù hợp Hook 3s đầu', 'Search growth rate (%), suitable for 3s opening Hooks')}
               items={data.rising || []}
               barClass="bg-violet"
               valueFormatter={(v) => (v >= 5000 ? 'Breakout' : `+${v}%`)}
-              emptyText="Không có dữ liệu từ khóa Rising cho truy vấn này."
+              emptyText={tx('Không có dữ liệu từ khóa Rising cho truy vấn này.', 'No Rising keyword data for this query.')}
               onSelectKeyword={onSelectKeyword}
             />
           </div>
@@ -241,7 +244,7 @@ export function TrendingKeywordExplorer({ campaignName = '', onSelectKeyword, on
                 <div className="flex items-center gap-2">
                   <Bot className="h-4 w-4 text-info" />
                   <h4 className="text-sm font-bold text-foreground">
-                    AI Đánh giá &amp; Đề xuất Strategy
+                    {tx('AI Đánh giá & Đề xuất Strategy', 'AI Evaluation & Strategy Recommendation')}
                     {data.campaign_name ? ` — ${data.campaign_name}` : ''}
                   </h4>
                   <span className="rounded-full bg-info/15 px-2 py-0.5 text-[10px] font-mono text-info">
@@ -261,7 +264,7 @@ export function TrendingKeywordExplorer({ campaignName = '', onSelectKeyword, on
                     className="h-8 gap-1.5 text-xs"
                   >
                     <CheckCircle2 className="h-3.5 w-3.5" />
-                    Áp dụng đề xuất Strategy vào form
+                    {tx('Áp dụng đề xuất Strategy vào form', 'Apply Strategy recommendation to form')}
                   </Button>
                 )}
               </div>
@@ -272,18 +275,18 @@ export function TrendingKeywordExplorer({ campaignName = '', onSelectKeyword, on
 
               <div className="grid gap-3 md:grid-cols-2 text-xs">
                 <div className="rounded-lg border border-border bg-background/70 p-3 space-y-1">
-                  <div className="font-semibold text-muted-foreground">Mục tiêu chiến lược đề xuất</div>
+                  <div className="font-semibold text-muted-foreground">{tx('Mục tiêu chiến lược đề xuất', 'Recommended Strategic Objective')}</div>
                   <div className="font-medium text-foreground">{data.ai_recommendation.recommended_objective}</div>
                 </div>
                 <div className="rounded-lg border border-border bg-background/70 p-3 space-y-1">
-                  <div className="font-semibold text-muted-foreground">Đối tượng &amp; hướng tiếp cận đề xuất</div>
+                  <div className="font-semibold text-muted-foreground">{tx('Đối tượng & hướng tiếp cận đề xuất', 'Recommended Audience & Approach')}</div>
                   <div className="text-foreground">{data.ai_recommendation.recommended_audience}</div>
                 </div>
               </div>
 
               <div className="grid gap-3 md:grid-cols-2 text-xs">
                 <div className="rounded-lg border border-border bg-background/70 p-3 space-y-1.5">
-                  <div className="font-semibold text-violet">Gợi ý Hook (từ Rising)</div>
+                  <div className="font-semibold text-violet">{tx('Gợi ý Hook (từ Rising)', 'Hook Suggestions (from Rising)')}</div>
                   <ul className="list-disc pl-4 space-y-1 text-muted-foreground">
                     {(data.ai_recommendation.hook_angles || []).map((angle, i) => (
                       <li key={i}>{angle}</li>
@@ -291,7 +294,7 @@ export function TrendingKeywordExplorer({ campaignName = '', onSelectKeyword, on
                   </ul>
                 </div>
                 <div className="rounded-lg border border-border bg-background/70 p-3 space-y-1.5">
-                  <div className="font-semibold text-info">Gợi ý Retargeting (từ Top)</div>
+                  <div className="font-semibold text-info">{tx('Gợi ý Retargeting (từ Top)', 'Retargeting Suggestions (from Top)')}</div>
                   <ul className="list-disc pl-4 space-y-1 text-muted-foreground">
                     {(data.ai_recommendation.retargeting_angles || []).map((angle, i) => (
                       <li key={i}>{angle}</li>

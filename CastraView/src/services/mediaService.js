@@ -1,4 +1,5 @@
 import { api } from './api'
+import { trService } from '@/i18n'
 
 export function listMediaAssets({ signal } = {}) {
   return api('media/assets/', { signal })
@@ -9,7 +10,7 @@ export async function uploadMedia({ file, purpose, teamId, campaignId, signal })
     const campaign = await api('leader/campaign/', { method: 'POST', body: JSON.stringify({ id: campaignId }), signal })
     teamId = campaign.team_id
   }
-  if (!teamId) throw new Error('Hãy chọn chiến dịch thuộc nhóm được phân công.')
+  if (!teamId) throw new Error(trService('Hãy chọn chiến dịch thuộc nhóm được phân công.', 'Please select a campaign assigned to your team.'))
   const buildBody = () => {
     const body = new FormData()
     body.append('file', file)

@@ -10,6 +10,7 @@ import { useWorkflowAction, useWorkflowQuery } from '../../hooks/useLeaderWorkfl
 import { workflow } from '../../services/leaderWorkflow'
 import { getMediaAccess } from '@/services/mediaService'
 import { getMetaHierarchy, publishApprovedAdToMeta } from '@/services/metaAdsService'
+import EmployeeStatusBadge from '@/member/components/EmployeeStatusBadge'
 import { budgetExceedsLimit, money } from '../../services/leaderWorkflowContract'
 
 const field = 'w-full rounded-lg border border-border bg-background p-3 text-sm'
@@ -143,7 +144,7 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context, c
     <Button variant="outline" onClick={onBack}>{t('employeeFlow.backQueue')}</Button>
     <WorkflowPanel title={t('employeeFlow.reviewTitle')} query={query} action={action}>
       {proposal && draft && <>
-        <header className="flex flex-wrap items-start justify-between gap-3"><div><h1 className="text-2xl font-bold">{proposal.title}</h1><p>{t('employeeFlow.kind.' + proposal.target_type)} · {t('employeeFlow.status.' + proposal.status)} · v{proposal.version}</p><p className="text-xs text-muted-foreground">{proposal.id}</p></div><Button variant="outline" onClick={() => setHistory(x => !x)}>{t('employeeFlow.history')}</Button></header>
+        <header className="flex flex-wrap items-start justify-between gap-3"><div><h1 className="text-2xl font-bold">{proposal.title}</h1><p className="mt-1 flex flex-wrap items-center gap-2 text-sm">{t('employeeFlow.kind.' + proposal.target_type)} · <EmployeeStatusBadge status={proposal.status} /> · v{proposal.version}</p><p className="mt-1 text-xs text-muted-foreground">{proposal.id}</p></div><Button variant="outline" onClick={() => setHistory(x => !x)}>{t('employeeFlow.history')}</Button></header>
         {proposal.status === 'revision_requested' && <section aria-labelledby={feedbackHeading} className="min-w-0 space-y-3 rounded-xl border border-warning/40 bg-warning/10 p-4 text-card-foreground">
           <h2 id={feedbackHeading} className="flex items-center gap-2 font-semibold"><MessageSquareText aria-hidden="true" className="size-5 shrink-0 text-warning" />{t('employeeFlow.revisionReason')}</h2>
           {(latestRevision?.actor_name || revisionTime && !Number.isNaN(revisionTime.getTime())) && <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">

@@ -21,6 +21,7 @@ import {
   Image as ImageIcon,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { useLanguage } from '@/hooks/useLanguage'
 import { cn } from '@/lib/utils'
 import { MetaCreativePreviewModal } from './MetaCreativePreviewModal'
 import {
@@ -37,28 +38,28 @@ import {
   deleteMetaAd,
 } from '@/services/metaAdsService'
 
-function formatMoney(amount) {
+function formatMoney(amount, locale = 'vi-VN') {
   if (amount == null) return '0 ₫'
-  return new Intl.NumberFormat('vi-VN', {
+  return new Intl.NumberFormat(locale, {
     style: 'currency',
     currency: 'VND',
     maximumFractionDigits: 0,
   }).format(amount)
 }
 
-function formatNumber(num) {
+function formatNumber(num, locale = 'vi-VN') {
   if (num == null) return '0'
-  return new Intl.NumberFormat('vi-VN').format(num)
+  return new Intl.NumberFormat(locale).format(num)
 }
 
-const STATUS_FILTERS = [
-  { key: 'ALL', label: 'Tất cả' },
-  { key: 'ACTIVE', label: 'Đang chạy (Active)' },
-  { key: 'PAUSED', label: 'Tạm dừng (Paused)' },
-  { key: 'DRAFT', label: 'Bản nháp / Lưu trữ' },
-]
-
 export function MetaAdsHierarchyModal({ isOpen, onClose, canManageCampaignsAndBudget = true }) {
+  const { tx } = useLanguage()
+  const statusFilters = [
+    { key: 'ALL', label: tx('Tất cả', 'All') },
+    { key: 'ACTIVE', label: tx('Đang chạy (Active)', 'Running (Active)') },
+    { key: 'PAUSED', label: tx('Tạm dừng (Paused)', 'Paused') },
+    { key: 'DRAFT', label: tx('Bản nháp / Lưu trữ', 'Draft / Archived') },
+  ]
   const [loading, setLoading] = useState(false)
   const [actionLoading, setActionLoading] = useState(false)
   const [error, setError] = useState(null)
@@ -395,7 +396,7 @@ export function MetaAdsHierarchyModal({ isOpen, onClose, canManageCampaignsAndBu
           {/* Status Tabs */}
           <div className="flex items-center gap-1.5 flex-wrap">
             <span className="text-muted-foreground font-medium mr-1">Bộ lọc trạng thái:</span>
-            {STATUS_FILTERS.map((tab) => {
+            {statusFilters.map((tab) => {
               const active = statusFilter === tab.key
               return (
                 <button

@@ -1,7 +1,9 @@
 import PropTypes from 'prop-types'
 import { Check, X } from 'lucide-react'
+import { useLanguage } from '@/hooks/useLanguage'
 
 export default function Toast({ message, clear }) {
+  const { tx } = useLanguage()
   if (!message) return null
   return (
     <div
@@ -12,7 +14,7 @@ export default function Toast({ message, clear }) {
         <Check className="size-4" />
       </b>
       {message}
-      <button type="button" onClick={clear} aria-label="Đóng thông báo" className="ml-auto text-muted-foreground">
+      <button type="button" onClick={clear} aria-label={tx('Đóng thông báo', 'Dismiss notification')} className="ml-auto text-muted-foreground">
         <X className="size-4" />
       </button>
     </div>

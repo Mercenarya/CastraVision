@@ -4,10 +4,11 @@ import json
 
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_http_methods, require_POST
 
 from Agents.lang_nemotron_super import run_agent
 from Agents.lang_validation import run_validation_agent
+from Agents.nemotron_quota import get_nemotron_quota, set_quota_limit
 
 from .content_policy import enforce
 from .supabase_client import SupabaseAPIError, user_client
@@ -126,6 +127,30 @@ def content_gen_agent(request):
         },
         status=200,
     )
+
+
+@csrf_exempt
+@require_http_methods(["GET", "POST"])
+@require_workspace_roles("admin", "manager", "member")
+def nemotron_quota(request):
+    """Đọc và điều chỉnh hạn mức Quota cho mô hình Nemotron."""
+    auth_ctx = request_auth(request)
+    ws_id = str(auth_ctx.workspace_id)
+    if request.method == "GET":
+        return JsonResponse(get_nemotron_quota(ws_id), status=200)
+
+    if auth_ctx.role not in ("admin", "manager"):
+        return error_response(
+            "PERMISSION_DENIED",
+            "Chỉ Marketing Manager hoặc Team Leader mới có quyền điều chỉnh hạn mức Nemotron.",
+            403,
+        )
+    try:
+        body = json.loads(request.body or b"{}")
+        limit_tokens = int(body.get("limit_tokens"))
+    except (ValueError, TypeError, json.JSONDecodeError):
+        return error_response("VALIDATION_ERROR", "limit_tokens phải là số nguyên hợp lệ (>= 1000).", 400)
+    return JsonResponse(set_quota_limit(limit_tokens, workspace_id=ws_id), status=200)
 
 
 @csrf_exempt
@@ -277,4 +302,28 @@ def content_validation_agent(request):
         },
         status=200,
     )
+
+
+@csrf_exempt
+@require_http_methods(["GET", "POST"])
+@require_workspace_roles("admin", "manager", "member")
+def nemotron_quota(request):
+    """Đọc và điều chỉnh hạn mức Quota cho mô hình Nemotron."""
+    auth_ctx = request_auth(request)
+    ws_id = str(auth_ctx.workspace_id)
+    if request.method == "GET":
+        return JsonResponse(get_nemotron_quota(ws_id), status=200)
+
+    if auth_ctx.role not in ("admin", "manager"):
+        return error_response(
+            "PERMISSION_DENIED",
+            "Chỉ Marketing Manager hoặc Team Leader mới có quyền điều chỉnh hạn mức Nemotron.",
+            403,
+        )
+    try:
+        body = json.loads(request.body or b"{}")
+        limit_tokens = int(body.get("limit_tokens"))
+    except (ValueError, TypeError, json.JSONDecodeError):
+        return error_response("VALIDATION_ERROR", "limit_tokens phải là số nguyên hợp lệ (>= 1000).", 400)
+    return JsonResponse(set_quota_limit(limit_tokens, workspace_id=ws_id), status=200)
 

@@ -1,4 +1,6 @@
 import { api } from './api'
+import { getActiveWorkspaceId } from '@/auth/activeWorkspace'
+import { trService } from '@/i18n'
 import { getCachedData, invalidateCachePrefix, setCachedData } from '@/lib/browserCache'
 
 const META_CACHE_PREFIX = 'meta-hierarchy:'
@@ -25,7 +27,8 @@ export async function getMetaHierarchy({
   if (mock) query.set('mock', '1')
 
   const qs = query.toString()
-  const cacheKey = `${META_CACHE_PREFIX}${qs || 'default'}`
+  const wsScope = getActiveWorkspaceId() || 'default'
+  const cacheKey = `${META_CACHE_PREFIX}${wsScope}:${qs || 'default'}`
   if (!forceRefresh) {
     const cached = getCachedData(cacheKey, META_CACHE_TTL_MS)
     if (cached.hit) return cached.value
@@ -39,7 +42,7 @@ export async function getMetaHierarchy({
   return res
 }
 
-function invalidateMetaCache() {
+export function invalidateMetaCache() {
   invalidateCachePrefix(META_CACHE_PREFIX)
 }
 
@@ -217,7 +220,7 @@ export async function publishApprovedAdToMeta({
   signal,
 }) {
   if (!adsetId) {
-    throw new Error('Vui lòng chọn Nhóm quảng cáo (Ad Set) đích trên Meta Ads trước khi đồng bộ.')
+    throw new Error(trService('Vui lòng chọn Nhóm quảng cáo (Ad Set) đích trên Meta Ads trước khi đồng bộ.', 'Please select a target Meta Ads Ad Set before syncing.'))
   }
   const title = (draft?.headline || proposal?.title || 'CastraVision Ad').trim()
   const bodyParts = [draft?.hook, draft?.body, draft?.cta].filter(Boolean)
@@ -242,7 +245,7 @@ export async function publishApprovedAdToMeta({
     creativeRes?.creative?.id ||
     ''
   if (!metaCreativeId) {
-    throw new Error('Meta Ads không trả về mã Creative sau khi đồng bộ nội dung.')
+    throw new Error(trService('Meta Ads không trả về mã Creative sau khi đồng bộ nội dung.', 'Meta Ads did not return a Creative ID after syncing content.'))
   }
 
   const adRes = await createMetaAd(

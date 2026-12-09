@@ -90,6 +90,20 @@ button {
   cursor: pointer;
 }
 
+.loading-screen {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+  background: var(--background, #0b1225);
+  color: var(--foreground, #e1e6ff);
+}
+
 /* ─── Standardized Dashboard Shell (Stitch Design Frame) ───────────────── */
 .std-shell {
   display: grid;

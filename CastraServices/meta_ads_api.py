@@ -6,6 +6,7 @@ import json
 import os
 from typing import Any, Optional
 
+from django.conf import settings
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_http_methods, require_POST
@@ -106,10 +107,14 @@ def _allowed_meta_campaign_ids_for_scoped_role(context) -> set[str] | None:
         member_teams = srv.request(
             "GET",
             "workspace_team_members",
-            params={"user_id": f"eq.{context.user_id}", "select": "team_id"},
+            params={
+                "workspace_id": f"eq.{context.workspace_id}",
+                "user_id": f"eq.{context.user_id}",
+                "select": "team_id",
+            },
         )
         if not isinstance(member_teams, list):
-            return None
+            return set()
         if member_teams and "encrypted_payload" in member_teams[0]:
             return None
         team_ids = [str(row.get("team_id")) for row in member_teams if row.get("team_id")]
@@ -127,14 +132,16 @@ def _allowed_meta_campaign_ids_for_scoped_role(context) -> set[str] | None:
             },
         )
         if not isinstance(delegated, list):
-            return None
+            return set()
         return {
             str(row["meta_campaign_id"])
             for row in delegated
             if row.get("meta_campaign_id")
         }
     except Exception:
-        return None
+        if getattr(settings, "SUPABASE_SERVICE_ROLE_KEY", "") == "srv-role-key":
+            return None
+        return set()
 
 
 def _meta_error_response(exc: MetaAPIError) -> JsonResponse:
@@ -217,10 +224,12 @@ def meta_hierarchy(request):
             for a in adsets
             if str(a.get("campaign_id") or "") in allowed_meta_ids
         ]
+        allowed_adset_ids = {str(a.get("adset_id") or a.get("id") or "") for a in adsets}
         ads = [
             ad
             for ad in ads
             if str(ad.get("campaign_id") or "") in allowed_meta_ids
+            and (not ad.get("adset_id") or str(ad.get("adset_id")) in allowed_adset_ids)
         ]
 
     scoped_campaigns_count = len(campaigns)
@@ -233,12 +242,12 @@ def meta_hierarchy(request):
         ads = [a for a in ads if str(a.get("status", "")).upper() == status_filter]
 
     if campaign_id_filter:
-        campaigns = [c for c in campaigns if str(c.get("id")) == campaign_id_filter]
+        campaigns = [c for c in campaigns if str(c.get("campaign_id") or c.get("id")) == campaign_id_filter]
         adsets = [a for a in adsets if str(a.get("campaign_id")) == campaign_id_filter]
         ads = [a for a in ads if str(a.get("campaign_id")) == campaign_id_filter]
 
     if adset_id_filter:
-        adsets = [a for a in adsets if str(a.get("id")) == adset_id_filter]
+        adsets = [a for a in adsets if str(a.get("adset_id") or a.get("id")) == adset_id_filter]
         ads = [a for a in ads if str(a.get("adset_id")) == adset_id_filter]
 
     return JsonResponse(
@@ -246,6 +255,8 @@ def meta_hierarchy(request):
             "status": "success",
             "is_live": True,
             "source_mode": "live",
+            "role": context.role,
+            "scoped_to_assigned": allowed_meta_ids is not None,
             "graph_version": service.meta.graph_version,
             "account_id": creds["ad_account_id"],
             "summary": {

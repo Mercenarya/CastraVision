@@ -291,8 +291,21 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
     setMediaFilter('ALL')
   }
 
+  // Scope enforcement on client (Leader only views campaigns, adsets, ads allocated to their team)
+  const scopedCampaigns = metaData?.campaigns || []
+  const allowedCampaignIds = new Set(scopedCampaigns.map((c) => String(c.campaign_id || c.id || '')))
+  const scopedAdSets = (metaData?.flat_adsets || []).filter((as) =>
+    allowedCampaignIds.has(String(as.campaign_id || ''))
+  )
+  const allowedAdSetIds = new Set(scopedAdSets.map((as) => String(as.adset_id || as.id || '')))
+  const scopedAds = (metaData?.flat_ads || []).filter(
+    (ad) =>
+      allowedCampaignIds.has(String(ad.campaign_id || '')) &&
+      (!ad.adset_id || allowedAdSetIds.has(String(ad.adset_id)))
+  )
+
   // Filter campaigns
-  const filteredCampaigns = (metaData?.campaigns || []).filter((c) => {
+  const filteredCampaigns = scopedCampaigns.filter((c) => {
     const matchSearch = !search || c.campaign_name.toLowerCase().includes(search.toLowerCase())
     const matchStatus =
       statusFilter === 'ALL' ||
@@ -305,7 +318,7 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
   })
 
   // Filter adsets with cascading filter
-  const filteredAdSets = (metaData?.flat_adsets || []).filter((as) => {
+  const filteredAdSets = scopedAdSets.filter((as) => {
     const matchSearch =
       !search ||
       as.adset_name.toLowerCase().includes(search.toLowerCase()) ||
@@ -321,7 +334,7 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
   })
 
   // Filter ads with cascading filter and media filter
-  const filteredAds = (metaData?.flat_ads || []).filter((ad) => {
+  const filteredAds = scopedAds.filter((ad) => {
     const matchSearch =
       !search ||
       ad.ad_name.toLowerCase().includes(search.toLowerCase()) ||
@@ -369,7 +382,9 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
             </span>
           </h1>
           <p className="text-sm text-muted-foreground">
-            Đồng bộ trực tiếp 3 cấp: Chiến dịch → Nhóm quảng cáo → Quảng cáo & Sản phẩm từ Meta Marketing API.
+            {canManageCampaignsAndBudget
+              ? 'Toàn quyền Workspace: Xem và quản lý toàn bộ Chiến dịch → Nhóm quảng cáo → Quảng cáo từ Meta Marketing API.'
+              : 'Phạm vi phân bổ nhóm: Chỉ hiển thị Chiến dịch, Nhóm quảng cáo & Quảng cáo được ủy thác cho nhóm của bạn.'}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -599,7 +614,9 @@ export default function LeaderCampaigns({ context, revision = 0, onChanged, setP
               </div>
             ) : filteredCampaigns.length === 0 ? (
               <p className="py-8 text-center text-muted-foreground">
-                Không tìm thấy chiến dịch Meta Ads nào phù hợp với bộ lọc.
+                {!canManageCampaignsAndBudget && scopedCampaigns.length === 0
+                  ? 'Chưa có chiến dịch Meta Ads nào được phân bổ cho nhóm của bạn. Vui lòng liên hệ Marketing Manager để được ủy thác chiến dịch.'
+                  : 'Không tìm thấy chiến dịch Meta Ads nào phù hợp với bộ lọc.'}
               </p>
             ) : (
               <div className="overflow-x-auto rounded-lg border border-border">
