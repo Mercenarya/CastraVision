@@ -14,6 +14,7 @@ from . import (
     meta_ads_api,
     platform_api,
     trending_api,
+    troubleshooting_api,
     views,
     workspace_api,
 )
@@ -75,6 +76,9 @@ urlpatterns = [
     path("agent/content-gen/", agent_api.content_gen_agent, name="agent-content-gen"),
     path("agent/content-validation/", agent_api.content_validation_agent, name="agent-content-validation"),
     path("agent/nemotron-quota/", agent_api.nemotron_quota, name="agent-nemotron-quota"),
+    path("system/troubleshooting/run/", troubleshooting_api.run_troubleshooting, name="system-troubleshooting-run"),
+    path("system/troubleshooting/feedback/", troubleshooting_api.troubleshooting_feedback, name="system-troubleshooting-feedback"),
+    path("platform/troubleshooting/feedback/", troubleshooting_api.platform_troubleshooting_feedback, name="platform-troubleshooting-feedback"),
     path("supabase/test/", views.supabase_test, name="supabase-test"),
     path("auth/csrf/", auth_api.retired_password_endpoint, name="csrf"),
     path("auth/session/", auth_api.session, name="session"),

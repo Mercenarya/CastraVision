@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import PropTypes from 'prop-types'
 import { useLanguage } from '@/hooks/useLanguage'
 import { LanguageDropdownSubmenu } from '@/components/LanguageDropdownSubmenu'
+import { SystemTroubleshootingDialog } from '@/components/SystemTroubleshootingDialog'
 import EmployeeSidebar from './EmployeeSidebar'
 
 const MEMBER_PAGE_TITLES = {
@@ -168,12 +169,8 @@ export default function MemberLayout({
 
           {/* Right Side: Utility Widgets */}
           <div className="flex items-center gap-3 sm:gap-5 flex-shrink-0">
-            {/* System Status Widget */}
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0a0e18] border border-[#464554]/60">
-              <span className="text-[12px] font-medium text-[#c7c4d7]">
-                {t('employeeLive.monitoringUnavailable')}
-              </span>
-            </div>
+            {/* System Troubleshooting Trigger */}
+            <SystemTroubleshootingDialog />
 
             <div className="hidden sm:block h-5 w-px bg-[#464554]" />
 

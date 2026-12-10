@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import PropTypes from 'prop-types'
 import { useLanguage } from '@/hooks/useLanguage'
 import { LanguageDropdownSubmenu } from '@/components/LanguageDropdownSubmenu'
+import { SystemTroubleshootingDialog } from '@/components/SystemTroubleshootingDialog'
 import LeaderSidebar from './LeaderSidebar'
 import UserAvatar from '@/components/UserAvatar'
 
@@ -166,6 +167,8 @@ export default function LeaderLayout({
 
           {/* Right Side: Utility Widgets */}
           <div className="flex items-center gap-3 sm:gap-5 flex-shrink-0">
+            <SystemTroubleshootingDialog compact />
+
             {/* System Status Widget */}
             <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0a0e18] border border-[#464554]/60 shrink-0 whitespace-nowrap">
               <span className="relative flex h-2 w-2 shrink-0">

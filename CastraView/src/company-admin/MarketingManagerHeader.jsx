@@ -6,6 +6,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { useLanguage } from '@/hooks/useLanguage'
 import { LanguageDropdownSubmenu } from '@/components/LanguageDropdownSubmenu'
+import { SystemTroubleshootingDialog } from '@/components/SystemTroubleshootingDialog'
 import {
   IconSignOut,
   IconUser,
@@ -118,6 +119,8 @@ export default function MarketingManagerHeader({
 
       {/* Header Actions & Utilities */}
       <div className="flex items-center gap-3 sm:gap-5 shrink-0">
+        <SystemTroubleshootingDialog compact />
+
         {/* System Status Indicator */}
         <div
           className="hidden 2xl:flex flex-row flex-nowrap items-center gap-2 px-3 py-1.5 rounded-full bg-[#0a0e18] border border-[#464554]/60 shrink-0 whitespace-nowrap select-none"
