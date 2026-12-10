@@ -98,9 +98,13 @@ USE_TZ = True
 STATIC_URL = "static/"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-CORS_ALLOWED_ORIGINS = env_list(
-    "BACKEND_CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
-)
+CORS_ALLOWED_ORIGINS = [
+    origin.rstrip("/")
+    for origin in env_list(
+        "BACKEND_CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
+    )
+    if origin.rstrip("/")
+]
 CSRF_TRUSTED_ORIGINS = list(CORS_ALLOWED_ORIGINS)
 for _origin in (
     "https://castravision.onrender.com",
