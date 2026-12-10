@@ -29,6 +29,11 @@ FEEDBACK_DB_PATH = Path(__file__).resolve().parent.parent / "Agents" / "vectordb
 _LOCK = threading.Lock()
 
 
+_VALID_FEEDBACK_STATUSES = {"open", "in_progress", "resolved", "dismissed"}
+_VALID_FEEDBACK_CATEGORIES = {"bug", "improvement", "question", "other"}
+_VALID_FEEDBACK_PRIORITIES = {"low", "medium", "high", "critical"}
+
+
 def _connect_feedback_db() -> sqlite3.Connection:
     FEEDBACK_DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(str(FEEDBACK_DB_PATH), timeout=10)
@@ -44,11 +49,55 @@ def _connect_feedback_db() -> sqlite3.Connection:
             failed_checks_json TEXT NOT NULL,
             custom_checklist_json TEXT NOT NULL,
             status TEXT NOT NULL DEFAULT 'open',
-            created_at TEXT NOT NULL
+            created_at TEXT NOT NULL,
+            category TEXT NOT NULL DEFAULT 'bug',
+            priority TEXT NOT NULL DEFAULT 'medium',
+            admin_note TEXT NOT NULL DEFAULT '',
+            resolved_by TEXT NOT NULL DEFAULT '',
+            updated_at TEXT NOT NULL DEFAULT ''
         )
         """
     )
+    existing_cols = {
+        row[1] for row in conn.execute("PRAGMA table_info(troubleshooting_feedback)").fetchall()
+    }
+    migrations = [
+        ("category", "TEXT NOT NULL DEFAULT 'bug'"),
+        ("priority", "TEXT NOT NULL DEFAULT 'medium'"),
+        ("admin_note", "TEXT NOT NULL DEFAULT ''"),
+        ("resolved_by", "TEXT NOT NULL DEFAULT ''"),
+        ("updated_at", "TEXT NOT NULL DEFAULT ''"),
+    ]
+    for col_name, col_def in migrations:
+        if col_name not in existing_cols:
+            conn.execute(f"ALTER TABLE troubleshooting_feedback ADD COLUMN {col_name} {col_def}")
     return conn
+
+
+def _serialize_feedback_row(row: tuple) -> dict[str, Any]:
+    return {
+        "id": row[0],
+        "workspace_id": row[1],
+        "user_id": row[2],
+        "role": row[3],
+        "title": row[4],
+        "description": row[5],
+        "failed_checks": json.loads(row[6] or "[]"),
+        "custom_checklist": json.loads(row[7] or "[]"),
+        "status": row[8] or "open",
+        "created_at": row[9] or "",
+        "category": row[10] or "bug",
+        "priority": row[11] or "medium",
+        "admin_note": row[12] or "",
+        "resolved_by": row[13] or "",
+        "updated_at": row[14] or row[9] or "",
+    }
+
+
+_FEEDBACK_SELECT_COLS = (
+    "id, workspace_id, user_id, role, title, description, failed_checks_json, "
+    "custom_checklist_json, status, created_at, category, priority, admin_note, resolved_by, updated_at"
+)
 
 
 def _run_check(check_id: str, category: str, title: str, fn) -> dict[str, Any]:
@@ -179,26 +228,12 @@ def troubleshooting_feedback(request):
             conn = _connect_feedback_db()
             try:
                 rows = conn.execute(
-                    "SELECT id, workspace_id, user_id, role, title, description, failed_checks_json, custom_checklist_json, status, created_at FROM troubleshooting_feedback ORDER BY created_at DESC LIMIT 50"
+                    f"SELECT {_FEEDBACK_SELECT_COLS} FROM troubleshooting_feedback WHERE workspace_id = ? ORDER BY created_at DESC LIMIT 50",
+                    (str(ctx.workspace_id),),
                 ).fetchall()
             finally:
                 conn.close()
-        items = [
-            {
-                "id": r[0],
-                "workspace_id": r[1],
-                "user_id": r[2],
-                "role": r[3],
-                "title": r[4],
-                "description": r[5],
-                "failed_checks": json.loads(r[6]),
-                "custom_checklist": json.loads(r[7]),
-                "status": r[8],
-                "created_at": r[9],
-            }
-            for r in rows
-        ]
-        return JsonResponse({"items": items}, status=200)
+        return JsonResponse({"items": [_serialize_feedback_row(r) for r in rows]}, status=200)
 
     try:
         body = json.loads(request.body or b"{}")
@@ -211,6 +246,12 @@ def troubleshooting_feedback(request):
     description = str(body.get("description") or "").strip()[:2000]
     failed_checks = body.get("failed_checks") if isinstance(body.get("failed_checks"), list) else []
     custom_checklist = body.get("custom_checklist") if isinstance(body.get("custom_checklist"), list) else []
+    category = str(body.get("category") or "bug").strip().lower()
+    if category not in _VALID_FEEDBACK_CATEGORIES:
+        category = "bug"
+    priority = str(body.get("priority") or "medium").strip().lower()
+    if priority not in _VALID_FEEDBACK_PRIORITIES:
+        priority = "medium"
     if not description and not failed_checks:
         return error_response("VALIDATION_ERROR", "Vui lòng nhập mô tả lỗi hoặc chọn mục kiểm tra bị lỗi.", 400)
 
@@ -220,7 +261,9 @@ def troubleshooting_feedback(request):
         conn = _connect_feedback_db()
         try:
             conn.execute(
-                "INSERT INTO troubleshooting_feedback (id, workspace_id, user_id, role, title, description, failed_checks_json, custom_checklist_json, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                "INSERT INTO troubleshooting_feedback "
+                "(id, workspace_id, user_id, role, title, description, failed_checks_json, custom_checklist_json, status, created_at, category, priority, admin_note, resolved_by, updated_at) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 (
                     item_id,
                     str(ctx.workspace_id),
@@ -231,6 +274,11 @@ def troubleshooting_feedback(request):
                     json.dumps(failed_checks, ensure_ascii=False),
                     json.dumps(custom_checklist, ensure_ascii=False),
                     "open",
+                    now_iso,
+                    category,
+                    priority,
+                    "",
+                    "",
                     now_iso,
                 ),
             )
@@ -244,6 +292,7 @@ def troubleshooting_feedback(request):
             "item": {
                 "id": item_id,
                 "workspace_id": str(ctx.workspace_id),
+                "user_id": str(ctx.user_id),
                 "role": ctx.role,
                 "title": title,
                 "description": description,
@@ -251,54 +300,80 @@ def troubleshooting_feedback(request):
                 "custom_checklist": custom_checklist,
                 "status": "open",
                 "created_at": now_iso,
+                "category": category,
+                "priority": priority,
+                "admin_note": "",
+                "resolved_by": "",
+                "updated_at": now_iso,
             },
         },
         status=201,
     )
 
 
-@platform_endpoint("GET", "POST")
+@platform_endpoint("GET", "POST", "PATCH")
 def platform_troubleshooting_feedback(request):
-    """System Admin xem và đánh dấu đã xử lý các phản hồi lỗi từ người dùng."""
-    if request.method == "POST":
+    """System Admin xem, lọc và cập nhật trạng thái/ghi chú xử lý phản hồi từ người dùng."""
+    if request.method in {"POST", "PATCH"}:
         try:
             body = json.loads(request.body or b"{}")
-            item_id = str(body.get("id") or "").strip()
         except (json.JSONDecodeError, UnicodeDecodeError):
             return error_response("INVALID_JSON", "Dữ liệu JSON không hợp lệ.", 400)
+        if not isinstance(body, dict):
+            return error_response("VALIDATION_ERROR", "Cần truyền JSON object.", 400)
+
+        item_id = str(body.get("id") or "").strip()
+        next_status = str(body.get("status") or "resolved").strip().lower()
+        if next_status not in _VALID_FEEDBACK_STATUSES:
+            return error_response("VALIDATION_ERROR", "Trạng thái xử lý không hợp lệ.", 400)
+        admin_note = str(body.get("admin_note") or "").strip()[:2000]
+        now_iso = datetime.now(timezone.utc).isoformat()
+        resolved_by = str(getattr(request, "platform_user_id", "") or "system_admin")
+
         if item_id:
             with _LOCK:
                 conn = _connect_feedback_db()
                 try:
                     conn.execute(
-                        "UPDATE troubleshooting_feedback SET status = 'resolved' WHERE id = ?",
-                        (item_id,),
+                        "UPDATE troubleshooting_feedback SET status = ?, admin_note = ?, resolved_by = ?, updated_at = ? WHERE id = ?",
+                        (next_status, admin_note, resolved_by, now_iso, item_id),
                     )
                     conn.commit()
                 finally:
                     conn.close()
 
+    status_filter = str(request.GET.get("status") or "all").strip().lower()
+    search_query = str(request.GET.get("q") or "").strip().lower()
+
     with _LOCK:
         conn = _connect_feedback_db()
         try:
             rows = conn.execute(
-                "SELECT id, workspace_id, user_id, role, title, description, failed_checks_json, custom_checklist_json, status, created_at FROM troubleshooting_feedback ORDER BY created_at DESC LIMIT 50"
+                f"SELECT {_FEEDBACK_SELECT_COLS} FROM troubleshooting_feedback ORDER BY created_at DESC LIMIT 200"
             ).fetchall()
         finally:
             conn.close()
-    items = [
-        {
-            "id": r[0],
-            "workspace_id": r[1],
-            "user_id": r[2],
-            "role": r[3],
-            "title": r[4],
-            "description": r[5],
-            "failed_checks": json.loads(r[6]),
-            "custom_checklist": json.loads(r[7]),
-            "status": r[8],
-            "created_at": r[9],
-        }
-        for r in rows
-    ]
-    return JsonResponse({"items": items}, status=200)
+
+    all_items = [_serialize_feedback_row(r) for r in rows]
+    counts = {
+        "total": len(all_items),
+        "open": sum(1 for item in all_items if item["status"] == "open"),
+        "in_progress": sum(1 for item in all_items if item["status"] == "in_progress"),
+        "resolved": sum(1 for item in all_items if item["status"] == "resolved"),
+        "dismissed": sum(1 for item in all_items if item["status"] == "dismissed"),
+    }
+
+    filtered = all_items
+    if status_filter and status_filter != "all":
+        filtered = [item for item in filtered if item["status"] == status_filter]
+    if search_query:
+        filtered = [
+            item
+            for item in filtered
+            if search_query in item["title"].lower()
+            or search_query in item["description"].lower()
+            or search_query in item["role"].lower()
+            or search_query in item["workspace_id"].lower()
+            or search_query in item["admin_note"].lower()
+        ]
+    return JsonResponse({"items": filtered, "counts": counts}, status=200)

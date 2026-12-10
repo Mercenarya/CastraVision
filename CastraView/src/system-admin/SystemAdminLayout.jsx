@@ -5,6 +5,7 @@ import { PlatformOverviewScreen } from './screens/PlatformOverviewScreen'
 import { CompanyManagementScreen } from './screens/CompanyManagementScreen'
 import { CompanyOverviewScreen } from './screens/CompanyOverviewScreen'
 import { CreateCompanyScreen } from './screens/CreateCompanyScreen'
+import { FeedbackManagementScreen } from './screens/FeedbackManagementScreen'
 import { platformService } from '../services/platform'
 import { usePlatformCompanies } from '../hooks/usePlatformCompanies'
 import SettingsPage from '@/pages/SettingsPage'
@@ -223,6 +224,10 @@ export function SystemAdminLayout({ user, page, onNavigate, onLogout, onSignOut,
               onNavigate={handleNavigate}
               onCreateCompany={handleCreateCompany}
             />
+          )}
+
+          {activeTab === 'sa-feedback' && (
+            <FeedbackManagementScreen externalSearch={globalSearch} />
           )}
 
           {activeTab === 'profile' && (
