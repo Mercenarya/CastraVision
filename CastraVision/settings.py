@@ -21,12 +21,14 @@ def env_list(name: str, default: str = "") -> list[str]:
 
 SECRET_KEY = os.getenv("SECRET_KEY", "django-insecure-development-only")
 DEBUG = env_bool("DEBUG", True)
-ALLOWED_HOSTS = env_list("ALLOWED_HOSTS", "localhost,127.0.0.1,backend,testserver")
+ALLOWED_HOSTS = env_list(
+    "ALLOWED_HOSTS",
+    "localhost,127.0.0.1,backend,testserver,castravision.onrender.com,.onrender.com",
+)
 _render_hostname = os.getenv("RENDER_EXTERNAL_HOSTNAME", "").strip()
-if _render_hostname and _render_hostname not in ALLOWED_HOSTS:
-    ALLOWED_HOSTS.append(_render_hostname)
-if os.getenv("RENDER") and ".onrender.com" not in ALLOWED_HOSTS:
-    ALLOWED_HOSTS.append(".onrender.com")
+for _host in ("castravision.onrender.com", ".onrender.com", _render_hostname):
+    if _host and _host not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(_host)
 
 INSTALLED_APPS = [
     "corsheaders",
@@ -100,10 +102,12 @@ CORS_ALLOWED_ORIGINS = env_list(
     "BACKEND_CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
 )
 CSRF_TRUSTED_ORIGINS = list(CORS_ALLOWED_ORIGINS)
-if _render_hostname:
-    _render_origin = f"https://{_render_hostname}"
-    if _render_origin not in CSRF_TRUSTED_ORIGINS:
-        CSRF_TRUSTED_ORIGINS.append(_render_origin)
+for _origin in (
+    "https://castravision.onrender.com",
+    f"https://{_render_hostname}" if _render_hostname else "",
+):
+    if _origin and _origin not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(_origin)
 CORS_ALLOW_HEADERS = (*default_headers, "x-workspace-id")
 
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
