@@ -11,8 +11,22 @@ from typing import Any
 from urllib.parse import urlencode
 
 import requests
+from requests.adapters import HTTPAdapter
 
 logger = logging.getLogger("meta_client")
+
+_SHARED_META_SESSION: requests.Session | None = None
+
+
+def _get_shared_meta_session() -> requests.Session:
+    global _SHARED_META_SESSION
+    if _SHARED_META_SESSION is None:
+        sess = requests.Session()
+        adapter = HTTPAdapter(pool_connections=20, pool_maxsize=50)
+        sess.mount("https://", adapter)
+        sess.mount("http://", adapter)
+        _SHARED_META_SESSION = sess
+    return _SHARED_META_SESSION
 
 DEFAULT_GRAPH_VERSION = os.getenv("META_GRAPH_API_VERSION", "v26.0").strip() or "v26.0"
 DEPRECATED_QUERY_PARAMS = frozenset({"date_format", "pretty", "debug", "ids"})
@@ -124,7 +138,7 @@ class MetaAdsClient:
         self.ad_account_id = acct if acct.startswith("act_") else f"act_{acct}"
         self.graph_version = graph_version.strip() or "v26.0"
         self.base_url = f"https://graph.facebook.com/{self.graph_version}"
-        self.session = session or requests.Session()
+        self.session = session or _get_shared_meta_session()
         self.timeout = timeout
         self.max_retries = max(1, max_retries)
         self._sleep = sleep_fn

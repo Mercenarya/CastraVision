@@ -18,7 +18,10 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import include, path
 
+from CastraServices import views as castra_views
+
 urlpatterns = [
+    path("", castra_views.health, name="root-health"),
     path("admin/", admin.site.urls),
     path("api/", include("CastraServices.urls")),
 ]

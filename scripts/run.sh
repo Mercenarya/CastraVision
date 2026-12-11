@@ -32,8 +32,15 @@ echo "[3/3] Starting CastraVision backend on 0.0.0.0:${PORT_NUM}..."
 if "${PYTHON_BIN}" -m gunicorn --version >/dev/null 2>&1; then
   exec "${PYTHON_BIN}" -m gunicorn CastraVision.wsgi:application \
     --bind "0.0.0.0:${PORT_NUM}" \
-    --workers "${WEB_CONCURRENCY:-2}" \
-    --timeout "${GUNICORN_TIMEOUT:-120}"
+    --worker-class gthread \
+    --workers "${WEB_CONCURRENCY:-1}" \
+    --threads "${GUNICORN_THREADS:-4}" \
+    --timeout "${GUNICORN_TIMEOUT:-120}" \
+    --keep-alive 5 \
+    --max-requests "${GUNICORN_MAX_REQUESTS:-1000}" \
+    --max-requests-jitter 100 \
+    --access-logfile - \
+    --error-logfile -
 fi
 
 exec "${PYTHON_BIN}" manage.py runserver "0.0.0.0:${PORT_NUM}"

@@ -8,6 +8,19 @@ from typing import Any, Optional
 
 _LOCK = threading.RLock()
 _STORE: dict[str, tuple[float, float, Any]] = {}
+MAX_ENTRIES = 500
+
+
+def _prune_if_needed(now: float) -> None:
+    if len(_STORE) < MAX_ENTRIES:
+        return
+    expired = [k for k, (_, exp, _) in _STORE.items() if now > exp]
+    for k in expired:
+        _STORE.pop(k, None)
+    if len(_STORE) >= MAX_ENTRIES:
+        oldest = sorted(_STORE.items(), key=lambda item: item[1][0])[: max(1, len(_STORE) - MAX_ENTRIES + 50)]
+        for k, _ in oldest:
+            _STORE.pop(k, None)
 
 
 def cache_get(key: str, *, allow_stale: bool = False) -> tuple[bool, Any, bool]:
@@ -28,6 +41,7 @@ def cache_set(key: str, value: Any, *, ttl_seconds: float) -> Any:
     """Store value under key with a positive TTL in seconds."""
     now = time.monotonic()
     with _LOCK:
+        _prune_if_needed(now)
         _STORE[key] = (now, now + max(1.0, float(ttl_seconds)), value)
     return value
 

@@ -29,19 +29,23 @@ def error_response(code: str, message: str, status: int, details=None) -> JsonRe
 
 @require_GET
 def health(request):
-    health_status = {"status": "ok", "database": connection.vendor}
+    health_status = {
+        "status": "ok",
+        "service": "CastraVision API",
+        "database": connection.vendor,
+    }
 
-    # Check Supabase connection if available
-    if SUPABASE_AVAILABLE:
-        try:
-            supabase_client = get_supabase_client()
-            # Simple test query to verify connection
-            supabase_client.table("test").select("*").limit(1).execute()
-            health_status["supabase"] = "connected"
-        except Exception as e:
-            health_status["supabase"] = f"error: {str(e)}"
-    else:
-        health_status["supabase"] = "not configured"
+    # Deep upstream probe only when explicitly requested (?deep=1) so Render load-balancer probes stay <2ms.
+    if request.GET.get("deep") in ("1", "true", "yes"):
+        if SUPABASE_AVAILABLE:
+            try:
+                supabase_client = get_supabase_client()
+                supabase_client.table("test").select("*").limit(1).execute()
+                health_status["supabase"] = "connected"
+            except Exception as e:
+                health_status["supabase"] = f"error: {str(e)}"
+        else:
+            health_status["supabase"] = "not configured"
 
     return JsonResponse(health_status)
 
