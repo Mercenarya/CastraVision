@@ -161,6 +161,8 @@ def main():
     while True:
         try:
             repository = Repository()
+            from .preflight import check_policy
+            check_policy(repository)
             while True:
                 found = process_one(repository, os.environ.get("MEDIA_WORKER_ID", "central-worker"))
                 time.sleep(0.1 if found else 2)

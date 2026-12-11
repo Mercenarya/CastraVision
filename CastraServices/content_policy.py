@@ -1,9 +1,32 @@
 """JWT-scoped access to the database's single authoritative policy evaluator."""
 
 import json
+import re
 from functools import wraps
 
 from .supabase_client import SupabaseAPIError, sanitize_policy_details, user_client
+
+
+def text_fields(value, prefix=''):
+    """Flatten bounded JSON text without mistaking numeric targeting for prose."""
+    fields = {}
+    def visit(item, path, depth):
+        if depth > 12 or len(path) > 160 or len(fields) > 128:
+            raise ValueError('Content is too complex.')
+        if isinstance(item, str):
+            fields[path] = item
+        elif isinstance(item, dict):
+            for key, child in item.items():
+                if not isinstance(key, str) or not re.fullmatch(r'[A-Za-z0-9_-]+', key):
+                    raise ValueError('Invalid content field.')
+                visit(child, f'{path}.{key}' if path else key, depth+1)
+        elif isinstance(item, list):
+            for index, child in enumerate(item):
+                visit(child, f'{path}[{index}]', depth+1)
+    visit(value, prefix, 0)
+    if len(fields) > 128:
+        raise ValueError('Content is too complex.')
+    return fields
 
 
 def assess(client, workspace_id, fields, context="content"):
@@ -36,6 +59,14 @@ def guard_meta_text(view):
             data = json.loads(request.body or b"{}")
             if not isinstance(data, dict):
                 raise ValueError
+            context = request_auth(request)
+            # PUT/POST must not bypass the DELETE route's Manager-only rule.
+            if context.role != 'admin' and (
+                str(data.get('status') or '').upper() in ('DELETED', 'ARCHIVED')
+                or str(data.get('sync_status') or '').upper() == 'DELETED'
+                or data.get('deleted_at') is not None
+            ):
+                return error_response('PERMISSION_DENIED', 'Chỉ Marketing Manager được xóa hoặc lưu trữ quảng cáo.', 403)
 
             def external_media(value):
                 if isinstance(value, dict):
@@ -62,7 +93,7 @@ def guard_meta_text(view):
                 return error_response(
                     "MEDIA_NOT_ALLOWED", "External media URLs have not been scanned.", 409
                 )
-            fields = {
+            values = {
                 key: data[key]
                 for key in (
                     "name",
@@ -73,12 +104,13 @@ def guard_meta_text(view):
                     "headline",
                     "description",
                     "creative_type",
+                    "title",
+                    "object_story_spec",
+                    "asset_feed_spec",
                 )
                 if key in data
             }
-            if any(not isinstance(value, str) for value in fields.values()):
-                raise ValueError
-            context = request_auth(request)
+            fields = text_fields(values)
             enforce(user_client(context.access_token), context.workspace_id, fields)
         except (ValueError, UnicodeDecodeError):
             return error_response("VALIDATION_ERROR", "Invalid content.", 400)

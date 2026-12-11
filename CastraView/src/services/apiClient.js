@@ -72,6 +72,7 @@ export function createApiClient({ getSession, refreshSession, getWorkspaceId, fe
         if (response.status === 401 && !String(errCode || '').startsWith('META_')) onUnauthorized?.()
         throw Object.assign(new Error(payload.error?.message || `Yêu cầu thất bại (${response.status}).`), {
           status: response.status, code: errCode,
+          details: payload.error?.details || [],
         })
       }
       return payload

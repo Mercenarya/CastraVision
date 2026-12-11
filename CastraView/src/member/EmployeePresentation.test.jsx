@@ -8,6 +8,9 @@ import EmployeeCampaigns from './screens/EmployeeCampaigns'
 import { workflow } from '@/services/leaderWorkflow'
 
 vi.mock('@/services/leaderWorkflow',()=>({workflow:vi.fn()}))
+vi.mock('@/services/metaAdsService', () => ({
+  getMetaHierarchy: vi.fn(async () => ({ status: 'success', campaigns: [], flat_adsets: [], flat_ads: [] })),
+}))
 const renderPage=element=>render(<LanguageProvider>{element}</LanguageProvider>)
 beforeEach(()=>{vi.clearAllMocks();localStorage.setItem('castravision_language','en')})
 

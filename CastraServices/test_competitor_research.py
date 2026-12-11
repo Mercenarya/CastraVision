@@ -130,10 +130,11 @@ class ResearchApiTests(SimpleTestCase):
 
 
 class MetaConnectorSafetyTests(SimpleTestCase):
+    @patch("CastraServices.content_policy.enforce")
     @patch("CastraServices.meta_ads_api._get_env_config")
     @patch("CastraServices.permissions.authenticate_request")
     def test_unscoped_connector_never_reads_credentials_or_returns_fake_live_success(
-        self, auth, config
+        self, auth, config, policy
     ):
         auth.return_value = RequestAuthContext(UUID(int=1), UUID(int=2), "admin", "fixture")
         for method, path in (
@@ -142,7 +143,8 @@ class MetaConnectorSafetyTests(SimpleTestCase):
             ("put", "adset/123/"),
             ("delete", "ad/123/"),
         ):
-            response = getattr(self.client, method)(f"/api/marketing/meta-hierarchy/{path}")
+            kwargs = {} if method == 'get' else {'data':'{}', 'content_type':'application/json'}
+            response = getattr(self.client, method)(f"/api/marketing/meta-hierarchy/{path}", **kwargs)
             self.assertEqual(response.status_code, 503)
             self.assertFalse(response.json()["is_live"])
             self.assertEqual(response.json()["error"]["code"], "META_WORKSPACE_CONNECTION_REQUIRED")

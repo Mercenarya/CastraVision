@@ -17,8 +17,9 @@ export default function WorkflowInbox({ mine = false, mode = 'proposals', initia
 
   if (context.loading) {
     return (
-      <div className="flex h-64 items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-indigo-500 border-t-transparent" />
+      <div role="status" className="flex h-64 items-center justify-center">
+        <div aria-hidden="true" className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+        <span className="sr-only">{isVi ? 'Đang tải hàng đợi phê duyệt…' : 'Loading approval queue…'}</span>
       </div>
     )
   }
@@ -26,7 +27,7 @@ export default function WorkflowInbox({ mine = false, mode = 'proposals', initia
   if (context.error) {
     return (
       <div className="p-6">
-        <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-5 text-sm text-rose-400">
+        <div role="alert" className="rounded-xl border border-destructive/30 bg-destructive/10 p-5 text-sm text-destructive">
           <p className="font-semibold">{context.error}</p>
           <Button
             variant="outline"

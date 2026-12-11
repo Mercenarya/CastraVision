@@ -1,0 +1,17 @@
+[
+  {
+    "test": "17_content_policy.test.sql",
+    "passed": 142,
+    "failed": false
+  },
+  {
+    "test": "18_media_safety.test.sql",
+    "passed": 24,
+    "failed": false
+  },
+  {
+    "test": "19_content_safety_floor.test.sql",
+    "passed": 59,
+    "failed": false
+  }
+]

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { MailPlus, RefreshCw, Users, UserCheck, Clock3 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -32,23 +32,43 @@ export default function PersonnelPage({ workspaceId, userId, service = membershi
   const [teamName, setTeamName] = useState('')
   const [teamCampaigns, setTeamCampaigns] = useState([])
   const [allMembers, setAllMembers] = useState([])
+  const [rosterError, setRosterError] = useState('')
+  const extrasRequest = useRef(null)
   const [error, setError] = useState('')
   const query = useMemo(() => ({ tab, search, role, status, teamId, sort: 'newest', limit: 20, offset }), [tab, search, role, status, teamId, offset])
   const { data, loading, error: loadError, refresh } = useMembershipWorkspace({ workspaceId, userId, service, query })
   const loadTeamExtras = useCallback(() => {
+    extrasRequest.current?.abort()
+    const controller = new AbortController()
+    extrasRequest.current = controller
+    const options = { signal: controller.signal }
+    setRosterError('')
     if (typeof service.listTeamCampaigns === 'function') {
-      Promise.resolve(service.listTeamCampaigns())
-        .then((res) => setTeamCampaigns(res?.items || []))
+      Promise.resolve(service.listTeamCampaigns(options))
+        .then((res) => { if (!controller.signal.aborted) setTeamCampaigns(res?.items || []) })
         .catch(() => {})
     }
     if (typeof service.listWorkspacePersonnel === 'function') {
-      Promise.resolve(service.listWorkspacePersonnel({ tab: 'members', limit: 200, offset: 0 }))
-        .then((res) => setAllMembers(res?.items || []))
-        .catch(() => {})
+      ;(async () => {
+        const members = []
+        let total = 0
+        do {
+          const res = await service.listWorkspacePersonnel({ tab: 'members', limit: 50, offset: members.length }, options)
+          if (controller.signal.aborted) return
+          const items = res?.items || []
+          total = res?.total || 0
+          if (!items.length && members.length < total) throw new Error('Danh sách thành viên chưa tải đầy đủ. Vui lòng thử lại.')
+          members.push(...items)
+        } while (members.length < total)
+        setAllMembers(members)
+      })().catch(cause => { if (!controller.signal.aborted) setRosterError(cause.message) })
     }
   }, [service])
   useEffect(() => {
+    setAllMembers([])
+    setTeamCampaigns([])
     loadTeamExtras()
+    return () => extrasRequest.current?.abort()
   }, [loadTeamExtras, workspaceId])
   const saved = async message => { await refresh(); loadTeamExtras(); notify?.(message) }
   const resolvedMembers = allMembers.length > 0 ? allMembers : (tab === 'members' ? data?.personnel?.items || [] : [])
@@ -78,7 +98,7 @@ export default function PersonnelPage({ workspaceId, userId, service = membershi
       <label><span className="sr-only">Lọc nhóm</span><NativeSelect value={teamId} onChange={e => filter(setTeamId, e.target.value)}><option value="">Mọi nhóm</option>{data?.teams.map(x => <option key={x.id} value={x.id}>{x.name}</option>)}</NativeSelect></label>
       <label><span className="sr-only">Lọc trạng thái</span><NativeSelect value={status} disabled={tab === 'members'} onChange={e => filter(setStatus, e.target.value)}><option value="">Mọi trạng thái</option>{(tab === 'requests' ? ['pending', 'approved', 'rejected', 'cancelled'] : ['pending', 'accepted', 'revoked', 'expired']).map(x => <option key={x} value={x}>{STATUS_NAMES[x]}</option>)}</NativeSelect></label>
     </div>
-    {(error || loadError) && <div role="alert" className="rounded-xl border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive">{error || loadError}<Button variant="outline" className="ml-3" onClick={() => refresh()}>Thử lại</Button></div>}
+    {(error || loadError || rosterError) && <div role="alert" className="rounded-xl border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive">{error || loadError || rosterError}<Button variant="outline" className="ml-3" onClick={() => { refresh(); loadTeamExtras() }}>Thử lại</Button></div>}
     {loading && <p role="status" className="p-8 text-center text-muted-foreground">Đang tải dữ liệu nhân sự…</p>}
     {data && <>
       {!loading && !loadError &&

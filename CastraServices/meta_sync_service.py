@@ -912,6 +912,10 @@ class MetaSyncService:
 
             if persist and self.context.role in ("admin", "manager"):
                 for item in adsets:
+                    # A Leader may view upstream deletions but cannot write them
+                    # into the cache as a backdoor around Manager-only deletion.
+                    if self.context.role == 'manager' and str(item.get('status') or '').upper() in ('DELETED', 'ARCHIVED'):
+                        continue
                     self.db.request(
                         "POST",
                         "meta_ad_sets",
@@ -935,6 +939,8 @@ class MetaSyncService:
                     )
 
                 for item in ads:
+                    if self.context.role == 'manager' and str(item.get('status') or '').upper() in ('DELETED', 'ARCHIVED'):
+                        continue
                     creative_obj = item.get("creative") or {}
                     self.db.request(
                         "POST",

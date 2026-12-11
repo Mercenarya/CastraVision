@@ -5,6 +5,8 @@ from __future__ import annotations
 import json as json_module
 import re
 from dataclasses import dataclass
+import json as jsonlib
+import re
 from typing import Any
 from uuid import UUID
 
@@ -14,6 +16,33 @@ from django.conf import settings
 from . import supabase_http
 
 
+def sanitize_policy_details(value):
+    """Keep policy identifiers only; never forward raw database details/content."""
+    if isinstance(value, str):
+        try:
+            value = jsonlib.loads(value)
+        except (ValueError, TypeError):
+            return {}
+    if not isinstance(value, dict):
+        return {}
+    result = {}
+    rule_pattern = re.compile(r"[A-Z][A-Z0-9_]{0,79}\Z")
+    def rules(items):
+        return list(dict.fromkeys(item for item in items[:50] if isinstance(item, str) and rule_pattern.fullmatch(item))) if isinstance(items, list) else []
+    if isinstance(value.get('fieldErrors'), dict):
+        result['fieldErrors'] = {
+            field: rules(ids) for field, ids in list(value['fieldErrors'].items())[:50]
+            if isinstance(field, str) and re.fullmatch(r'[A-Za-z][A-Za-z0-9_.\[\]-]{0,99}', field)
+        }
+    if 'ruleIds' in value:
+        result['ruleIds'] = rules(value['ruleIds'])
+    if value.get('severity') in ('block', 'warn'):
+        result['severity'] = value['severity']
+    if isinstance(value.get('policyVersion'), str) and re.fullmatch(r'[0-9]+(?:\.[0-9]+){1,3}', value['policyVersion']):
+        result['policyVersion'] = value['policyVersion']
+    return result
+
+
 class SupabaseAPIError(RuntimeError):
     """A sanitized Data API failure safe to expose to application code."""
 
@@ -21,7 +50,7 @@ class SupabaseAPIError(RuntimeError):
         super().__init__(message)
         self.code = code
         self.status = status
-        self.details = details or []
+        self.details = sanitize_policy_details(details) if code == 'CONTENT_POLICY_BLOCKED' else []
 
 
 class MembershipNotFound(SupabaseAPIError):
@@ -40,7 +69,7 @@ def sanitize_policy_details(raw):
 
     def valid_rule(value):
         return isinstance(value, str) and re.fullmatch(
-            r"(?:PLATFORM_ABUSE_00[1-3]|BRAND_BANNED_[0-9]{1,2})", value
+            r"(?:PLATFORM_ABUSE_[0-9]{3}|BRAND_BANNED_[0-9]{1,2})", value
         )
 
     fields = value.get("fieldErrors", {})
@@ -57,6 +86,8 @@ def sanitize_policy_details(raw):
     ids = value.get("ruleIds", [])
     if isinstance(ids, list):
         result["ruleIds"] = [x for x in ids[:50] if valid_rule(x)]
+    if isinstance(value.get("policyVersion"), str) and re.fullmatch(r"[0-9]+(?:\.[0-9]+){1,3}", value["policyVersion"]):
+        result["policyVersion"] = value["policyVersion"]
     return result
 
 
@@ -124,6 +155,7 @@ class SupabaseDataClient:
                     "MEDIA_HASH_MISMATCH": 409,
                     "MEDIA_QUEUE_LIMIT": 429,
                     "MEDIA_LIMIT": 413,
+                    "CONTENT_POLICY_BLOCKED": 422,
                     "AUTH_REQUIRED": 401,
                     "WORKSPACE_INACTIVE": 403,
                     "PERMISSION_DENIED": 403,
@@ -151,7 +183,9 @@ class SupabaseDataClient:
                     safe_code = None
                 if safe_code in safe_codes:
                     raise SupabaseAPIError(
-                        "Membership request rejected.", code=safe_code, status=safe_codes[safe_code]
+                        "Nội dung không phù hợp với chính sách. Hãy chỉnh sửa các trường được đánh dấu." if safe_code == 'CONTENT_POLICY_BLOCKED' else "Membership request rejected.",
+                        code=safe_code, status=safe_codes[safe_code],
+                        details=response.json().get('details') if safe_code == 'CONTENT_POLICY_BLOCKED' else None,
                     )
             response.raise_for_status()
             return response.json() if response.content else None

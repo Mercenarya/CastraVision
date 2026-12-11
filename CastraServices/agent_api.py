@@ -10,9 +10,9 @@ from Agents.lang_nemotron_super import run_agent
 from Agents.lang_validation import run_validation_agent
 from Agents.nemotron_quota import get_nemotron_quota, set_quota_limit
 
-from .content_policy import enforce
-from .supabase_client import SupabaseAPIError, user_client
 from .permissions import request_auth, require_workspace_roles
+from .content_policy import enforce, text_fields
+from .supabase_client import SupabaseAPIError, user_client
 from .views import error_response
 
 
@@ -91,8 +91,16 @@ def content_gen_agent(request):
     )
 
     try:
-        client = user_client(auth_ctx.access_token)
-        enforce(client, auth_ctx.workspace_id, {"message": message, "tone": tone, "campaign_name": campaign_name, "strategy_title": strategy_title, "strategy_message": strategy_message, "strategy_rationale": strategy_rationale})
+        policy_client = user_client(auth_ctx.access_token)
+        enforce(policy_client, auth_ctx.workspace_id, {
+            'message': message, 'channel': channel, 'tone': tone,
+            'campaign_name': campaign_name, 'strategy_title': strategy_title,
+            'strategy_message': strategy_message, 'strategy_rationale': strategy_rationale,
+        })
+    except SupabaseAPIError as exc:
+        return error_response(exc.code, str(exc), exc.status, details=exc.details)
+
+    try:
         result = run_agent(
             full_message,
             days_back=days_back,
@@ -100,11 +108,18 @@ def content_gen_agent(request):
             structured=structured,
             campaign_name=campaign_name,
         )
-        enforce(client, auth_ctx.workspace_id, {"body": result.get("reply", ""), **{str(k): str(v) for k, v in (result.get("sections") or {}).items()}})
     except SupabaseAPIError as exc:
         return error_response(exc.code, str(exc), exc.status, details=exc.details)
     except Exception:
         return error_response("AGENT_UNAVAILABLE", "Kh?ng th? k?t n?i AI Agent l?c n?y.", 503)
+
+    try:
+        enforce(policy_client, auth_ctx.workspace_id, {
+            'reply': str(result.get('reply') or ''),
+            **{f'sections.{key}': value for key, value in (result.get('sections') or {}).items() if isinstance(value, str)},
+        })
+    except SupabaseAPIError as exc:
+        return error_response(exc.code, str(exc), exc.status, details=exc.details)
 
     return JsonResponse(
         {
@@ -223,6 +238,17 @@ def content_validation_agent(request):
     auth_ctx = request_auth(request)
 
     try:
+        enforce(user_client(auth_ctx.access_token), auth_ctx.workspace_id, {
+            'proposal_title': proposal_title, 'hook': hook, 'headline': headline,
+            'body': body_copy, 'cta': cta, 'strategy_objective': strategy_objective,
+            'audience': audience, 'channel': channel, 'campaign_name': campaign_name,
+            'strategy_title': strategy_title, 'strategy_message': strategy_message,
+            'strategy_rationale': strategy_rationale,
+        })
+    except SupabaseAPIError as exc:
+        return error_response(exc.code, str(exc), exc.status, details=exc.details)
+
+    try:
         result = run_validation_agent(
             mode=mode,
             proposal_title=proposal_title[:120],
@@ -245,6 +271,15 @@ def content_validation_agent(request):
             f"Không thể kết nối AI Validation Agent lúc này: {exc}",
             503,
         )
+
+    rewrite = result.get('improved_sections') or result.get('suggested_sections')
+    if rewrite:
+        try:
+            enforce(user_client(auth_ctx.access_token), auth_ctx.workspace_id, text_fields({'improved_sections':rewrite}))
+        except SupabaseAPIError as exc:
+            return error_response(exc.code, str(exc), exc.status, details=exc.details)
+        except ValueError:
+            return error_response('AGENT_UNAVAILABLE', 'Kết quả AI vượt giới hạn kiểm tra.', 503)
 
     verdict = result.get("verdict", "needs_revision")
     verdict_labels = {

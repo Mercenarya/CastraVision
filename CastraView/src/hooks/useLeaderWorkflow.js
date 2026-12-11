@@ -62,5 +62,5 @@ export function useWorkflowAction(onSuccess) {
       setBusy(false)
     }
   }, [onSuccess])
-  return { busy, error: formatError(error), policyError: error?.code === 'CONTENT_POLICY_BLOCKED' ? error : null, run, clearError: () => setError('') }
+  return { busy, error: formatError(error), rawError: error, policyError: error?.code === 'CONTENT_POLICY_BLOCKED' ? error : null, run, clearError: () => setError('') }
 }

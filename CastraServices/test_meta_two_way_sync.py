@@ -84,6 +84,22 @@ class MetaClientV26Tests(SimpleTestCase):
 
 
 class MetaSyncServiceTests(SimpleTestCase):
+    def test_leader_can_read_archived_meta_items_without_attempting_forbidden_cache_writes(self):
+        from unittest.mock import Mock
+        context = RequestAuthContext(UUID(int=1), UUID(int=2), 'manager', 'jwt')
+        meta, db = Mock(), Mock()
+        meta.ad_account_id = 'act_fixture'
+        meta.batch_request.return_value = [
+            {'body':{'data':[]}},
+            {'body':{'data':[{'id':'archived-set','name':'Old set','status':'ARCHIVED'}]}},
+            {'body':{'data':[{'id':'deleted-ad','name':'Old ad','status':'DELETED'}]}},
+            {'body':{'data':[]}},
+        ]
+        result = MetaSyncService(context=context, meta_client=meta, supabase=db).pull_sync()
+        self.assertEqual(result['adsets'][0]['status'], 'ARCHIVED')
+        self.assertEqual(result['ads'][0]['status'], 'DELETED')
+        self.assertFalse(any(call.args[1] in ('meta_ad_sets','meta_ads') for call in db.request.call_args_list))
+
     def _make_service(self):
         ctx = RequestAuthContext(user_id=uuid4(), workspace_id=uuid4(), role="admin", access_token="jwt")
         meta = MagicMock(spec=MetaAdsClient)

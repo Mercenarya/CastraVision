@@ -6,6 +6,9 @@ import { workflow } from '../../services/leaderWorkflow'
 import EmployeeCampaigns from './EmployeeCampaigns'
 
 vi.mock('../../services/leaderWorkflow', () => ({ workflow: vi.fn() }))
+vi.mock('../../services/metaAdsService', () => ({
+  getMetaHierarchy: vi.fn(async () => ({ status: 'success', campaigns: [], flat_adsets: [], flat_ads: [] })),
+}))
 
 beforeEach(() => {
   vi.clearAllMocks()
@@ -30,7 +33,7 @@ describe('assigned campaign keyboard search', () => {
     await user.keyboard('{Enter}')
     await waitFor(() => expect(workflow).toHaveBeenCalledTimes(2))
     expect(workflow.mock.calls.at(-1)[1]).toMatchObject({ search: 'GreenStep Eco', offset: 0 })
-    expect(screen.getByRole('textbox')).toBe(input)
+    expect(screen.getByRole('textbox', { name: 'Search campaigns' })).toBe(input)
     expect(input).toHaveFocus()
     expect(screen.queryByRole('button', { name: /Enter/ })).not.toBeInTheDocument()
     finish({ items: [{ id: 'eco', name: 'DEMO — GreenStep Eco', status: 'draft', channels: ['Meta'] }], total: 1 })
@@ -41,8 +44,8 @@ describe('assigned campaign keyboard search', () => {
     const user = userEvent.setup()
     workflow.mockResolvedValue({ items: [], total: 21 })
     render(<LanguageProvider><EmployeeCampaigns /></LanguageProvider>)
-    const input = await screen.findByRole('textbox')
-    await user.selectOptions(screen.getByRole('combobox'), 'draft')
+    const input = await screen.findByRole('textbox', { name: 'Search campaigns' })
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Status' }), 'draft')
     await waitFor(() => expect(workflow.mock.calls.at(-1)[1].status).toBe('draft'))
     await user.click(screen.getByRole('button', { name: 'Next' }))
     await waitFor(() => expect(workflow.mock.calls.at(-1)[1].offset).toBe(10))

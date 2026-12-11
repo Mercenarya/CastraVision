@@ -2,6 +2,15 @@ import { describe, expect, it, vi } from 'vitest'
 import { createApiClient } from './apiClient'
 
 describe('apiClient 401 handling', () => {
+  it('preserves structured policy details so the form can identify the blocked field', async () => {
+    const details = { fieldErrors: { 'payload.body': ['PLATFORM_ABUSE_003'] }, ruleIds: ['PLATFORM_ABUSE_003'] }
+    const api = createApiClient({
+      getSession: async () => ({ data: { session: { access_token: 'fixture', user: { id: 'u' } } } }),
+      getWorkspaceId: () => 'ws',
+      fetchImpl: async () => ({ ok: false, status: 422, json: async () => ({ error: { code: 'CONTENT_POLICY_BLOCKED', message: 'Content rejected', details } }) }),
+    })
+    await expect(api('leader/submit/', { method: 'POST', body: '{}' })).rejects.toMatchObject({ code: 'CONTENT_POLICY_BLOCKED', status: 422, details })
+  })
   it('does not refresh or invalidate auth when response reading is cancelled', async () => {
     const controller = new AbortController()
     const onUnauthorized = vi.fn()

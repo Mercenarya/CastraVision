@@ -62,13 +62,13 @@ export const CAPABILITIES = {
   manager: new Set([
     'overview', 'business:read', 'campaign:read', 'campaign:import',
     'strategy:read', 'strategy:generate', 'content:write', 'budget:write',
-    'reports:write', 'notifications:read', 'approval:write', 'competitor:read',
+    'reports:write', 'notifications:read', 'approval:write',
   ]),
 
   member: new Set([
     'overview', 'business:read', 'campaign:read', 'campaign:import',
     'strategy:read', 'content:write', 'budget:read', 'reports:read',
-    'notifications:read', 'competitor:read',
+    'notifications:read',
   ]),
 }
 

@@ -1,0 +1,11 @@
+[
+  {
+    "result": {
+      "feedbackGuards": 2,
+      "migrationRecorded": true,
+      "policyVersion": "1.1.0",
+      "remainingQaUsers": 0,
+      "remainingQaWorkspaces": 0
+    }
+  }
+]

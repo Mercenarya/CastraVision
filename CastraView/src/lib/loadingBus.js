@@ -1,4 +1,4 @@
-import { trService } from '@/i18n'
+import { trService } from '../i18n/index.js'
 
 const activeTasks = new Map()
 const listeners = new Set()

@@ -208,24 +208,29 @@ export async function saveBusinessProfile(workspaceId, draft, isManager = false)
   const client = requireSupabase()
 
   try {
-    // Name and profile are committed together; a policy failure rolls both back.
+    // One database transaction keeps a blocked profile from renaming the workspace.
     const trimmedName = draft.business_name.trim()
     const payload = mapBusinessProfileToDb(workspaceId, draft)
     delete payload.workspace_id
     delete payload.updated_at
-    const { data, error: profileError } = await client.rpc('save_business_profile', { p_workspace_id: workspaceId, p_name: trimmedName, p_profile: payload })
+    const { error: profileError } = await client.rpc('save_business_profile', {
+      p_workspace_id: workspaceId, p_name: trimmedName, p_profile: payload,
+    })
 
     if (profileError) {
       throw profileError
     }
 
-    return mapBusinessProfileFromDb({ id: workspaceId, name: trimmedName }, data.profile)
+    return (await getBusinessProfile(workspaceId, trimmedName)).profile
   } catch (error) {
-    if (error.message === 'CONTENT_POLICY_BLOCKED') {
+    if (error.message === 'CONTENT_POLICY_BLOCKED' || error.code === 'CONTENT_POLICY_BLOCKED') {
       let details = {}
-      try { details = JSON.parse(error.details || '{}') } catch { /* No raw DB details in the UI. */ }
-      throw Object.assign(new Error('Content violates the configured policy.'), { code: 'CONTENT_POLICY_BLOCKED', details })
+      try { details = typeof error.details === 'string' ? JSON.parse(error.details) : (error.details || {}) } catch { /* Never show a raw SQL diagnostic. */ }
+      throw Object.assign(new Error('Nội dung hồ sơ chưa phù hợp. Hãy sửa các trường được đánh dấu.'), {
+        code: 'CONTENT_POLICY_BLOCKED', status: 422,
+        details: { fieldErrors: details.fieldErrors || {}, ruleIds: details.ruleIds || [], severity: 'block', policyVersion: details.policyVersion },
+      })
     }
-    throw new Error(explainProfileError('Không thể lưu hồ sơ doanh nghiệp.', error))
+    throw Object.assign(new Error(explainProfileError('Không thể lưu hồ sơ doanh nghiệp.', error)), { code: error.code })
   }
 }

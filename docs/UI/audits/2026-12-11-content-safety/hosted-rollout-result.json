@@ -1,0 +1,28 @@
+{
+  "project": "oviqgptccjjdaaqxabwv",
+  "migration": "20261211104714",
+  "sha256": "f79a8f84ee35ec06f77a84ccf5a607271f4d61894c78ac8f883fa9ac30e11e96",
+  "applied": true,
+  "policyVersion": "1.1.0",
+  "tests": [
+    {
+      "test": "17_content_policy.test.sql",
+      "passed": 142,
+      "failed": false,
+      "transaction": "rolled_back"
+    },
+    {
+      "test": "18_media_safety.test.sql",
+      "passed": 22,
+      "failed": false,
+      "transaction": "rolled_back"
+    },
+    {
+      "test": "19_content_safety_floor.test.sql",
+      "passed": 59,
+      "failed": false,
+      "transaction": "rolled_back"
+    }
+  ],
+  "centralWorkerConfigured": false
+}

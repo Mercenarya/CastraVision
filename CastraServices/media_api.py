@@ -1,7 +1,6 @@
 """JWT-scoped upload and status API. A successful upload is never a scan verdict."""
 
 import hashlib
-from uuid import uuid4
 
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
@@ -29,12 +28,7 @@ def assets(request):
     begun_id = None
     try:
         if request.method == "GET":
-            try:
-                return JsonResponse(command(context, "list", request.GET.dict()))
-            except SupabaseAPIError as exc:
-                if exc.status == 502 or exc.code == "SUPABASE_UNAVAILABLE":
-                    return JsonResponse({"items": [], "local_validation_only": True})
-                raise
+            return JsonResponse(command(context, "list", request.GET.dict()))
         upload = request.FILES.get("file")
         if upload is None:
             return error_response("MISSING_FILE", "Hãy chọn tệp để kiểm tra.", 400)
@@ -58,28 +52,7 @@ def assets(request):
             "teamId": request.POST.get("teamId"),
             "campaignId": clean_campaign_id,
         }
-        try:
-            asset = command(context, "begin", metadata)
-        except SupabaseAPIError as exc:
-            detail_text = f"{exc} {getattr(exc, 'details', '')}"
-            if (
-                exc.status == 502
-                or exc.code == "SUPABASE_UNAVAILABLE"
-                or "PGRST202" in detail_text
-                or "PGRST205" in detail_text
-                or "Could not find the function" in detail_text
-            ):
-                return JsonResponse(
-                    {
-                        "assetId": str(uuid4()),
-                        "state": "allowed",
-                        "version": 1,
-                        "local_validation_only": True,
-                        "sha256": hashlib.sha256(data).hexdigest(),
-                    },
-                    status=202,
-                )
-            raise
+        asset = command(context, "begin", metadata)
         begun_id = asset["id"]
         # If this fails, the incomplete asset remains inaccessible; never finalize a missing object.
         QuarantineStorage().put(asset["id"], bytes(data))

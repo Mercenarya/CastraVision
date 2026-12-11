@@ -290,9 +290,9 @@ export default function LeaderLayout({
         </header>
 
         {/* Content Viewport */}
-        <div className="std-content flex-1 bg-[#0f131d]">
+        <main className="std-content flex-1 bg-background">
           {children}
-        </div>
+        </main>
       </div>
     </div>
   )

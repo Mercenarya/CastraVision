@@ -16,6 +16,7 @@ export default function MediaStatus({ asset }) {
   }
 
   const reasons = {
+    VISUAL_POLICY_BLOCKED: tx('Phát hiện hình ảnh vi phạm quy tắc, bao gồm ảnh để lộ ngực theo chính sách của dự án.', 'Detected a visual policy violation, including exposed chest under the project policy.'),
     MALWARE_FOUND: tx('Phát hiện dấu hiệu mã độc. Không sử dụng tệp này.', 'Malware signature detected. Do not use this file.'),
     CONTENT_POLICY_BLOCKED: tx('Chữ trích xuất từ tệp vi phạm quy tắc nội dung.', 'Extracted text violates content policy rules.'),
     SCOPED_CHECKS_COMPLETE: tx('Đã hoàn tất những kiểm tra áp dụng cho định dạng tệp này.', 'Completed all checks applicable to this file format.'),

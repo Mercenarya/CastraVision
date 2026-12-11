@@ -66,3 +66,18 @@ it('keeps all existing teams when saving a member assignment', async () => {
   await userEvent.click(within(dialog).getByRole('button', { name: 'Lưu phân công' }))
   await waitFor(() => expect(service.updateMember).toHaveBeenCalledWith('employee-a', { role: 'member', teamIds: ['team-a', 'team-b'] }))
 })
+
+it('loads the complete team roster using API-sized pages', async () => {
+  service.listWorkspacePersonnel.mockImplementation(async ({ limit, offset }) => {
+    if (limit > 50) throw new Error('Phân trang vượt giới hạn.')
+    if (limit === 20) return { items: [member], total: 51 }
+    return offset === 0
+      ? { items: Array.from({ length: 50 }, (_, i) => ({ ...member, userId: `u-${i}` })), total: 51 }
+      : { items: [{ ...member, userId: 'last', name: 'Last Employee' }], total: 51 }
+  })
+  mount()
+  expect((await screen.findAllByText('51 thành viên')).length).toBeGreaterThan(0)
+  expect(service.listWorkspacePersonnel).toHaveBeenCalledWith(
+    expect.objectContaining({ tab: 'members', limit: 50, offset: 50 }), expect.any(Object),
+  )
+})

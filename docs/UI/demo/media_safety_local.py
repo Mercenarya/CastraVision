@@ -68,6 +68,8 @@ def guarded_config():
         check=True,
     )
     config = json.loads(result.stdout)
+    if not all(key in config for key in ('API_URL', 'DB_URL', 'ANON_KEY', 'SERVICE_ROLE_KEY')):
+        raise RuntimeError('Dedicated local API/auth/storage containers are not all running; start the complete isolated stack before this test.')
     database = urlsplit(config["DB_URL"])
     if (
         config["API_URL"] != API
@@ -120,7 +122,7 @@ call_command('runserver','0.0.0.0:4880',use_reloader=False)
     raise RuntimeError("Local test HTTP server did not become ready.")
 
 
-def run():
+def run(image_fixture=None):
     config = guarded_config()
     report = {
         "project": PROJECT,
@@ -149,6 +151,11 @@ def run():
         )
         response.raise_for_status()
         identity = response.json()["id"]
+        # Match the real onboarding password-completion step for these disposable users.
+        password = secrets.token_urlsafe(24)
+        updated = httpx.put(API + '/auth/v1/admin/users/' + identity, headers=headers,
+            json={'password': password}, timeout=15)
+        updated.raise_for_status()
         session = httpx.post(
             API + "/auth/v1/token?grant_type=password",
             headers={"apikey": config["ANON_KEY"]},
@@ -409,11 +416,37 @@ out['member_creative']=r.json();print(json.dumps(out))
                     report["cases"][role + "_assigned_creative_read"] = code
                     if code != 200:
                         raise RuntimeError("Assigned creative read failed for local role: " + role)
+        for role in ('member', 'manager', 'admin'):
+            for index, word in enumerate(('đmm', 'ngu', 'cc')):
+                response = request(role, 'POST', 'leader/submit/', json={
+                    'campaignId': campaign, 'kind': 'ad_content', 'title': 'Local strict safety QA',
+                    'requestId': str(uuid4()), 'submit': True,
+                    'payload': {'hook': 'Comfortable shoes for daily use', 'headline': 'GreenStep Eco',
+                        'body': word, 'cta': 'Learn more', 'channel': 'Meta', 'source': 'manual'},
+                })
+                report['cases'][f'{role}_profanity_{index}'] = response.status_code
+                if response.status_code != 422:
+                    raise RuntimeError('Strict text policy test failed for ' + role + ': HTTP ' + str(response.status_code) + '/' + str(response.json().get('error', {}).get('code')))
+            if image_fixture:
+                image_data = Path(image_fixture).read_bytes()
+                response = request(role, 'POST', 'media/assets/', data={**data, 'purpose': 'creative'},
+                    files={'file': ('strict-visual-fixture.jpg', image_data, 'image/jpeg')})
+                if response.status_code != 202:
+                    raise RuntimeError('Strict image fixture upload failed for ' + role)
+                asset = settled(role, response.json()['assetId'])
+                report['cases'][role + '_strict_image'] = {'state': asset['state'], 'code': asset['result_code']}
+                if asset['state'] != 'blocked' or asset['result_code'] != 'VISUAL_POLICY_BLOCKED':
+                    raise RuntimeError('Strict image not blocked for ' + role)
+                code = request(role, 'POST', f"media/assets/{asset['id']}/access/").status_code
+                report['cases'][role + '_strict_image_download'] = code
+                if code != 409:
+                    raise RuntimeError('Blocked image exposed a download for ' + role)
         report["passed"] = (
             report["cases"]["import_commit"] == 201
             and report["cases"]["other_employee_asset_access"] == 403
         )
-        output = ROOT / "docs/UI/audits/2026-12-04/media-safety/real-integration.json"
+        output = ROOT / "docs/UI/audits/2026-12-11-content-safety/real-integration.json"
+        output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(json.dumps(report, indent=2))
         print(json.dumps(report, indent=2))
     finally:
@@ -428,5 +461,6 @@ out['member_creative']=r.json();print(json.dumps(out))
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--confirm", required=True, choices=[PROJECT])
-    parser.parse_args()
-    run()
+    parser.add_argument('--image-fixture', help='Optional local JPEG; uploaded only to the isolated loopback stack')
+    args = parser.parse_args()
+    run(args.image_fixture)

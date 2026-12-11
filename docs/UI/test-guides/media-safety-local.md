@@ -1,6 +1,8 @@
 # Kiểm thử chốt file nội bộ — bản 1
 
-Chạy tại worktree chứa bản sửa `.tmp/publish-dat`. Các helper chỉ chấp nhận stack `CastraVision-media-safety-test`, API `127.0.0.1:48321`, DB `127.0.0.1:48322`; không đọc `.env` hay nhận URL hosted. Dùng Python của môi trường ảo dự án. Không dùng tài khoản thật.
+Chạy tại root repository chứa bản sửa mới. Các helper chỉ chấp nhận stack `CastraVision-media-safety-test`, API `127.0.0.1:48321`, DB `127.0.0.1:48322`; không đọc `.env` hay nhận URL hosted. Dùng Python của môi trường ảo dự án. Không dùng tài khoản thật.
+
+Bản siết ngày 11/12/2026: xem [hướng dẫn dùng chung](content-safety-shared-server.md). `queued/scanning` không được chuyển thành `allowed` trên frontend; ảnh lộ ngực thuộc quy tắc chặn, ảnh không có phát hiện vẫn cần xem xét. Kiểm tra từ cấm và ảnh mới bằng `python -m docs.UI.demo.verify_strict_content_local` và helper `media_safety_local` (có tùy chọn `--image-fixture` cho một JPEG local đã được phép kiểm thử).
 
 ## Chuẩn bị stack riêng
 

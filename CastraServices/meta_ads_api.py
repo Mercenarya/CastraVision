@@ -404,6 +404,7 @@ def adset_crud(request, adset_id: Optional[str] = None):
 @csrf_exempt
 @require_POST
 @require_workspace_roles("admin", "manager")
+@guard_meta_text
 def creative_crud(request):
     service, creds, failure = _build_sync_service(request)
     if failure:

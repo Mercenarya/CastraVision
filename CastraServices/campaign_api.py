@@ -189,8 +189,13 @@ def _normalise_rows(rows):
 
     headers = {str(key).strip().lower().replace(" ", "_"): key for key in rows[0]}
     allowed_headers = set().union(*ALIASES.values())
-    if any(header not in allowed_headers for header in headers):
-        raise ValueError("Tệp có cột chưa được hỗ trợ. Chỉ dùng các cột trong mẫu CSV/XLSX.")
+    if any(
+        not isinstance(key, str) or key.strip().lower().replace(' ', '_') not in allowed_headers
+        for row in rows for key in row
+    ):
+        raise ValueError('Tệp chứa cột không được hỗ trợ. Chỉ dùng các cột trong tệp mẫu.')
+    if any(sum(alias in headers for alias in aliases) > 1 for aliases in ALIASES.values()):
+        raise ValueError('Tệp chứa nhiều cột cho cùng một chỉ số.')
     mapping = {
         field: next((headers[alias] for alias in aliases if alias in headers), None)
         for field, aliases in ALIASES.items()
@@ -202,24 +207,33 @@ def _normalise_rows(rows):
 
     normalized, errors = [], []
     for index, row in enumerate(rows, start=2):
+        field = 'channel'
         try:
             raw_channel = str(row.get(mapping["channel"], "")).strip().casefold()
             if raw_channel not in CHANNELS:
                 raise ValueError("channel chỉ nhận Meta, Google Ads hoặc TikTok")
             db_channel, display_channel = CHANNELS[raw_channel]
-            impressions = _integer(row.get(mapping["impressions"]), "impressions")
-            clicks = _integer(row.get(mapping["clicks"]), "clicks")
-            conversions = _integer(row.get(mapping["conversions"]), "conversions")
-            spend = _number(row.get(mapping["spend"]), "spend")
+            field = 'impressions'
+            impressions = _integer(row.get(mapping[field]), field)
+            field = 'clicks'
+            clicks = _integer(row.get(mapping[field]), field)
+            field = 'conversions'
+            conversions = _integer(row.get(mapping[field]), field)
+            field = 'spend'
+            spend = _number(row.get(mapping[field]), field)
+            field = 'revenue'
             revenue_key = mapping["revenue"]
             revenue = _number(row.get(revenue_key), "revenue") if revenue_key else 0
             if clicks > impressions:
+                field = 'clicks'
                 raise ValueError("clicks không được lớn hơn impressions")
+            field = 'period'
+            period = _record_date(row.get(mapping['period']))
             normalized.append(
                 {
                     "channel": display_channel,
                     "db_channel": db_channel,
-                    "period": _record_date(row.get(mapping["period"])),
+                    "period": period,
                     "spend": spend,
                     "clicks": clicks,
                     "impressions": impressions,
@@ -228,8 +242,7 @@ def _normalise_rows(rows):
                 }
             )
         except (TypeError, ValueError) as exc:
-            column = next((name for name in ALIASES if str(exc).startswith(name)), None)
-            errors.append({"row": index, "column": column, "message": str(exc)})
+            errors.append({"row": index, "column": field, "message": str(exc)})
     return normalized, errors
 
 

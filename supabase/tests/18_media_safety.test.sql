@@ -32,7 +32,7 @@ grant usage on schema extensions to media_worker;
 set local role media_worker;
 insert into media_state values('job',public.media_claim_job('local-test'));
 select is((select v->>'state' from media_state where k='job'),'scanning','worker claims atomically');
-select is(public.media_claim_job('second'),null::jsonb,'second worker cannot claim same live lease');
+select ok(public.media_claim_job('second')->>'jobId' is distinct from (select v->>'jobId' from media_state where k='job'),'second worker cannot claim same live lease, even when other jobs exist');
 select throws_ok($$select public.media_finish_job((select (v->>'jobId')::uuid from media_state where k='job'),gen_random_uuid(),'{"state":"allowed"}')$$,'P0001','LEASE_LOST','wrong lease rejected');
 select lives_ok($$select public.media_finish_job((select (v->>'jobId')::uuid from media_state where k='job'),(select (v->>'leaseToken')::uuid from media_state where k='job'),'{"state":"review_required","code":"VISUAL_UNCALIBRATED","sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","coverage":{"frames":1},"findings":[]}')$$,'uncalibrated image held for review');
 reset role;

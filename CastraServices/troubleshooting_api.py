@@ -179,7 +179,8 @@ def troubleshooting_feedback(request):
             conn = _connect_feedback_db()
             try:
                 rows = conn.execute(
-                    "SELECT id, workspace_id, user_id, role, title, description, failed_checks_json, custom_checklist_json, status, created_at FROM troubleshooting_feedback ORDER BY created_at DESC LIMIT 50"
+                    "SELECT id, workspace_id, user_id, role, title, description, failed_checks_json, custom_checklist_json, status, created_at FROM troubleshooting_feedback WHERE workspace_id = ? AND user_id = ? ORDER BY created_at DESC LIMIT 50",
+                    (str(ctx.workspace_id), str(ctx.user_id)),
                 ).fetchall()
             finally:
                 conn.close()
@@ -213,6 +214,17 @@ def troubleshooting_feedback(request):
     custom_checklist = body.get("custom_checklist") if isinstance(body.get("custom_checklist"), list) else []
     if not description and not failed_checks:
         return error_response("VALIDATION_ERROR", "Vui lòng nhập mô tả lỗi hoặc chọn mục kiểm tra bị lỗi.", 400)
+
+    from .content_policy import enforce, text_fields
+    try:
+        enforce(user_client(ctx.access_token), ctx.workspace_id, text_fields({
+            'title': title, 'description': description, 'failed_checks': failed_checks,
+            'custom_checklist': custom_checklist,
+        }), context='feedback')
+    except ValueError:
+        return error_response('VALIDATION_ERROR', 'Nội dung phản hồi quá phức tạp.', 400)
+    except SupabaseAPIError as exc:
+        return error_response(exc.code, str(exc), exc.status, details=exc.details)
 
     item_id = str(uuid.uuid4())
     now_iso = datetime.now(timezone.utc).isoformat()

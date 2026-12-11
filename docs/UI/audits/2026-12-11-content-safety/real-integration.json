@@ -1,0 +1,56 @@
+{
+  "project": "CastraVision-media-safety-test",
+  "hostedTouched": false,
+  "cases": {
+    "clean_csv": "allowed",
+    "import_preview": 200,
+    "import_commit": 201,
+    "other_employee_asset_access": 403,
+    "outsider_tenant_access": 403,
+    "system_admin_tenant_access": 403,
+    "eicar": {
+      "state": "blocked",
+      "code": "MALWARE_FOUND"
+    },
+    "eicar_download": 409,
+    "ocr": {
+      "state": "blocked",
+      "code": "CONTENT_POLICY_BLOCKED"
+    },
+    "ocr_download": 409,
+    "member_creative": {
+      "state": "review_required",
+      "code": "VISUAL_UNCALIBRATED"
+    },
+    "member_creative_download": 409,
+    "member_assigned_creative_read": 200,
+    "manager_assigned_creative_read": 200,
+    "admin_assigned_creative_read": 200,
+    "member_profanity_0": 422,
+    "member_profanity_1": 422,
+    "member_profanity_2": 422,
+    "member_strict_image": {
+      "state": "blocked",
+      "code": "VISUAL_POLICY_BLOCKED"
+    },
+    "member_strict_image_download": 409,
+    "manager_profanity_0": 422,
+    "manager_profanity_1": 422,
+    "manager_profanity_2": 422,
+    "manager_strict_image": {
+      "state": "blocked",
+      "code": "VISUAL_POLICY_BLOCKED"
+    },
+    "manager_strict_image_download": 409,
+    "admin_profanity_0": 422,
+    "admin_profanity_1": 422,
+    "admin_profanity_2": 422,
+    "admin_strict_image": {
+      "state": "blocked",
+      "code": "VISUAL_POLICY_BLOCKED"
+    },
+    "admin_strict_image_download": 409
+  },
+  "visualCalibration": "not established",
+  "passed": true
+}

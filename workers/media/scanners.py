@@ -17,6 +17,7 @@ PROTECTED_LABELS = {
     "MALE_GENITALIA_EXPOSED",
     "ANUS_EXPOSED",
     "BUTTOCKS_EXPOSED",
+    "MALE_BREAST_EXPOSED",
 }
 _detector = None
 
@@ -63,7 +64,7 @@ def image_checks(path):
     findings = [
         {
             "ruleId": item["class"],
-            "severity": "review",
+            "severity": "block",
             "provider": "nudenet-320n",
             "confidence": float(item["score"]),
         }
@@ -254,6 +255,8 @@ def scan_file(path, extension, malware):
             result["coverage"]["ocrUncertain"] = uncertain
             result["state"] = "review_required" if images else "scanning"
             result["code"] = "VISUAL_UNCALIBRATED" if images else "TEXT_POLICY_PENDING"
+            if any(f.get("severity") == "block" for f in result["findings"]):
+                result.update(state="blocked", code="VISUAL_POLICY_BLOCKED")
             if images:
                 result["engines"].update(
                     {

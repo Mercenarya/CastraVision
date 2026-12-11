@@ -25,6 +25,7 @@ class Repository:
             "media_finish_job",
             "media_fail_job",
             "media_heartbeat_job",
+            "media_worker_readiness",
         }
         if name not in allowed:
             raise ValueError("Unsupported worker function")

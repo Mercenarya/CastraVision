@@ -9,6 +9,7 @@ from django.views.decorators.http import require_http_methods
 
 from .content_policy import enforce
 from .permissions import request_auth, require_workspace_member
+from .content_policy import enforce, text_fields
 from .schemas import BusinessProfile
 from .strategy import generate_strategy
 from .supabase_client import SupabaseAPIError, user_client
@@ -97,6 +98,7 @@ def workflow(request, command):
                 ):
                     return error_response("REQUEST_CONFLICT", "Mã yêu cầu đã dùng.", 409)
                 return JsonResponse(saved)
+            enforce(client, context.workspace_id, {'objective': data.get('objective') or '', 'audience':data.get('audience') or ''})
             business = _read_profile(context)
             if not business:
                 return error_response("VALIDATION_ERROR", "Doanh nghiệp chưa có hồ sơ.", 400)
@@ -124,7 +126,10 @@ def workflow(request, command):
             )
             try:
                 generation = generate_strategy(profile).model_dump(mode="json")
+                enforce(client, context.workspace_id, text_fields(generation))
                 generation["requestInput"] = generation_input
+            except SupabaseAPIError:
+                raise
             except Exception:
                 return error_response(
                     "STRATEGY_GENERATION_FAILED", "Chưa thể tạo chiến lược. Hãy thử lại.", 503

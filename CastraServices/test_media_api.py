@@ -10,6 +10,35 @@ from .authentication import RequestAuthContext
 
 class MediaApiTests(SimpleTestCase):
     @patch("CastraServices.permissions.authenticate_request")
+    def test_missing_media_service_never_approves_upload_for_any_role(self, auth):
+        from . import media_api
+        from .supabase_client import SupabaseAPIError
+
+        for role in ("member", "manager", "admin"):
+            for code, status in (("SUPABASE_UNAVAILABLE", 502), ("PGRST202", 404), ("PGRST205", 404)):
+                with self.subTest(role=role, code=code), patch.object(media_api, "user_client") as client, patch.object(media_api, "QuarantineStorage") as storage:
+                    auth.return_value = RequestAuthContext(UUID(int=1), UUID(int=2), role, "fixture")
+                    client.return_value.rpc.side_effect = SupabaseAPIError("Missing media service", code=code, status=status)
+                    response = self.client.post("/api/media/assets/", {
+                        "file": SimpleUploadedFile("x.csv", b"a,b\n1,2"),
+                        "purpose": "campaign_import", "teamId": str(UUID(int=4)),
+                    })
+                    self.assertGreaterEqual(response.status_code, 400)
+                    self.assertNotIn("assetId", response.json())
+                    self.assertNotEqual(response.json().get("state"), "allowed")
+                    storage.assert_not_called()
+
+    @patch("CastraServices.permissions.authenticate_request")
+    def test_media_list_failure_is_visible(self, auth):
+        from . import media_api
+        from .supabase_client import SupabaseAPIError
+
+        auth.return_value = RequestAuthContext(UUID(int=1), UUID(int=2), "member", "fixture")
+        with patch.object(media_api, "user_client") as client:
+            client.return_value.rpc.side_effect = SupabaseAPIError("Unavailable")
+            self.assertEqual(self.client.get("/api/media/assets/").status_code, 502)
+
+    @patch("CastraServices.permissions.authenticate_request")
     def test_failed_storage_upload_cancels_incomplete_asset(self, auth):
         from . import media_api
         from .supabase_client import SupabaseAPIError

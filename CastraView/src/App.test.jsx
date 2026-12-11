@@ -97,7 +97,9 @@ describe('ImportScreen', () => {
 
     await user.upload(container.querySelector('input[type=file]'), new File(['channel,period\nMeta,2026-09'], 'campaign.csv', { type: 'text/csv' }))
     await user.click(screen.getByRole('button', { name: 'Tải lên và kiểm tra' }))
-    const commit = await screen.findByRole('button', { name: /Nhập dữ liệu/i })
+    expect(screen.queryByRole('button', { name: /Nhập dữ liệu/i })).not.toBeInTheDocument()
+    expect(screen.getByText('Đang chờ quét')).toBeVisible()
+    const commit = await screen.findByRole('button', { name: /Nhập dữ liệu/i }, { timeout: 4000 })
     expect(commit).toBeEnabled()
     expect(onImported).not.toHaveBeenCalled()
     await user.click(commit)

@@ -15,9 +15,11 @@ const MESSAGES = {
   VALIDATION_ERROR: 'Thông tin không hợp lệ. Kiểm tra lại các trường nhập.',
 }
 
+const READ_COMMANDS = new Set(['context', 'profile', 'campaigns', 'campaign', 'imports', 'proposals', 'proposal', 'analytics', 'notifications'])
+
 export async function workflow(command, data = {}, { signal } = {}) {
   try {
-    const result = await api(`leader/${command}/`, { method: 'POST', body: JSON.stringify(data), signal })
+    const result = await api(`leader/${command}/`, { method: 'POST', body: JSON.stringify(data), signal, silentLoading: READ_COMMANDS.has(command) })
     if (['submit', 'decide', 'revise', 'read_notification'].includes(command)) window.dispatchEvent(new Event('castra:workflow-changed'))
     return result
   } catch (cause) {

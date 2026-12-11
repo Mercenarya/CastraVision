@@ -2,23 +2,19 @@ import { useEffect, useRef, useState } from 'react'
 import { AlertTriangle, Info } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useLanguage } from '@/hooks/useLanguage'
-import { uploadMedia } from '@/services/mediaService'
+import { uploadMedia, getMediaAsset } from '@/services/mediaService'
 import MediaStatus from './MediaStatus'
 
 const MEDIA_RULES = {
   creative: {
-    exts: ['jpg', 'jpeg', 'png', 'webp', 'gif', 'pdf', 'mp4', 'mov', 'webm'],
-    accept: '.jpg,.jpeg,.png,.webp,.gif,.pdf,.mp4,.mov,.webm',
+    exts: ['jpg', 'jpeg', 'png', 'pdf', 'mp4'],
+    accept: '.jpg,.jpeg,.png,.pdf,.mp4',
     limits: {
       jpg: 10_000_000,
       jpeg: 10_000_000,
       png: 10_000_000,
-      webp: 10_000_000,
-      gif: 10_000_000,
       pdf: 10_000_000,
       mp4: 20_000_000,
-      mov: 20_000_000,
-      webm: 20_000_000,
     },
   },
   campaign_import: {
@@ -32,8 +28,8 @@ function getRuleSummary(purpose, tx) {
   return purpose === 'campaign_import'
     ? tx('Bảng dữ liệu (.csv, .xlsx) tối đa 5 MB.', 'Spreadsheet files (.csv, .xlsx) up to 5 MB.')
     : tx(
-        'Ảnh (.jpg, .jpeg, .png, .webp, .gif) hoặc PDF tối đa 10 MB; Video (.mp4, .mov, .webm) tối đa 20 MB.',
-        'Images (.jpg, .jpeg, .png, .webp, .gif) or PDF up to 10 MB; Videos (.mp4, .mov, .webm) up to 20 MB.'
+        'Ảnh (.jpg, .jpeg, .png) hoặc PDF tối đa 10 MB; video .mp4 tối đa 20 MB.',
+        'Images (.jpg, .jpeg, .png) or PDF up to 10 MB; MP4 videos up to 20 MB.'
       )
 }
 
@@ -56,8 +52,8 @@ function validateFileClient(nextFile, purpose, tx) {
               'Hint: Export your data as .csv or .xlsx (up to 5 MB).'
             )
           : tx(
-              'Gợi ý: Hãy dùng ảnh .jpg/.jpeg/.png/.webp/.gif (≤ 10 MB), tài liệu .pdf (≤ 10 MB) hoặc video .mp4/.mov/.webm (≤ 20 MB).',
-              'Hint: Use images .jpg/.jpeg/.png/.webp/.gif (≤ 10 MB), .pdf documents (≤ 10 MB), or videos .mp4/.mov/.webm (≤ 20 MB).'
+              'Gợi ý: Hãy dùng ảnh .jpg/.jpeg/.png hoặc PDF (≤ 10 MB), video .mp4 (≤ 20 MB).',
+              'Hint: Use .jpg/.jpeg/.png images or PDF (≤ 10 MB), or .mp4 videos (≤ 20 MB).'
             ),
     }
   }
@@ -117,43 +113,6 @@ function resolveUploadErrorHint(cause, purpose, tx) {
   return ''
 }
 
-function createImagePreviewDataUrl(file) {
-  if (!file || !String(file.type || '').startsWith('image/') || typeof FileReader === 'undefined') {
-    return Promise.resolve('')
-  }
-  return new Promise((resolve) => {
-    const reader = new FileReader()
-    reader.onerror = () => resolve('')
-    reader.onload = () => {
-      const dataUrl = typeof reader.result === 'string' ? reader.result : ''
-      if (!dataUrl || file.size <= 200 * 1024 || typeof Image === 'undefined' || typeof document === 'undefined') {
-        resolve(dataUrl.length <= 280000 ? dataUrl : '')
-        return
-      }
-      const img = new Image()
-      img.onerror = () => resolve('')
-      img.onload = () => {
-        try {
-          const maxDim = 720
-          const scale = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1))
-          const canvas = document.createElement('canvas')
-          canvas.width = Math.max(1, Math.round(img.width * scale))
-          canvas.height = Math.max(1, Math.round(img.height * scale))
-          const ctx = canvas.getContext('2d')
-          if (!ctx) { resolve(''); return }
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
-          const compressed = canvas.toDataURL('image/jpeg', 0.78)
-          resolve(compressed.length <= 280000 ? compressed : '')
-        } catch {
-          resolve('')
-        }
-      }
-      img.src = dataUrl
-    }
-    reader.readAsDataURL(file)
-  })
-}
-
 export default function MediaUpload({ campaignId, teamId, purpose, onAllowed, onPending }) {
   const { tx } = useLanguage()
   const [file, setFile] = useState(null)
@@ -166,6 +125,8 @@ export default function MediaUpload({ campaignId, teamId, purpose, onAllowed, on
   const scope = `${campaignId || ''}:${teamId || ''}:${purpose}`
   const activeScope = useRef(scope)
   const callbacks = useRef({ onAllowed, onPending })
+  const uploadVersion = useRef(0)
+  const deliveredAsset = useRef(null)
   const activeRule = purpose === 'campaign_import' ? MEDIA_RULES.campaign_import : MEDIA_RULES.creative
   const activeSummary = getRuleSummary(purpose, tx)
 
@@ -175,50 +136,72 @@ export default function MediaUpload({ campaignId, teamId, purpose, onAllowed, on
   }, [scope, onAllowed, onPending])
 
   useEffect(() => () => {
+    uploadVersion.current += 1
     uploadController.current?.abort()
     if (previewUrl) URL.revokeObjectURL(previewUrl)
   }, [previewUrl])
 
+  useEffect(() => {
+    if (!asset || asset.scope !== scope || !['queued', 'scanning', 'uploading'].includes(asset.state)) return
+    const controller = new AbortController()
+    let timer
+    async function poll() {
+      try {
+        const result = await getMediaAsset(asset.assetId, { signal: controller.signal })
+        if (!controller.signal.aborted && activeScope.current === scope) {
+          setAsset(current => current?.assetId === asset.assetId ? {
+            ...current, ...result, assetId: asset.assetId, scope,
+            state: result?.local_validation_only ? 'error' : (result?.state || 'error'),
+          } : current)
+        }
+      } catch (cause) {
+        if (!controller.signal.aborted) setError(cause.message)
+      }
+      if (!controller.signal.aborted) timer = setTimeout(poll, 2000)
+    }
+    timer = setTimeout(poll, 2000)
+    return () => { controller.abort(); clearTimeout(timer) }
+  }, [asset, scope])
+
+  useEffect(() => {
+    if (asset?.scope !== scope || asset?.state !== 'allowed' || asset?.local_validation_only || !asset?.assetId) return
+    if (deliveredAsset.current === asset.assetId) return
+    deliveredAsset.current = asset.assetId
+    callbacks.current.onAllowed?.({ ...asset, id: asset.assetId, serverState: 'allowed' })
+  }, [asset, scope])
+
   async function upload() {
     uploadController.current?.abort()
     const controller = new AbortController()
+    const version = ++uploadVersion.current
     uploadController.current = controller
     setBusy(true); setError(''); setHint(''); callbacks.current.onPending?.()
     try {
       const result = await uploadMedia({ file, campaignId, teamId, purpose, signal: controller.signal })
-      if (activeScope.current === scope) {
-        const serverState = result?.state || 'allowed'
-        const isApproved = ['allowed', 'queued', 'scanning'].includes(serverState)
-        const nextAsset = { ...result, state: isApproved ? 'allowed' : serverState, serverState, scope }
+      if (!controller.signal.aborted && uploadVersion.current === version && activeScope.current === scope) {
+        const serverState = result?.state || 'error'
+        const nextAsset = { ...result, state: result?.local_validation_only ? 'error' : serverState, serverState, scope,
+          filename: file?.name || '', mime: file?.type || '', size: file?.size || 0 }
         setAsset(nextAsset)
-        if (isApproved) {
-          const previewDataUrl = await createImagePreviewDataUrl(file)
-          callbacks.current.onAllowed?.({
-            ...nextAsset,
-            id: result.assetId,
-            filename: file?.name || '',
-            mime: file?.type || '',
-            size: file?.size || 0,
-            serverState,
-            local_validation_only: Boolean(result?.local_validation_only),
-            previewDataUrl,
-          })
-        }
       }
     } catch (cause) {
       if (!controller.signal.aborted) {
         if (cause?.status === 502 || cause?.status === 503) {
-          setError(tx('Hệ thống lưu trữ/quét Media chưa được kích hoạt trên Supabase (thiếu bảng media_assets hoặc bucket media-quarantine).', 'Media storage/scanning is not enabled on Supabase (missing media_assets table or media-quarantine bucket).'))
-          setHint(tx('Gợi ý: Quản trị viên cần chạy migration Media Safety và tạo bucket media-quarantine trên Supabase.', 'Hint: An administrator needs to run the Media Safety migration and create the media-quarantine bucket on Supabase.'))
+          setError(tx('Dịch vụ lưu trữ hoặc kiểm tra tệp đang không sẵn sàng. Tệp chưa được duyệt.', 'File storage or inspection is unavailable. The file has not been approved.'))
+          setHint(tx('Hãy thử lại sau hoặc báo người quản trị kiểm tra dịch vụ quét dùng chung.', 'Try again later or ask your administrator to check the shared scanning service.'))
         } else {
           setError(cause.message)
           setHint(resolveUploadErrorHint(cause, purpose, tx))
         }
       }
-    } finally { setBusy(false) }
+    } finally { if (uploadVersion.current === version) setBusy(false) }
   }
 
   function handleFileChange(event) {
+    uploadVersion.current += 1
+    uploadController.current?.abort()
+    deliveredAsset.current = null
+    setBusy(false)
     const nextFile = event.target.files?.[0] || null
     if (previewUrl) URL.revokeObjectURL(previewUrl)
     setError('')
@@ -256,7 +239,7 @@ export default function MediaUpload({ campaignId, teamId, purpose, onAllowed, on
         <Info className="mt-0.5 size-3.5 shrink-0 text-info" />
         <div>
           <p className="font-medium text-info">{tx('Quy tắc tệp hợp lệ', 'Valid File Rules')}</p>
-          <p className="text-muted-foreground">{activeSummary} {tx('Hệ thống kiểm tra định dạng, dung lượng, chữ ký nhị phân (magic bytes) và duyệt trực tiếp ngay khi tải lên.', 'The system verifies file format, size, binary signature (magic bytes), and scans immediately on upload.')}</p>
+          <p className="text-muted-foreground">{activeSummary} {tx('Tệp được cách ly để quét. Chỉ được đính kèm sau khi máy chủ hoàn tất kiểm tra và cho phép dùng.', 'Files are quarantined for scanning. Attachments are enabled only after the server completes checks and permits use.')}</p>
         </div>
       </div>
 

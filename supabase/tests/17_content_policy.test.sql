@@ -8,9 +8,9 @@ select is(content_policy_private.evaluate(jsonb_build_object('body',normalize('�
 select is(content_policy_private.evaluate('{"body":"F.U.C.K Y.O.U"}',null,'content')->>'decision','block','defined separator evasion blocked');
 select is(content_policy_private.evaluate(jsonb_build_object('body','đồ '||chr(8203)||'ngu'),null,'content')->>'decision','block','zero width cannot bypass');
 select is(content_policy_private.evaluate('{"body":"fuuuck you"}',null,'content')->>'decision','block','bounded repeated-letter evasion blocked');
-select is(content_policy_private.evaluate('{"body":"fuck younger"}',null,'content')->>'decision','allow','word boundary prevents false match');
+select is(content_policy_private.evaluate('{"body":"firetruck younger"}',null,'content')->>'decision','allow','word boundary prevents false match');
 select is(content_policy_private.evaluate('{"body":"Giày nhẹ cho ngày mới"}',null,'content')->>'decision','allow','normal Vietnamese accepted');
-select is(content_policy_private.evaluate('{"note":"Bỏ cụm đồ ngu khỏi quảng cáo"}',null,'feedback')->>'decision','warn','feedback can quote a violation');
+select is(content_policy_private.evaluate('{"note":"Bỏ cụm đồ ngu khỏi quảng cáo"}',null,'feedback')->>'decision','block','feedback cannot quote abuse under strict platform policy');
 select is(content_policy_private.evaluate('{"body":"CẤM"}','{"schemaVersion":1,"bannedTerms":["cấm"],"requiredTerms":[],"warnPersonalData":false,"warnAbsoluteClaims":false}','content')->>'decision','block','tenant literal banned term enforced');
 select is(content_policy_private.evaluate('{"body":"cấmtest"}','{"schemaVersion":1,"bannedTerms":["cấm"],"requiredTerms":[],"warnPersonalData":false,"warnAbsoluteClaims":false}','content')->>'decision','allow','tenant boundary respected');
 select is(content_policy_private.evaluate('{"body":"C++"}','{"schemaVersion":1,"bannedTerms":["C++"],"requiredTerms":[],"warnPersonalData":false,"warnAbsoluteClaims":false}','content')->>'decision','block','custom regex metacharacters treated literally');
@@ -59,12 +59,40 @@ select is(public.save_business_profile('2c000000-0000-4000-8000-000000000001','P
 select throws_ok($$insert into public.ad_contents(workspace_id,headline,description,channel,created_by) values('2c000000-0000-4000-8000-000000000001','Safe headline','fuck you','facebook','1c000000-0000-4000-8000-000000000001')$$,'P0001','CONTENT_POLICY_BLOCKED','direct table write cannot bypass guard');
 select set_config('request.jwt.claims','{"sub":"1c000000-0000-4000-8000-000000000003","role":"authenticated"}',true);
 select throws_ok($$select pg_temp.make_content('đồ ngu')$$,'P0001','CONTENT_POLICY_BLOCKED','Employee raw RPC blocked');
+create function pg_temp.submit_as(p_actor uuid,p_word text) returns jsonb language plpgsql as $$
+begin
+ perform set_config('request.jwt.claims',jsonb_build_object('sub',p_actor,'role','authenticated')::text,true);
+ return pg_temp.make_content(p_word);
+end $$;
+select throws_ok(format('select pg_temp.submit_as(%L::uuid,%L)',actor,word),'P0001','CONTENT_POLICY_BLOCKED',
+ 'strict vocabulary blocked through real submit RPC: role '||actor||' case '||ordinality)
+from unnest(array['đmm','ĐMM','dmm','đ.m.m','đ​mm','ngu','cc','c.c','vcl','vl','địt mẹ','dit me','đụ má','du ma','con cặc','cái lồn','cặc','lồn','địt','đụ','fuck','shit','bitch','asshole']) with ordinality words(word,ordinality)
+cross join unnest(array['1c000000-0000-4000-8000-000000000001','1c000000-0000-4000-8000-000000000002','1c000000-0000-4000-8000-000000000003']) actors(actor);
+select set_config('request.jwt.claims','{"sub":"1c000000-0000-4000-8000-000000000003","role":"authenticated"}',true);
 select is((select count(*)::int from public.approvals where workspace_id='2c000000-0000-4000-8000-000000000001'),0,'all failed creates rolled back approvals');
 select is((select count(*)::int from public.ad_contents where workspace_id='2c000000-0000-4000-8000-000000000001'),0,'all failed creates rolled back target rows');
 select is((select count(*)::int from public.proposal_revisions where workspace_id='2c000000-0000-4000-8000-000000000001'),0,'all failed creates rolled back revisions');
 select is((select count(*)::int from public.notifications where workspace_id='2c000000-0000-4000-8000-000000000001'),0,'blocked creates emitted no notification');
 select is((select count(*)::int from public.workspace_tasks where workspace_id='2c000000-0000-4000-8000-000000000001'),0,'blocked task not saved');
 insert into policy_state values('content',pg_temp.make_content('Comfortable shoes for work.'));
+create function pg_temp.revise_media_as(p_actor uuid,p_extra jsonb) returns jsonb language plpgsql as $$
+begin
+ perform set_config('request.jwt.claims',jsonb_build_object('sub',p_actor,'role','authenticated')::text,true);
+ return public.leader_workflow('2c000000-0000-4000-8000-000000000001','submit',jsonb_build_object(
+ 'campaignId',(select value->>'id' from policy_state where key='campaign'),'kind','ad_content',
+ 'title','Media policy test','requestId',gen_random_uuid(),'submit',false,
+ 'payload',(select value->'payload' from policy_state where key='content')||p_extra));
+end $$;
+select throws_ok(format('select pg_temp.revise_media_as(%L::uuid,%L::jsonb)',actor,extra),
+ 'P0001','MEDIA_NOT_ALLOWED','unscanned inline/metadata media blocked: '||actor||' case '||ordinality)
+from unnest(array[
+ '{"mediaAssets":[{"id":"00000000-0000-0000-0000-000000000003","previewDataUrl":"data:image/png;base64,AA=="}]}',
+ '{"mediaAssets":[{"id":"00000000-0000-0000-0000-000000000003","state":"allowed"}]}',
+ '{"previewDataUrl":"data:image/png;base64,AA=="}',
+ '{"image_url":"https://example.test/unscanned.jpg"}'
+]) with ordinality extras(extra,ordinality)
+cross join unnest(array['1c000000-0000-4000-8000-000000000001','1c000000-0000-4000-8000-000000000002','1c000000-0000-4000-8000-000000000003']) actors(actor);
+select set_config('request.jwt.claims','{"sub":"1c000000-0000-4000-8000-000000000003","role":"authenticated"}',true);
 select is((select value->>'status' from policy_state where key='content'),'draft','corrected content saves normally');
 select throws_ok($$select public.leader_workflow('2c000000-0000-4000-8000-000000000001','revise',jsonb_build_object('id',(select value->>'id' from policy_state where key='content'),'expectedVersion',1,'payload',jsonb_set((select value->'payload' from policy_state where key='content'),'{body}','"F.U.C.K Y.O.U"')))$$,'P0001','CONTENT_POLICY_BLOCKED','edit validates final document');
 select is((select version from public.approvals where id=(select (value->>'id')::uuid from policy_state where key='content')),1,'blocked edit preserves version');
@@ -87,10 +115,14 @@ select throws_ok($$select public.leader_workflow('2c000000-0000-4000-8000-000000
 select set_config('request.jwt.claims','{"sub":"1c000000-0000-4000-8000-000000000001","role":"authenticated"}',true);
 select throws_ok($$select public.leader_workflow('2c000000-0000-4000-8000-000000000001','decide',jsonb_build_object('id',(select value->>'id' from policy_state where key='content'),'decision','approve','expectedVersion',1,'requestId',gen_random_uuid()))$$,'P0001','CONTENT_POLICY_BLOCKED','Marketing Manager cannot approve persisted violating content');
 select set_config('request.jwt.claims','{"sub":"1c000000-0000-4000-8000-000000000002","role":"authenticated"}',true);
-select is(public.leader_workflow('2c000000-0000-4000-8000-000000000001','decide',jsonb_build_object('id',(select value->>'id' from policy_state where key='content'),'decision','revision','note','Remove phrase đồ ngu before submitting again','expectedVersion',1,'requestId',gen_random_uuid()))->>'status','revision_requested','reviewer can quote abuse and request correction');
+select throws_ok($$select public.leader_workflow('2c000000-0000-4000-8000-000000000001','decide',jsonb_build_object('id',(select value->>'id' from policy_state where key='content'),'decision','revision','note','đmm','expectedVersion',1,'requestId',gen_random_uuid()))$$,'P0001','CONTENT_POLICY_BLOCKED','reviewer cannot submit abusive feedback');
+select is(public.leader_workflow('2c000000-0000-4000-8000-000000000001','decide',jsonb_build_object('id',(select value->>'id' from policy_state where key='content'),'decision','revision','note','Remove prohibited language before submitting again','expectedVersion',1,'requestId',gen_random_uuid()))->>'status','revision_requested','reviewer can request correction with clean feedback');
 select throws_ok($$select public.assess_content_policy('2c000000-0000-4000-8000-000000000002','{"body":"x"}')$$,'P0001','PERMISSION_DENIED','assessment does not disclose foreign policy');
 select set_config('request.jwt.claims','{"sub":"1c000000-0000-4000-8000-000000000004","role":"authenticated"}',true);
 select throws_ok($$select public.platform_create(jsonb_build_object('requestId',gen_random_uuid(),'name','đồ ngu','slug','blocked-policy-company','accountEmail','fixture@example.test','legalEntity','Safe company'))$$,'P0001','CONTENT_POLICY_BLOCKED','System Admin company name blocked in real platform RPC');
+select throws_ok(format('select public.platform_create(jsonb_build_object(''requestId'',gen_random_uuid(),''name'',%L,''slug'',''blocked-policy-company'',''accountEmail'',''fixture@example.test'',''legalEntity'',''Safe company''))',word),
+ 'P0001','CONTENT_POLICY_BLOCKED','System Admin vocabulary case '||ordinality)
+from unnest(array['đmm','ngu','cc','dmm','địt mẹ','fuck']) with ordinality words(word,ordinality);
 select throws_ok($$select public.assess_content_policy('2c000000-0000-4000-8000-000000000001','{"body":"x"}')$$,'P0001','PERMISSION_DENIED','System Admin does not gain tenant access');
 reset role;
 select is((select count(*)::int from platform_private.companies where slug='blocked-policy-company'),0,'platform rejection leaves no company');

@@ -28,6 +28,15 @@ VALID_PROFILE = {
 @override_settings(OPENAI_API_KEY="", EMBEDDING_PROVIDER="local")
 class StrategyApiTests(TestCase):
     def setUp(self):
+        nvidia_key = patch('CastraServices.strategy._get_nvidia_api_key', return_value='')
+        nvidia_key.start()
+        self.addCleanup(nvidia_key.stop)
+        vector_search = patch('CastraServices.strategy.search_vectordb', return_value=[])
+        vector_search.start()
+        self.addCleanup(vector_search.stop)
+        policy = patch('CastraServices.supabase_client.SupabaseDataClient.rpc', return_value={'decision':'allow','findings':[]})
+        policy.start()
+        self.addCleanup(policy.stop)
         authentication = patch(
             "CastraServices.permissions.authenticate_request",
             return_value=RequestAuthContext(
@@ -137,7 +146,7 @@ class SprintOneAccountFlowTests(TestCase):
 
     def supabase_request(self, method, resource, **kwargs):
         if resource == "rpc/save_business_profile":
-            self.profile = [kwargs["json"]["p_profile"]]
+            self.profile = [{**kwargs["json"]["p_profile"], "workspace_id": kwargs["json"]["p_workspace_id"]}]
             return {"ok": True}
         if resource == "rpc/media_asset_command":
             return {"id": str(UUID(int=8)), "filename": "metrics.csv"}

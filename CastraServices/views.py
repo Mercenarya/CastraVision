@@ -10,6 +10,7 @@ from .permissions import request_auth, require_workspace_member
 from .schemas import BusinessProfile
 from .strategy import generate_strategy
 from .supabase_client import SupabaseAPIError, user_client
+from .content_policy import enforce, text_fields
 
 # Supabase client integration
 try:
@@ -68,7 +69,15 @@ def strategy_generate(request):
         )
 
     try:
+        context = request_auth(request)
+        policy_client = user_client(context.access_token)
+        enforce(policy_client, context.workspace_id, text_fields(payload))
         response = generate_strategy(profile)
+        enforce(policy_client, context.workspace_id, text_fields(response.model_dump(mode='json')))
+    except SupabaseAPIError as exc:
+        return error_response(exc.code, str(exc), exc.status, details=exc.details)
+    except ValueError:
+        return error_response('VALIDATION_ERROR', 'Nội dung vượt giới hạn kiểm tra.', 400)
     except Exception:
         return error_response(
             "STRATEGY_GENERATION_FAILED",

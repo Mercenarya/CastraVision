@@ -89,9 +89,7 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context, c
     try {
       let mediaUrl = ''
       const firstAsset = draft?.mediaAssets?.[0] || (draft?.mediaAssetIds?.[0] ? { id: draft.mediaAssetIds[0] } : null)
-      if (firstAsset?.url && /^https?:\/\//i.test(firstAsset.url)) {
-        mediaUrl = firstAsset.url
-      } else if (firstAsset?.id && !firstAsset?.local_validation_only && (!firstAsset?.serverState || firstAsset.serverState === 'allowed') && !isMediaStorageMarkedUnavailable()) {
+      if (firstAsset?.id && !firstAsset?.local_validation_only && !isMediaStorageMarkedUnavailable()) {
         try {
           const accessRes = await getMediaAccess(firstAsset.id)
           if (accessRes?.url) mediaUrl = accessRes.url
@@ -165,8 +163,8 @@ export default function LeaderProposalReview({ id, onBack, onChanged, context, c
                   {(draft.mediaAssets?.length ? draft.mediaAssets : draft.mediaAssetIds.map(mid => ({ id: mid }))).map((asset) => {
                     const preview = mediaPreview[asset.id]
                     const isVideo = String(asset.mime || '').startsWith('video/') || /\.(mp4|mov|webm)$/i.test(asset.filename || '')
-                    const inlineUrl = asset.previewDataUrl || asset.url || ''
-                    const displayUrl = preview?.url || inlineUrl
+                    const inlineUrl = '' // Stored previews are untrusted; only signed server access may render media.
+                    const displayUrl = preview?.url || ''
                     const storageUnavailable = isMediaStorageMarkedUnavailable()
                     const isLocalOnlyWithoutPreview = (Boolean(asset.local_validation_only) || (asset.serverState && asset.serverState !== 'allowed') || storageUnavailable) && !inlineUrl
                     return (
