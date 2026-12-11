@@ -18,6 +18,7 @@ export default function MediaStatus({ asset }) {
   const reasons = {
     MALWARE_FOUND: tx('Phát hiện dấu hiệu mã độc. Không sử dụng tệp này.', 'Malware signature detected. Do not use this file.'),
     CONTENT_POLICY_BLOCKED: tx('Chữ trích xuất từ tệp vi phạm quy tắc nội dung.', 'Extracted text violates content policy rules.'),
+    VISUAL_POLICY_BLOCKED: tx('Ảnh vi phạm quy tắc hình ảnh an toàn (strict-chest-v2). Tệp đã bị chặn.', 'Image violates visual safety policy (strict-chest-v2). File has been blocked.'),
     SCOPED_CHECKS_COMPLETE: tx('Đã hoàn tất những kiểm tra áp dụng cho định dạng tệp này.', 'Completed all checks applicable to this file format.'),
     WORKER_SCAN_ERROR: tx('Dịch vụ quét chưa hoàn tất. Tệp vẫn được cách ly.', 'Scanning service did not complete. File remains quarantined.'),
     POLICY_CHANGED: tx('Quy tắc đã thay đổi; cần quét lại trước khi sử dụng.', 'Policy rules changed; rescan required before use.'),

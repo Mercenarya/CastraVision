@@ -9,8 +9,10 @@ import { money } from '../services/leaderWorkflowContract'
 import WorkflowInbox from '../leader/WorkflowInbox'
 import { workflow } from '../services/leaderWorkflow'
 import { Button } from '@/components/ui/button'
+import { useLanguage } from '@/hooks/useLanguage'
 
 export default function LiveManagerBudget() {
+  const { tx } = useLanguage()
   const [proposal, setProposal] = useState(null)
   const [error, setError] = useState('')
   const [revision, setRevision] = useState(0)
@@ -32,7 +34,7 @@ export default function LiveManagerBudget() {
   const names = { facebook:'Meta', google:'Google Ads', tiktok:'TikTok' }
   const refreshing = query.loading || campaign.loading
   const display = value => refreshing ? '…' : query.error ? '—' : value
-  return <section className="min-w-0 space-y-6 [--card:var(--surface-container)] [--background:var(--surface-container-lowest)] [--border:var(--outline-variant)] [--muted-foreground:var(--on-surface-variant)] [--primary:var(--primary-container)] [--primary-foreground:var(--surface-container-lowest)]"><ManagerPageHeader eyebrow="FR03 · Ngân sách & hiệu quả đầu tư" title="Phân bổ ngân sách theo hiệu suất" description="So sánh chi tiêu, ROAS quan sát và phân bổ kế hoạch. Tạo đề xuất điều chỉnh dựa trên số liệu đã nhập." actions={<Button variant="outline" onClick={() => { query.reload(); campaign.reload() }}><RefreshCw size={16} />Làm mới phân tích</Button>} />
+  return <section className="min-w-0 space-y-6 [--card:var(--surface-container)] [--background:var(--surface-container-lowest)] [--border:var(--outline-variant)] [--muted-foreground:var(--on-surface-variant)] [--primary:var(--primary-container)] [--primary-foreground:var(--surface-container-lowest)]"><ManagerPageHeader eyebrow={tx('FR03 · Ngân sách & hiệu quả đầu tư', 'FR03 · Budget & ROI')} title={tx('Phân bổ ngân sách theo hiệu suất', 'Performance-Based Budget Allocation')} description={tx('So sánh chi tiêu, ROAS quan sát và phân bổ kế hoạch. Tạo đề xuất điều chỉnh dựa trên số liệu đã nhập.', 'Compare observed spend, ROAS, and planned allocation. Create adjustment proposals from recorded data.')} actions={<Button variant="outline" onClick={() => { query.reload(); campaign.reload() }}><RefreshCw size={16} />{tx('Làm mới phân tích', 'Refresh Analytics')}</Button>} />
     {(error || query.error || campaign.error) && <p role="alert" className="rounded-lg bg-destructive/10 p-4 text-sm text-destructive">{error || query.error || campaign.error}</p>}
     {proposal ? <><p role="status">Đã lưu đề xuất {proposal}. Ngân sách chưa tự động áp dụng.</p><Button variant="outline" onClick={() => setProposal(null)}>Quay lại ngân sách</Button><WorkflowInbox key={proposal} initialId={proposal} /></> : <>
       <div className="grid items-end gap-4 rounded-xl border border-border bg-card p-4 sm:grid-cols-2 xl:grid-cols-[2fr_1fr_1fr]"><label className="min-w-0 text-xs text-muted-foreground">Chiến dịch<select className="mt-2 rounded-lg border border-border bg-background p-3 text-foreground" value={campaignId} onChange={e => setCampaignId(e.target.value)}><option value="">Tất cả chiến dịch · xem hiệu suất</option>{campaign.data?.items.map(item => <option value={item.id} key={item.id}>{item.name} ({item.currency})</option>)}</select></label><label className="min-w-0 text-xs text-muted-foreground">Từ ngày UTC<input className="mt-2 min-w-0 rounded-lg border border-border bg-background p-3 text-foreground" type="date" value={from} onChange={e => setFrom(e.target.value)} /></label><label className="min-w-0 text-xs text-muted-foreground">Đến ngày UTC<input className="mt-2 min-w-0 rounded-lg border border-border bg-background p-3 text-foreground" type="date" min={from} value={to} onChange={e => setTo(e.target.value)} /></label></div>

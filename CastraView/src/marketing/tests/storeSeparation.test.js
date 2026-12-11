@@ -19,26 +19,16 @@ import assert from 'node:assert/strict'
 // Direct module imports (New architecture)
 import {
   getActiveProposals,
-  getActiveManagerAssignments,
-  getActiveMarketingGroups,
   resetMarketingStore,
   subscribeToMarketingStore,
-  setStoreManagerAssignments,
 } from '../data/marketingStore.js'
 
 import {
-  getAssignedGroupIdsForManager,
   getAssignedGroupIdsForLeader,
-  updateManagerAssignments,
   updateLeaderAssignments,
-  canManagerAccessGroup,
-  canLeaderAccessGroup,
 } from '../services/groupAssignmentService.js'
 
 import {
-  PROPOSAL_STATUSES,
-  VALID_STATUS_TRANSITIONS,
-  isValidProposalTransition,
   authorizeProposalDecision,
   canMarketingManagerApproveProposal,
   canLeaderApproveProposal,
@@ -46,8 +36,6 @@ import {
 
 import {
   executeProposalDecision,
-  approveProposal,
-  rejectProposal,
   updateProposalRevision,
   getProposalVersionHistory,
 } from '../services/proposalDecisionService.js'

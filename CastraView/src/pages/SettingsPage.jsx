@@ -30,7 +30,7 @@ export function SettingsPage({
   onProfileUpdated,
   accountContent,
 }) {
-  const { t } = useLanguage()
+  const { t, tx } = useLanguage()
 
   // Normalize role key
   const normalizedRole = useMemo(() => {
@@ -81,15 +81,15 @@ export function SettingsPage({
         icon: Bell,
       },
     ]
-    if (normalizedRole === 'manager') {
+    if (normalizedRole !== 'system_admin') {
       workspaceTabs.push({
         id: 'integrations',
-        label: 'Cấu hình .env & Token',
+        label: tx('Cấu hình .env & Token', '.env & Token Settings'),
         icon: KeyRound,
       })
     }
     return workspaceTabs
-  }, [normalizedRole, t])
+  }, [normalizedRole, t, tx])
 
   // Default active tab: 'business' for Manager, 'security' for other roles
   const defaultTab = normalizedRole === 'manager' ? 'business' : 'security'
@@ -146,9 +146,9 @@ export function SettingsPage({
           />
         )}
 
-        {/* TAB 4: Encrypted .env & Token Vault (Marketing Manager / Workspace Admin only) */}
-        {activeTab === 'integrations' && normalizedRole === 'manager' && (
-          <EnvSettingsTab notify={notify} />
+        {/* TAB 4: Encrypted .env & Token Vault (Manager full, Leader/Employee scoped, System Admin excluded) */}
+        {activeTab === 'integrations' && normalizedRole !== 'system_admin' && (
+          <EnvSettingsTab notify={notify} actorRole={normalizedRole} />
         )}
       </main>
     </div>

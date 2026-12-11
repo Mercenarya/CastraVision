@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import json
 import os
+from datetime import datetime, timezone
 from typing import Any, Optional
 
+import requests
 from django.conf import settings
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
@@ -17,6 +19,13 @@ from .meta_client import MetaAPIError, MetaAdsClient, MetaTokenExpiredError
 from .meta_sync_service import MetaSyncService
 from .permissions import request_auth, require_workspace_roles
 from .supabase_client import SupabaseAPIError, service_client, user_client
+from .ttl_cache import cache_get, cache_invalidate_prefix, cache_set
+
+META_HIERARCHY_CACHE_TTL_SECONDS = 60
+
+
+def _invalidate_workspace_meta_cache(workspace_id: Any) -> None:
+    cache_invalidate_prefix(f"meta_hierarchy:{workspace_id}:")
 
 
 def _get_env_config() -> dict[str, str]:
@@ -172,8 +181,18 @@ def meta_hierarchy(request):
     status_filter = request.GET.get("status", "ALL").upper().strip()
     campaign_id_filter = request.GET.get("campaign_id", "").strip()
     adset_id_filter = request.GET.get("adset_id", "").strip()
+    force_refresh = request.GET.get("refresh", "").lower() in ("1", "true", "yes")
 
     context = request_auth(request)
+    cache_key = (
+        f"meta_hierarchy:{context.workspace_id}:{context.user_id}:{context.role}:"
+        f"{status_filter}:{campaign_id_filter}:{adset_id_filter}"
+    )
+    if not force_refresh:
+        hit, cached_payload, _ = cache_get(cache_key)
+        if hit and isinstance(cached_payload, dict):
+            return JsonResponse({**cached_payload, "cached": True}, status=200)
+
     try:
         sync_data = service.pull_sync(days_back=7, persist=context.role in ("admin", "manager"))
     except MetaTokenExpiredError as exc:
@@ -250,31 +269,30 @@ def meta_hierarchy(request):
         adsets = [a for a in adsets if str(a.get("adset_id") or a.get("id")) == adset_id_filter]
         ads = [a for a in ads if str(a.get("adset_id")) == adset_id_filter]
 
-    return JsonResponse(
-        {
-            "status": "success",
-            "is_live": True,
-            "source_mode": "live",
-            "role": context.role,
-            "scoped_to_assigned": allowed_meta_ids is not None,
-            "graph_version": service.meta.graph_version,
-            "account_id": creds["ad_account_id"],
-            "summary": {
-                "total_campaigns": scoped_campaigns_count,
-                "total_adsets": scoped_adsets_count,
-                "total_ads": scoped_ads_count,
-                "insights_count": sync_data["insights_count"],
-                "filtered_campaigns_count": len(campaigns),
-                "filtered_adsets_count": len(adsets),
-                "filtered_ads_count": len(ads),
-            },
-            "campaigns": campaigns,
-            "flat_adsets": adsets,
-            "flat_ads": ads,
-            "insights": sync_data["insights"],
+    payload = {
+        "status": "success",
+        "is_live": True,
+        "source_mode": "live",
+        "role": context.role,
+        "scoped_to_assigned": allowed_meta_ids is not None,
+        "graph_version": service.meta.graph_version,
+        "account_id": creds["ad_account_id"],
+        "summary": {
+            "total_campaigns": scoped_campaigns_count,
+            "total_adsets": scoped_adsets_count,
+            "total_ads": scoped_ads_count,
+            "insights_count": sync_data["insights_count"],
+            "filtered_campaigns_count": len(campaigns),
+            "filtered_adsets_count": len(adsets),
+            "filtered_ads_count": len(ads),
         },
-        status=200,
-    )
+        "campaigns": campaigns,
+        "flat_adsets": adsets,
+        "flat_ads": ads,
+        "insights": sync_data["insights"],
+    }
+    cache_set(cache_key, payload, ttl_seconds=META_HIERARCHY_CACHE_TTL_SECONDS)
+    return JsonResponse({**payload, "cached": False}, status=200)
 
 
 # ----------------------------------------------------------------------
@@ -313,6 +331,7 @@ def campaign_crud(request, campaign_id: Optional[str] = None):
                     status=400,
                 )
             result = service.create_campaign(body)
+            _invalidate_workspace_meta_cache(context.workspace_id)
             return JsonResponse({"status": "success", "is_live": True, "campaign": result}, status=201)
 
         if not campaign_id:
@@ -373,6 +392,7 @@ def adset_crud(request, adset_id: Optional[str] = None):
                     status=400,
                 )
             result = service.create_adset(body)
+            _invalidate_workspace_meta_cache(context.workspace_id)
             return JsonResponse({"status": "success", "is_live": True, "adset": result}, status=201)
 
         if not adset_id:
@@ -386,10 +406,12 @@ def adset_crud(request, adset_id: Optional[str] = None):
             if err:
                 return err
             result = service.update_adset(adset_id, body)
+            _invalidate_workspace_meta_cache(context.workspace_id)
             return JsonResponse({"status": "success", "is_live": True, "adset": result}, status=200)
 
         archive = request.GET.get("archive", "").lower() in ("1", "true", "yes")
         result = service.delete_adset(adset_id, archive=archive)
+        _invalidate_workspace_meta_cache(context.workspace_id)
         return JsonResponse({"status": "success", "is_live": True, "adset": result}, status=200)
 
     except MetaAPIError as exc:
@@ -468,6 +490,7 @@ def ad_crud(request, ad_id: Optional[str] = None):
                     status=400,
                 )
             result = service.create_ad(body)
+            _invalidate_workspace_meta_cache(context.workspace_id)
             return JsonResponse({"status": "success", "is_live": True, "ad": result}, status=201)
 
         if not ad_id:
@@ -481,10 +504,12 @@ def ad_crud(request, ad_id: Optional[str] = None):
             if err:
                 return err
             result = service.update_ad(ad_id, body)
+            _invalidate_workspace_meta_cache(context.workspace_id)
             return JsonResponse({"status": "success", "is_live": True, "ad": result}, status=200)
 
         archive = request.GET.get("archive", "").lower() in ("1", "true", "yes")
         result = service.delete_ad(ad_id, archive=archive)
+        _invalidate_workspace_meta_cache(context.workspace_id)
         return JsonResponse({"status": "success", "is_live": True, "ad": result}, status=200)
 
     except MetaAPIError as exc:
@@ -530,6 +555,7 @@ def meta_sync_trigger(request):
 
     try:
         result = service.pull_sync(days_back=days_back)
+        _invalidate_workspace_meta_cache(context.workspace_id)
         return JsonResponse(result, status=200)
     except MetaAPIError as exc:
         return _meta_error_response(exc)
@@ -558,5 +584,176 @@ def meta_sync_logs(request):
             },
         )
         return JsonResponse({"status": "success", "items": rows or []}, status=200)
+    except SupabaseAPIError as exc:
+        return JsonResponse({"error": {"code": exc.code, "message": str(exc)}}, status=exc.status)
+
+
+# ----------------------------------------------------------------------
+# 7. Meta Token Lifecycle Check & Long-lived Exchange
+# ----------------------------------------------------------------------
+@csrf_exempt
+@require_http_methods(["GET", "POST"])
+@require_workspace_roles("admin", "manager")
+def meta_token_status(request):
+    """Kiểm tra trạng thái/hạn sử dụng Meta Access Token và hỗ trợ đổi sang Long-lived Token."""
+    service, creds, failure = _build_sync_service(request)
+    if failure:
+        return failure
+
+    graph_base = f"https://graph.facebook.com/{service.meta.graph_version}"
+    access_token = creds.get("access_token", "")
+    app_id = creds.get("app_id", "")
+    app_secret = creds.get("app_secret", "")
+
+    if request.method == "POST":
+        if not app_id or not app_secret:
+            return JsonResponse(
+                {
+                    "error": {
+                        "code": "META_APP_CREDENTIALS_REQUIRED",
+                        "message": "Cần cấu hình FB_APP_ID và FB_APP_SECRET trong Settings để đổi sang Long-lived Token.",
+                    }
+                },
+                status=400,
+            )
+        try:
+            res = requests.get(
+                f"{graph_base}/oauth/access_token",
+                params={
+                    "grant_type": "fb_exchange_token",
+                    "client_id": app_id,
+                    "client_secret": app_secret,
+                    "fb_exchange_token": access_token,
+                },
+                timeout=12,
+            )
+            data = res.json() if res.content else {}
+            if not res.ok or not data.get("access_token"):
+                err_msg = (data.get("error") or {}).get("message") or "Không thể gia hạn Meta Access Token."
+                return JsonResponse({"error": {"code": "META_TOKEN_EXCHANGE_FAILED", "message": err_msg}}, status=400)
+            expires_in = int(data.get("expires_in") or 0)
+            return JsonResponse(
+                {
+                    "status": "success",
+                    "token_type": data.get("token_type", "bearer"),
+                    "expires_in": expires_in,
+                    "days_remaining": round(expires_in / 86400, 1) if expires_in else None,
+                    "exchanged_token_preview": f"{data['access_token'][:8]}...{data['access_token'][-4:]}",
+                    "access_token": data["access_token"],
+                },
+                status=200,
+            )
+        except requests.RequestException as exc:
+            return JsonResponse(
+                {"error": {"code": "META_UPSTREAM_UNAVAILABLE", "message": str(exc)}},
+                status=503,
+            )
+
+    # GET: inspect token validity & expiry
+    info: dict[str, Any] = {
+        "status": "success",
+        "valid": False,
+        "has_app_credentials": bool(app_id and app_secret),
+        "expires_at": None,
+        "days_remaining": None,
+        "is_expiring_soon": False,
+        "scopes": [],
+    }
+    try:
+        me_res = requests.get(
+            f"{graph_base}/me",
+            params={"fields": "id,name", "access_token": access_token},
+            timeout=10,
+        )
+        me_data = me_res.json() if me_res.content else {}
+        if not me_res.ok or me_data.get("error"):
+            err = me_data.get("error") or {}
+            info["error"] = {"code": err.get("code"), "message": err.get("message") or "Token không hợp lệ hoặc đã hết hạn."}
+            return JsonResponse(info, status=200)
+        info["valid"] = True
+        info["account_name"] = me_data.get("name")
+        info["account_user_id"] = me_data.get("id")
+
+        if app_id and app_secret:
+            dbg_res = requests.get(
+                f"{graph_base}/debug_token",
+                params={"input_token": access_token, "access_token": f"{app_id}|{app_secret}"},
+                timeout=10,
+            )
+            dbg_data = (dbg_res.json() if dbg_res.content else {}).get("data") or {}
+            expires_at = int(dbg_data.get("expires_at") or 0)
+            info["scopes"] = dbg_data.get("scopes") or []
+            if expires_at > 0:
+                now_ts = int(datetime.now(timezone.utc).timestamp())
+                days_left = round((expires_at - now_ts) / 86400, 1)
+                info["expires_at"] = datetime.fromtimestamp(expires_at, tz=timezone.utc).isoformat()
+                info["days_remaining"] = days_left
+                info["is_expiring_soon"] = days_left <= 7
+        return JsonResponse(info, status=200)
+    except requests.RequestException as exc:
+        info["error"] = {"code": "META_UPSTREAM_UNAVAILABLE", "message": str(exc)}
+        return JsonResponse(info, status=200)
+
+
+# ----------------------------------------------------------------------
+# 8. Map / Sync Meta Live Campaign (meta:<id>) -> Internal Supabase Campaign
+# ----------------------------------------------------------------------
+@csrf_exempt
+@require_POST
+@require_workspace_roles("admin", "manager")
+def meta_ensure_internal_campaign(request):
+    """Đảm bảo một Meta Live Campaign có bản ghi UUID tương ứng trong bảng campaigns của Supabase."""
+    context = request_auth(request)
+    body, err = _json_payload(request)
+    if err:
+        return err
+
+    raw_meta_id = str(body.get("meta_campaign_id") or body.get("campaign_id") or "").strip()
+    if raw_meta_id.startswith("meta:"):
+        raw_meta_id = raw_meta_id[5:].strip()
+    if not raw_meta_id:
+        return JsonResponse(
+            {"error": {"code": "VALIDATION_ERROR", "message": "Thiếu meta_campaign_id."}},
+            status=400,
+        )
+
+    name = str(body.get("name") or f"Meta Campaign {raw_meta_id}").strip()[:200]
+    objective = str(body.get("objective") or "OUTCOME_TRAFFIC").strip()[:100]
+    raw_status = str(body.get("status") or "ACTIVE").strip().lower()
+    mapped_status = "active" if raw_status in {"active", "enabled"} else "paused"
+
+    client = user_client(context.access_token)
+    try:
+        existing = client.request(
+            "GET",
+            "campaigns",
+            params={
+                "workspace_id": f"eq.{context.workspace_id}",
+                "meta_campaign_id": f"eq.{raw_meta_id}",
+                "deleted_at": "is.null",
+                "select": "id,name,channel,status,meta_campaign_id,objective",
+                "limit": "1",
+            },
+        )
+        if isinstance(existing, list) and existing:
+            return JsonResponse({"status": "success", "created": False, "campaign": existing[0]}, status=200)
+
+        created = client.request(
+            "POST",
+            "campaigns",
+            json={
+                "workspace_id": str(context.workspace_id),
+                "name": name,
+                "channel": "Meta",
+                "status": mapped_status,
+                "objective": objective,
+                "meta_campaign_id": raw_meta_id,
+                "created_by": str(context.user_id),
+            },
+            prefer="return=representation",
+        )
+        row = created[0] if isinstance(created, list) and created else created
+        _invalidate_workspace_meta_cache(context.workspace_id)
+        return JsonResponse({"status": "success", "created": True, "campaign": row}, status=201)
     except SupabaseAPIError as exc:
         return JsonResponse({"error": {"code": exc.code, "message": str(exc)}}, status=exc.status)

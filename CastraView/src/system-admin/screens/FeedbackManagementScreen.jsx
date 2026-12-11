@@ -13,41 +13,48 @@ import {
   listPlatformTroubleshootingFeedback,
   updatePlatformTroubleshootingFeedback,
 } from '@/services/troubleshootingService'
+import { useLanguage } from '@/hooks/useLanguage'
 
 const STATUS_META = {
   open: {
-    label: 'Chờ xử lý',
+    vi: 'Chờ xử lý',
+    en: 'Open',
     className: 'bg-warning/15 text-warning border-warning/30',
   },
   in_progress: {
-    label: 'Đang xử lý',
+    vi: 'Đang xử lý',
+    en: 'In Progress',
     className: 'bg-info/15 text-info border-info/30',
   },
   resolved: {
-    label: 'Đã xử lý',
+    vi: 'Đã xử lý',
+    en: 'Resolved',
     className: 'bg-success/15 text-success border-success/30',
   },
   dismissed: {
-    label: 'Đã bỏ qua',
+    vi: 'Đã bỏ qua',
+    en: 'Dismissed',
     className: 'bg-muted text-muted-foreground border-border',
   },
 }
 
 const PRIORITY_META = {
-  critical: { label: 'Nghiêm trọng', className: 'bg-destructive/15 text-destructive' },
-  high: { label: 'Cao', className: 'bg-warning/15 text-warning' },
-  medium: { label: 'Trung bình', className: 'bg-info/15 text-info' },
-  low: { label: 'Thấp', className: 'bg-muted text-muted-foreground' },
+  critical: { vi: 'Nghiêm trọng', en: 'Critical', className: 'bg-destructive/15 text-destructive' },
+  high: { vi: 'Cao', en: 'High', className: 'bg-warning/15 text-warning' },
+  medium: { vi: 'Trung bình', en: 'Medium', className: 'bg-info/15 text-info' },
+  low: { vi: 'Thấp', en: 'Low', className: 'bg-muted text-muted-foreground' },
 }
 
 const CATEGORY_LABELS = {
-  bug: 'Lỗi hệ thống',
-  improvement: 'Góp ý cải tiến',
-  question: 'Hỗ trợ / Hỏi đáp',
-  other: 'Khác',
+  bug: { vi: 'Lỗi hệ thống', en: 'System Bug' },
+  improvement: { vi: 'Góp ý cải tiến', en: 'Improvement' },
+  question: { vi: 'Hỗ trợ / Hỏi đáp', en: 'Support / Question' },
+  other: { vi: 'Khác', en: 'Other' },
 }
 
 export function FeedbackManagementScreen({ externalSearch = '' }) {
+  const { tx, language } = useLanguage()
+  const locale = language === 'en' ? 'en-US' : 'vi-VN'
   const [items, setItems] = useState([])
   const [counts, setCounts] = useState({ total: 0, open: 0, in_progress: 0, resolved: 0, dismissed: 0 })
   const [loading, setLoading] = useState(true)
@@ -148,9 +155,9 @@ export function FeedbackManagementScreen({ externalSearch = '' }) {
       if (Array.isArray(data?.items)) setItems(data.items)
       if (data?.counts) setCounts(data.counts)
       setNextStatus(targetStatus)
-      setSaveMessage('Đã cập nhật trạng thái xử lý phản hồi.')
+      setSaveMessage(tx('Đã cập nhật trạng thái xử lý phản hồi.', 'Feedback status updated successfully.'))
     } catch (err) {
-      setError(err?.message || 'Không thể cập nhật phản hồi.')
+      setError(err?.message || tx('Không thể cập nhật phản hồi.', 'Failed to update feedback.'))
     } finally {
       setSaving(false)
     }
@@ -160,9 +167,14 @@ export function FeedbackManagementScreen({ externalSearch = '' }) {
     <div className="sa-page-content space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Phản hồi & Báo lỗi người dùng</h1>
+          <h1 className="text-2xl font-bold tracking-tight">
+            {tx('Phản hồi & Báo lỗi người dùng', 'User Feedback & Bug Reports')}
+          </h1>
           <p className="text-sm text-muted-foreground">
-            Tiếp nhận, phân loại và xử lý các phản hồi từ System Troubleshooting và người dùng toàn hệ thống.
+            {tx(
+              'Tiếp nhận, phân loại và xử lý các phản hồi từ System Troubleshooting và người dùng toàn hệ thống.',
+              'Receive, triage, and resolve feedback from System Troubleshooting and users across the platform.'
+            )}
           </p>
         </div>
         <button
@@ -172,7 +184,7 @@ export function FeedbackManagementScreen({ externalSearch = '' }) {
           disabled={loading}
         >
           <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
-          Làm mới
+          {tx('Làm mới', 'Refresh')}
         </button>
       </div>
 
@@ -180,28 +192,28 @@ export function FeedbackManagementScreen({ externalSearch = '' }) {
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <div className="rounded-xl border border-border bg-card p-4">
           <div className="flex items-center justify-between text-xs text-muted-foreground">
-            <span>Tổng phản hồi</span>
+            <span>{tx('Tổng phản hồi', 'Total Feedback')}</span>
             <MessageSquareText className="h-4 w-4 text-primary" />
           </div>
           <p className="mt-2 text-2xl font-bold">{counts.total ?? 0}</p>
         </div>
         <div className="rounded-xl border border-border bg-card p-4">
           <div className="flex items-center justify-between text-xs text-muted-foreground">
-            <span>Chờ xử lý</span>
+            <span>{tx('Chờ xử lý', 'Open')}</span>
             <AlertTriangle className="h-4 w-4 text-warning" />
           </div>
           <p className="mt-2 text-2xl font-bold text-warning">{counts.open ?? 0}</p>
         </div>
         <div className="rounded-xl border border-border bg-card p-4">
           <div className="flex items-center justify-between text-xs text-muted-foreground">
-            <span>Đang xử lý</span>
+            <span>{tx('Đang xử lý', 'In Progress')}</span>
             <Clock className="h-4 w-4 text-info" />
           </div>
           <p className="mt-2 text-2xl font-bold text-info">{counts.in_progress ?? 0}</p>
         </div>
         <div className="rounded-xl border border-border bg-card p-4">
           <div className="flex items-center justify-between text-xs text-muted-foreground">
-            <span>Đã xử lý</span>
+            <span>{tx('Đã xử lý', 'Resolved')}</span>
             <CheckCircle2 className="h-4 w-4 text-success" />
           </div>
           <p className="mt-2 text-2xl font-bold text-success">{counts.resolved ?? 0}</p>
@@ -212,11 +224,11 @@ export function FeedbackManagementScreen({ externalSearch = '' }) {
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card p-3">
         <div className="flex flex-wrap items-center gap-2">
           {[
-            { id: 'all', label: `Tất cả (${counts.total ?? 0})` },
-            { id: 'open', label: `Chờ xử lý (${counts.open ?? 0})` },
-            { id: 'in_progress', label: `Đang xử lý (${counts.in_progress ?? 0})` },
-            { id: 'resolved', label: `Đã xử lý (${counts.resolved ?? 0})` },
-            { id: 'dismissed', label: `Đã bỏ qua (${counts.dismissed ?? 0})` },
+            { id: 'all', label: `${tx('Tất cả', 'All')} (${counts.total ?? 0})` },
+            { id: 'open', label: `${tx('Chờ xử lý', 'Open')} (${counts.open ?? 0})` },
+            { id: 'in_progress', label: `${tx('Đang xử lý', 'In Progress')} (${counts.in_progress ?? 0})` },
+            { id: 'resolved', label: `${tx('Đã xử lý', 'Resolved')} (${counts.resolved ?? 0})` },
+            { id: 'dismissed', label: `${tx('Đã bỏ qua', 'Dismissed')} (${counts.dismissed ?? 0})` },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -239,7 +251,7 @@ export function FeedbackManagementScreen({ externalSearch = '' }) {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Tìm theo tiêu đề, mô tả, vai trò..."
+            placeholder={tx('Tìm theo tiêu đề, mô tả, vai trò...', 'Search by title, description, role...')}
             className="w-full rounded-lg border border-border bg-background py-1.5 pl-9 pr-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
           />
         </div>
@@ -257,16 +269,17 @@ export function FeedbackManagementScreen({ externalSearch = '' }) {
         <div className="space-y-3 lg:col-span-5">
           {loading ? (
             <div className="rounded-xl border border-border bg-card p-6 text-center text-sm text-muted-foreground">
-              Đang tải danh sách phản hồi...
+              {tx('Đang tải danh sách phản hồi...', 'Loading feedback...')}
             </div>
           ) : items.length === 0 ? (
             <div className="rounded-xl border border-border bg-card p-6 text-center text-sm text-muted-foreground">
-              Chưa có phản hồi nào phù hợp bộ lọc.
+              {tx('Chưa có phản hồi nào phù hợp bộ lọc.', 'No feedback matches the current filter.')}
             </div>
           ) : (
             items.map((item) => {
               const st = STATUS_META[item.status] || STATUS_META.open
               const pr = PRIORITY_META[item.priority] || PRIORITY_META.medium
+              const cat = CATEGORY_LABELS[item.category] || CATEGORY_LABELS.bug
               const isSelected = selectedItem?.id === item.id
               return (
                 <button
@@ -282,19 +295,19 @@ export function FeedbackManagementScreen({ externalSearch = '' }) {
                   <div className="flex items-start justify-between gap-2">
                     <p className="font-semibold text-sm line-clamp-1">{item.title}</p>
                     <span className={`shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-medium ${st.className}`}>
-                      {st.label}
+                      {tx(st.vi, st.en)}
                     </span>
                   </div>
                   <p className="mt-1 text-xs text-muted-foreground line-clamp-2">
-                    {item.description || 'Không có mô tả chi tiết.'}
+                    {item.description || tx('Không có mô tả chi tiết.', 'No detailed description.')}
                   </p>
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground">
                     <div className="flex items-center gap-1.5">
-                      <span className={`rounded px-1.5 py-0.5 font-medium ${pr.className}`}>{pr.label}</span>
-                      <span>• {CATEGORY_LABELS[item.category] || item.category || 'Lỗi hệ thống'}</span>
+                      <span className={`rounded px-1.5 py-0.5 font-medium ${pr.className}`}>{tx(pr.vi, pr.en)}</span>
+                      <span>• {tx(cat.vi, cat.en)}</span>
                       <span>• {item.role}</span>
                     </div>
-                    <time>{item.created_at ? new Date(item.created_at).toLocaleString() : ''}</time>
+                    <time>{item.created_at ? new Date(item.created_at).toLocaleString(locale) : ''}</time>
                   </div>
                 </button>
               )
@@ -306,7 +319,7 @@ export function FeedbackManagementScreen({ externalSearch = '' }) {
         <div className="lg:col-span-7">
           {!selectedItem ? (
             <div className="rounded-xl border border-border bg-card p-8 text-center text-sm text-muted-foreground">
-              Chọn một phản hồi ở danh sách bên trái để xem chi tiết và xử lý.
+              {tx('Chọn một phản hồi ở danh sách bên trái để xem chi tiết và xử lý.', 'Select a feedback item on the left to inspect and handle.')}
             </div>
           ) : (
             <form
@@ -321,41 +334,41 @@ export function FeedbackManagementScreen({ externalSearch = '' }) {
                         (STATUS_META[selectedItem.status] || STATUS_META.open).className
                       }`}
                     >
-                      {(STATUS_META[selectedItem.status] || STATUS_META.open).label}
+                      {tx((STATUS_META[selectedItem.status] || STATUS_META.open).vi, (STATUS_META[selectedItem.status] || STATUS_META.open).en)}
                     </span>
                     <span
                       className={`rounded px-2 py-0.5 text-xs font-medium ${
                         (PRIORITY_META[selectedItem.priority] || PRIORITY_META.medium).className
                       }`}
                     >
-                      Ưu tiên: {(PRIORITY_META[selectedItem.priority] || PRIORITY_META.medium).label}
+                      {tx('Ưu tiên:', 'Priority:')} {tx((PRIORITY_META[selectedItem.priority] || PRIORITY_META.medium).vi, (PRIORITY_META[selectedItem.priority] || PRIORITY_META.medium).en)}
                     </span>
                     <span className="text-xs text-muted-foreground">
-                      {CATEGORY_LABELS[selectedItem.category] || selectedItem.category || 'Lỗi hệ thống'}
+                      {tx((CATEGORY_LABELS[selectedItem.category] || CATEGORY_LABELS.bug).vi, (CATEGORY_LABELS[selectedItem.category] || CATEGORY_LABELS.bug).en)}
                     </span>
                   </div>
                   <h2 className="mt-2 text-lg font-semibold">{selectedItem.title}</h2>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    Người gửi: <span className="font-medium text-foreground">{selectedItem.role}</span> ({selectedItem.user_id})
+                    {tx('Người gửi:', 'Reporter:')} <span className="font-medium text-foreground">{selectedItem.role}</span> ({selectedItem.user_id})
                     {' • '}Workspace: <span className="font-mono">{selectedItem.workspace_id}</span>
-                    {' • '}Gửi lúc: {selectedItem.created_at ? new Date(selectedItem.created_at).toLocaleString() : '—'}
+                    {' • '}{tx('Gửi lúc:', 'Submitted:')} {selectedItem.created_at ? new Date(selectedItem.created_at).toLocaleString(locale) : '—'}
                   </p>
                 </div>
               </div>
 
               <div>
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Nội dung phản hồi
+                  {tx('Nội dung phản hồi', 'Feedback Content')}
                 </h3>
                 <div className="mt-2 whitespace-pre-wrap rounded-lg border border-border bg-background/60 p-3 text-sm">
-                  {selectedItem.description || 'Không có mô tả chi tiết.'}
+                  {selectedItem.description || tx('Không có mô tả chi tiết.', 'No detailed description.')}
                 </div>
               </div>
 
               {Array.isArray(selectedItem.failed_checks) && selectedItem.failed_checks.length > 0 && (
                 <div>
                   <h3 className="text-xs font-semibold uppercase tracking-wider text-destructive">
-                    Mục chẩn đoán lỗi đính kèm ({selectedItem.failed_checks.length})
+                    {tx('Mục chẩn đoán lỗi đính kèm', 'Attached Failed Checks')} ({selectedItem.failed_checks.length})
                   </h3>
                   <ul className="mt-2 space-y-1.5">
                     {selectedItem.failed_checks.map((check, idx) => (
@@ -374,7 +387,7 @@ export function FeedbackManagementScreen({ externalSearch = '' }) {
               {Array.isArray(selectedItem.custom_checklist) && selectedItem.custom_checklist.length > 0 && (
                 <div>
                   <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    Checklist tự tạo ({selectedItem.custom_checklist.length})
+                    {tx('Checklist tự tạo', 'Custom Checklist')} ({selectedItem.custom_checklist.length})
                   </h3>
                   <ul className="mt-2 space-y-1">
                     {selectedItem.custom_checklist.map((item, idx) => (
@@ -395,7 +408,7 @@ export function FeedbackManagementScreen({ externalSearch = '' }) {
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div>
                     <label htmlFor="sa-feedback-status" className="block text-xs font-medium text-muted-foreground">
-                      Trạng thái xử lý
+                      {tx('Trạng thái xử lý', 'Resolution Status')}
                     </label>
                     <select
                       id="sa-feedback-status"
@@ -403,16 +416,16 @@ export function FeedbackManagementScreen({ externalSearch = '' }) {
                       onChange={(e) => setNextStatus(e.target.value)}
                       className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
                     >
-                      <option value="open">Chờ xử lý</option>
-                      <option value="in_progress">Đang xử lý</option>
-                      <option value="resolved">Đã xử lý</option>
-                      <option value="dismissed">Đã bỏ qua</option>
+                      <option value="open">{tx('Chờ xử lý', 'Open')}</option>
+                      <option value="in_progress">{tx('Đang xử lý', 'In Progress')}</option>
+                      <option value="resolved">{tx('Đã xử lý', 'Resolved')}</option>
+                      <option value="dismissed">{tx('Đã bỏ qua', 'Dismissed')}</option>
                     </select>
                   </div>
                   <div className="flex items-end text-xs text-muted-foreground">
                     {selectedItem.updated_at && (
                       <span>
-                        Cập nhật lần cuối: {new Date(selectedItem.updated_at).toLocaleString()}
+                        {tx('Cập nhật lần cuối:', 'Last updated:')} {new Date(selectedItem.updated_at).toLocaleString(locale)}
                       </span>
                     )}
                   </div>
@@ -420,14 +433,14 @@ export function FeedbackManagementScreen({ externalSearch = '' }) {
 
                 <div>
                   <label htmlFor="sa-feedback-note" className="block text-xs font-medium text-muted-foreground">
-                    Ghi chú xử lý / Phản hồi cho người dùng
+                    {tx('Ghi chú xử lý / Phản hồi cho người dùng', 'Resolution Note / Reply to User')}
                   </label>
                   <textarea
                     id="sa-feedback-note"
                     rows={3}
                     value={adminNote}
                     onChange={(e) => setAdminNote(e.target.value)}
-                    placeholder="Nhập kết quả kiểm tra, hướng dẫn khắc phục hoặc ghi chú xử lý..."
+                    placeholder={tx('Nhập kết quả kiểm tra, hướng dẫn khắc phục hoặc ghi chú xử lý...', 'Enter diagnostic notes, fix instructions, or resolution summary...')}
                     className="mt-1 w-full rounded-lg border border-border bg-background p-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
                   />
                 </div>
@@ -447,7 +460,7 @@ export function FeedbackManagementScreen({ externalSearch = '' }) {
                       className="inline-flex items-center gap-1.5 rounded-lg border border-success/40 bg-success/15 px-3 py-2 text-xs font-medium text-success hover:bg-success/25 disabled:opacity-50"
                     >
                       <CheckCircle2 className="h-4 w-4" />
-                      Đánh dấu đã xử lý
+                      {tx('Đánh dấu đã xử lý', 'Mark Resolved')}
                     </button>
                   )}
                   <button
@@ -456,7 +469,7 @@ export function FeedbackManagementScreen({ externalSearch = '' }) {
                     className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-xs font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
                   >
                     <Send className="h-3.5 w-3.5" />
-                    {saving ? 'Đang lưu...' : 'Lưu xử lý'}
+                    {saving ? tx('Đang lưu...', 'Saving...') : tx('Lưu xử lý', 'Save Resolution')}
                   </button>
                 </div>
               </div>

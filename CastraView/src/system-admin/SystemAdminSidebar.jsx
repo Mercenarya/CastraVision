@@ -6,7 +6,7 @@ import { useLanguage } from '@/hooks/useLanguage'
  * Shared sidebar for all System Admin screens with strictly scoped platform navigation.
  */
 export function SystemAdminSidebar({ activeTab, onNavigate, isDrawer = false, onClose }) {
-  const { t } = useLanguage()
+  const { t, tx } = useLanguage()
 
   const navItems = [
     {
@@ -39,7 +39,7 @@ export function SystemAdminSidebar({ activeTab, onNavigate, isDrawer = false, on
     },
     {
       id: 'sa-feedback',
-      label: 'Phản hồi người dùng',
+      label: tx('Phản hồi người dùng', 'User Feedback'),
       icon: (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />

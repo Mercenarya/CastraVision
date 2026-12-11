@@ -21,3 +21,12 @@ export function syncEnvToSupabase() {
   })
 }
 
+export function generateLongLivedMetaToken({ shortLivedToken = '' } = {}) {
+  return api('workspace/env-settings/long-lived-token/', {
+    method: 'POST',
+    body: JSON.stringify({
+      short_lived_token: shortLivedToken,
+    }),
+  })
+}
+

@@ -128,7 +128,7 @@ def _make_record(
 
 
 def _extract_docx_records() -> list[dict[str, Any]]:
-    docx_files = list((ROOT_DIR / "Docs").glob("*CAMPAIGN*WIN*.docx"))
+    docx_files = list((ROOT_DIR / "Docs").rglob("*CAMPAIGN*WIN*.docx"))
     if not docx_files:
         return []
     with zipfile.ZipFile(docx_files[0]) as z:

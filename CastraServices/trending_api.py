@@ -15,8 +15,10 @@ from Agents.win_campaign_criteria import get_keyword_strategy_criteria_prompt
 from Utils.trending_view import search_trending_keywords
 
 from .permissions import require_workspace_roles
+from .ttl_cache import cache_get, cache_set
 
 logger = logging.getLogger("trending_api")
+TRENDS_CACHE_TTL_SECONDS = 900
 
 
 def _parse_int(value, *, default: int, minimum: int, maximum: int, name: str) -> int:
@@ -185,10 +187,29 @@ def trending_keywords_search(request):
     geo = str(body.get("geo") or "VN").strip() or "VN"
     campaign_name = str(body.get("campaign_name") or "").strip()[:160]
     auto_ai = bool(body.get("auto_ai", True))
+    force_refresh = bool(body.get("refresh", False))
 
     try:
         months = _parse_int(body.get("months"), default=12, minimum=1, maximum=12, name="Số tháng")
         head = _parse_int(body.get("head"), default=10, minimum=1, maximum=10, name="Số lượng Head")
+    except ValueError as exc:
+        return JsonResponse(
+            {"error": {"code": "VALIDATION_ERROR", "message": str(exc)}},
+            status=400,
+        )
+
+    normalized_kw = (
+        ",".join(str(k).strip().lower() for k in keywords if str(k).strip())
+        if isinstance(keywords, list)
+        else str(keywords or "").strip().lower()
+    )
+    cache_key = f"trends:{geo}:{months}:{head}:{auto_ai}:{campaign_name.lower()}:{normalized_kw}"
+    if not force_refresh:
+        hit, cached_payload, _ = cache_get(cache_key)
+        if hit and isinstance(cached_payload, dict):
+            return JsonResponse({**cached_payload, "cached": True, "stale_fallback": False})
+
+    try:
         result = search_trending_keywords(
             keywords,
             months=months,
@@ -202,6 +223,9 @@ def trending_keywords_search(request):
         )
     except Exception as exc:
         logger.warning("Google Trends query failed: %s", exc)
+        hit, stale_payload, _ = cache_get(cache_key, allow_stale=True)
+        if hit and isinstance(stale_payload, dict):
+            return JsonResponse({**stale_payload, "cached": True, "stale_fallback": True})
         return JsonResponse(
             {
                 "error": {
@@ -218,11 +242,11 @@ def trending_keywords_search(request):
         else None
     )
 
-    return JsonResponse(
-        {
-            "status": "success",
-            "campaign_name": campaign_name,
-            **result,
-            "ai_recommendation": ai_recommendation,
-        }
-    )
+    payload = {
+        "status": "success",
+        "campaign_name": campaign_name,
+        **result,
+        "ai_recommendation": ai_recommendation,
+    }
+    cache_set(cache_key, payload, ttl_seconds=TRENDS_CACHE_TTL_SECONDS)
+    return JsonResponse({**payload, "cached": False, "stale_fallback": False})

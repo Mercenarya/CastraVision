@@ -34,6 +34,23 @@ export default defineConfig(({ mode }) => {
       },
     },
 
+    build: {
+      rolldownOptions: {
+        output: {
+          manualChunks(id) {
+            if (!id.includes('node_modules')) return undefined
+            if (id.includes('@supabase')) return 'vendor-supabase'
+            if (id.includes('lucide-react')) return 'vendor-icons'
+            if (id.includes('radix-ui') || id.includes('@radix-ui')) return 'vendor-radix'
+            if (id.includes('react-dom') || id.includes('react-router') || id.includes('/react/')) {
+              return 'vendor-react'
+            }
+            return 'vendor-misc'
+          },
+        },
+      },
+    },
+
     server: {
       host: '0.0.0.0',
       proxy: {

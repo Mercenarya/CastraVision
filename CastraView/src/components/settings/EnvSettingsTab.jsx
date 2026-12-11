@@ -7,50 +7,60 @@ import {
   Eye,
   EyeOff,
   KeyRound,
+  Loader2,
   Lock,
   RefreshCw,
   Save,
+  Sparkles,
   Trash2,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { useLanguage } from '@/hooks/useLanguage'
 import {
+  generateLongLivedMetaToken,
   getWorkspaceEnvSettings,
   saveWorkspaceEnvSettings,
   syncEnvToSupabase,
 } from '@/services/envSettingsService'
 
-const GROUP_LABELS = {
-  ai: 'AI / LLM & RAG (.env)',
-  meta: 'Meta / Facebook Ads (.env)',
-  google: 'Google Ads (.env)',
-  supabase: 'Supabase & JWT (.env)',
-}
+export function EnvSettingsTab({ notify, actorRole = 'manager' }) {
+  const { tx } = useLanguage()
+  const isManager = actorRole === 'manager'
 
-const SOURCE_BADGES = {
-  supabase: {
-    label: 'Supabase (Đã mã hóa)',
-    className: 'border-success/40 bg-success/10 text-success',
-  },
-  env: {
-    label: 'Có trong .env, chưa lưu Workspace',
-    className: 'border-info/40 bg-info/10 text-info',
-  },
-  unset: {
-    label: 'Chưa cấu hình',
-    className: 'border-border bg-muted/40 text-muted-foreground',
-  },
-}
-
-export function EnvSettingsTab({ notify }) {
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
+  const [exchangingToken, setExchangingToken] = useState(false)
+  const [reloadingSystem, setReloadingSystem] = useState(false)
   const [error, setError] = useState('')
+  const [tokenMessage, setTokenMessage] = useState('')
   const [meta, setMeta] = useState(null)
   const [items, setItems] = useState([])
   const [draftValues, setDraftValues] = useState({})
   const [clearKeys, setClearKeys] = useState([])
   const [revealed, setRevealed] = useState({})
+
+  const groupLabels = {
+    ai: tx('AI / LLM & RAG (.env)', 'AI / LLM & RAG (.env)'),
+    meta: tx('Meta / Facebook Ads (.env)', 'Meta / Facebook Ads (.env)'),
+    google: tx('Google Ads (.env)', 'Google Ads (.env)'),
+    supabase: tx('Supabase & JWT (.env)', 'Supabase & JWT (.env)'),
+  }
+
+  const sourceBadges = {
+    supabase: {
+      label: tx('Supabase (Đã mã hóa)', 'Supabase (Encrypted)'),
+      className: 'border-success/40 bg-success/10 text-success',
+    },
+    env: {
+      label: tx('Có trong .env, chưa lưu Workspace', 'In .env, not saved to Workspace'),
+      className: 'border-info/40 bg-info/10 text-info',
+    },
+    unset: {
+      label: tx('Chưa cấu hình', 'Not configured'),
+      className: 'border-border bg-muted/40 text-muted-foreground',
+    },
+  }
 
   const applyResponse = useCallback((res) => {
     setMeta({ encryption: res.encryption, storage: res.storage })
@@ -63,6 +73,21 @@ export function EnvSettingsTab({ notify }) {
     setClearKeys([])
   }, [])
 
+  const triggerSystemReload = useCallback(() => {
+    setReloadingSystem(true)
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new Event('castra:workflow-changed'))
+      window.dispatchEvent(new Event('castra:env-settings-updated'))
+      if (!import.meta.env.VITEST) {
+        window.setTimeout(() => {
+          window.location.reload()
+        }, 700)
+        return
+      }
+    }
+    setReloadingSystem(false)
+  }, [])
+
   const loadSettings = useCallback(async () => {
     setLoading(true)
     setError('')
@@ -70,11 +95,11 @@ export function EnvSettingsTab({ notify }) {
       const res = await getWorkspaceEnvSettings()
       applyResponse(res)
     } catch (err) {
-      setError(err?.message || 'Không thể tải cấu hình .env từ hệ thống.')
+      setError(err?.message || tx('Không thể tải cấu hình .env từ hệ thống.', 'Unable to load .env settings.'))
     } finally {
       setLoading(false)
     }
-  }, [applyResponse])
+  }, [applyResponse, tx])
 
   useEffect(() => {
     let active = true
@@ -95,12 +120,14 @@ export function EnvSettingsTab({ notify }) {
 
   async function handleSave(event) {
     event?.preventDefault()
-    if (saving) return
+    if (saving || exchangingToken) return
     setSaving(true)
     setError('')
+    setTokenMessage('')
     try {
       const valuesToSubmit = {}
       for (const item of items) {
+        if (item.editable === false) continue
         const val = draftValues[item.key]
         if (item.secret) {
           if (typeof val === 'string' && val.trim()) {
@@ -115,26 +142,51 @@ export function EnvSettingsTab({ notify }) {
         clearKeys,
       })
       applyResponse(res)
-      notify?.('Đã mã hóa và lưu cấu hình .env vào Supabase.')
+      notify?.(tx('Đã mã hóa và lưu cấu hình .env vào Supabase. Đang tải lại hệ thống…', 'Encrypted and saved .env settings. Reloading system…'))
+      triggerSystemReload()
     } catch (err) {
-      setError(err?.message || 'Không thể lưu cấu hình vào Supabase.')
+      setError(err?.message || tx('Không thể lưu cấu hình vào Supabase.', 'Failed to save settings to Supabase.'))
     } finally {
       setSaving(false)
     }
   }
 
   async function handleSyncFromEnv() {
-    if (saving) return
+    if (!isManager || saving || exchangingToken) return
     setSaving(true)
     setError('')
+    setTokenMessage('')
     try {
       const res = await syncEnvToSupabase()
       applyResponse(res)
-      notify?.('Đã nạp cấu hình từ .env, mã hóa Fernet và lưu vào Supabase.')
+      notify?.(tx('Đã nạp cấu hình từ .env, mã hóa Fernet và lưu vào Supabase.', 'Imported .env settings, encrypted and saved to Supabase.'))
+      triggerSystemReload()
     } catch (err) {
-      setError(err?.message || 'Không thể đồng bộ từ .env lên Supabase.')
+      setError(err?.message || tx('Không thể đồng bộ từ .env lên Supabase.', 'Failed to sync from .env to Supabase.'))
     } finally {
       setSaving(false)
+    }
+  }
+
+  async function handleGenerateLongLivedToken() {
+    if (saving || exchangingToken) return
+    setExchangingToken(true)
+    setError('')
+    setTokenMessage('')
+    try {
+      const shortToken = typeof draftValues.FB_ACCESS_TOKEN === 'string' ? draftValues.FB_ACCESS_TOKEN.trim() : ''
+      const res = await generateLongLivedMetaToken({ shortLivedToken: shortToken })
+      if (res?.settings) {
+        applyResponse(res.settings)
+      }
+      const msg = res?.message || tx('Đã tạo và lưu Access Token dài hạn (60 ngày) thành công.', 'Long-lived Access Token (60 days) generated and saved.')
+      setTokenMessage(msg)
+      notify?.(msg)
+      triggerSystemReload()
+    } catch (err) {
+      setError(err?.message || tx('Không thể tạo Access Token dài hạn.', 'Failed to generate long-lived Access Token.'))
+    } finally {
+      setExchangingToken(false)
     }
   }
 
@@ -145,6 +197,7 @@ export function EnvSettingsTab({ notify }) {
   }
 
   const groupedKeys = ['ai', 'meta', 'google', 'supabase']
+  const isBusy = loading || saving || exchangingToken || reloadingSystem
 
   return (
     <div className="space-y-6">
@@ -156,11 +209,13 @@ export function EnvSettingsTab({ notify }) {
             </div>
             <div>
               <h2 className="text-base font-bold text-foreground">
-                Quản lý Token &amp; Cấu hình tích hợp (.env → Supabase)
+                {tx('Quản lý Token & Cấu hình tích hợp (.env → Supabase)', 'Token & Integration Settings (.env → Supabase)')}
               </h2>
               <p className="text-xs text-muted-foreground mt-0.5">
-                Mọi API Key và Token bí mật được mã hóa bằng Fernet (CRYPTOGRAPHY_KEY) trước khi lưu vào bảng{' '}
-                <code className="font-mono text-info">workspace_env_settings</code> trên Supabase (bảo vệ bởi RLS).
+                {tx(
+                  'Mọi API Key và Token bí mật được mã hóa bằng Fernet (CRYPTOGRAPHY_KEY) trước khi lưu vào bảng workspace_env_settings trên Supabase.',
+                  'All API keys and secret tokens are encrypted with Fernet (CRYPTOGRAPHY_KEY) before saving to Supabase workspace_env_settings.'
+                )}
               </p>
             </div>
           </div>
@@ -170,26 +225,54 @@ export function EnvSettingsTab({ notify }) {
               type="button"
               variant="outline"
               size="sm"
-              disabled={loading || saving}
+              disabled={isBusy}
               onClick={loadSettings}
               className="gap-1.5 text-xs"
             >
-              <RefreshCw className="h-3.5 w-3.5" />
-              Làm mới
+              <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
+              {tx('Làm mới', 'Refresh')}
             </Button>
             <Button
               type="button"
               variant="outline"
               size="sm"
-              disabled={loading || saving}
-              onClick={handleSyncFromEnv}
-              className="gap-1.5 text-xs"
+              disabled={isBusy}
+              onClick={handleGenerateLongLivedToken}
+              className="gap-1.5 text-xs border-info/40 text-info hover:bg-info/10"
             >
-              <Database className="h-3.5 w-3.5" />
-              Nạp từ .env &amp; Lưu Supabase
+              {exchangingToken ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              ) : (
+                <Sparkles className="h-3.5 w-3.5" />
+              )}
+              {exchangingToken
+                ? tx('Đang tạo token dài hạn...', 'Generating long-lived token...')
+                : tx('Tạo Access Token dài hạn (60 ngày)', 'Generate Long-Lived Token (60d)')}
             </Button>
+            {isManager && (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={isBusy}
+                onClick={handleSyncFromEnv}
+                className="gap-1.5 text-xs"
+              >
+                <Database className="h-3.5 w-3.5" />
+                {tx('Nạp từ .env & Lưu Supabase', 'Import .env & Save Supabase')}
+              </Button>
+            )}
           </div>
         </div>
+
+        {!isManager && (
+          <div className="rounded-lg border border-warning/40 bg-warning/10 px-3 py-2 text-xs text-warning">
+            {tx(
+              'Phạm vi giới hạn cho Leader / Employee: Chỉ được phép chỉnh sửa FB_ACCESS_TOKEN, Token AI và Model AI. Các thông tin hạ tầng khác được khóa bởi Marketing Manager.',
+              'Scoped access for Leader / Employee: Only FB_ACCESS_TOKEN, AI Tokens, and AI Models can be edited. Other infrastructure settings are locked.'
+            )}
+          </div>
+        )}
 
         {meta && (
           <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
@@ -200,12 +283,37 @@ export function EnvSettingsTab({ notify }) {
             <span className="inline-flex items-center gap-1 rounded-full border border-info/40 bg-info/10 px-2.5 py-1 text-info">
               <CheckCircle2 className="h-3 w-3" />
               {meta.storage?.saved_in_supabase
-                ? `Đã lưu Supabase (${meta.storage?.configured_keys_count ?? 0} khóa)`
-                : 'Chưa có bản ghi riêng trên Supabase'}
+                ? tx(`Đã lưu Supabase (${meta.storage?.configured_keys_count ?? 0} khóa)`, `Saved in Supabase (${meta.storage?.configured_keys_count ?? 0} keys)`)
+                : tx('Chưa có bản ghi riêng trên Supabase', 'No workspace record on Supabase yet')}
             </span>
           </div>
         )}
       </Card>
+
+      {reloadingSystem && (
+        <div
+          role="status"
+          className="flex items-center gap-2 rounded-lg border border-info/40 bg-info/10 p-3 text-xs font-medium text-info"
+        >
+          <Loader2 className="h-4 w-4 animate-spin shrink-0" />
+          <span>
+            {tx(
+              'Đang lưu cấu hình và tải lại cập nhật cho toàn bộ hệ thống…',
+              'Saving settings and reloading the system…'
+            )}
+          </span>
+        </div>
+      )}
+
+      {tokenMessage && (
+        <div
+          role="status"
+          className="flex items-center gap-2 rounded-lg border border-success/40 bg-success/10 p-3 text-xs text-success"
+        >
+          <CheckCircle2 className="h-4 w-4 shrink-0" />
+          <span>{tokenMessage}</span>
+        </div>
+      )}
 
       {error && (
         <div
@@ -224,11 +332,11 @@ export function EnvSettingsTab({ notify }) {
           return (
             <Card key={group} className="p-5 border-border bg-card space-y-4">
               <h3 className="text-sm font-bold text-foreground border-b border-border pb-2">
-                {GROUP_LABELS[group]}
+                {groupLabels[group]}
               </h3>
               <div className="grid gap-4 md:grid-cols-2">
                 {groupItems.map((item) => {
-                  const badge = SOURCE_BADGES[item.source] || SOURCE_BADGES.unset
+                  const badge = sourceBadges[item.source] || sourceBadges.unset
                   const isCleared = clearKeys.includes(item.key)
                   const isRevealed = Boolean(revealed[item.key])
                   return (
@@ -255,15 +363,15 @@ export function EnvSettingsTab({ notify }) {
                           id={`env-${item.key}`}
                           type={item.secret && !isRevealed ? 'password' : 'text'}
                           autoComplete={item.secret ? 'new-password' : 'off'}
-                          disabled={loading || saving || isCleared}
+                          disabled={isBusy || isCleared || item.editable === false}
                           maxLength={item.max_len}
                           value={draftValues[item.key] ?? ''}
                           placeholder={
                             isCleared
-                              ? 'Sẽ xóa khỏi Supabase khi lưu'
+                              ? tx('Sẽ xóa khỏi Supabase khi lưu', 'Will be cleared on save')
                               : item.secret
-                                ? item.masked_value || 'Nhập token mới để mã hóa & lưu...'
-                                : 'Nhập giá trị cấu hình...'
+                                ? item.masked_value || tx('Nhập token mới để mã hóa & lưu...', 'Enter new token to encrypt & save...')
+                                : tx('Nhập giá trị cấu hình...', 'Enter configuration value...')
                           }
                           onChange={(e) =>
                             setDraftValues((prev) => ({
@@ -293,7 +401,7 @@ export function EnvSettingsTab({ notify }) {
                             )}
                           </Button>
                         )}
-                        {item.source === 'supabase' && (
+                        {item.source === 'supabase' && item.editable !== false && (
                           <Button
                             type="button"
                             size="icon-sm"
@@ -314,9 +422,17 @@ export function EnvSettingsTab({ notify }) {
         })}
 
         <div className="flex justify-end">
-          <Button type="submit" disabled={loading || saving} className="gap-2">
-            <Save className="h-4 w-4" />
-            {saving ? 'Đang mã hóa & lưu...' : 'Lưu cấu hình mã hóa vào Supabase'}
+          <Button type="submit" disabled={isBusy} className="gap-2">
+            {saving || reloadingSystem ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Save className="h-4 w-4" />
+            )}
+            {reloadingSystem
+              ? tx('Đang tải lại hệ thống...', 'Reloading system...')
+              : saving
+                ? tx('Đang mã hóa & lưu...', 'Encrypting & saving...')
+                : tx('Lưu cấu hình mã hóa vào Supabase', 'Save Encrypted Settings to Supabase')}
           </Button>
         </div>
       </form>
@@ -326,6 +442,7 @@ export function EnvSettingsTab({ notify }) {
 
 EnvSettingsTab.propTypes = {
   notify: PropTypes.func,
+  actorRole: PropTypes.string,
 }
 
 export default EnvSettingsTab

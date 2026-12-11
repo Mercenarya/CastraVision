@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, useLayoutEffect } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, useLayoutEffect } from 'react'
 
 import { resolveActorRole } from './auth/permissions'
 import AccountEntryPage from './pages/onboarding/AccountEntryPage'
@@ -6,27 +6,30 @@ import CompanyJoinPage from './pages/onboarding/CompanyJoinPage'
 import SetPasswordPage from './pages/onboarding/SetPasswordPage'
 import AuthCompletePage from './pages/onboarding/AuthCompletePage'
 import EmailLinkSentPage from './pages/onboarding/EmailLinkSentPage'
-import { SystemAdminLayout } from './system-admin/SystemAdminLayout'
-import MarketingManagerLayout from './company-admin/MarketingManagerLayout'
-import LeaderWorkspace from './leader/LeaderWorkspace'
 import WorkflowCampaignSelect from './leader/components/WorkflowCampaignSelect'
 import MediaUpload from './components/media/MediaUpload'
-import WorkflowStudio from './leader/WorkflowStudio'
-import EmployeeWorkspace from './member/EmployeeWorkspace'
-import DashboardPreviewPage from './preview/DashboardPreviewPage'
 import { AuthProvider } from './auth/AuthProvider'
 import { useAuth } from './auth/AuthContext'
 import { api } from './services/api'
 import { LanguageProvider } from './contexts/LanguageContext'
 import { useLanguage } from './hooks/useLanguage'
-import SettingsPage from './pages/SettingsPage'
-import LiveManagerReports from './pages/LiveManagerReports'
-import LiveManagerCompetitors from './pages/LiveManagerCompetitors'
-import LiveManagerBudget from './pages/LiveManagerBudget'
 import { GlobalLoadingDialog } from './components/GlobalLoadingDialog'
 import { RadialSpinner } from './components/RadialSpinner'
 import { TrendingKeywordExplorer } from './components/campaigns/TrendingKeywordExplorer'
 import './App.css'
+
+const SystemAdminLayout = lazy(() =>
+  import('./system-admin/SystemAdminLayout').then((m) => ({ default: m.SystemAdminLayout }))
+)
+const MarketingManagerLayout = lazy(() => import('./company-admin/MarketingManagerLayout'))
+const LeaderWorkspace = lazy(() => import('./leader/LeaderWorkspace'))
+const EmployeeWorkspace = lazy(() => import('./member/EmployeeWorkspace'))
+const DashboardPreviewPage = lazy(() => import('./preview/DashboardPreviewPage'))
+const SettingsPage = lazy(() => import('./pages/SettingsPage'))
+const LiveManagerReports = lazy(() => import('./pages/LiveManagerReports'))
+const LiveManagerCompetitors = lazy(() => import('./pages/LiveManagerCompetitors'))
+const LiveManagerBudget = lazy(() => import('./pages/LiveManagerBudget'))
+const WorkflowStudio = lazy(() => import('./leader/WorkflowStudio'))
 
 const CHANNELS = ['Meta', 'Google Ads', 'TikTok']
 
@@ -899,7 +902,16 @@ function AppContent() {
 export default function App() {
   return (
     <LanguageProvider>
-      <AppContent />
+      <Suspense
+        fallback={
+          <div className="loading-screen">
+            <Brand />
+            <RadialSpinner size="lg" />
+          </div>
+        }
+      >
+        <AppContent />
+      </Suspense>
       <GlobalLoadingDialog />
     </LanguageProvider>
   )

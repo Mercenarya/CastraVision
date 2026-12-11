@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AlertTriangle, Info } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useLanguage } from '@/hooks/useLanguage'
-import { uploadMedia } from '@/services/mediaService'
+import { getMediaAsset, uploadMedia } from '@/services/mediaService'
 import MediaStatus from './MediaStatus'
 
 const MEDIA_RULES = {
@@ -186,24 +186,49 @@ export default function MediaUpload({ campaignId, teamId, purpose, onAllowed, on
     setBusy(true); setError(''); setHint(''); callbacks.current.onPending?.()
     try {
       const result = await uploadMedia({ file, campaignId, teamId, purpose, signal: controller.signal })
-      if (activeScope.current === scope) {
-        const serverState = result?.state || 'allowed'
-        const isApproved = ['allowed', 'queued', 'scanning'].includes(serverState)
-        const nextAsset = { ...result, state: isApproved ? 'allowed' : serverState, serverState, scope }
-        setAsset(nextAsset)
-        if (isApproved) {
-          const previewDataUrl = await createImagePreviewDataUrl(file)
-          callbacks.current.onAllowed?.({
-            ...nextAsset,
-            id: result.assetId,
-            filename: file?.name || '',
-            mime: file?.type || '',
-            size: file?.size || 0,
-            serverState,
-            local_validation_only: Boolean(result?.local_validation_only),
-            previewDataUrl,
-          })
+      if (result?.local_validation_only) {
+        setAsset(null)
+        setError(tx('Backend đang trả nhánh local_validation_only đã lỗi thời. Tệp không được phép sử dụng.', 'Legacy local_validation_only response rejected. File cannot be used.'))
+        return
+      }
+      if (activeScope.current !== scope) return
+
+      let current = result
+      const maxPolls = 30
+      let polls = 0
+      while (
+        current?.assetId &&
+        ['uploading', 'queued', 'scanning'].includes(current?.state) &&
+        polls < maxPolls &&
+        !controller.signal.aborted
+      ) {
+        setAsset({ ...current, filename: file?.name || '', scope })
+        await new Promise((resolve) => setTimeout(resolve, 2000))
+        if (controller.signal.aborted || activeScope.current !== scope) return
+        polls += 1
+        try {
+          const refreshed = await getMediaAsset(current.assetId, { signal: controller.signal })
+          if (refreshed?.state) current = { ...current, ...refreshed, assetId: refreshed.id || current.assetId }
+        } catch {
+          break
         }
+      }
+
+      if (activeScope.current !== scope || controller.signal.aborted) return
+      const finalState = current?.state || 'queued'
+      const nextAsset = { ...current, state: finalState, serverState: finalState, filename: file?.name || '', scope }
+      setAsset(nextAsset)
+      if (finalState === 'allowed') {
+        const previewDataUrl = await createImagePreviewDataUrl(file)
+        callbacks.current.onAllowed?.({
+          ...nextAsset,
+          id: current.assetId || current.id,
+          filename: file?.name || '',
+          mime: file?.type || '',
+          size: file?.size || 0,
+          serverState: finalState,
+          previewDataUrl,
+        })
       }
     } catch (cause) {
       if (!controller.signal.aborted) {

@@ -9,9 +9,10 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_http_methods
 
 from .authentication import AuthenticationError
+from .content_policy import assess as assess_content_policy
 from .identity import platform_role, verified_identity
 from .membership_contract import MembershipInputError, body, identifier
-from .supabase_client import SupabaseAPIError, user_client
+from .supabase_client import SupabaseAPIError, sanitize_policy_details, user_client
 
 
 def endpoint(*methods, platform=True):
@@ -61,6 +62,29 @@ def endpoint(*methods, platform=True):
     return decorate
 
 
+def _enforce_platform_content_policy(client, data):
+    fields = {
+        key: str(data[key]).strip()
+        for key in ("name", "legalEntity", "domain", "notes")
+        if data.get(key) not in (None, "")
+    }
+    if not fields:
+        return None
+    result = assess_content_policy(client, None, fields, context="platform")
+    if result.get("decision") == "block":
+        return JsonResponse(
+            {
+                "error": {
+                    "code": "CONTENT_POLICY_BLOCKED",
+                    "message": "Nội dung quản trị chứa từ ngữ bị chặn theo chính sách an toàn nội dung.",
+                    "details": sanitize_policy_details(result),
+                }
+            },
+            status=422,
+        )
+    return None
+
+
 @endpoint("GET", "POST")
 def companies(request):
     if request.method == "GET":
@@ -79,6 +103,9 @@ def companies(request):
         request,
         ("requestId", "name", "slug", "accountEmail", "legalEntity", "domain", "notes", "status"),
     )
+    blocked = _enforce_platform_content_policy(request.platform_client, data)
+    if blocked is not None:
+        return blocked
     data["requestId"] = identifier(data.get("requestId"))
     result = request.platform_client.rpc("platform_create", {"p_data": data})
     # Delivery is a separate, explicit retryable action; creation is never
@@ -94,6 +121,9 @@ def company(request, id):
     version = data.pop("version", None)
     if type(version) is not int or version < 1:
         raise MembershipInputError("Phiên bản doanh nghiệp không hợp lệ.")
+    blocked = _enforce_platform_content_policy(request.platform_client, data)
+    if blocked is not None:
+        return blocked
     return JsonResponse(
         request.platform_client.rpc(
             "platform_update", {"p_id": str(id), "p_version": version, "p_data": data}

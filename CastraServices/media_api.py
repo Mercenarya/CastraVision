@@ -33,7 +33,11 @@ def assets(request):
                 return JsonResponse(command(context, "list", request.GET.dict()))
             except SupabaseAPIError as exc:
                 if exc.status == 502 or exc.code == "SUPABASE_UNAVAILABLE":
-                    return JsonResponse({"items": [], "local_validation_only": True})
+                    return error_response(
+                        "MEDIA_SCAN_UNAVAILABLE",
+                        "Hệ thống lưu trữ và kiểm duyệt Media tạm thời không khả dụng.",
+                        503,
+                    )
                 raise
         upload = request.FILES.get("file")
         if upload is None:
@@ -69,15 +73,10 @@ def assets(request):
                 or "PGRST205" in detail_text
                 or "Could not find the function" in detail_text
             ):
-                return JsonResponse(
-                    {
-                        "assetId": str(uuid4()),
-                        "state": "allowed",
-                        "version": 1,
-                        "local_validation_only": True,
-                        "sha256": hashlib.sha256(data).hexdigest(),
-                    },
-                    status=202,
+                return error_response(
+                    "MEDIA_SCAN_UNAVAILABLE",
+                    "Hệ thống kiểm duyệt/quét Media chưa sẵn sàng. Tệp không được tự động duyệt.",
+                    503,
                 )
             raise
         begun_id = asset["id"]
